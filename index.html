@@ -19,8 +19,23 @@ label{font-size:12px;font-weight:650;color:var(--muted);margin:5px 0}input,selec
 
 .shift-heading{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-bottom:10px}.count{font-size:12px;background:#e8eff5;color:#36536d;border-radius:20px;padding:3px 9px;letter-spacing:0}
  .return-note{margin-top:5px;font-size:.82rem;font-weight:600;color:#167568} .AFA{background:#8a5a0a;color:white}.stats{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}button.PRS,button.FLG,button.FLT,button.FER,button.AFA{border-color:transparent}
+</style><style>
+.date-panel{padding:12px 16px}
+.date-panel label{margin:0 0 7px;display:block}
+.date-controls{display:flex;align-items:center;gap:10px}
+.date-controls #date{min-width:0;flex:1;width:100%;height:44px;text-align:center;font-size:16px;padding:6px 8px;color:var(--navy);font-weight:600}
+.date-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.date-actions button{height:42px;padding:6px 10px;font-size:14px;white-space:nowrap}
+.date-actions .date-today{background:#174c69;color:white;border-color:#174c69}
+@media(max-width:600px){
+.date-panel{padding:10px 12px;margin:6px 0 10px}
+.date-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.date-controls #date{height:42px;min-width:0;max-width:100%;display:block}
+.date-actions{width:100%}
+.date-actions button{height:40px;padding:5px 3px;font-size:13px}
+}
 </style>
-<header><small>ALMOXARIFADO OPEX</small><h1>Controle de efetivo · Galpão 19 Ferro Ligas</h1><small>Funciona offline · versão 2.5</small><div class="updateinfo"><span>Última atualização da base: <strong id="updated">—</strong></span></div></header><main><nav id="nav"></nav><div id="content"></div><footer>Dados locais neste navegador. Faça backup regularmente. Escala projetada: confirme os turnos antes de utilizar.</footer></main><script>
+<header><small>ALMOXARIFADO OPEX</small><h1>Controle de efetivo · Galpão 19 Ferro Ligas</h1><small>Funciona offline · versão 2.6</small><div class="updateinfo"><span>Última atualização da base: <strong id="updated">—</strong></span></div></header><main><nav id="nav"></nav><div id="content"></div><footer>Dados locais neste navegador. Faça backup regularmente. Escala projetada: confirme os turnos antes de utilizar.</footer></main><script>
 const KEY='efetivo19-proto-v1';
 const LABEL={PRS:'Presente',FLG:'Folga',FLT:'Falta',FER:'Férias','?':'A confirmar'};
 const CODES=['PRS','FLG','FLT','FER'];
@@ -97,7 +112,7 @@ const peopleOptions=list=>options(list.map(p=>p.id),selected,id=>find(id).name);
 const sortPeople=(a,b)=>['team','role','name'].reduce((r,k)=>r||a[k].localeCompare(b[k],'pt-BR'),0);
 const block=(title,body,n)=>`<section><h2 class="shift-heading">${title}${n===undefined?'':` <span class="count">${n}</span>`}</h2>${body||'<p class="muted">Nada para mostrar.</p>'}</section>`;
 function person(p){const s=shift(p,date),r=returnInfo(p,date);return `<button class="person action" data-person="${esc(p.id)}"><div><div class="name">${esc(p.name)}</div><div class="sub">${esc(p.role)} · ${esc(p.team)}${s.time?' · '+esc(s.time):''}</div><span class="cycle">${esc(s.label)}</span>${r?`<div class="return-note">${r}</div>`:''}</div>${badge(s.code)}</button>`}
-const datebar=()=>`<section><label for="date">Data de consulta</label><div class="row"><button data-move="-1">Anterior</button><input type="date" id="date" value="${date}"><button data-move="1">Próximo</button><button data-move="0">Hoje</button></div></section>`;
+const datebar=()=>`<section class="date-panel"><label for="date">Data de consulta</label><div class="date-controls"><input type="date" id="date" value="${date}"><div class="date-actions"><button data-move="-1">‹ Anterior</button><button data-move="0" class="date-today">Hoje</button><button data-move="1">Próximo ›</button></div></div></section>`;
 const stats=all=>`<div class="stats">${[...CODES,'?'].map(k=>`<div class="stat ${k==='?'?'unknown':k}"><b>${all.filter(p=>shift(p,date).code===k).length}</b>${LABEL[k]}</div>`).join('')}</div>`;
 const views={
 Escala(){const all=staff().sort(sortPeople),work=all.filter(p=>shift(p,date).code!=='FLG'),off=all.filter(p=>shift(p,date).code==='FLG');
