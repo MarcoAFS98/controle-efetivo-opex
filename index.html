@@ -1,41 +1,115 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102c46"><meta name="apple-mobile-web-app-capable" content="yes"><title>Efetivo • Almoxarifado OPEX | Galpão 19 Ferro Ligas</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5f9;color:#17283b;font:16px system-ui,sans-serif}header{background:#142d48;color:white;padding:20px 16px}h1{font-size:23px;margin:4px 0}small{color:#607086}header small{color:#b9d2e8}main{max-width:900px;margin:auto;padding:14px}nav{display:flex;gap:6px;overflow:auto;padding:10px 0}button,input,select{font:inherit;border:1px solid #c8d3df;border-radius:9px;padding:10px;background:white;color:#17283b}button{cursor:pointer}button.active,.primary{background:#174c78;color:white;border-color:#174c78}section,.panel{background:white;border:1px solid #dbe3ed;border-radius:14px;padding:14px;margin:10px 0}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:8px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.stat{padding:10px 5px;border-radius:10px;text-align:center;background:#e9eef4;font-size:12px}.stat b{display:block;font-size:23px}.PRS{background:#167343;color:white}.FLG{background:#7543a1;color:white}.FLT{background:#b72e38;color:white}.FER{background:#2469b2;color:white}.unknown{background:#e3e8ef;color:#34465b}.tag{padding:4px 9px;border-radius:20px;font-size:12px;font-weight:bold}.person{padding:10px 0;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;gap:8px;align-items:center}.person:last-child{border:0}.name{font-weight:600;font-size:14px}.sub{font-size:12px;color:#52647a}.muted{font-size:13px;color:#52647a}label{display:block;font-size:13px;margin:8px 0 4px}select,input{max-width:100%}button:focus,input:focus,select:focus{outline:2px solid #4999df} .warn{background:#fff4dc;color:#6d4b08;padding:10px;border-radius:8px;font-size:13px} .scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:7px;border-bottom:1px solid #dbe3ed;text-align:left;white-space:nowrap} .hide{display:none}footer{font-size:12px;color:#52647a;padding:12px} .full{width:100%}
-.person.action{cursor:pointer;width:100%;text-align:left;background:white;border:0;border-bottom:1px solid #e2e8f0;border-radius:0;padding:12px 4px;color:#17283b}.person.action:hover{background:#f1f6fc}.overlay{position:fixed;inset:0;background:#10243b88;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}.dialog{background:white;border-radius:16px;padding:20px;width:min(100%,420px);box-shadow:0 12px 40px #10243b44}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}.choices button{font-weight:600}.dialog .selected{outline:3px solid #17283b;outline-offset:2px}.dialog input{width:100%}.dialog .row{justify-content:flex-end}.tag{white-space:nowrap}
- .updateinfo{margin-top:12px;padding:8px 10px;border:1px solid #46617b;border-radius:9px;font-size:12px;color:#d9e9f7;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.cycle{display:inline-block;margin-top:4px;font-size:11px;font-weight:600;color:#174c78;background:#e8f1fa;padding:3px 7px;border-radius:8px}.updateinfo button{font-size:12px;padding:6px 9px;background:#fff;color:#173b5b}.updateinfo strong{color:white}
-
-:root{--ink:#172b43;--muted:#53677e;--line:#dce5ee;--navy:#102c46;--accent:#087e91;--paper:#f1f5f9;--white:#fff;--shadow:0 3px 12px #19344d0b}
-body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.45}
-header{position:relative;overflow:hidden;background:linear-gradient(120deg,#10283e 0%,#174561 72%,#116779 100%);padding:26px max(18px,calc((100% - 900px)/2 + 16px)) 20px;color:#fff;border-bottom:4px solid #19a1ad}
-header:after{content:"";position:absolute;right:-45px;top:-110px;width:260px;height:260px;border:35px solid #ffffff0b;transform:rotate(35deg);pointer-events:none}
-header small{display:block;color:#c6e1ec;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}header h1{font-size:clamp(24px,5vw,36px);letter-spacing:-.045em;line-height:1.15;margin:7px 0 5px;position:relative}header small:nth-of-type(2){font-weight:500;letter-spacing:.04em;text-transform:none}
-main{padding:0 14px 24px;max-width:930px}nav{position:sticky;top:0;z-index:5;background:var(--paper);padding:12px 0 8px;gap:6px;scrollbar-width:thin}nav button{flex:1;white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:13px;font-weight:650;padding:10px 13px;border-radius:10px}nav button.active,.primary{background:#174c69;color:white;border-color:#174c69;box-shadow:0 2px 6px #173b5b22}
-section,.panel{border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0 14px;box-shadow:var(--shadow);background:white}h2{font-size:18px;letter-spacing:-.025em;color:var(--navy);margin:0 0 12px}h3{color:var(--navy)}
-label{font-size:12px;font-weight:650;color:var(--muted);margin:5px 0}input,select,button{border-color:#cbd8e5;border-radius:10px}input,select{background:#fff;color:var(--ink)}button{font-weight:600}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1c9ab1;outline-offset:2px}
-.updateinfo{position:relative;z-index:1;background:#ffffff12;border:1px solid #ffffff30;border-radius:12px;padding:10px 12px;margin-top:16px;gap:8px}.updateinfo button{border:0;background:#fff;color:#17445d;font-weight:700}.updateinfo strong{display:block;font-size:14px;font-variant-numeric:tabular-nums}
-.stats{gap:8px;margin-top:14px}.stat{border-radius:12px;padding:12px 4px;font-size:12px;font-weight:600;box-shadow:inset 0 -3px 0 #00000015}.stat b{font-size:27px;line-height:1.2;font-variant-numeric:tabular-nums}.PRS{background:#147449}.FLG{background:#7044a0}.FLT{background:#b52d3b}.FER{background:#2565ac}.unknown{background:#e3e8ef;color:#34465b}
-.person.action{border:1px solid #e1e8ef;border-radius:12px;margin:7px 0;padding:11px 12px;background:#fbfcfe;gap:10px;transition:background .15s,border-color .15s;min-height:70px}.person.action:hover,.person.action:active{background:#edf5fa;border-color:#9bb7ca}.person.action>div{min-width:0}.name{font-size:14px;font-weight:700;letter-spacing:.005em;overflow-wrap:anywhere}.sub,.muted,small,footer{color:var(--muted)}.sub{font-size:12px;margin-top:2px}.tag{border-radius:8px;font-size:12px;letter-spacing:.04em;padding:5px 9px;flex-shrink:0}.cycle{background:#e7f2f5;color:#155d70;border:1px solid #cfe5e9;font-size:11px;border-radius:20px;padding:3px 8px;margin-top:6px}.dialog{border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 60px #10243b44;max-height:90vh;overflow:auto}.overlay{backdrop-filter:blur(2px)}.warn{border:1px solid #f0dca9;border-radius:12px}.person:not(.action){gap:12px}.choices button{min-height:48px}.choices button.selected{outline-color:#174c69}.scroll{border-radius:10px}footer{font-size:12px;text-align:center;padding:16px 6px}
-@media(min-width:650px){section,.panel{padding:20px}.person.action{padding:13px 15px}.name{font-size:15px}.stat{padding:15px}.stats{gap:12px}nav button{font-size:14px}}
-@media(max-width:420px){main{padding-left:10px;padding-right:10px}section,.panel{padding:12px}.stats{gap:5px}.stat{font-size:10px}.stat b{font-size:23px}nav button{padding:9px 10px}.person.action{padding:10px 8px}.name{font-size:13px}}
-
-.shift-heading{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-bottom:10px}.count{font-size:12px;background:#e8eff5;color:#36536d;border-radius:20px;padding:3px 9px;letter-spacing:0}
- .return-note{margin-top:5px;font-size:.82rem;font-weight:600;color:#167568} .AFA{background:#8a5a0a;color:white}.stats{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}button.PRS,button.FLG,button.FLT,button.FER,button.AFA{border-color:transparent}
-</style><style>
-.date-panel{padding:12px 16px}
-.date-panel label{margin:0 0 7px;display:block}
-.date-controls{display:flex;align-items:center;gap:10px}
-.date-controls #date{min-width:0;flex:1;width:100%;height:44px;text-align:center;font-size:16px;padding:6px 8px;color:var(--navy);font-weight:600}
-.date-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.date-actions button{height:42px;padding:6px 10px;font-size:14px;white-space:nowrap}
-.date-actions .date-today{background:#174c69;color:white;border-color:#174c69}
-@media(max-width:600px){
-.date-panel{padding:10px 12px;margin:6px 0 10px}
-.date-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
-.date-controls #date{height:42px;min-width:0;max-width:100%;display:block}
-.date-actions{width:100%}
-.date-actions button{height:40px;padding:5px 3px;font-size:13px}
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f2a43"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><title>Efetivo • Almoxarifado OPEX | Galpão 19 Ferro Ligas</title><style>
+/* Layout: app de uma coluna, barra inferior no celular; densidade de painel operacional */
+:root{color-scheme:light;--navy:#0f2a43;--navy2:#163d5c;--accent:#0b7285;--accent-soft:#e3f1f3;--bg:#eef2f6;--surface:#fff;--ink:#14263a;--muted:#5a6b7f;--line:#dbe3ec;--soft:#f6f8fb;
+--prs:#146c43;--prs-bg:#e3f3ea;--flg:#6b3fa0;--flg-bg:#f0e9f8;--flt:#b02a37;--flt-bg:#fbe9eb;--fer:#1f5fa8;--fer-bg:#e6eff9;--unk:#56667a;--unk-bg:#e9edf2;--warn:#7a5200;--warn-bg:#fff5dc;
+--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 var(--font);-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;min-height:42px;padding:8px 12px;max-width:100%}
+button{cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation}
+button>*{pointer-events:none}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #3ba3b5;outline-offset:2px}
+.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.danger{color:var(--flt);border-color:#eec4c9}
+.full{width:100%}
+.inner{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--navy);color:#fff;border-bottom:3px solid #17a2b4}
+header .inner{display:flex;align-items:center;gap:10px;padding-block:10px}
+.mark{width:36px;height:36px;border-radius:9px;background:var(--navy2);border:1px solid #ffffff30;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+header h1{font-size:16px;margin:0;line-height:1.2}header p{margin:1px 0 0;font-size:11.5px;color:#b8cfe0}
+.upd{margin-left:auto;text-align:right;font-size:10.5px;color:#b8cfe0;line-height:1.3}.upd strong{display:block;color:#fff;font-size:11px;font-variant-numeric:tabular-nums}
+.preview-note{background:var(--warn-bg);color:var(--warn);font-size:12px}.preview-note .inner{padding-block:6px}
+main{padding-block:10px calc(84px + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+nav button{flex-direction:column;gap:2px;border:0;padding:5px 0;min-height:50px;font-size:11px;color:var(--muted);background:none;border-radius:10px}
+nav button .i{width:21px;height:21px}
+nav button.active{color:var(--accent);background:var(--accent-soft)}
+section,.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px}
+h2{font-size:15px;margin:0 0 8px;color:var(--navy)}h3{font-size:14px;margin:12px 0 4px;color:var(--navy)}
+label{display:block;font-size:12px;font-weight:650;color:var(--muted);margin:10px 0 4px}
+.muted{color:var(--muted);font-size:13px;margin:6px 0}.sub{color:var(--muted);font-size:12px}
+.warn{background:var(--warn-bg);color:var(--warn);border:1px solid #f1dca4;border-radius:10px;padding:8px 10px;font-size:12px}
+/* barra de data */
+.date-panel{padding:10px}
+.pick{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:10px;min-height:44px;margin:0;font-weight:700;color:var(--navy);font-size:16px;font-variant-numeric:tabular-nums;background:var(--soft)}
+.pick:focus-within{outline:3px solid #3ba3b5;outline-offset:2px}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;font-size:16px}
+.date-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.date-actions button{min-height:40px;padding:4px;font-size:13.5px}
+.pick.month{margin-top:6px;min-height:36px;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-color:#c4e0e5;flex-wrap:wrap;column-gap:6px;padding:4px 8px}
+/* indicadores */
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.stat{flex-direction:column;gap:0;padding:6px 2px;min-height:56px;border:1px solid transparent;font-size:10px;font-weight:650;line-height:1.15;text-align:center}
+.stat b{font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat.on{border-color:currentColor;box-shadow:inset 0 -4px 0 currentColor}
+.t-PRS{background:var(--prs-bg);color:var(--prs)}.t-FLG{background:var(--flg-bg);color:var(--flg)}.t-FLT{background:var(--flt-bg);color:var(--flt)}.t-FER{background:var(--fer-bg);color:var(--fer)}.t-unk{background:var(--unk-bg);color:var(--unk)}
+.he-line{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:11.5px;color:var(--muted)}.he-line span{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:2px 9px}.he-line b{color:var(--ink)}
+/* grupos por turno */
+.group{padding:0;overflow:hidden;--turn:#56667a}
+.group summary{list-style:none;display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;background:var(--soft);min-height:44px}
+.group summary::-webkit-details-marker{display:none}
+.group summary>.i:first-child{color:var(--turn);width:20px;height:20px}
+.group summary b{font-size:14px;color:var(--navy)}.group summary small{color:var(--muted);font-size:12px}
+.group .count{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.group .chev{transition:transform .15s;color:var(--muted)}.group[open] .chev{transform:rotate(180deg)}
+.g-manha{--turn:#b87300}.g-tarde{--turn:#c2570c}.g-diurno{--turn:#0b7285}.g-noturno{--turn:#3f4a9c}.g-adm{--turn:#48627a}.g-folga{--turn:#6b3fa0}
+.person.action{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 12px;min-height:56px}
+.person.action:active{background:var(--accent-soft)}
+.person>div{min-width:0}
+.ava{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:14px;background:#e6ebf1;color:#34475d;border:1px solid #cfd9e4}
+.tm-A{background:#dcebf7;color:#16507f;border-color:#b9d5ee}.tm-B{background:#fbecd6;color:#855009;border-color:#efd6ab}.tm-C{background:#d9f0ee;color:#0b625c;border-color:#b2dfda}.tm-D{background:#f5e1ea;color:#8c2f58;border-color:#e9c2d3}
+.name{display:block;font-weight:700;font-size:12.8px;line-height:1.25;overflow-wrap:anywhere}
+.meta{display:block;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:1px}
+.note{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin:3px 4px 0 0;background:var(--accent-soft);color:#0a5866}
+.tag{display:inline-block;border-radius:7px;font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:4px 8px;white-space:nowrap;background:var(--unk-bg);color:var(--unk)}
+.tag.PRS{background:var(--prs);color:#fff}.tag.FLG{background:var(--flg);color:#fff}.tag.FLT{background:var(--flt);color:#fff}.tag.FER{background:var(--fer);color:#fff}
+.filterbar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin:0 0 10px}.filterbar button{min-height:34px;padding:4px 10px;font-size:12px}
+.history summary{cursor:pointer;font-weight:650;font-size:13px;min-height:28px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.line:last-child{border:0}.line>div{min-width:0;overflow-wrap:anywhere}.line button{min-height:34px;padding:4px 10px;font-size:12px}
+/* mensal */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--unk-bg);border-radius:10px;padding:3px;margin:8px 0}
+.seg button{border:0;background:none;min-height:34px;font-size:13px;color:var(--muted)}.seg button.on{background:var(--surface);color:var(--navy);box-shadow:0 1px 3px #0f2a4322}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal i{font-style:normal;text-align:center;font-size:10.5px;font-weight:700;color:var(--muted)}
+.day{flex-direction:column;gap:0;min-height:56px;padding:3px 0;border-radius:8px;border:1px solid transparent;font-size:10px;line-height:1.2;position:relative}
+.day b{font-size:14px}.day.today{border:2px solid var(--navy)}.day.hol b{text-decoration:underline;text-underline-offset:3px}
+.day.he::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#d98200}
+.legend{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+.mrow{display:grid;grid-template-columns:78px auto minmax(0,1fr);gap:8px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;font-size:12px;min-height:44px;padding:5px 2px;font-weight:500}
+.mrow.today{background:var(--accent-soft)}
+/* cadastro */
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:10px}
+.list{padding:0;overflow:hidden}.list h2{padding:10px 12px;margin:0;background:var(--soft)}
+.off .name{color:var(--muted)}
+/* janelas */
+.overlay{position:fixed;inset:0;z-index:20;background:#0b1d3099;display:flex;align-items:flex-end;justify-content:center}
+.dialog{width:100%;max-width:520px;max-height:90%;overflow:auto;overscroll-behavior:contain;background:var(--surface);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.dialog h2{font-size:16px}
+.dialog select,.dialog input{width:100%}
+.dialog .row{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin:14px 0 4px}
+.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.choices button{flex-direction:column;gap:0;font-size:10.5px;padding:6px 2px;min-height:54px}.choices button b{font-size:15px}
+.choices .PRS{background:var(--prs-bg);color:var(--prs)}.choices .FLG{background:var(--flg-bg);color:var(--flg)}.choices .FLT{background:var(--flt-bg);color:var(--flt)}.choices .FER{background:var(--fer-bg);color:var(--fer)}
+.choices .PRS.selected{background:var(--prs)}.choices .FLG.selected{background:var(--flg)}.choices .FLT.selected{background:var(--flt)}.choices .FER.selected{background:var(--fer)}.choices button.selected{color:#fff}
+.sheet-actions{display:grid;gap:6px}.sheet-actions button{justify-content:flex-start;min-height:48px}.sheet-actions .sep{margin-top:10px}
+.ask{z-index:30;align-items:center;padding:20px}.ask .dialog{border-radius:16px;max-width:380px}.ask .row{grid-template-columns:1fr 1fr}
+.toast{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top,0px));z-index:40;max-width:480px;margin:auto;background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:600;box-shadow:0 8px 24px #0b1d3055}
+@media(min-width:720px){
+ main{padding-block:14px 30px}
+ nav{position:static;max-width:828px;margin:14px auto 0;border:1px solid var(--line);border-radius:12px;padding:4px}
+ nav button{flex-direction:row;gap:8px;min-height:42px;font-size:13px}
+ .date-panel{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}.date-actions{margin:0}.pick.month{grid-column:1/-1;margin:0}
+ .overlay{align-items:center;padding:16px}.dialog{border-radius:16px}
+ .name{font-size:13.5px}
 }
-</style>
-<header><small>ALMOXARIFADO OPEX</small><h1>Controle de efetivo · Galpão 19 Ferro Ligas</h1><small>Funciona offline · versão 2.6</small><div class="updateinfo"><span>Última atualização da base: <strong id="updated">—</strong></span></div></header><main><nav id="nav"></nav><div id="content"></div><footer>Dados locais neste navegador. Faça backup regularmente. Escala projetada: confirme os turnos antes de utilizar.</footer></main><script>
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div class="inner"><div class="mark">G19</div><div><h1>Controle de Efetivo</h1><p>Almoxarifado OPEX · Ferro Ligas</p></div><div class="upd">Base atualizada<strong id="updated">—</strong></div></div></header>
+<nav id="nav" aria-label="Seções"></nav>
+<main class="inner"><div id="content"></div><p class="sub" style="text-align:center">Versão 4.1 · Funciona offline. Dados locais neste navegador. Faça backup regularmente. Escala projetada: confirme os turnos antes de utilizar.</p></main>
+<script>
 const KEY='efetivo19-proto-v1';
 const LABEL={PRS:'Presente',FLG:'Folga',FLT:'Falta',FER:'Férias','?':'A confirmar'};
 const CODES=['PRS','FLG','FLT','FER'];
@@ -44,9 +118,11 @@ const TEAMS=['A','B','C','D','X','Férias'],SCALES=['4x4 (12hrs)','6x3','ADM','F
 // Fonte única do rodízio: [dias, horário, nome do bloco]
 const RULES={'4x4 (12hrs)':{off:{A:0,B:4,C:2,D:6},blocks:[[2,'07h–19h','Diurno'],[2,'19h–07h','Noturno'],[4,'','Folga']]},
 '6x3':{off:{A:7,B:4,C:1},blocks:[[3,'07h–15h','Manhã'],[3,'15h–23h','Tarde'],[3,'','Folga']]}};
-let db={people:[],changes:{},history:[],periods:[]},persistent=true;
+let db={"people": [], "changes": {}, "history": [], "periods": [], "he": []},persistent=true;
 try{const s=localStorage.getItem(KEY);if(s)db=JSON.parse(s)}catch(e){persistent=false}
 db.periods||=[];
+db.he||=[];
+db.holidays||=[];
 function migrateLegacy(data){
  for(const r of data.periods||[]){if(r.code==='AFA'){r.code='FLT';r.legacyAfa=true}}
  for(const c of Object.values(data.changes||{})){if(c.code==='AFA'){c.code='FLT';c.legacyAfa=true}}
@@ -70,12 +146,12 @@ function inactivityDialog(id,reactivate=false){
  const p=find(id);if(!p)return;const today=iso(new Date()),list=inactiveList(p),open=list.find(r=>!r.end);if(reactivate&&!open)return;
  const o=document.createElement('div');o.className='overlay';
  o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${reactivate?'Reativar':'Inativar'} colaborador</h2><p>${esc(p.name)} · ${esc(p.id)}</p><p class="muted">${reactivate?'A escala voltará a contar a partir da data informada.':'O cadastro e o histórico serão mantidos. O colaborador deixará de contar na escala a partir da data informada.'}</p><label>Data de ${reactivate?'reativação':'inativação'}</label><input type="date" id="offdate" class="full" value="${reactivate&&open.start>today?open.start:today}" ${reactivate?'min="'+open.start+'"':'min="'+today+'"'}>${reactivate?'':`<label>Motivo</label><select id="offreason" class="full"><option value="">Selecione</option>${options(['Desligamento','Transferência de setor','Alteração de contrato','Outro'],'')}</select>`}<label>Observação (opcional)</label><input id="offnote" class="full" placeholder="Sem dados sensíveis"><div class="row"><button id="offcancel">Cancelar</button><button class="primary" id="offsave">Confirmar</button></div></div>`;
- document.body.append(o);o.onclick=e=>{const t=e.target;if(t===o||t.id==='offcancel')o.remove();if(t.id!=='offsave')return;
+ document.body.append(o);o.onclick=async e=>{const t=e.target;if(t===o||t.id==='offcancel')o.remove();if(t.id!=='offsave')return;
  const d=$('offdate').value,n=$('offnote').value.trim(),reason=reactivate?open.reason:$('offreason').value;
- if(!validDate(d)||(!reactivate&&d<today)||(reactivate&&d<open.start))return alert('Informe uma data válida.');
- if(!reactivate&&(!reason||(reason==='Outro'&&!n)))return alert('Selecione o motivo e, para Outro, informe a observação.');
- if(!reactivate&&list.some(r=>!r.end||r.end>d))return alert('Já existe um período de inatividade a partir desta data.');
- if(!confirm(`${reactivate?'Reativar':'Inativar'} ${p.name} em ${fmt(d)}?`))return;
+ if(!validDate(d)||(!reactivate&&d<today)||(reactivate&&d<open.start))return notify('Informe uma data válida.');
+ if(!reactivate&&(!reason||(reason==='Outro'&&!n)))return notify('Selecione o motivo e, para Outro, informe a observação.');
+ if(!reactivate&&list.some(r=>!r.end||r.end>d))return notify('Já existe um período de inatividade a partir desta data.');
+ if(!await ask(`${reactivate?'Reativar':'Inativar'} ${p.name} em ${fmt(d)}?`))return;
  p.inactive=list.map(r=>({...r}));delete p.off;
  if(reactivate){const r=p.inactive.find(r=>!r.end);r.end=d;log(p,d,'REATIVADO',n)}else{p.inactive.push({start:d,reason,note:n});log(p,d,'INATIVADO',reason+(n?' · '+n:''))}o.remove();commit();
  };
@@ -86,6 +162,7 @@ function planned(p,d){
  if(r){const off=r.off[p.team];if(off===undefined)return {code:'?',time:'',label:'Escala a confirmar'};
   const len=r.blocks.reduce((s,b)=>s+b[0],0),i=(((Math.round((utc(d)-Date.UTC(2026,11,16))/864e5)+off)%len)+len)%len;let end=0;
   for(const [n,time,name] of r.blocks){end+=n;if(i<end)return {code:time?'PRS':'FLG',time,label:`Dia ${i+1}/${len} · ${name}`}}}
+ if(p.scale==='ADM' && db.holidays.some(h=>h.date===d))return {code:'FLG',time:'',label:'ADM · Feriado / ponte'};
  if(p.scale==='ADM'){const w=new Date(utc(d)).getUTCDay(),off=w===0||w===6;return {code:off?'FLG':'PRS',time:off?'':'07h–17h · ADM',label:off?'ADM · Folga':'ADM · Dia útil'}}
  if(p.scale==='Férias')return {code:'FER',time:'',label:'Férias · confirmar período'};
  return {code:'?',time:'',label:'Escala a confirmar'};
@@ -103,52 +180,131 @@ function returnInfo(p,d){
  if(shift(p,d).code!=='FLG')return '';const next=addDays(d,1),s=shift(p,next);
  return active(p,next)&&s.code==='PRS'&&s.time?'Retorno amanhã às '+s.time.slice(0,3):'';
 }
-function save(){db.updatedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(db));persistent=true}catch(e){persistent=false;alert('Não foi possível salvar. Exporte um backup antes de fechar.')}}
+function save(){db.updatedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(db));persistent=true}catch(e){persistent=false;notify('Não foi possível salvar. Exporte um backup antes de fechar.')}}
 const log=(p,d,code,note)=>db.history.push({at:new Date().toISOString(),id:p.id,name:p.name,date:d,code,note:note||''});
 const commit=()=>{save();render()};
-const badge=c=>`<span class="tag ${c==='?'?'unknown':esc(c)}">${esc(c)}</span>`;
 const options=(list,sel,text=x=>x)=>list.map(v=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(text(v))}</option>`).join('');
 const peopleOptions=list=>options(list.map(p=>p.id),selected,id=>find(id).name);
 const sortPeople=(a,b)=>['team','role','name'].reduce((r,k)=>r||a[k].localeCompare(b[k],'pt-BR'),0);
-const block=(title,body,n)=>`<section><h2 class="shift-heading">${title}${n===undefined?'':` <span class="count">${n}</span>`}</h2>${body||'<p class="muted">Nada para mostrar.</p>'}</section>`;
-function person(p){const s=shift(p,date),r=returnInfo(p,date);return `<button class="person action" data-person="${esc(p.id)}"><div><div class="name">${esc(p.name)}</div><div class="sub">${esc(p.role)} · ${esc(p.team)}${s.time?' · '+esc(s.time):''}</div><span class="cycle">${esc(s.label)}</span>${r?`<div class="return-note">${r}</div>`:''}</div>${badge(s.code)}</button>`}
-const datebar=()=>`<section class="date-panel"><label for="date">Data de consulta</label><div class="date-controls"><input type="date" id="date" value="${date}"><div class="date-actions"><button data-move="-1">‹ Anterior</button><button data-move="0" class="date-today">Hoje</button><button data-move="1">Próximo ›</button></div></div></section>`;
-const stats=all=>`<div class="stats">${[...CODES,'?'].map(k=>`<div class="stat ${k==='?'?'unknown':k}"><b>${all.filter(p=>shift(p,date).code===k).length}</b>${LABEL[k]}</div>`).join('')}</div>`;
+const heDay=(id,d)=>db.he.filter(h=>h.pid===id&&h.date===d);
+const heMinutes=list=>list.reduce((n,h)=>n+Number(h.minutes||0),0);
+const holiday=d=>db.holidays.find(h=>h.date===d);
+const holidayMinutes=(p,d)=>{const s=shift(p,d);if(s.code!=='PRS')return 0;const base=planned(p,d);if(!(base.code==='FLG'||(holiday(d)&&p.scale!=='ADM')))return 0;const t=s.time||'';return t.includes('07h–19h')||t.includes('19h–07h')?720:t.includes('07h–15h')||t.includes('15h–23h')?480:t.includes('07h–17h')?600:0};
+const duration=n=>`${Math.floor(n/60)}h${String(n%60).padStart(2,'0')}`;
+function heDialog(id){
+ const p=find(id);if(!p)return;const list=heDay(id,date);const o=document.createElement('div');o.className='overlay';
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>Hora extra (HE)</h2><p class="muted">${esc(p.name)} · ${fmt(date)}</p><label>Tipo de HE</label><select id="hetype" class="full"><option>Extensão de jornada</option><option>Convocação na folga</option><option>Cobertura de falta</option><option>Atividade extra</option></select><label>Adicional</label><select id="hepercent" class="full"><option value="50">50% · Após expediente</option><option value="100">100% · Feriado / ponte / folga</option></select><label>Quantidade de horas</label><input id="hehours" type="number" min="0.25" max="24" step="0.25" placeholder="Ex.: 2 ou 1,5" class="full"><label>Observação / motivo</label><input id="henote" class="full" placeholder="Ex.: cobertura de ausência"><p class="muted">50% após expediente; 100% em convocação na folga ou feriado/ponte. A previsão automática não deve ser lançada novamente como HE manual. Para gerar a previsão na folga, registre presença e horário na escala.</p><div class="row"><button id="heclose">Fechar</button><button id="hesave" class="primary">Lançar HE</button></div><h3>HE nesta data · ${duration(heMinutes(list))}</h3>${list.map(h=>`<div class="line"><div>${esc(h.type)} · ${h.percent||50}% · ${duration(h.minutes)}<div class="sub">${esc(h.note)}</div></div><button data-heremove="${esc(h.id)}">Excluir</button></div>`).join('')||'<p class="muted">Nenhum lançamento.</p>'}</div>`;
+ document.body.append(o);const rest=planned(p,date).code==='FLG';const holidayWork=!!holidayMinutes(p,date);const updateRate=()=>{$('hepercent').value=($('hetype').value==='Extensão de jornada'&&!rest&&!holidayWork)?'50':'100'};updateRate();$('hetype').onchange=updateRate;o.onclick=async e=>{const t=e.target;if(t===o||t.id==='heclose'){o.remove();return}
+ if(t.id==='hesave'){const hours=Number($('hehours').value),minutes=Math.round(hours*60),type=$('hetype').value,note=$('henote').value.trim();if(!Number.isFinite(hours)||hours<.25||hours>24||!Number.isInteger(hours*4))return notify('Informe de 0,25 a 24 horas, em intervalos de 15 minutos.');if(heMinutes(list)+minutes>1440)return notify('O total de HE não pode ultrapassar 24 horas no dia.');if(!note)return notify('Informe o motivo da HE.');db.he.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),pid:id,date,type,minutes,note,percent:Number($('hepercent').value)});log(p,date,'HE',`${type} · ${duration(minutes)} · ${note}`);o.remove();commit();heDialog(id)}
+ if(t.dataset.heremove){const h=db.he.find(x=>x.id===t.dataset.heremove);if(h&&await ask('Excluir este lançamento de HE?')){db.he=db.he.filter(x=>x.id!==h.id);log(p,date,'HE EXCLUÍDA',`${h.type} · ${duration(h.minutes)}`);o.remove();commit();heDialog(id)}}};
+}
+const PATHS={calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',grid:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M16 5a3.5 3.5 0 010 6.5M18 14.5c2 .8 3.2 2.7 3.5 5.5"/>',flag:'<path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/>',save:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',dusk:'<path d="M3 18h18M7 18a5 5 0 0110 0M12 5v5M9 8l3 3 3-3"/>',moon:'<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
+case:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18"/>',rest:'<path d="M5 8h11v6a5 5 0 01-5 5H10a5 5 0 01-5-5zM16 10h2a2.5 2.5 0 010 5h-2M8 3v2M12 3v2"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17h.01"/>',
+left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',down:'<path d="M5 9l7 7 7-7"/>',more:'<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/>',plus:'<path d="M12 5v14M5 12h14"/>'};
+const ic=n=>`<svg class="i ${n==='down'?'chev':''}" viewBox="0 0 24 24" aria-hidden="true">${PATHS[n]}</svg>`;
+let filter='',calMode='cal',query='';const closed=new Set();
+const tone=c=>c==='?'?'t-unk':'t-'+c;
+const ava=t=>`<span class="ava tm-${esc(t)}" title="Letra ${esc(t)}">${esc(t==='Férias'?'Fé':t)}</span>`;
+const badge=c=>`<span class="tag ${c==='?'?'':esc(c)}">${esc(c)}</span>`;
+function person(p){const s=shift(p,date),r=returnInfo(p,date),he=heMinutes(heDay(p.id,date)),hh=holidayMinutes(p,date);
+ return `<button class="person action" data-person="${esc(p.id)}">${ava(p.team)}<div><span class="name">${esc(p.name)}</span><span class="meta">${esc(p.role)}</span><span class="meta">${esc(s.label)}</span>${r?`<span class="note">${r}</span>`:''}${hh?`<span class="note">HE 100% prevista · ${duration(hh)}</span>`:''}${he?`<span class="note">HE lançada · ${duration(he)}</span>`:''}</div>${badge(s.code)}</button>`}
+const weekday=d=>{const w=new Intl.DateTimeFormat('pt-BR',{weekday:'long',timeZone:'UTC'}).format(new Date(utc(d))).replace('-feira','');return w[0].toUpperCase()+w.slice(1)};
+const monthKey=d=>{const [y,m,n]=d.split('-').map(Number);return iso(new Date(y,m-1+(n>=16?1:0),1)).slice(0,7)};
+const measureStart=k=>{const [y,m]=k.split('-').map(Number);return iso(new Date(y,m-2,16))};
+const measureEnd=k=>k+'-15';
+const short=d=>fmt(d).slice(0,5);
+const monthName=k=>{const w=new Intl.DateTimeFormat('pt-BR',{month:'long',timeZone:'UTC'}).format(new Date(utc(k+'-01')));return w[0].toUpperCase()+w.slice(1)+'/'+k.slice(0,4)};
+const datebar=()=>{const k=monthKey(date);return `<section class="date-panel"><label class="pick">${ic('calendar')}<span>${fmt(date)} - ${weekday(date)}</span><input type="date" id="date" value="${date}" aria-label="Data de consulta"></label><div class="date-actions"><button data-move="-1">${ic('left')}Anterior</button><button data-move="0" class="primary">Hoje</button><button data-move="1">Próximo${ic('right')}</button></div><label class="pick month"><span>Medição ${monthName(k)}</span><span>· ${short(measureStart(k))} a ${short(measureEnd(k))} ▾</span><input type="month" id="monthfilter" value="${k}" aria-label="Mês da medição"></label></section>`};
+const STAT={PRS:'Presente',FLG:'Folga',FLT:'Falta',FER:'Férias','?':'A confirmar'};
+const stats=all=>`<div class="stats">${[...CODES,'?'].map(k=>`<button class="stat ${tone(k)} ${filter===k?'on':''}" data-filter="${k}" aria-pressed="${filter===k}"><b>${all.filter(p=>shift(p,date).code===k).length}</b>${STAT[k]}</button>`).join('')}</div>`;
+const TURN={'07h–15h':['g-manha','sun','Manhã'],'15h–23h':['g-tarde','dusk','Tarde'],'07h–19h':['g-diurno','sun','Diurno'],'19h–07h':['g-noturno','moon','Noturno'],'07h–17h · ADM':['g-adm','case','ADM']};
+function group(key,cls,icon,title,sub,list,count){const shown=filter?list.filter(p=>shift(p,date).code===filter):list;if(!shown.length)return '';
+ return `<details class="panel group ${cls}" data-group="${esc(key)}" ${closed.has(key)?'':'open'}><summary>${ic(icon)}<b>${title}</b><small>${sub}</small><span class="count">${count}</span>${ic('down')}</summary>${shown.map(person).join('')}</details>`}
+const block=(title,body)=>`<section><h2>${title}</h2>${body||'<p class="muted">Nada para mostrar.</p>'}</section>`;
+function calendar(p,start,end){let cells=['S','T','Q','Q','S','S','D'].map(x=>`<i>${x}</i>`).join('');
+ cells+='<span></span>'.repeat((new Date(utc(start)).getUTCDay()+6)%7);
+ for(let d=start;d<=end;d=addDays(d,1)){const on=active(p,d),s=shift(p,d),he=heDay(p.id,d).length||holidayMinutes(p,d);
+  cells+=`<button class="day ${on?tone(s.code):''} ${d===iso(new Date())?'today':''} ${holiday(d)?'hol':''} ${on&&he?'he':''}" data-monthday="${d}" aria-label="${fmt(d)} ${on?LABEL[s.code]:'Inativo'}"><b>${+d.slice(8)}</b><span>${on?s.code:'—'}</span><span>${on&&s.time?s.time.slice(0,3)+(TURN[s.time]?.[0]==='g-adm'?' ADM':''):'&nbsp;'}</span></button>`}
+ return `<div class="cal">${cells}</div><p class="legend">● laranja: HE lançada ou prevista · dia sublinhado: feriado/ponte · toque no dia para lançar.</p>`}
+function monthList(p,start,end){let rows='';
+ for(let d=start;d<=end;d=addDays(d,1)){const s=shift(p,d),on=active(p,d);
+  rows+=`<button class="mrow ${d===iso(new Date())?'today':''}" data-monthday="${d}"><span><b>${short(d)}</b><br><span class="sub">${weekday(d)}</span></span>${on?badge(s.code):'<span class="tag">—</span>'}<span>${on?esc(s.time||LABEL[s.code]):'Inativo'}${holidayMinutes(p,d)?' · HE 100% prevista '+duration(holidayMinutes(p,d)):''}${heDay(p.id,d).length?' · HE lançada '+duration(heMinutes(heDay(p.id,d))):''}</span></button>`}
+ return rows}
+function summary(p,start,end){const n={PRS:0,FLG:0,FLT:0,FER:0,'?':0};let h50=0,h100=0,prev=0;
+ for(let d=start;d<=end;d=addDays(d,1)){if(active(p,d))n[shift(p,d).code]++;for(const h of heDay(p.id,d))(h.percent||50)===100?h100+=Number(h.minutes):h50+=Number(h.minutes);prev+=holidayMinutes(p,d)}
+ return `<div class="stats">${[...CODES,'?'].map(k=>`<div class="stat ${tone(k)}" style="border-radius:10px;display:flex;justify-content:center;align-items:center"><b>${n[k]}</b>${STAT[k]}</div>`).join('')}</div><div class="he-line"><span>HE lançada 50% <b>${duration(h50)}</b></span><span>HE lançada 100% <b>${duration(h100)}</b></span><span>HE 100% prevista <b>${duration(prev)}</b></span></div>`}
+const norm2=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function cadRows(){const list=db.people.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')).filter(p=>norm2([p.name,p.id,p.role,p.team,p.scale].join(' ')).includes(norm2(query)));
+ return list.map(p=>{const st=statusLabel(p);return `<button class="person action ${st.startsWith('Inativo')?'off':''}" data-menu="${esc(p.id)}">${ava(p.team)}<div><span class="name">${esc(p.name)}</span><span class="meta">${esc(p.id)} · ${esc(p.role)}</span><span class="meta">${esc(p.scale)}</span>${st==='Ativo'?'':`<span class="note">${esc(st)}</span>`}</div>${ic('more')}</button>`}).join('')||'<p class="muted" style="padding:0 12px">Nenhum colaborador encontrado.</p>'}
+const csvText=rows=>'\uFEFF'+rows.map(r=>r.map(v=>{v=String(v??'');return /[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\r\n')+'\r\n';
+function download(name,text,type){const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+const peopleCSV=()=>csvText([['Matrícula','Nome','Letra','Escala','Função'],...db.people.map(p=>[p.id,p.name,p.team,p.scale,p.role])]);
+const holidaysCSV=()=>csvText([['Data','Tipo','Descrição'],...db.holidays.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(h=>[fmt(h.date),h.type,h.name])]);
 const views={
-Escala(){const all=staff().sort(sortPeople),work=all.filter(p=>shift(p,date).code!=='FLG'),off=all.filter(p=>shift(p,date).code==='FLG');
- const group=(t,list)=>list.length?block(t,list.map(person).join(''),TIMES.includes(t)?`${list.filter(p=>shift(p,date).code==='PRS').length} de ${list.length} presentes`:list.length):'';
- return datebar()+block('Efetivo ativo',stats(all),all.length)+TIMES.map(t=>group(t,work.filter(p=>shift(p,date).time===t))).join('')+group('Folgas',off)+group('Sem horário definido',work.filter(p=>!TIMES.includes(shift(p,date).time)))+'<p class="warn">Previsão a confirmar. Lance feriados e pontes do ADM como FLG.</p><section><details><summary>Histórico geral</summary>'+histHTML(db.history)+'</details></section>'},
+Escala(){const all=staff().sort(sortPeople),work=all.filter(p=>shift(p,date).code!=='FLG'),off=all.filter(p=>shift(p,date).code==='FLG'),today=db.he.filter(h=>h.date===date),h=holiday(date);
+ const rest=work.filter(p=>!TIMES.includes(shift(p,date).time));
+ return datebar()+(db.people.length?'':'<p class="warn"><b>Nenhum colaborador cadastrado.</b> Abra a aba Backup e importe o cadastro (CSV) ou restaure um backup (JSON).</p>')+(h?`<p class="warn"><b>${esc(h.type)}:</b> ${esc(h.name)}</p>`:'')+`<section>${stats(all)}<div class="he-line"><span>Efetivo ativo <b>${all.length}</b></span><span>HE manual <b>${duration(heMinutes(today))}</b> · ${new Set(today.map(h=>h.pid)).size} colab.</span><span>HE 100% prevista <b>${duration(all.reduce((n,p)=>n+holidayMinutes(p,date),0))}</b></span></div></section>`
+ +(filter?`<div class="filterbar"><span>Mostrando somente: <b>${STAT[filter]}</b></span><button data-filter="${filter}">Mostrar todos</button></div>`:'')
+ +TIMES.map(t=>{const l=work.filter(p=>shift(p,date).time===t),[c,i,n]=TURN[t];return group(t,c,i,t.replace(' · ADM',''),n,l,`${l.filter(p=>shift(p,date).code==='PRS').length} de ${l.length} presentes`)}).join('')
+ +group('Folgas','g-folga','rest','Folgas','',off,off.length)+group('Sem','','help','Sem horário','',rest,rest.length)
+ +'<p class="warn">Previsão a confirmar. Lance feriados e pontes do ADM como FLG.</p><section class="history"><details><summary>Histórico geral</summary>'+histHTML(db.history)+'</details></section>'},
 Mensal(){const p=find(selected)||db.people[0];if(!p)return block('Mensal','');selected=p.id;
- const [y,m,n]=date.split('-').map(Number),start=iso(new Date(y,m-(n<16?2:1),16)),end=iso(new Date(y,m-(n<16?1:0),15));let rows='';
- for(let d=start;d<=end;d=addDays(d,1)){const s=shift(p,d);rows+=`<tr><td>${fmt(d)}</td><td>${active(p,d)?badge(s.code):'—'}</td><td>${active(p,d)?esc(s.time||LABEL[s.code]):'Inativo'}</td></tr>`}
- return datebar()+`<section><label>Colaborador</label><select id="who" class="full">${peopleOptions(db.people)}</select><h2>${fmt(start)} a ${fmt(end)}</h2><div class="scroll"><table>${rows}</table></div></section>`},
-Cadastro(){return `<section><button class="primary full" id="add">Incluir colaborador</button></section><div id="edit"></div>`+block(`Colaboradores ativos (total ${db.people.length})`,db.people.map(p=>`<div class="person"><div><div class="name">${esc(p.name)}</div><div class="sub">${esc(p.id)} · ${esc(p.team)} · ${esc(p.scale)} · ${esc(p.role)} · ${esc(statusLabel(p))}</div></div><div class="row"><button data-edit="${esc(p.id)}">Editar</button><button data-toggle="${esc(p.id)}">${inactiveList(p).some(r=>!r.end)?'Reativar':'Inativar'}</button></div></div>`).join(''),db.people.filter(p=>active(p,iso(new Date()))).length)},
-Backup(){return `<section><h2>Backup local</h2><p>Exporte antes de atualizar o app ou trocar de aparelho. Restaurar substitui os dados atuais.</p><button id="export" class="primary">Exportar backup JSON</button><label>Restaurar backup JSON</label><input type="file" id="import" accept=".json"></section><section><h2>Importar cadastro</h2><p>Excel (.xlsx, aba Cadastro) ou CSV UTF-8 com Matrícula, Nome, Letra, Escala e Função. Ausentes na planilha não são excluídos.</p><input type="file" id="sheet" accept=".xlsx,.csv"><div id="preview"></div></section>`}
+ const start=measureStart(monthKey(date)),end=measureEnd(monthKey(date));
+ return datebar()+`<section><label for="who" style="margin-top:0">Colaborador</label><select id="who" class="full">${peopleOptions(db.people)}</select><p class="muted">${esc(p.role)} · Letra ${esc(p.team)} · ${esc(p.scale)}</p>${summary(p,start,end)}</section><section><h2>${fmt(start)} a ${fmt(end)}</h2><div class="seg"><button data-cal="cal" class="${calMode==='cal'?'on':''}">Calendário</button><button data-cal="list" class="${calMode==='list'?'on':''}">Lista</button></div>${calMode==='cal'?calendar(p,start,end):monthList(p,start,end)}</section>`},
+Cadastro(){return `<div class="tools"><input id="search" type="search" placeholder="Buscar nome, matrícula ou função" aria-label="Buscar colaborador" value="${esc(query)}"><button class="primary" id="add">${ic('plus')}Incluir</button></div><div id="edit"></div><section class="list"><h2>Colaboradores · ${db.people.filter(p=>active(p,iso(new Date()))).length} ativos de ${db.people.length}</h2><div id="cadlist">${cadRows()}</div></section>`},
+Feriados(){return `<section><h2>Feriados e pontes</h2><label>Data</label><input type="date" id="hdate" class="full" value="${date}"><label>Tipo</label><select id="htype" class="full"><option>Feriado</option><option>Ponte</option></select><label>Descrição</label><input id="hname" class="full" placeholder="Ex.: Natal"><p><button id="hsave" class="primary full">Salvar data</button></p><details><summary class="sub">Como a regra é aplicada</summary><p class="muted">ADM: folga prevista no feriado/ponte. Turnos: HE 100% prevista quando houver jornada. Trabalho lançado como presença em dia de folga: HE 100% prevista. Extensão normal: HE 50%. Confira os horários e as regras do acordo antes de fechar a medição.</p></details></section>`+block('Datas cadastradas',db.holidays.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(h=>`<div class="line"><div><b>${fmt(h.date)}</b> · ${esc(h.type)}<div class="sub">${esc(h.name)}</div></div><button class="danger" data-hdel="${esc(h.date)}">Excluir</button></div>`).join(''))},
+Backup(){return `<section><h2>Backup local</h2><p class="muted">Exporte antes de atualizar o app ou trocar de aparelho. Restaurar substitui os dados atuais.</p><button id="export" class="primary full">${ic('save')}Exportar backup JSON</button><label>Restaurar backup JSON</label><input type="file" id="import" class="full" accept=".json"></section><section><h2>Exportar em CSV</h2><p class="muted">Mesmo formato aceito pela importação. O CSV não leva lançamentos, HE, férias nem inativações: para isso use o backup JSON. O arquivo do cadastro contém dados pessoais; não publique.</p><p><button id="csvpeople" class="full">${ic('save')}Exportar cadastro (CSV)</button></p><button id="csvhol" class="full">${ic('save')}Exportar feriados e pontes (CSV)</button></section><section><h2>Importar feriados e pontes</h2><p class="muted">CSV ou Excel (.xlsx), colunas Data, Tipo e Descrição. Use Feriado ou Ponte. No Excel, aba Feriados. Datas em AAAA-MM-DD ou DD/MM/AAAA. Atualiza as datas informadas, sem apagar as demais.</p><input type="file" id="hsheet" class="full" accept=".csv,.xlsx"><div id="hpreview"></div></section><section><h2>Importar cadastro</h2><p class="muted">Excel (.xlsx, aba Cadastro) ou CSV UTF-8 com Matrícula, Nome, Letra, Escala e Função. Ausentes na planilha não são excluídos.</p><input type="file" id="sheet" class="full" accept=".xlsx,.csv"><div id="preview"></div></section>`}
 };
-const histHTML=list=>list.slice().reverse().map(h=>`<div class="person"><div>${fmt(h.date)} · ${esc(h.name)}<div class="sub">${esc(h.code)}${h.id?' · Mat. '+esc(h.id):''}${h.note?' · '+esc(h.note):''}${h.at?' · registrado '+new Date(h.at).toLocaleString('pt-BR'):''}</div></div></div>`).join('')||'<p class="muted">Nenhum lançamento.</p>';
+const histHTML=list=>list.slice().reverse().map(h=>`<div class="line"><div>${fmt(h.date)} · ${esc(h.name)}<div class="sub">${esc(h.code)}${h.id?' · Mat. '+esc(h.id):''}${h.note?' · '+esc(h.note):''}${h.at?' · registrado '+new Date(h.at).toLocaleString('pt-BR'):''}</div></div></div>`).join('')||'<p class="muted">Nenhum lançamento.</p>';
+// Janelas próprias (substituem alert/confirm do navegador)
+function notify(msg){document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.setAttribute('role','alert');t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),4500)}
+function ask(msg){return new Promise(res=>{const o=document.createElement('div');o.className='overlay ask';const bad=/excluir|substituir|inativar/i.test(msg);
+ o.innerHTML=`<div class="dialog" role="alertdialog" aria-modal="true"><p></p><div class="row"><button data-a="0">Cancelar</button><button data-a="1" class="${bad?'danger':'primary'}">Confirmar</button></div></div>`;o.querySelector('p').textContent=msg;document.body.append(o);
+ o.onclick=e=>{const a=e.target.dataset.a;if(a===undefined&&e.target!==o)return;o.remove();res(a==='1')}})}
+function menuDialog(id){const p=find(id);if(!p)return;const open=inactiveList(p).some(r=>!r.end);const o=document.createElement('div');o.className='overlay';
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${esc(p.name)}</h2><p class="muted">Mat. ${esc(p.id)} · ${esc(p.role)} · ${esc(statusLabel(p))}</p><div class="sheet-actions"><button data-act="edit">Editar cadastro</button><button data-act="records">Ver lançamentos</button><button data-act="toggle">${open?'Reativar':'Inativar'} colaborador</button><button data-act="delete" class="danger sep">Excluir cadastro</button><button data-act="close">Fechar</button></div></div>`;
+ document.body.append(o);o.onclick=e=>{const a=e.target.dataset.act;if(!a&&e.target!==o)return;o.remove();if(a==='edit')editForm(p);if(a==='records')recordsDialog(id);if(a==='toggle')inactivityDialog(id,open);if(a==='delete')deletePerson(id)}}
+
 function dialog(id){
  const p=find(id);if(!p)return;const s=shift(p,date),k=p.id+'|'+date;let choice=s.code;
- const periods=db.periods.map((r,i)=>r.pid===p.id?`<div class="person"><div class="sub">${LABEL[r.code]}: ${fmt(r.start)} a ${fmt(r.end)}</div><button data-del="${i}">Excluir</button></div>`:'').join('');
+ const periods=db.periods.map((r,i)=>r.pid===p.id?`<div class="line"><div class="sub">${LABEL[r.code]}: ${fmt(r.start)} a ${fmt(r.end)}</div><button data-del="${i}">Excluir</button></div>`:'').join('');
  const o=document.createElement('div');o.className='overlay';
- o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${esc(p.name)}</h2><p class="muted">Mat. ${esc(p.id)} · ${esc(p.team)} · ${esc(p.role)} · ${fmt(date)}</p><div class="choices">${CODES.map(c=>`<button data-c="${c}" class="${c} ${c===choice?'selected':''}">${c} · ${LABEL[c]}</button>`).join('')}</div><label>Horário</label><select id="dtime" class="full">${options(['',...TIMES],s.time,t=>t||'Selecione')}</select><div id="until"><label>Até (mude a data para lançar um período)</label><input type="date" id="dend" class="full" value="${date}" min="${date}"></div><label>Observação (sem dados médicos)</label><input id="dnote" class="full">${db.changes[k]?'<p><button id="revert" class="full">Voltar à escala prevista</button></p>':''}<div class="row"><button id="cancel">Fechar</button><button class="primary" id="ok">Salvar</button></div>${periods?'<h3>Períodos</h3>'+periods:''}<details><summary>Histórico do colaborador</summary>${histHTML(db.history.filter(h=>h.id?h.id===p.id:h.name===p.name))}</details></div>`;
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${esc(p.name)}</h2><p class="muted">Mat. ${esc(p.id)} · ${esc(p.team)} · ${esc(p.role)} · ${fmt(date)}</p><div class="choices">${CODES.map(c=>`<button data-c="${c}" class="${c} ${c===choice?'selected':''}"><b>${c}</b><span>${LABEL[c]}</span></button>`).join('')}</div><label>Horário</label><select id="dtime" class="full">${options(['',...TIMES],s.time,t=>t||'Selecione')}</select><div id="until"><label>Até (mude a data para lançar um período)</label><input type="date" id="dend" class="full" value="${date}" min="${date}"></div><label>Observação (sem dados médicos)</label><input id="dnote" class="full">${db.changes[k]?'<p><button id="revert" class="full">Voltar à escala prevista</button></p>':''}<p><button id="openhe" class="full">＋ Lançar / consultar HE (${duration(heMinutes(heDay(p.id,date)))})</button></p><div class="row"><button id="cancel">Fechar</button><button class="primary" id="ok">Salvar</button></div>${periods?'<h3>Períodos</h3>'+periods:''}<details><summary>Histórico do colaborador</summary>${histHTML(db.history.filter(h=>h.id?h.id===p.id:h.name===p.name))}</details></div>`;
  document.body.append(o);const close=()=>o.remove();
  const toggle=()=>o.querySelector('#until').hidden=!['FER'].includes(choice);toggle();
- o.onclick=e=>{const t=e.target,c=t.dataset.c;
+ o.onclick=async e=>{const t=e.target,c=t.dataset.c;
+  if(t.id==='openhe'){close();heDialog(id);return}
   if(c){choice=c;o.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('selected',b===t));toggle()}
   if(t===o||t.id==='cancel')close();
-  if(t.dataset.del){const r=db.periods[+t.dataset.del];if(confirm('Excluir este período?')){db.periods.splice(+t.dataset.del,1);log(p,r.start,'CANCELADO',LABEL[r.code]+' até '+fmt(r.end));close();commit();dialog(id)}}
+  if(t.dataset.del){const r=db.periods[+t.dataset.del];if(await ask('Excluir este período?')){db.periods.splice(+t.dataset.del,1);log(p,r.start,'CANCELADO',LABEL[r.code]+' até '+fmt(r.end));close();commit();dialog(id)}}
   if(t.id==='revert'){delete db.changes[k];log(p,date,'PREVISTO','Lançamento desfeito');close();commit()}
   if(t.id==='ok'){const time=$('dtime').value,end=$('dend').value,note=$('dnote').value;
-   if(!CODES.includes(choice))return alert('Selecione um status.');if(['FER'].includes(choice)&&(!end||end<date))return alert('Informe uma data final válida.');if(db.periods.some(r=>r.pid===p.id&&date>=r.start&&date<=r.end))return alert('Existe um período nesta data. Exclua-o antes de alterar.');if(choice==='PRS'&&!time)return alert('Selecione o horário.');
-   if(['FER'].includes(choice)&&end>date){if(db.periods.some(r=>r.pid===p.id&&date<=r.end&&end>=r.start))return alert('Já existe um período nessas datas.');db.periods.push({pid:p.id,code:choice,start:date,end});log(p,date,choice,`até ${fmt(end)} ${note}`)}
+   if(!CODES.includes(choice))return notify('Selecione um status.');if(['FER'].includes(choice)&&(!end||end<date))return notify('Informe uma data final válida.');if(db.periods.some(r=>r.pid===p.id&&date>=r.start&&date<=r.end))return notify('Existe um período nesta data. Exclua-o antes de alterar.');if(choice==='PRS'&&!time)return notify('Selecione o horário.');
+   if(['FER'].includes(choice)&&end>date){if(db.periods.some(r=>r.pid===p.id&&date<=r.end&&end>=r.start))return notify('Já existe um período nessas datas.');db.periods.push({pid:p.id,code:choice,start:date,end});log(p,date,choice,`até ${fmt(end)} ${note}`)}
    else{db.changes[k]={code:choice,time};log(p,date,choice,note)}
    close();commit()}};
 }
+async function deletePerson(id){const p=find(id);if(!p)return;if(!await ask('Excluir definitivamente o cadastro de '+p.name+' e todos os seus lançamentos e histórico neste aparelho? Esta ação não pode ser desfeita.'))return;
+ db.people=db.people.filter(x=>x.id!==id);db.periods=db.periods.filter(x=>x.pid!==id);db.he=db.he.filter(x=>x.pid!==id);for(const k of Object.keys(db.changes))if(k.startsWith(id+'|'))delete db.changes[k];db.history=db.history.filter(h=>h.id?h.id!==id:h.name!==p.name);if(selected===id)selected='';commit()}
+function recordsDialog(id){const p=find(id);if(!p)return;const o=document.createElement('div');o.className='overlay';
+ const changes=Object.entries(db.changes).filter(([k])=>k.startsWith(id+'|')).map(([k,v])=>({kind:'change',key:k,label:fmt(k.slice(id.length+1))+' · '+(LABEL[v.code]||v.code)}));
+ const periods=db.periods.filter(r=>r.pid===id).map(r=>({kind:'period',key:db.periods.indexOf(r),label:fmt(r.start)+' a '+fmt(r.end)+' · '+LABEL[r.code]}));
+ const hes=db.he.filter(h=>h.pid===id).map(h=>({kind:'he',key:h.id,label:fmt(h.date)+' · HE '+duration(h.minutes)+' · '+h.type}));
+ const hist=db.history.filter(h=>h.id?h.id===id:h.name===p.name).map(h=>({kind:'history',key:db.history.indexOf(h),label:fmt(h.date)+' · Histórico · '+h.code}));
+ const entries=[...changes,...periods,...hes,...hist];o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>Lançamentos · ${esc(p.name)}</h2><p class="muted">Exclusão definitiva. A escala prevista volta a valer quando um lançamento é removido.</p>${entries.map((r,i)=>`<div class="line"><div>${esc(r.label)}</div><button data-remove="${i}">Excluir</button></div>`).join('')||'<p>Nenhum lançamento.</p>'}<button id="recclose" class="full">Fechar</button></div>`;document.body.append(o);
+ o.onclick=async e=>{const t=e.target;if(t===o||t.id==='recclose'){o.remove();return}if(t.dataset.remove===undefined)return;const r=entries[+t.dataset.remove];if(!await ask('Excluir definitivamente este registro?'))return;
+ if(r.kind==='change'){delete db.changes[r.key];const d=r.key.slice(id.length+1);db.history=db.history.filter(h=>!(h.id===id&&h.date===d))}
+ if(r.kind==='period'){const a=db.periods[r.key];db.periods.splice(r.key,1);db.history=db.history.filter(h=>!(h.id===id&&h.date===a.start&&h.code===a.code))}
+ if(r.kind==='he'){const he=db.he.find(x=>x.id===r.key);db.he=db.he.filter(h=>h.id!==r.key);db.history=db.history.filter(h=>!(h.id===id&&h.date===he.date&&h.code==='HE'&&h.note===`${he.type} · ${duration(he.minutes)} · ${he.note}`))}
+ if(r.kind==='history')db.history.splice(r.key,1);o.remove();commit();recordsDialog(id)};
+}
 function editForm(p){
- $('edit').innerHTML=`<section><h2>${p?'Editar':'Incluir'} colaborador</h2><label>Matrícula</label><input id="eid" class="full" value="${esc(p?.id)}" ${p?'disabled':''}><label>Nome</label><input id="ename" class="full" value="${esc(p?.name)}"><label>Função</label><input id="erole" class="full" value="${esc(p?.role)}"><label>Letra</label><select id="eteam">${options(TEAMS,p?.team)}</select><label>Escala</label><select id="escale">${options(SCALES,p?.scale)}</select><p><button id="esave" class="primary">Salvar colaborador</button></p></section>`;
- $('edit').scrollIntoView();
+ $('edit').innerHTML=`<div class="overlay"><div class="dialog" role="dialog" aria-modal="true"><h2>${p?'Editar':'Incluir'} colaborador</h2><label>Matrícula</label><input id="eid" class="full" value="${esc(p?.id)}" ${p?'disabled':''}><label>Nome</label><input id="ename" class="full" value="${esc(p?.name)}"><label>Função</label><input id="erole" class="full" value="${esc(p?.role)}"><label>Letra</label><select id="eteam">${options(TEAMS,p?.team)}</select><label>Escala</label><select id="escale">${options(SCALES,p?.scale)}</select><div class="row"><button id="eclose">Fechar</button><button id="esave" class="primary">Salvar colaborador</button></div></div></div>`;
+ $('eclose').onclick=()=>$('edit').innerHTML='';
  $('esave').onclick=()=>{const v={id:$('eid').value.trim(),name:$('ename').value.trim(),role:$('erole').value.trim(),team:$('eteam').value,scale:$('escale').value};
-  if(!v.id||!v.name||!v.role)return alert('Preencha matrícula, nome e função.');if(!p&&find(v.id))return alert('Matrícula já cadastrada.');
+  if(!v.id||!v.name||!v.role)return notify('Preencha matrícula, nome e função.');if(!p&&find(v.id))return notify('Matrícula já cadastrada.');
   p?Object.assign(p,v):db.people.push(v);commit()};
 }
 function prepareImport(rows){
@@ -160,40 +316,60 @@ function prepareImport(rows){
   if(!id||!name||!role||!team||!scale)throw Error('Dados inválidos na linha '+(i+2));if(seen.has(id))throw Error('Matrícula duplicada: '+id);seen.add(id);return {id,name,team,scale,role}});
  if(!items.length)throw Error('Cadastro vazio.');const up=items.filter(p=>find(p.id)).length;
  $('preview').innerHTML=`<p><strong>Prévia:</strong> ${items.length} registros · ${up} existentes · ${items.length-up} novos.</p><button class="primary" id="apply">Confirmar importação</button>`;
- $('apply').onclick=()=>{if(!confirm('Aplicar atualização do cadastro?'))return;const map=new Map(db.people.map(p=>[p.id,p]));items.forEach(p=>map.set(p.id,{...map.get(p.id),...p}));db.people=[...map.values()];commit();alert('Cadastro importado. Confira as escalas.')};
+ $('apply').onclick=async()=>{if(!await ask('Aplicar atualização do cadastro?'))return;const map=new Map(db.people.map(p=>[p.id,p]));items.forEach(p=>map.set(p.id,{...map.get(p.id),...p}));db.people=[...map.values()];commit();notify('Cadastro importado. Confira as escalas.')};
 }
 function render(){
  $('updated').textContent=db.updatedAt?new Date(db.updatedAt).toLocaleString('pt-BR'):'Sem registro';
- $('nav').innerHTML=Object.keys(views).map(t=>`<button class="${t===tab?'active':''}" data-tab="${t}">${t}</button>`).join('');
+ const NAV={Escala:'grid',Mensal:'calendar',Cadastro:'users',Feriados:'flag',Backup:'save'};
+ $('nav').innerHTML=Object.keys(views).map(t=>`<button class="${t===tab?'active':''}" data-tab="${t}">${ic(NAV[t])}${t}</button>`).join('');
  $('content').innerHTML=(persistent?'':'<p class="warn">Armazenamento local indisponível. Exporte o backup.</p>')+views[tab]();
 }
-document.addEventListener('click',e=>{
+document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||b.closest('.overlay'))return;const d=b.dataset;
- if(d.tab){tab=d.tab;render()}
+ if(d.tab){tab=d.tab;filter='';render();scrollTo(0,0)}
+ else if(d.filter){filter=filter===d.filter?'':d.filter;render()}
+ else if(d.cal){calMode=d.cal;render()}
+ else if(d.menu)menuDialog(d.menu);
  else if(d.move){date=d.move==='0'?iso(new Date()):addDays(date,+d.move);render()}
  else if(d.person)dialog(d.person);
+ else if(b.id==='hsave'){const h={date:$('hdate').value,type:$('htype').value,name:$('hname').value.trim()};try{validateHoliday(h);if(holiday(h.date)&&!await ask('Atualizar esta data?'))return;upsertHolidays([h]);commit()}catch(err){notify(err.message)}}
+ else if(d.hdel){if(await ask('Excluir esta data e sua previsão automática?')){db.holidays=db.holidays.filter(h=>h.date!==d.hdel);commit()}}
  else if(b.id==='add')editForm();
  else if(d.edit)editForm(find(d.edit));
+ else if(d.monthday){date=d.monthday;dialog(selected)}
+ else if(d.records)recordsDialog(d.records);
+ else if(d.delete)deletePerson(d.delete);
  else if(d.toggle){const p=find(d.toggle);inactivityDialog(p.id,inactiveList(p).some(r=>!r.end))}
+ else if(b.id==='csvpeople'){if(!db.people.length)return notify('Não há colaboradores para exportar.');download(`cadastro-efetivo19-${iso(new Date())}.csv`,peopleCSV(),'text/csv;charset=utf-8')}
+ else if(b.id==='csvhol'){if(!db.holidays.length)return notify('Não há datas para exportar.');download(`feriados-efetivo19-${iso(new Date())}.csv`,holidaysCSV(),'text/csv;charset=utf-8')}
  else if(b.id==='export'){const u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`backup-efetivo19-${iso(new Date())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 });
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.group;if(k)e.target.open?closed.delete(k):closed.add(k)},true);
+document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;$('cadlist').innerHTML=cadRows()}});
+document.addEventListener('click',e=>{if(e.target.matches?.('.pick input'))try{e.target.showPicker()}catch(x){}});
 document.addEventListener('change',async e=>{
  const el=e.target;
  if(el.id==='date'&&el.value){date=el.value;render()}
+ if(el.id==='monthfilter'&&el.value){date=measureStart(el.value);render()}
  if(el.id==='who'){selected=el.value;if(tab==='Mensal')render()}
  const f=el.files?.[0];if(!f)return;
  try{
-  if(el.id==='import'){const o=JSON.parse(await f.text());if(!Array.isArray(o.people)||!o.people.every(p=>p.id&&p.name&&p.scale&&p.team&&p.role)||!o.changes||!Array.isArray(o.history))throw Error('Backup inválido.');if(confirm('Substituir os dados atuais pelo backup?')){db=o;db.periods||=[];migrateLegacy(db);commit()}}
+  if(el.id==='import'){const o=JSON.parse(await f.text());if(!Array.isArray(o.people)||!o.people.every(p=>p.id&&p.name&&p.scale&&p.team&&p.role)||!o.changes||!Array.isArray(o.history))throw Error('Backup inválido.');if(await ask('Substituir os dados atuais pelo backup?')){db=o;db.periods||=[];db.he||=[];
+db.holidays||=[];migrateLegacy(db);commit()}}
+  if(el.id==='hsheet')prepareHolidays(/\.csv$/i.test(f.name)?parseCSV(await f.text()):await readWorkbook(f,'feriados'));
   if(el.id==='sheet')prepareImport(/\.csv$/i.test(f.name)?parseCSV(await f.text()):await readWorkbook(f));
- }catch(err){alert('Não foi possível importar: '+err.message)}
+ }catch(err){notify('Não foi possível importar: '+err.message)}
  el.value='';
 });
+function validateHoliday(h){if(!/^\d{4}-\d{2}-\d{2}$/.test(h.date)||!Number.isFinite(utc(h.date))||new Date(utc(h.date)).toISOString().slice(0,10)!==h.date)throw Error('Data inválida: '+h.date);if(!['Feriado','Ponte'].includes(h.type))throw Error('Tipo deve ser Feriado ou Ponte.');if(!h.name)throw Error('Informe a descrição.');}
+function upsertHolidays(items){const map=new Map(db.holidays.map(h=>[h.date,h]));items.forEach(h=>map.set(h.date,h));db.holidays=[...map.values()];}
+function prepareHolidays(rows){const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();const head=(rows.shift()||[]).map(norm),cols=['data','tipo','descricao'].map(k=>head.indexOf(k));if(cols.some(i=>i<0))throw Error('Use as colunas Data, Tipo e Descrição.');const seen=new Set();const items=rows.map(r=>{let [date,type,name]=cols.map(i=>String(r[i]??'').trim());if(/^\d{2}\/\d{2}\/\d{4}$/.test(date))date=date.split('/').reverse().join('-');else if(/^\d{5}$/.test(date)){date=new Date(Date.UTC(1899,11,30)+Number(date)*86400000).toISOString().slice(0,10)}type=norm(type)==='feriado'?'Feriado':norm(type)==='ponte'?'Ponte':type;const h={date,type,name};validateHoliday(h);if(seen.has(date))throw Error('Data duplicada: '+date);seen.add(date);return h});if(!items.length)throw Error('Planilha vazia.');$('hpreview').innerHTML=`<p>${items.length} datas válidas; ${items.filter(h=>holiday(h.date)).length} serão atualizadas.</p><button id="happly" class="primary">Confirmar importação</button>`;$('happly').onclick=async()=>{if(await ask('Aplicar feriados e pontes?')){upsertHolidays(items);commit()}};}
 function parseCSV(text){
  text=text.replace(/^\uFEFF/,'');let first=text.split(/\r?\n/)[0],sep=first.includes(';')?';':',';let rows=[],row=[],cell='',quoted=false;
  for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}else if(!quoted&&c===sep){row.push(cell.trim());cell=''}else if(!quoted&&(c==='\n'||c==='\r')){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell.trim());if(row.some(Boolean))rows.push(row);row=[];cell=''}else cell+=c}if(quoted)throw Error('Aspas não fechadas.');row.push(cell.trim());if(row.some(Boolean))rows.push(row);return rows;
 }
 // Leitura local de XLSX (ZIP/OOXML), sem serviços externos.
-async function readWorkbook(file){
+async function readWorkbook(file,sheetName='cadastro'){
  const bytes=new Uint8Array(await file.arrayBuffer()),v=new DataView(bytes.buffer);let end=-1;
  for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--)if(v.getUint32(i,true)===0x06054b50){end=i;break}
  if(end<0)throw Error('Arquivo XLSX inválido.');
@@ -201,10 +377,10 @@ async function readWorkbook(file){
  for(let i=0;i<total;i++){if(v.getUint32(pos,true)!==0x02014b50)throw Error('ZIP inválido.');let method=v.getUint16(pos+10,true),size=v.getUint32(pos+20,true),nl=v.getUint16(pos+28,true),ex=v.getUint16(pos+30,true),cl=v.getUint16(pos+32,true),off=v.getUint32(pos+42,true),name=new TextDecoder().decode(bytes.slice(pos+46,pos+46+nl));entries.set(name,{method,size,off});pos+=46+nl+ex+cl;}
  async function xml(name){let e=entries.get(name);if(!e)return null;let off=e.off+30+v.getUint16(e.off+26,true)+v.getUint16(e.off+28,true),raw=bytes.slice(off,off+e.size);if(e.method===8){if(typeof DecompressionStream==='undefined')throw Error('Atualize o Chrome para ler XLSX.');raw=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}else if(e.method!==0)throw Error('Compressão não suportada.');let doc=new DOMParser().parseFromString(new TextDecoder().decode(raw),'application/xml');if(doc.querySelector('parsererror'))throw Error('XML inválido.');return doc;}
  let wb=await xml('xl/workbook.xml'),rels=await xml('xl/_rels/workbook.xml.rels');if(!wb||!rels)throw Error('Estrutura de planilha inválida.');
- let sheet=[...wb.getElementsByTagName('sheet')].find(x=>x.getAttribute('name').trim().toLowerCase()==='cadastro');if(!sheet)throw Error('Aba Cadastro não encontrada.');
- let rid=sheet.getAttribute('r:id'),rel=[...rels.getElementsByTagName('Relationship')].find(x=>x.getAttribute('Id')===rid);if(!rel)throw Error('Aba Cadastro inválida.');let target=rel.getAttribute('Target');let path=target.startsWith('/')?target.slice(1):'xl/'+target;let doc=await xml(path);if(!doc)throw Error('Aba Cadastro não encontrada.');
+ let sheet=[...wb.getElementsByTagName('sheet')].find(x=>x.getAttribute('name').trim().toLowerCase()===sheetName);if(!sheet)throw Error('Aba '+sheetName+' não encontrada.');
+ let rid=sheet.getAttribute('r:id'),rel=[...rels.getElementsByTagName('Relationship')].find(x=>x.getAttribute('Id')===rid);if(!rel)throw Error('Aba Cadastro inválida.');let target=rel.getAttribute('Target');let path=target.startsWith('/')?target.slice(1):'xl/'+target;let doc=await xml(path);if(!doc)throw Error('Aba '+sheetName+' não encontrada.');
  let ss=await xml('xl/sharedStrings.xml'),strings=ss?[...ss.getElementsByTagName('si')].map(x=>[...x.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
  return [...doc.getElementsByTagName('row')].map(row=>{let cells=[];for(let cell of row.getElementsByTagName('c')){let ref=cell.getAttribute('r')||'',letters=ref.match(/^[A-Z]+/);if(!letters)continue;let idx=0;for(let ch of letters[0])idx=idx*26+ch.charCodeAt(0)-64;let type=cell.getAttribute('t'),val=cell.getElementsByTagName('v')[0]?.textContent||'';cells[idx-1]=type==='s'?(strings[Number(val)]||''):type==='inlineStr'?[...cell.getElementsByTagName('t')].map(t=>t.textContent).join(''):val;}return cells;}).filter(r=>r.some(x=>String(x||'').trim()));
 }
 render();
-</script><script>if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));}</script></html>
+</script><script>if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));}</script></body></html>
