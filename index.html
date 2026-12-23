@@ -1,10 +1,10 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f2a43"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><title>Efetivo • Almoxarifado OPEX | Galpão 19 Ferro Ligas</title><style>
-/* Layout: app de uma coluna, barra inferior no celular; densidade de painel operacional */
-:root{color-scheme:light;--navy:#0f2a43;--navy2:#163d5c;--accent:#0b7285;--accent-soft:#e3f1f3;--bg:#eef2f6;--surface:#fff;--ink:#14263a;--muted:#5a6b7f;--line:#dbe3ec;--soft:#f6f8fb;
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1f3a"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><title>Escala360</title>
+<style>/* Layout: app de uma coluna, barra inferior no celular; densidade de painel operacional */
+:root{color-scheme:light;--navy:#0b1f3a;--navy2:#15325a;--accent:#0e6e7e;--accent-soft:#e3f1f3;--bg:#eef2f6;--surface:#fff;--ink:#14263a;--muted:#5a6b7f;--line:#dbe3ec;--soft:#f6f8fb;
 --prs:#146c43;--prs-bg:#e3f3ea;--flg:#6b3fa0;--flg-bg:#f0e9f8;--flt:#b02a37;--flt-bg:#fbe9eb;--fer:#1f5fa8;--fer-bg:#e6eff9;--unk:#56667a;--unk-bg:#e9edf2;--warn:#7a5200;--warn-bg:#fff5dc;
 --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 var(--font);-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.2px/1.4 var(--font);-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;min-height:42px;padding:8px 12px;max-width:100%}
 button{cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation}
 button>*{pointer-events:none}
@@ -14,69 +14,69 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .danger{color:var(--flt);border-color:#eec4c9}
 .full{width:100%}
 .inner{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header{background:var(--navy);color:#fff;border-bottom:3px solid #17a2b4}
+header{background:var(--navy);color:#fff;border-bottom:3px solid #f7901e}
 header .inner{display:flex;align-items:center;gap:10px;padding-block:10px}
-.mark{width:36px;height:36px;border-radius:9px;background:var(--navy2);border:1px solid #ffffff30;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
-header h1{font-size:16px;margin:0;line-height:1.2}header p{margin:1px 0 0;font-size:11.5px;color:#b8cfe0}
-.upd{margin-left:auto;text-align:right;font-size:10.5px;color:#b8cfe0;line-height:1.3}.upd strong{display:block;color:#fff;font-size:11px;font-variant-numeric:tabular-nums}
-.preview-note{background:var(--warn-bg);color:var(--warn);font-size:12px}.preview-note .inner{padding-block:6px}
+.mark{width:36px;height:36px;border-radius:9px;background:var(--navy2);border:1px solid #ffffff30;display:grid;place-items:center;font-weight:800;font-size:16.1px;flex:none}
+header h1{font-size:18.4px;margin:0;line-height:1.2}header p{margin:1px 0 0;font-size:13.2px;color:#b8cfe0}
+.upd{margin-left:auto;text-align:right;font-size:12.1px;color:#b8cfe0;line-height:1.3}.upd strong{display:block;color:#fff;font-size:12.6px;font-variant-numeric:tabular-nums}
+.preview-note{background:var(--warn-bg);color:var(--warn);font-size:13.8px}.preview-note .inner{padding-block:6px}
 main{padding-block:10px calc(84px + env(safe-area-inset-bottom,0px))}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
-nav button{flex-direction:column;gap:2px;border:0;padding:5px 0;min-height:50px;font-size:11px;color:var(--muted);background:none;border-radius:10px}
+nav button{flex-direction:column;gap:2px;border:0;padding:5px 0;min-height:50px;font-size:12.6px;color:var(--muted);background:none;border-radius:10px}
 nav button .i{width:21px;height:21px}
 nav button.active{color:var(--accent);background:var(--accent-soft)}
 section,.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px}
-h2{font-size:15px;margin:0 0 8px;color:var(--navy)}h3{font-size:14px;margin:12px 0 4px;color:var(--navy)}
-label{display:block;font-size:12px;font-weight:650;color:var(--muted);margin:10px 0 4px}
-.muted{color:var(--muted);font-size:13px;margin:6px 0}.sub{color:var(--muted);font-size:12px}
-.warn{background:var(--warn-bg);color:var(--warn);border:1px solid #f1dca4;border-radius:10px;padding:8px 10px;font-size:12px}
+h2{font-size:17.2px;margin:0 0 8px;color:var(--navy)}h3{font-size:16.1px;margin:12px 0 4px;color:var(--navy)}
+label{display:block;font-size:13.8px;font-weight:650;color:var(--muted);margin:10px 0 4px}
+.muted{color:var(--muted);font-size:14.9px;margin:6px 0}.sub{color:var(--muted);font-size:13.8px}
+.warn{background:var(--warn-bg);color:var(--warn);border:1px solid #f1dca4;border-radius:10px;padding:8px 10px;font-size:13.8px}
 /* barra de data */
 .date-panel{padding:10px}
-.pick{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:10px;min-height:44px;margin:0;font-weight:700;color:var(--navy);font-size:16px;font-variant-numeric:tabular-nums;background:var(--soft)}
+.pick{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:10px;min-height:44px;margin:0;font-weight:700;color:var(--navy);font-size:18.4px;font-variant-numeric:tabular-nums;background:var(--soft)}
 .pick:focus-within{outline:3px solid #3ba3b5;outline-offset:2px}
-.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;font-size:16px}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;font-size:18.4px}
 .date-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
-.date-actions button{min-height:40px;padding:4px;font-size:13.5px}
-.pick.month{margin-top:6px;min-height:36px;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-color:#c4e0e5;flex-wrap:wrap;column-gap:6px;padding:4px 8px}
+.date-actions button{min-height:40px;padding:4px;font-size:15.5px}
+.pick.month{margin-top:6px;min-height:36px;font-size:13.8px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-color:#c4e0e5;flex-wrap:wrap;column-gap:6px;padding:4px 8px}
 /* indicadores */
 .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.stat{flex-direction:column;gap:0;padding:6px 2px;min-height:56px;border:1px solid transparent;font-size:10px;font-weight:650;line-height:1.15;text-align:center}
-.stat b{font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat{flex-direction:column;gap:0;padding:6px 2px;min-height:56px;border:1px solid transparent;font-size:11.5px;font-weight:650;line-height:1.15;text-align:center}
+.stat b{font-size:25.3px;line-height:1.15;font-variant-numeric:tabular-nums}
 .stat.on{border-color:currentColor;box-shadow:inset 0 -4px 0 currentColor}
 .t-PRS{background:var(--prs-bg);color:var(--prs)}.t-FLG{background:var(--flg-bg);color:var(--flg)}.t-FLT{background:var(--flt-bg);color:var(--flt)}.t-FER{background:var(--fer-bg);color:var(--fer)}.t-unk{background:var(--unk-bg);color:var(--unk)}
-.he-line{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:11.5px;color:var(--muted)}.he-line span{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:2px 9px}.he-line b{color:var(--ink)}
+.he-line{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:13.2px;color:var(--muted)}.he-line span{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:2px 9px}.he-line b{color:var(--ink)}
 /* grupos por turno */
 .group{padding:0;overflow:hidden;--turn:#56667a}
 .group summary{list-style:none;display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;background:var(--soft);min-height:44px}
 .group summary::-webkit-details-marker{display:none}
 .group summary>.i:first-child{color:var(--turn);width:20px;height:20px}
-.group summary b{font-size:14px;color:var(--navy)}.group summary small{color:var(--muted);font-size:12px}
-.group .count{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.group summary b{font-size:16.1px;color:var(--navy)}.group summary small{color:var(--muted);font-size:13.8px}
+.group .count{margin-left:auto;font-size:13.2px;font-weight:700;color:var(--muted);white-space:nowrap}
 .group .chev{transition:transform .15s;color:var(--muted)}.group[open] .chev{transform:rotate(180deg)}
-.g-manha{--turn:#b87300}.g-tarde{--turn:#c2570c}.g-diurno{--turn:#0b7285}.g-noturno{--turn:#3f4a9c}.g-adm{--turn:#48627a}.g-folga{--turn:#6b3fa0}
+.g-manha{--turn:#b87300}.g-tarde{--turn:#c2570c}.g-diurno{--turn:#0e6e7e}.g-noturno{--turn:#3f4a9c}.g-adm{--turn:#48627a}.g-folga{--turn:#6b3fa0}
 .person.action{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 12px;min-height:56px}
 .person.action:active{background:var(--accent-soft)}
 .person>div{min-width:0}
-.ava{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:14px;background:#e6ebf1;color:#34475d;border:1px solid #cfd9e4}
+.ava{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:16.1px;background:#e6ebf1;color:#34475d;border:1px solid #cfd9e4}
 .tm-A{background:#dcebf7;color:#16507f;border-color:#b9d5ee}.tm-B{background:#fbecd6;color:#855009;border-color:#efd6ab}.tm-C{background:#d9f0ee;color:#0b625c;border-color:#b2dfda}.tm-D{background:#f5e1ea;color:#8c2f58;border-color:#e9c2d3}
-.name{display:block;font-weight:700;font-size:12.8px;line-height:1.25;overflow-wrap:anywhere}
-.meta{display:block;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:1px}
-.note{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin:3px 4px 0 0;background:var(--accent-soft);color:#0a5866}
-.tag{display:inline-block;border-radius:7px;font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:4px 8px;white-space:nowrap;background:var(--unk-bg);color:var(--unk)}
+.name{display:block;font-weight:700;font-size:14.7px;line-height:1.25;overflow-wrap:anywhere}
+.meta{display:block;font-size:13.2px;color:var(--muted);font-weight:500;margin-top:1px}
+.note{display:inline-block;font-size:12.1px;font-weight:700;border-radius:6px;padding:1px 6px;margin:3px 4px 0 0;background:var(--accent-soft);color:#0a5866}
+.tag{display:inline-block;border-radius:7px;font-size:13.2px;font-weight:800;letter-spacing:.04em;padding:4px 8px;white-space:nowrap;background:var(--unk-bg);color:var(--unk)}
 .tag.PRS{background:var(--prs);color:#fff}.tag.FLG{background:var(--flg);color:#fff}.tag.FLT{background:var(--flt);color:#fff}.tag.FER{background:var(--fer);color:#fff}
-.filterbar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin:0 0 10px}.filterbar button{min-height:34px;padding:4px 10px;font-size:12px}
-.history summary{cursor:pointer;font-weight:650;font-size:13px;min-height:28px}
-.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.line:last-child{border:0}.line>div{min-width:0;overflow-wrap:anywhere}.line button{min-height:34px;padding:4px 10px;font-size:12px}
+.filterbar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.9px;margin:0 0 10px}.filterbar button{min-height:34px;padding:4px 10px;font-size:13.8px}
+.history summary{cursor:pointer;font-weight:650;font-size:14.9px;min-height:28px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.9px}.line:last-child{border:0}.line>div{min-width:0;overflow-wrap:anywhere}.line button{min-height:34px;padding:4px 10px;font-size:13.8px}
 /* mensal */
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--unk-bg);border-radius:10px;padding:3px;margin:8px 0}
-.seg button{border:0;background:none;min-height:34px;font-size:13px;color:var(--muted)}.seg button.on{background:var(--surface);color:var(--navy);box-shadow:0 1px 3px #0f2a4322}
+.seg button{border:0;background:none;min-height:34px;font-size:14.9px;color:var(--muted)}.seg button.on{background:var(--surface);color:var(--navy);box-shadow:0 1px 3px #0b1f3a22}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.cal i{font-style:normal;text-align:center;font-size:10.5px;font-weight:700;color:var(--muted)}
-.day{flex-direction:column;gap:0;min-height:56px;padding:3px 0;border-radius:8px;border:1px solid transparent;font-size:10px;line-height:1.2;position:relative}
-.day b{font-size:14px}.day.today{border:2px solid var(--navy)}.day.hol b{text-decoration:underline;text-underline-offset:3px}
-.day.he::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#d98200}
-.legend{font-size:11.5px;color:var(--muted);margin:8px 0 0}
-.mrow{display:grid;grid-template-columns:78px auto minmax(0,1fr);gap:8px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;font-size:12px;min-height:44px;padding:5px 2px;font-weight:500}
+.cal i{font-style:normal;text-align:center;font-size:12.1px;font-weight:700;color:var(--muted)}
+.day{flex-direction:column;gap:0;min-height:56px;padding:3px 0;border-radius:8px;border:1px solid transparent;font-size:11.5px;line-height:1.2;position:relative}
+.day b{font-size:16.1px}.day.today{border:2px solid var(--navy)}.day.hol b{text-decoration:underline;text-underline-offset:3px}
+.day.he::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#f7901e}
+.legend{font-size:13.2px;color:var(--muted);margin:8px 0 0}
+.mrow{display:grid;grid-template-columns:78px auto minmax(0,1fr);gap:8px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;font-size:13.8px;min-height:44px;padding:5px 2px;font-weight:500}
 .mrow.today{background:var(--accent-soft)}
 /* cadastro */
 .tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:10px}
@@ -85,36 +85,51 @@ label{display:block;font-size:12px;font-weight:650;color:var(--muted);margin:10p
 /* janelas */
 .overlay{position:fixed;inset:0;z-index:20;background:#0b1d3099;display:flex;align-items:flex-end;justify-content:center}
 .dialog{width:100%;max-width:520px;max-height:90%;overflow:auto;overscroll-behavior:contain;background:var(--surface);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
-.dialog h2{font-size:16px}
+.dialog h2{font-size:18.4px}
 .dialog select,.dialog input{width:100%}
 .dialog .row{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin:14px 0 4px}
 .choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
-.choices button{flex-direction:column;gap:0;font-size:10.5px;padding:6px 2px;min-height:54px}.choices button b{font-size:15px}
+.choices button{flex-direction:column;gap:0;font-size:12.1px;padding:6px 2px;min-height:54px}.choices button b{font-size:17.2px}
 .choices .PRS{background:var(--prs-bg);color:var(--prs)}.choices .FLG{background:var(--flg-bg);color:var(--flg)}.choices .FLT{background:var(--flt-bg);color:var(--flt)}.choices .FER{background:var(--fer-bg);color:var(--fer)}
 .choices .PRS.selected{background:var(--prs)}.choices .FLG.selected{background:var(--flg)}.choices .FLT.selected{background:var(--flt)}.choices .FER.selected{background:var(--fer)}.choices button.selected{color:#fff}
 .sheet-actions{display:grid;gap:6px}.sheet-actions button{justify-content:flex-start;min-height:48px}.sheet-actions .sep{margin-top:10px}
 .ask{z-index:30;align-items:center;padding:20px}.ask .dialog{border-radius:16px;max-width:380px}.ask .row{grid-template-columns:1fr 1fr}
-.toast{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top,0px));z-index:40;max-width:480px;margin:auto;background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:600;box-shadow:0 8px 24px #0b1d3055}
+.toast{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top,0px));z-index:40;max-width:480px;margin:auto;background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;font-size:14.9px;font-weight:600;box-shadow:0 8px 24px #0b1d3055}
 @media(min-width:720px){
  main{padding-block:14px 30px}
  nav{position:static;max-width:828px;margin:14px auto 0;border:1px solid var(--line);border-radius:12px;padding:4px}
- nav button{flex-direction:row;gap:8px;min-height:42px;font-size:13px}
+ nav button{flex-direction:row;gap:8px;min-height:42px;font-size:14.9px}
  .date-panel{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}.date-actions{margin:0}.pick.month{grid-column:1/-1;margin:0}
  .overlay{align-items:center;padding:16px}.dialog{border-radius:16px}
- .name{font-size:13.5px}
+ .name{font-size:15.5px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.ava.tm-ADM{font-size:12.1px;letter-spacing:.02em}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.he-line button{min-height:36px;padding:3px 12px;border-radius:20px;font-size:13.8px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-color:#c4e0e5}
+
 [hidden]{display:none!important}
+.logo{width:40px;height:40px;border-radius:10px;border:1px solid #ffffff26;flex:none}
+header h1{font-size:21.8px;font-weight:800;letter-spacing:-.02em}h1 em,#splash em{font-style:normal;color:#f7901e}
+header p{max-width:44vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav button.active{box-shadow:inset 0 3px 0 #f7901e;color:var(--navy)}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px;border-top:1px solid var(--line);padding-top:7px;text-align:center;font-size:12.1px;color:var(--muted)}
+.kpi b{display:block;font-size:16.1px;color:var(--ink);font-variant-numeric:tabular-nums}.kpi span+span{border-left:1px solid var(--line)}
+.person.action{min-height:50px;padding-block:6px}
+.date-panel .date-actions button{min-height:38px}
+#splash{position:fixed;inset:0;z-index:60;background:#0b1f3a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#splash img{width:112px;height:112px;border-radius:26px;border:1px solid #ffffff26}#splash strong{font-size:36.8px;letter-spacing:-.03em}#splash span{color:#b9cbe0;font-size:16.1px}
 </style></head><body>
-<header><div class="inner"><div class="mark">G19</div><div><h1>Controle de Efetivo</h1><p>Almoxarifado OPEX · Ferro Ligas</p></div><div class="upd">Base atualizada<strong id="updated">—</strong></div></div></header>
+<div id="splash"><img src="./icon-192.png" alt=""><strong>Escala<em>360</em></strong><span>Gestão inteligente de escalas</span></div>
+<header><div class="inner"><img class="logo" src="./icon-192.png" alt=""><div><h1>Escala<em>360</em></h1><p id="unitname"></p></div><div class="upd">Base atualizada<strong id="updated">—</strong></div></div></header>
 <nav id="nav" aria-label="Seções"></nav>
-<main class="inner"><div id="content"></div><p class="sub" style="text-align:center">Versão 4.1 · Funciona offline. Dados locais neste navegador. Faça backup regularmente. Escala projetada: confirme os turnos antes de utilizar.</p></main>
+<main class="inner"><div id="content"></div><p class="sub" style="text-align:center">Escala360 · Versão 5.0 · Funciona offline. Dados locais neste navegador. Faça backup regularmente. Escala projetada: confirme os turnos antes de utilizar.</p></main>
 <script>
 const KEY='efetivo19-proto-v1';
 const LABEL={PRS:'Presente',FLG:'Folga',FLT:'Falta',FER:'Férias','?':'A confirmar'};
 const CODES=['PRS','FLG','FLT','FER'];
 const TIMES=['07h–15h','15h–23h','07h–19h','19h–07h','07h–17h · ADM'];
-const TEAMS=['A','B','C','D','X','Férias'],SCALES=['4x4 (12hrs)','6x3','ADM','Férias'];
+const TEAMS=['A','B','C','D','ADM','Férias'],SCALES=['4x4 (12hrs)','6x3','ADM','Férias'];
 // Fonte única do rodízio: [dias, horário, nome do bloco]
 const RULES={'4x4 (12hrs)':{off:{A:0,B:4,C:2,D:6},blocks:[[2,'07h–19h','Diurno'],[2,'19h–07h','Noturno'],[4,'','Folga']]},
 '6x3':{off:{A:7,B:4,C:1},blocks:[[3,'07h–15h','Manhã'],[3,'15h–23h','Tarde'],[3,'','Folga']]}};
@@ -124,6 +139,7 @@ db.periods||=[];
 db.he||=[];
 db.holidays||=[];
 function migrateLegacy(data){
+ for(const p of data.people||[]){if(p.team==='X')p.team='ADM'}
  for(const r of data.periods||[]){if(r.code==='AFA'){r.code='FLT';r.legacyAfa=true}}
  for(const c of Object.values(data.changes||{})){if(c.code==='AFA'){c.code='FLT';c.legacyAfa=true}}
 }
@@ -185,7 +201,8 @@ const log=(p,d,code,note)=>db.history.push({at:new Date().toISOString(),id:p.id,
 const commit=()=>{save();render()};
 const options=(list,sel,text=x=>x)=>list.map(v=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(text(v))}</option>`).join('');
 const peopleOptions=list=>options(list.map(p=>p.id),selected,id=>find(id).name);
-const sortPeople=(a,b)=>['team','role','name'].reduce((r,k)=>r||a[k].localeCompare(b[k],'pt-BR'),0);
+const teamKey=t=>t==='ADM'?'X':t;
+const sortPeople=(a,b)=>teamKey(a.team).localeCompare(teamKey(b.team),'pt-BR')||['role','name'].reduce((r,k)=>r||a[k].localeCompare(b[k],'pt-BR'),0);
 const heDay=(id,d)=>db.he.filter(h=>h.pid===id&&h.date===d);
 const heMinutes=list=>list.reduce((n,h)=>n+Number(h.minutes||0),0);
 const holiday=d=>db.holidays.find(h=>h.date===d);
@@ -209,7 +226,7 @@ const tone=c=>c==='?'?'t-unk':'t-'+c;
 const ava=t=>`<span class="ava tm-${esc(t)}" title="Letra ${esc(t)}">${esc(t==='Férias'?'Fé':t)}</span>`;
 const badge=c=>`<span class="tag ${c==='?'?'':esc(c)}">${esc(c)}</span>`;
 function person(p){const s=shift(p,date),r=returnInfo(p,date),he=heMinutes(heDay(p.id,date)),hh=holidayMinutes(p,date);
- return `<button class="person action" data-person="${esc(p.id)}">${ava(p.team)}<div><span class="name">${esc(p.name)}</span><span class="meta">${esc(p.role)}</span><span class="meta">${esc(s.label)}</span>${r?`<span class="note">${r}</span>`:''}${hh?`<span class="note">HE 100% prevista · ${duration(hh)}</span>`:''}${he?`<span class="note">HE lançada · ${duration(he)}</span>`:''}</div>${badge(s.code)}</button>`}
+ return `<button class="person action" data-person="${esc(p.id)}">${ava(p.team)}<div><span class="name">${esc(p.name)}</span><span class="meta">${esc(p.role)} · ${esc(s.label.replace(/ · (Manhã|Tarde|Diurno|Noturno)$/,''))}</span>${r?`<span class="note">${r}</span>`:''}${hh?`<span class="note">HE 100% prevista · ${duration(hh)}</span>`:''}${he?`<span class="note">HE lançada · ${duration(he)}</span>`:''}</div>${badge(s.code)}</button>`}
 const weekday=d=>{const w=new Intl.DateTimeFormat('pt-BR',{weekday:'long',timeZone:'UTC'}).format(new Date(utc(d))).replace('-feira','');return w[0].toUpperCase()+w.slice(1)};
 const monthKey=d=>{const [y,m,n]=d.split('-').map(Number);return iso(new Date(y,m-1+(n>=16?1:0),1)).slice(0,7)};
 const measureStart=k=>{const [y,m]=k.split('-').map(Number);return iso(new Date(y,m-2,16))};
@@ -218,7 +235,7 @@ const short=d=>fmt(d).slice(0,5);
 const monthName=k=>{const w=new Intl.DateTimeFormat('pt-BR',{month:'long',timeZone:'UTC'}).format(new Date(utc(k+'-01')));return w[0].toUpperCase()+w.slice(1)+'/'+k.slice(0,4)};
 const datebar=()=>{const k=monthKey(date);return `<section class="date-panel"><label class="pick">${ic('calendar')}<span>${fmt(date)} - ${weekday(date)}</span><input type="date" id="date" value="${date}" aria-label="Data de consulta"></label><div class="date-actions"><button data-move="-1">${ic('left')}Anterior</button><button data-move="0" class="primary">Hoje</button><button data-move="1">Próximo${ic('right')}</button></div><label class="pick month"><span>Medição ${monthName(k)}</span><span>· ${short(measureStart(k))} a ${short(measureEnd(k))} ▾</span><input type="month" id="monthfilter" value="${k}" aria-label="Mês da medição"></label></section>`};
 const STAT={PRS:'Presente',FLG:'Folga',FLT:'Falta',FER:'Férias','?':'A confirmar'};
-const stats=all=>`<div class="stats">${[...CODES,'?'].map(k=>`<button class="stat ${tone(k)} ${filter===k?'on':''}" data-filter="${k}" aria-pressed="${filter===k}"><b>${all.filter(p=>shift(p,date).code===k).length}</b>${STAT[k]}</button>`).join('')}</div>`;
+const stats=all=>`<div class="stats">${CODES.map(k=>`<button class="stat ${tone(k)} ${filter===k?'on':''}" data-filter="${k}" aria-pressed="${filter===k}"><b>${all.filter(p=>shift(p,date).code===k).length}</b>${STAT[k]}</button>`).join('')}</div>`;
 const TURN={'07h–15h':['g-manha','sun','Manhã'],'15h–23h':['g-tarde','dusk','Tarde'],'07h–19h':['g-diurno','sun','Diurno'],'19h–07h':['g-noturno','moon','Noturno'],'07h–17h · ADM':['g-adm','case','ADM']};
 function group(key,cls,icon,title,sub,list,count){const shown=filter?list.filter(p=>shift(p,date).code===filter):list;if(!shown.length)return '';
  return `<details class="panel group ${cls}" data-group="${esc(key)}" ${closed.has(key)?'':'open'}><summary>${ic(icon)}<b>${title}</b><small>${sub}</small><span class="count">${count}</span>${ic('down')}</summary>${shown.map(person).join('')}</details>`}
@@ -232,9 +249,24 @@ function monthList(p,start,end){let rows='';
  for(let d=start;d<=end;d=addDays(d,1)){const s=shift(p,d),on=active(p,d);
   rows+=`<button class="mrow ${d===iso(new Date())?'today':''}" data-monthday="${d}"><span><b>${short(d)}</b><br><span class="sub">${weekday(d)}</span></span>${on?badge(s.code):'<span class="tag">—</span>'}<span>${on?esc(s.time||LABEL[s.code]):'Inativo'}${holidayMinutes(p,d)?' · HE 100% prevista '+duration(holidayMinutes(p,d)):''}${heDay(p.id,d).length?' · HE lançada '+duration(heMinutes(heDay(p.id,d))):''}</span></button>`}
  return rows}
+// HE do colaborador na medição: itens por dia (lançadas + 100% prevista)
+function heItems(p,start,end){const today=iso(new Date()),out=[];
+ for(let d=start;d<=end;d=addDays(d,1)){const list=heDay(p.id,d);
+  for(const h of list)out.push({d,kind:(h.percent||50)===100?'100':'50',min:Number(h.minutes),tag:'Lançada',text:h.type+(h.note?' · '+h.note:'')});
+  const m=active(p,d)?holidayMinutes(p,d):0;
+  if(m)out.push({d,kind:'prev',min:m,tag:d>today?'Projeção':'Prevista',text:(holiday(d)?holiday(d).type+': '+holiday(d).name:'Trabalho em dia de folga')+(list.length?' · há HE lançada neste dia, confira para não somar duas vezes':'')})}
+ return out}
+const HEKIND={'50':'HE lançada 50%','100':'HE lançada 100%',prev:'HE 100% prevista'};
+function heChips(p,start,end){const items=heItems(p,start,end);
+ const chips=Object.keys(HEKIND).sort((a,b)=>['50','100','prev'].indexOf(a)-['50','100','prev'].indexOf(b)).map(k=>{const n=items.filter(x=>x.kind===k).reduce((t,x)=>t+x.min,0);return n?`<button data-hekind="${k}">${HEKIND[k]} <b>${duration(n)}</b> ›</button>`:''}).join('');
+ return chips?`<div class="he-line">${chips}</div>`:''}
+function heListDialog(kind){const p=find(selected);if(!p)return;const k=monthKey(date),items=heItems(p,measureStart(k),measureEnd(k)).filter(x=>x.kind===kind);
+ const o=document.createElement('div');o.className='overlay';
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${HEKIND[kind]} · ${duration(items.reduce((t,x)=>t+x.min,0))}</h2><p class="muted">${esc(p.name)} · Medição ${monthName(k)}</p>${items.map(x=>`<div class="line"><div><b>${fmt(x.d)} · ${weekday(x.d)}</b> · ${duration(x.min)}<div class="sub">${esc(x.text)}</div></div><span class="note">${x.tag}</span></div>`).join('')}${kind==='prev'?'<p class="muted"><b>Projeção:</b> data futura. <b>Prevista:</b> data de hoje ou passada, calculada pela escala; confirme se a jornada foi cumprida.</p>':''}<button class="full" data-x="1">Fechar</button></div>`;
+ document.body.append(o);o.onclick=e=>{if(e.target===o||e.target.dataset.x)o.remove()}}
 function summary(p,start,end){const n={PRS:0,FLG:0,FLT:0,FER:0,'?':0};let h50=0,h100=0,prev=0;
  for(let d=start;d<=end;d=addDays(d,1)){if(active(p,d))n[shift(p,d).code]++;for(const h of heDay(p.id,d))(h.percent||50)===100?h100+=Number(h.minutes):h50+=Number(h.minutes);prev+=holidayMinutes(p,d)}
- return `<div class="stats">${[...CODES,'?'].map(k=>`<div class="stat ${tone(k)}" style="border-radius:10px;display:flex;justify-content:center;align-items:center"><b>${n[k]}</b>${STAT[k]}</div>`).join('')}</div><div class="he-line"><span>HE lançada 50% <b>${duration(h50)}</b></span><span>HE lançada 100% <b>${duration(h100)}</b></span><span>HE 100% prevista <b>${duration(prev)}</b></span></div>`}
+ return `<div class="stats">${CODES.map(k=>`<div class="stat ${tone(k)}" style="border-radius:10px;display:flex;justify-content:center;align-items:center"><b>${n[k]}</b>${STAT[k]}</div>`).join('')}</div>${heChips(p,start,end)}`}
 const norm2=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function cadRows(){const list=db.people.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')).filter(p=>norm2([p.name,p.id,p.role,p.team,p.scale].join(' ')).includes(norm2(query)));
  return list.map(p=>{const st=statusLabel(p);return `<button class="person action ${st.startsWith('Inativo')?'off':''}" data-menu="${esc(p.id)}">${ava(p.team)}<div><span class="name">${esc(p.name)}</span><span class="meta">${esc(p.id)} · ${esc(p.role)}</span><span class="meta">${esc(p.scale)}</span>${st==='Ativo'?'':`<span class="note">${esc(st)}</span>`}</div>${ic('more')}</button>`}).join('')||'<p class="muted" style="padding:0 12px">Nenhum colaborador encontrado.</p>'}
@@ -245,17 +277,17 @@ const holidaysCSV=()=>csvText([['Data','Tipo','Descrição'],...db.holidays.slic
 const views={
 Escala(){const all=staff().sort(sortPeople),work=all.filter(p=>shift(p,date).code!=='FLG'),off=all.filter(p=>shift(p,date).code==='FLG'),today=db.he.filter(h=>h.date===date),h=holiday(date);
  const rest=work.filter(p=>!TIMES.includes(shift(p,date).time));
- return datebar()+(db.people.length?'':'<p class="warn"><b>Nenhum colaborador cadastrado.</b> Abra a aba Backup e importe o cadastro (CSV) ou restaure um backup (JSON).</p>')+(h?`<p class="warn"><b>${esc(h.type)}:</b> ${esc(h.name)}</p>`:'')+`<section>${stats(all)}<div class="he-line"><span>Efetivo ativo <b>${all.length}</b></span><span>HE manual <b>${duration(heMinutes(today))}</b> · ${new Set(today.map(h=>h.pid)).size} colab.</span><span>HE 100% prevista <b>${duration(all.reduce((n,p)=>n+holidayMinutes(p,date),0))}</b></span></div></section>`
+ return datebar()+(db.people.length?'':'<p class="warn"><b>Nenhum colaborador cadastrado.</b> Abra a aba Backup e importe o cadastro (CSV) ou restaure um backup (JSON).</p>')+(h?`<p class="warn"><b>${esc(h.type)}:</b> ${esc(h.name)}</p>`:'')+`<section>${stats(all)}<div class="kpi"><span><b>${all.length}</b>Efetivo ativo</span><span><b>${duration(heMinutes(today))}</b>HE manual · ${new Set(today.map(h=>h.pid)).size} colab.</span><span><b>${duration(all.reduce((n,p)=>n+holidayMinutes(p,date),0))}</b>HE 100% prevista</span></div></section>`
  +(filter?`<div class="filterbar"><span>Mostrando somente: <b>${STAT[filter]}</b></span><button data-filter="${filter}">Mostrar todos</button></div>`:'')
  +TIMES.map(t=>{const l=work.filter(p=>shift(p,date).time===t),[c,i,n]=TURN[t];return group(t,c,i,t.replace(' · ADM',''),n,l,`${l.filter(p=>shift(p,date).code==='PRS').length} de ${l.length} presentes`)}).join('')
  +group('Folgas','g-folga','rest','Folgas','',off,off.length)+group('Sem','','help','Sem horário','',rest,rest.length)
- +'<p class="warn">Previsão a confirmar. Lance feriados e pontes do ADM como FLG.</p><section class="history"><details><summary>Histórico geral</summary>'+histHTML(db.history)+'</details></section>'},
+ +'<p class="warn">Lance feriados e pontes do ADM como FLG.</p><section class="history"><details><summary>Histórico geral</summary>'+histHTML(db.history)+'</details></section>'},
 Mensal(){const p=find(selected)||db.people[0];if(!p)return block('Mensal','');selected=p.id;
  const start=measureStart(monthKey(date)),end=measureEnd(monthKey(date));
  return datebar()+`<section><label for="who" style="margin-top:0">Colaborador</label><select id="who" class="full">${peopleOptions(db.people)}</select><p class="muted">${esc(p.role)} · Letra ${esc(p.team)} · ${esc(p.scale)}</p>${summary(p,start,end)}</section><section><h2>${fmt(start)} a ${fmt(end)}</h2><div class="seg"><button data-cal="cal" class="${calMode==='cal'?'on':''}">Calendário</button><button data-cal="list" class="${calMode==='list'?'on':''}">Lista</button></div>${calMode==='cal'?calendar(p,start,end):monthList(p,start,end)}</section>`},
 Cadastro(){return `<div class="tools"><input id="search" type="search" placeholder="Buscar nome, matrícula ou função" aria-label="Buscar colaborador" value="${esc(query)}"><button class="primary" id="add">${ic('plus')}Incluir</button></div><div id="edit"></div><section class="list"><h2>Colaboradores · ${db.people.filter(p=>active(p,iso(new Date()))).length} ativos de ${db.people.length}</h2><div id="cadlist">${cadRows()}</div></section>`},
 Feriados(){return `<section><h2>Feriados e pontes</h2><label>Data</label><input type="date" id="hdate" class="full" value="${date}"><label>Tipo</label><select id="htype" class="full"><option>Feriado</option><option>Ponte</option></select><label>Descrição</label><input id="hname" class="full" placeholder="Ex.: Natal"><p><button id="hsave" class="primary full">Salvar data</button></p><details><summary class="sub">Como a regra é aplicada</summary><p class="muted">ADM: folga prevista no feriado/ponte. Turnos: HE 100% prevista quando houver jornada. Trabalho lançado como presença em dia de folga: HE 100% prevista. Extensão normal: HE 50%. Confira os horários e as regras do acordo antes de fechar a medição.</p></details></section>`+block('Datas cadastradas',db.holidays.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(h=>`<div class="line"><div><b>${fmt(h.date)}</b> · ${esc(h.type)}<div class="sub">${esc(h.name)}</div></div><button class="danger" data-hdel="${esc(h.date)}">Excluir</button></div>`).join(''))},
-Backup(){return `<section><h2>Backup local</h2><p class="muted">Exporte antes de atualizar o app ou trocar de aparelho. Restaurar substitui os dados atuais.</p><button id="export" class="primary full">${ic('save')}Exportar backup JSON</button><label>Restaurar backup JSON</label><input type="file" id="import" class="full" accept=".json"></section><section><h2>Exportar em CSV</h2><p class="muted">Mesmo formato aceito pela importação. O CSV não leva lançamentos, HE, férias nem inativações: para isso use o backup JSON. O arquivo do cadastro contém dados pessoais; não publique.</p><p><button id="csvpeople" class="full">${ic('save')}Exportar cadastro (CSV)</button></p><button id="csvhol" class="full">${ic('save')}Exportar feriados e pontes (CSV)</button></section><section><h2>Importar feriados e pontes</h2><p class="muted">CSV ou Excel (.xlsx), colunas Data, Tipo e Descrição. Use Feriado ou Ponte. No Excel, aba Feriados. Datas em AAAA-MM-DD ou DD/MM/AAAA. Atualiza as datas informadas, sem apagar as demais.</p><input type="file" id="hsheet" class="full" accept=".csv,.xlsx"><div id="hpreview"></div></section><section><h2>Importar cadastro</h2><p class="muted">Excel (.xlsx, aba Cadastro) ou CSV UTF-8 com Matrícula, Nome, Letra, Escala e Função. Ausentes na planilha não são excluídos.</p><input type="file" id="sheet" class="full" accept=".xlsx,.csv"><div id="preview"></div></section>`}
+Backup(){return `<section><h2>Identificação da operação</h2><label for="unit">Empresa ou unidade (opcional)</label><input id="unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central"><p><button id="unitsave" class="primary full">Salvar identificação</button></p></section><section><h2>Backup local</h2><p class="muted">Exporte antes de atualizar o app ou trocar de aparelho. Restaurar substitui os dados atuais.</p><button id="export" class="primary full">${ic('save')}Exportar backup JSON</button><label>Restaurar backup JSON</label><input type="file" id="import" class="full" accept=".json"></section><section><h2>Exportar em CSV</h2><p class="muted">Mesmo formato aceito pela importação. O CSV não leva lançamentos, HE, férias nem inativações: para isso use o backup JSON. O arquivo do cadastro contém dados pessoais; não publique.</p><p><button id="csvpeople" class="full">${ic('save')}Exportar cadastro (CSV)</button></p><button id="csvhol" class="full">${ic('save')}Exportar feriados e pontes (CSV)</button></section><section><h2>Importar feriados e pontes</h2><p class="muted">CSV ou Excel (.xlsx), colunas Data, Tipo e Descrição. Use Feriado ou Ponte. No Excel, aba Feriados. Datas em AAAA-MM-DD ou DD/MM/AAAA. Atualiza as datas informadas, sem apagar as demais.</p><input type="file" id="hsheet" class="full" accept=".csv,.xlsx"><div id="hpreview"></div></section><section><h2>Importar cadastro</h2><p class="muted">Excel (.xlsx, aba Cadastro) ou CSV UTF-8 com Matrícula, Nome, Letra, Escala e Função. Ausentes na planilha não são excluídos.</p><input type="file" id="sheet" class="full" accept=".xlsx,.csv"><div id="preview"></div></section>`}
 };
 const histHTML=list=>list.slice().reverse().map(h=>`<div class="line"><div>${fmt(h.date)} · ${esc(h.name)}<div class="sub">${esc(h.code)}${h.id?' · Mat. '+esc(h.id):''}${h.note?' · '+esc(h.note):''}${h.at?' · registrado '+new Date(h.at).toLocaleString('pt-BR'):''}</div></div></div>`).join('')||'<p class="muted">Nenhum lançamento.</p>';
 // Janelas próprias (substituem alert/confirm do navegador)
@@ -312,13 +344,14 @@ function prepareImport(rows){
  const head=(rows.shift()||[]).map(norm),cols=[['matricula','id'],['nome'],['letra','equipe'],['escala'],['funcao']].map(a=>head.findIndex(h=>a.includes(h)));
  if(cols.includes(-1))throw Error('Cabeçalho esperado: Matrícula, Nome, Letra, Escala, Função.');
  const seen=new Set(),items=rows.map((r,i)=>{let [id,name,team,scale,role]=cols.map(j=>String(r[j]??'').trim());
-  team=TEAMS.find(t=>norm(t)===norm(team));scale=SCALES.find(t=>norm(t)===norm(scale));
+  team=TEAMS.find(t=>norm(t)===(norm(team)==='x'?'adm':norm(team)));scale=SCALES.find(t=>norm(t)===norm(scale));
   if(!id||!name||!role||!team||!scale)throw Error('Dados inválidos na linha '+(i+2));if(seen.has(id))throw Error('Matrícula duplicada: '+id);seen.add(id);return {id,name,team,scale,role}});
  if(!items.length)throw Error('Cadastro vazio.');const up=items.filter(p=>find(p.id)).length;
  $('preview').innerHTML=`<p><strong>Prévia:</strong> ${items.length} registros · ${up} existentes · ${items.length-up} novos.</p><button class="primary" id="apply">Confirmar importação</button>`;
  $('apply').onclick=async()=>{if(!await ask('Aplicar atualização do cadastro?'))return;const map=new Map(db.people.map(p=>[p.id,p]));items.forEach(p=>map.set(p.id,{...map.get(p.id),...p}));db.people=[...map.values()];commit();notify('Cadastro importado. Confira as escalas.')};
 }
 function render(){
+ $('unitname').textContent=db.unit||'Gestão inteligente de escalas';
  $('updated').textContent=db.updatedAt?new Date(db.updatedAt).toLocaleString('pt-BR'):'Sem registro';
  const NAV={Escala:'grid',Mensal:'calendar',Cadastro:'users',Feriados:'flag',Backup:'save'};
  $('nav').innerHTML=Object.keys(views).map(t=>`<button class="${t===tab?'active':''}" data-tab="${t}">${ic(NAV[t])}${t}</button>`).join('');
@@ -328,6 +361,7 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||b.closest('.overlay'))return;const d=b.dataset;
  if(d.tab){tab=d.tab;filter='';render();scrollTo(0,0)}
  else if(d.filter){filter=filter===d.filter?'':d.filter;render()}
+ else if(d.hekind)heListDialog(d.hekind);
  else if(d.cal){calMode=d.cal;render()}
  else if(d.menu)menuDialog(d.menu);
  else if(d.move){date=d.move==='0'?iso(new Date()):addDays(date,+d.move);render()}
@@ -340,9 +374,10 @@ document.addEventListener('click',async e=>{
  else if(d.records)recordsDialog(d.records);
  else if(d.delete)deletePerson(d.delete);
  else if(d.toggle){const p=find(d.toggle);inactivityDialog(p.id,inactiveList(p).some(r=>!r.end))}
- else if(b.id==='csvpeople'){if(!db.people.length)return notify('Não há colaboradores para exportar.');download(`cadastro-efetivo19-${iso(new Date())}.csv`,peopleCSV(),'text/csv;charset=utf-8')}
- else if(b.id==='csvhol'){if(!db.holidays.length)return notify('Não há datas para exportar.');download(`feriados-efetivo19-${iso(new Date())}.csv`,holidaysCSV(),'text/csv;charset=utf-8')}
- else if(b.id==='export'){const u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`backup-efetivo19-${iso(new Date())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+ else if(b.id==='unitsave'){db.unit=$('unit').value.trim();commit();notify('Identificação salva.')}
+ else if(b.id==='csvpeople'){if(!db.people.length)return notify('Não há colaboradores para exportar.');download(`cadastro-escala360-${iso(new Date())}.csv`,peopleCSV(),'text/csv;charset=utf-8')}
+ else if(b.id==='csvhol'){if(!db.holidays.length)return notify('Não há datas para exportar.');download(`feriados-escala360-${iso(new Date())}.csv`,holidaysCSV(),'text/csv;charset=utf-8')}
+ else if(b.id==='export'){const u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`backup-escala360-${iso(new Date())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 });
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.group;if(k)e.target.open?closed.delete(k):closed.add(k)},true);
 document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;$('cadlist').innerHTML=cadRows()}});
@@ -383,4 +418,6 @@ async function readWorkbook(file,sheetName='cadastro'){
  return [...doc.getElementsByTagName('row')].map(row=>{let cells=[];for(let cell of row.getElementsByTagName('c')){let ref=cell.getAttribute('r')||'',letters=ref.match(/^[A-Z]+/);if(!letters)continue;let idx=0;for(let ch of letters[0])idx=idx*26+ch.charCodeAt(0)-64;let type=cell.getAttribute('t'),val=cell.getElementsByTagName('v')[0]?.textContent||'';cells[idx-1]=type==='s'?(strings[Number(val)]||''):type==='inlineStr'?[...cell.getElementsByTagName('t')].map(t=>t.textContent).join(''):val;}return cells;}).filter(r=>r.some(x=>String(x||'').trim()));
 }
 render();
+
+const sp=document.getElementById('splash'),hide=()=>sp.remove();try{if(sessionStorage.getItem('nx-splash'))hide();else{sessionStorage.setItem('nx-splash','1');setTimeout(hide,1100);sp.onclick=hide}}catch(e){hide()}
 </script><script>if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));}</script></body></html>
