@@ -1168,19 +1168,27 @@ async function initDriveAuth(){
 async function signIn(){
  if(!auth||!provider||!fbAuth)return;
  isSigningIn=true;
- setState({busy:true,error:'',notice:''});
  try{
-  const result=await fbAuth.signInWithPopup(auth,provider);
+  const popupPromise=fbAuth.signInWithPopup(auth,provider);
+  setState({busy:true,error:'',notice:''});
+  const result=await popupPromise;
   const credential=fbAuth.GoogleAuthProvider.credentialFromResult(result);
   if(!credential?.accessToken)throw Error('Não foi possível obter acesso ao Google Drive.');
   cachedAccessToken=credential.accessToken;
   setState({status:'signed_in',user:{name:result.user.displayName||'',email:result.user.email||''},busy:false,error:'',notice:''});
   await listFiles();
  }catch(err){
+  console.error('Google Sign-In error:',err);
   cachedAccessToken=null;
-  const msg=err?.code==='auth/popup-closed-by-user'?'Login cancelado.'
-   :err?.code==='auth/popup-blocked'?'Popup bloqueado pelo navegador. Permita popups para entrar com o Google.'
-   :'Não foi possível entrar com o Google. Verifique sua conexão e tente novamente.';
+  const code=err?.code||'';
+  const msg=code==='auth/popup-closed-by-user'?'Login cancelado.'
+   :code==='auth/cancelled-popup-request'?'Outra janela de login foi aberta. Tente novamente.'
+   :code==='auth/popup-blocked'?'Popup bloqueado pelo navegador. Permita popups para entrar com o Google.'
+   :code==='auth/unauthorized-domain'?`O domínio "${location.hostname}" não está autorizado para login Google. Adicione-o no Firebase (Authentication → Settings → Authorized domains).`
+   :code==='auth/operation-not-allowed'?'O login com Google não está ativado no Firebase Authentication.'
+   :code==='auth/network-request-failed'?'Falha de conexão com o Google. Verifique sua internet e tente novamente.'
+   :code==='auth/web-storage-unsupported'?'Este navegador bloqueou cookies/armazenamento necessários para o login Google.'
+   :`Não foi possível entrar com o Google (${code||err?.message||'erro desconhecido'}).`;
   setState({status:'signed_out',user:null,files:[],busy:false,error:msg});
  }finally{
   isSigningIn=false;
