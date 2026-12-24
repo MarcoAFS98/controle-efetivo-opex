@@ -21,6 +21,8 @@ const PUBLIC_FILES = new Map([
   ['/firebase-applet-config.json', { file: 'firebase-applet-config.json', type: 'application/json; charset=utf-8' }],
   ['/privacidade.html', { file: 'privacidade.html', type: 'text/html; charset=utf-8' }],
   ['/termos.html', { file: 'termos.html', type: 'text/html; charset=utf-8' }],
+  ['/vendor/apexcharts.min.js', { file: 'vendor/apexcharts.min.js', type: 'application/javascript; charset=utf-8' }],
+  ['/vendor/sweetalert2.all.min.js', { file: 'vendor/sweetalert2.all.min.js', type: 'application/javascript; charset=utf-8' }],
 ]);
 
 app.use((req, res, next) => {
