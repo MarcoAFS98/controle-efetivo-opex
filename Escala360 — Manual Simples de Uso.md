@@ -59,7 +59,6 @@ Permite cadastrar **Feriados** e **Pontes**.
 ### 5. Backup e Exportações
 Reúne configurações, cópias de segurança e arquivos para planilha.
 - **Identificação da operação:** nome opcional da empresa/unidade.
-- **Data-âncora do rodízio:** define a data inicial de referência para calcular os ciclos automáticos das escalas `4x4 (12hrs)` e `6x3` (padrão: `16/12/2026`). A tela mostra uma prévia de como ficam as letras na data escolhida. Lançamentos manuais e períodos não são perdidos ao alterar.
 - **Aviso de backup pendente:** quando houver alterações ainda não salvas em backup, um ponto laranja aparece na aba **Backup** e um aviso discreto é exibido no topo (você pode clicar em *Agora não* para ocultar temporariamente).
 - **Backup local (JSON):** exporta e restaura **todos** os dados do app (colaboradores, alterações, períodos, HE, decisões de HE prevista, feriados, histórico e configurações).
 - **Backup online (Google Drive):** permite entrar com sua conta Google para enviar, listar, sobrescrever, restaurar ou excluir backups diretamente no seu Google Drive. O app acessa apenas os arquivos criados por ele.
