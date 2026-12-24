@@ -418,7 +418,10 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
 .ask .dialog{border-radius:16px;max-width:400px}
 .ask .row{grid-template-columns:1fr 1fr}
 .ask p{white-space:pre-line;margin-top:0;font-size:14.2px;color:var(--ink2)}
-.toast{position:fixed;left:16px;right:16px;top:calc(14px + env(safe-area-inset-top,0px));z-index:90;max-width:440px;margin:auto;background:var(--shell-bg2);color:#fff;border-radius:12px;padding:12px 15px;font-size:13.8px;font-weight:600;box-shadow:var(--shadow-lg)}
+.toast{position:fixed;left:16px;right:16px;top:calc(14px + env(safe-area-inset-top,0px));z-index:90;max-width:440px;margin:auto;background:var(--shell-bg2);color:#fff;border-radius:12px;padding:10px 10px 10px 15px;font-size:13.8px;font-weight:600;box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:space-between;gap:10px;touch-action:none;user-select:none}
+.toast-msg{min-width:0;flex:1}
+.toast-x{width:30px;height:30px;min-height:30px;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:19px;line-height:1;flex:none}
+.toast-x:hover:not(:disabled){background:rgba(255,255,255,.22);color:#fff}
 
 /* SweetAlert2 tema Escala360 */
 .swal2-popup{font-family:var(--font)!important;border-radius:16px!important;color:var(--ink)!important}
@@ -427,7 +430,9 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
 .swal2-confirm{background:var(--accent)!important;border-radius:10px!important;font-weight:600!important;padding:10px 18px!important}
 .swal2-confirm.swal-danger-btn{background:var(--flt)!important}
 .swal2-cancel{border-radius:10px!important;font-weight:600!important;padding:10px 18px!important}
-.swal2-toast{border-radius:12px!important;box-shadow:var(--shadow-lg)!important}
+.swal2-toast{border-radius:12px!important;box-shadow:var(--shadow-lg)!important;touch-action:none;user-select:none}
+.swal2-toast .swal2-close{display:flex!important;align-items:center;justify-content:center;width:30px;height:30px;min-height:30px;margin:0 0 0 4px;padding:0;border:0!important;border-radius:8px;background:transparent!important;color:var(--muted)!important;font-size:21px!important;line-height:1;box-shadow:none!important}
+.swal2-toast .swal2-close:hover:not(:disabled){background:var(--soft)!important;color:var(--ink)!important}
 
 /* Google Drive & componentes auxiliares */
 .gsi-material-button{background-color:#fff;border:1px solid #CBD5E1;border-radius:10px;color:#1F1F1F;font-family:var(--font);font-size:14px;font-weight:600;height:44px;min-height:44px;padding:0 16px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px}
@@ -548,7 +553,7 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
 /* desktop SaaS sidebar layout */
 @media(min-width:960px){
   .app-shell{flex-direction:row}
-  .mobile-header,.bottom-nav,.m-backdrop,.m-drawer{display:none!important}
+  .mobile-header,.bottom-nav,.m-backdrop,.m-drawer,.cp-navmode-wrap{display:none!important}
   .sidebar{
     display:flex;flex-direction:column;
     width:var(--sidebar-w);flex:none;
@@ -675,6 +680,8 @@ db.he||=[];
 db.holidays||=[];
 if(!db.hePrev||typeof db.hePrev!=='object'||Array.isArray(db.hePrev))db.hePrev={};
 if(!db.prefs||typeof db.prefs!=='object'||Array.isArray(db.prefs))db.prefs={};
+let mobileMenuOpen=false;
+const isCompactNavViewport=()=>typeof window!=='undefined'?(window.matchMedia?window.matchMedia('(max-width:959px)').matches:window.innerWidth<960):true;
 function applyTheme(){
  const dark=db.prefs?.theme==='dark';
  if(typeof document!=='undefined'&&document.documentElement){
@@ -697,7 +704,9 @@ function applyNavMode(){
   if(bottom)brandBtn.setAttribute('tabindex','-1');else brandBtn.removeAttribute('tabindex');
   if(bottom)brandBtn.setAttribute('aria-expanded','false');
  }
- if(bottom&&typeof setMobileMenu==='function'&&mobileMenuOpen)setMobileMenu(false);
+ const navSel=document.getElementById('cp-navmode');
+ if(navSel)navSel.disabled=!isCompactNavViewport();
+ if(bottom&&mobileMenuOpen&&typeof setMobileMenu==='function')setMobileMenu(false);
 }
 applyTheme();
 applyNavMode();
@@ -1498,22 +1507,60 @@ Dashboard(){
  return toolbar+kpis+charts+lower;
 },
 Painel(){
- const rules=getCovRules(),showDash=Boolean(db.prefs?.showDashboard),dark=db.prefs?.theme==='dark',navMode=db.prefs?.navMode==='bottom'?'bottom':'drawer';
+ const rules=getCovRules(),showDash=Boolean(db.prefs?.showDashboard),dark=db.prefs?.theme==='dark',navMode=db.prefs?.navMode==='bottom'?'bottom':'drawer',canSwitchNav=isCompactNavViewport();
  return `<div class="backup-grid">
-  <section><h2>${ic('settings')}Identificação, aparência e módulos</h2><p class="muted">Configurações gerais da operação, tema visual e recursos exibidos no menu.</p><label for="cp-unit">Empresa ou unidade (opcional)</label><input id="cp-unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central"><label class="theme-switch-row" for="cp-theme"><span class="theme-switch-info"><span class="card-ico purple">${ic('moon')}</span><div><strong>Tema noturno</strong><span class="sub">Reduz o brilho da tela em ambientes escuros</span></div></span><input type="checkbox" id="cp-theme" class="switch-pill" role="switch" ${dark?'checked':''}></label><label for="cp-navmode">Navegação mobile e tablet</label><select id="cp-navmode" class="full"><option value="drawer" ${navMode!=='bottom'?'selected':''}>Menu superior (padrão)</option><option value="bottom" ${navMode==='bottom'?'selected':''}>Barra inferior fixa</option></select><p class="sub" style="margin:4px 0 0">Na barra inferior, o Painel fica no topo.</p><div class="cov-rules" style="margin-top:12px"><div class="sec-head" style="margin-bottom:6px"><div><b style="color:var(--navy);font-size:13.8px">Dashboard executivo</b><div class="sub">Indicadores, gráficos e alertas operacionais</div></div><span class="card-ico blue">${ic('dashboard')}</span></div><label class="cov-check" style="margin-top:4px"><input type="checkbox" id="cp-dash" ${showDash?'checked':''}>Exibir aba Dashboard no menu principal (por último)</label><p style="margin:10px 0 0"><button type="button" id="cp-opendash" class="full">${ic('dashboard')}Abrir Dashboard executivo</button></p></div></section>
+  <section><h2>${ic('settings')}Identificação, aparência e módulos</h2><p class="muted">Configurações gerais da operação, tema visual e recursos exibidos no menu.</p><label for="cp-unit">Empresa ou unidade (opcional)</label><input id="cp-unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central"><label class="theme-switch-row" for="cp-theme"><span class="theme-switch-info"><span class="card-ico purple">${ic('moon')}</span><div><strong>Tema noturno</strong><span class="sub">Reduz o brilho da tela em ambientes escuros</span></div></span><input type="checkbox" id="cp-theme" class="switch-pill" role="switch" ${dark?'checked':''}></label><div id="cp-navmode-wrap" class="cp-navmode-wrap"><label for="cp-navmode">Navegação mobile e tablet</label><select id="cp-navmode" class="full" ${canSwitchNav?'':'disabled'}><option value="drawer" ${navMode!=='bottom'?'selected':''}>Menu superior (padrão)</option><option value="bottom" ${navMode==='bottom'?'selected':''}>Barra inferior fixa</option></select><p class="sub" style="margin:4px 0 0">Na barra inferior, o Painel fica no topo.</p></div><div class="cov-rules" style="margin-top:12px"><div class="sec-head" style="margin-bottom:6px"><div><b style="color:var(--navy);font-size:13.8px">Dashboard executivo</b><div class="sub">Indicadores, gráficos e alertas operacionais</div></div><span class="card-ico blue">${ic('dashboard')}</span></div><label class="cov-check" style="margin-top:4px"><input type="checkbox" id="cp-dash" ${showDash?'checked':''}>Exibir aba Dashboard no menu principal (por último)</label><p style="margin:10px 0 0"><button type="button" id="cp-opendash" class="full">${ic('dashboard')}Abrir Dashboard executivo</button></p></div></section>
   <section><h2>${ic('flag')}Regras de cobertura (base CLT)</h2><p class="muted">Critérios usados na sugestão automática de cobertura e alertas de horas extras.</p><div class="cov-rule-grid"><div><label for="cp-rest">Descanso mín. (h)</label><input id="cp-rest" type="number" min="0" max="48" step="1" value="${rules.minRestHours}"></div><div><label for="cp-days">Máx. dias seguidos</label><input id="cp-days" type="number" min="1" max="14" step="1" value="${rules.maxConsecDays}"></div><div><label for="cp-he">Alerta HE/mês (h)</label><input id="cp-he" type="number" min="0" max="200" step="1" value="${rules.maxMonthlyHeHours}"></div></div><label class="cov-check"><input type="checkbox" id="cp-role" ${rules.sameRoleOnly?'checked':''}>Bloquear função diferente</label><label class="cov-check"><input type="checkbox" id="cp-scale" ${rules.allowCrossScale?'checked':''}>Permitir cruzar escalas (como Atenção)</label><div class="cp-actions"><button type="button" id="cp-reset">Padrão CLT</button><button type="button" id="cp-save" class="primary">${ic('check')}Salvar configurações</button></div></section>
  </div>`;
 }
 };
 const histHTML=list=>list.slice().reverse().map(h=>`<div class="line"><div>${fmt(h.date)} · ${esc(h.name)}<div class="sub">${esc(h.code)}${h.id?' · Mat. '+esc(h.id):''}${h.note?' · '+esc(h.note):''}${h.at?' · registrado '+new Date(h.at).toLocaleString('pt-BR'):''}</div></div></div>`).join('')||'<p class="muted">Nenhum lançamento.</p>';
 // Notificações e confirmações (SweetAlert2 com fallback nativo offline)
+function bindToastDismiss(el,closeFn){
+ if(!el||typeof closeFn!=='function')return;
+ let sx=0,sy=0,dx=0,dy=0,drag=false;
+ el.addEventListener('touchstart',e=>{
+  if(e.target?.closest?.('button')||e.touches.length!==1)return;
+  sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0;dy=0;drag=true;
+  el.style.transition='none';
+ },{passive:true});
+ el.addEventListener('touchmove',e=>{
+  if(!drag||!e.touches.length)return;
+  dx=e.touches[0].clientX-sx;dy=e.touches[0].clientY-sy;
+  const ty=dy<0?dy:0,dist=Math.max(Math.abs(dx),-ty);
+  el.style.transform=`translate3d(${dx}px,${ty}px,0)`;
+  el.style.opacity=String(Math.max(.25,1-dist/140));
+ },{passive:true});
+ const end=()=>{
+  if(!drag)return;
+  drag=false;
+  const ty=dy<0?dy:0;
+  if(Math.abs(dx)>=48||ty<=-34){
+   el.style.transition='transform .15s ease,opacity .15s ease';
+   el.style.transform=`translate3d(${Math.abs(dx)>=48?(dx>0?140:-140):0}px,${ty<=-34?-60:0}px,0)`;
+   el.style.opacity='0';
+   setTimeout(closeFn,110);
+  }else{
+   el.style.transition='transform .18s ease,opacity .18s ease';
+   el.style.transform='';el.style.opacity='';
+  }
+ };
+ el.addEventListener('touchend',end,{passive:true});
+ el.addEventListener('touchcancel',end,{passive:true});
+}
 function notify(msg,icon){
  const t=icon||(/não foi|erro|inválid|obrigat|exced|bloque|imped|falha/i.test(msg)?'warning':/excluíd|descart|remov/i.test(msg)?'info':'success');
  if(window.Swal?.fire){
-  window.Swal.fire({toast:true,position:'top-end',icon:t,title:String(msg),showConfirmButton:false,timer:3600,timerProgressBar:true});
+  window.Swal.fire({toast:true,position:'top-end',icon:t,title:String(msg),showConfirmButton:false,showCloseButton:true,closeButtonAriaLabel:'Fechar notificação',timer:3600,timerProgressBar:true,didOpen:el=>bindToastDismiss(el,()=>window.Swal.close())});
   return;
  }
- document.querySelector('.toast')?.remove();const el=document.createElement('div');el.className='toast';el.setAttribute('role','alert');el.textContent=msg;document.body.append(el);setTimeout(()=>el.remove(),4500);
+ document.querySelector('.toast')?.remove();const el=document.createElement('div');el.className='toast';el.setAttribute('role','alert');
+ const span=document.createElement('span');span.className='toast-msg';span.textContent=msg;
+ const btn=document.createElement('button');btn.type='button';btn.className='toast-x';btn.setAttribute('aria-label','Fechar notificação');btn.textContent='×';
+ btn.onclick=()=>el.remove();
+ el.append(span,btn);
+ bindToastDismiss(el,()=>el.remove());
+ document.body.append(el);setTimeout(()=>el.remove(),4500);
 }
 function ask(msg){
  const bad=/excluir|substituir|inativar|descartar/i.test(msg);
@@ -1738,10 +1785,9 @@ function prepareImport(rows){
  $('preview').innerHTML=(examples?`<p class="warn"><b>Atenção:</b> foram encontradas ${examples} linha(s) com "(EXEMPLO)" no nome. Apague-as na planilha se não quiser importá-las.</p>`:'')+`<p><strong>Prévia:</strong> ${items.length} registros · ${up} existentes · ${items.length-up} novos.</p><button class="primary" id="apply">Confirmar importação</button>`;
  $('apply').onclick=async()=>{if(!await ask('Aplicar atualização do cadastro?'))return;const map=new Map(db.people.map(p=>[p.id,p]));items.forEach(p=>map.set(p.id,{...map.get(p.id),...p}));db.people=[...map.values()];commit();notify('Cadastro importado. Confira as escalas.')};
 }
-let mobileMenuOpen=false;
 function setMobileMenu(open){
  mobileMenuOpen=Boolean(open);
- const btn=$('m-brand-btn'),dr=$('m-drawer'),bd=$('m-backdrop');
+ const btn=document.getElementById('m-brand-btn'),dr=document.getElementById('m-drawer'),bd=document.getElementById('m-backdrop');
  if(btn)btn.setAttribute('aria-expanded',mobileMenuOpen?'true':'false');
  if(dr){dr.classList.toggle('open',mobileMenuOpen);dr.setAttribute('aria-hidden',mobileMenuOpen?'false':'true')}
  if(bd){bd.classList.toggle('open',mobileMenuOpen);bd.setAttribute('aria-hidden',mobileMenuOpen?'false':'true')}
@@ -1828,7 +1874,8 @@ document.addEventListener('click',async e=>{
   if(!Number.isFinite(days)||days<1||days>14)return notify('Máximo de dias seguidos deve ficar entre 1 e 14.');
   if(!Number.isFinite(he)||he<0||he>200)return notify('Alerta de HE deve ficar entre 0 e 200h (0 desativa).');
   db.unit=$('cp-unit').value.trim();
-  db.prefs={...(db.prefs||{}),showDashboard:$('cp-dash').checked,theme:$('cp-theme')?.checked?'dark':'light',navMode:$('cp-navmode')?.value==='bottom'?'bottom':'drawer'};
+  const nextNavMode=isCompactNavViewport()?($('cp-navmode')?.value==='bottom'?'bottom':'drawer'):(db.prefs?.navMode==='bottom'?'bottom':'drawer');
+  db.prefs={...(db.prefs||{}),showDashboard:$('cp-dash').checked,theme:$('cp-theme')?.checked?'dark':'light',navMode:nextNavMode};
   db.rules={minRestHours:rest,maxConsecDays:days,maxMonthlyHeHours:he,sameRoleOnly:$('cp-role').checked,allowCrossScale:$('cp-scale').checked};
   commit();notify('Configurações salvas.');
  }
@@ -1878,7 +1925,7 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.group;if(k)e.target.open?closed.delete(k):closed.add(k)},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileMenuOpen)setMobileMenu(false)});
-window.addEventListener('resize',()=>{if(mobileMenuOpen&&window.innerWidth>=960)setMobileMenu(false)});
+window.addEventListener('resize',()=>{if(mobileMenuOpen&&!isCompactNavViewport())setMobileMenu(false);const ns=$('cp-navmode');if(ns)ns.disabled=!isCompactNavViewport()});
 document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;$('cadlist').innerHTML=cadRows()}});
 document.addEventListener('click',e=>{if(e.target.matches?.('.pick input'))try{e.target.showPicker()}catch(x){}});
 document.addEventListener('change',async e=>{
@@ -1899,6 +1946,7 @@ document.addEventListener('change',async e=>{
   return;
  }
  if(el.id==='cp-navmode'){
+  if(!isCompactNavViewport()){el.disabled=true;el.value=db.prefs?.navMode==='bottom'?'bottom':'drawer';return}
   const mode=el.value==='bottom'?'bottom':'drawer';
   db.prefs={...(db.prefs||{}),navMode:mode};
   applyNavMode();save();render();
@@ -1975,9 +2023,9 @@ window.addEventListener('load',()=>{if(tab==='Dashboard')renderDashCharts()});
 const sp=document.getElementById('splash'),hide=()=>sp.remove();try{if(sessionStorage.getItem('nx-splash'))hide();else{sessionStorage.setItem('nx-splash','1');setTimeout(hide,1100);sp.onclick=hide}}catch(e){hide()}
 </script><script type="module">
 const DRIVE_SCOPES=['https://www.googleapis.com/auth/drive.file'];
-const st=window.driveState;
+const st=window.driveState||(window.driveState={status:'loading',user:null,files:[],busy:false,loadingFiles:false,error:'',notice:''});
 let auth=null,provider=null,fbAuth=null,isSigningIn=false,cachedAccessToken=null;
-const rerenderBackup=()=>{if(tab==='Backup')render()};
+const rerenderBackup=()=>{if(typeof tab!=='undefined'&&tab==='Backup'&&typeof render==='function')render()};
 const setState=patch=>{Object.assign(st,patch);rerenderBackup()};
 const findFile=id=>st.files.find(f=>f.id===id);
 
