@@ -19,6 +19,8 @@ const PUBLIC_FILES = new Map([
   ['/icon-maskable-512.png', { file: 'icon-maskable-512.png', type: 'image/png' }],
   ['/Modelo_Feriados_Pontes.csv', { file: 'Modelo_Feriados_Pontes.csv', type: 'text/csv; charset=utf-8' }],
   ['/firebase-applet-config.json', { file: 'firebase-applet-config.json', type: 'application/json; charset=utf-8' }],
+  ['/privacidade.html', { file: 'privacidade.html', type: 'text/html; charset=utf-8' }],
+  ['/termos.html', { file: 'termos.html', type: 'text/html; charset=utf-8' }],
 ]);
 
 app.use((req, res, next) => {

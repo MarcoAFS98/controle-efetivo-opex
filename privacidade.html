@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
+<title>Política de Privacidade · Escala360</title>
+<meta name="description" content="Política de Privacidade do aplicativo Escala360, incluindo armazenamento local e uso opcional do Google Drive.">
+<style>
+:root{--bg:#f2f5f8;--surface:#fff;--ink:#14263a;--muted:#526579;--line:#d8e1ea;--navy:#0b1f3a;--accent:#0e6f7c;--accent-soft:#e7f3f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 16px}
+header .inner{max-width:820px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.01em}
+header a em{font-style:normal;color:#f7901e}
+header nav a{font-size:14px;font-weight:600;color:#d6e4f2;padding:6px 10px;border-radius:8px;border:1px solid #ffffff2b}
+header nav a:hover{background:#ffffff14}
+main{max-width:820px;margin:20px auto 40px;padding:0 16px}
+article{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 22px;box-shadow:0 2px 10px #0b1f3a08}
+h1{margin:0 0 6px;font-size:26px;color:var(--navy);line-height:1.25}
+.meta{margin:0 0 20px;color:var(--muted);font-size:14px}
+h2{margin:24px 0 8px;font-size:18px;color:var(--navy);padding-top:12px;border-top:1px solid var(--line)}
+p,li{margin:0 0 10px}
+ul{padding-left:20px;margin:6px 0 14px}
+.highlight{background:var(--accent-soft);border:1px solid #c4e0e5;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:15px}
+footer{max-width:820px;margin:0 auto 30px;padding:0 16px;text-align:center;color:var(--muted);font-size:13.5px}
+footer a{color:var(--accent);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <a href="./index.html">Escala<em>360</em></a>
+    <nav>
+      <a href="./index.html">Voltar ao app</a>
+      <a href="./termos.html">Termos de Serviço</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article>
+    <h1>Política de Privacidade</h1>
+    <p class="meta">Última atualização: 24 de dezembro de 2026 · Aplicativo <strong>Escala360</strong></p>
+
+    <p>Esta Política de Privacidade explica de forma clara como o <strong>Escala360</strong> trata as informações registradas pelos usuários no aplicativo.</p>
+
+    <div class="highlight">
+      <strong>Resumo:</strong> o Escala360 funciona diretamente no seu navegador (inclusive offline) e <strong>não possui servidor próprio</strong> para coletar, armazenar ou visualizar suas escalas. A conexão com o Google Drive é totalmente opcional e acessa apenas os arquivos de backup criados pelo próprio aplicativo.
+    </div>
+
+    <h2>1. Dados armazenados localmente</h2>
+    <p>Os cadastros de colaboradores (matrícula, nome, função, letra e escala), alterações de turno, períodos, feriados, horas extras (HE), histórico de lançamentos e configurações são gravados apenas no armazenamento local (<em>localStorage</em>) do navegador/aparelho utilizado.</p>
+    <ul>
+      <li>O desenvolvedor do Escala360 não tem acesso automático aos dados salvos no seu aparelho.</li>
+      <li>Ao limpar os dados do navegador, desinstalar o app ou trocar de aparelho, esses dados podem ser apagados caso você não tenha feito um backup.</li>
+      <li>Recomendamos <strong>não registrar dados médicos ou informações sensíveis</strong> nos campos de observação.</li>
+    </ul>
+
+    <h2>2. Uso opcional da conta Google e Google Drive</h2>
+    <p>Se você escolher utilizar a função <strong>Backup online (Google Drive)</strong> na aba Backup, o Escala360 solicita autenticação via Google (Firebase Authentication) com permissão estrita para o Google Drive:</p>
+    <ul>
+      <li><strong>Permissão utilizada:</strong> <code>https://www.googleapis.com/auth/drive.file</code> — permite exclusivamente criar, listar, ler, atualizar e excluir os arquivos de backup em JSON criados pelo próprio Escala360. O aplicativo <strong>não</strong> acessa outros arquivos, fotos, e-mails ou pastas do seu Google Drive.</li>
+      <li><strong>Dados da conta:</strong> exibimos seu nome e e-mail Google na tela apenas para identificar a conta conectada na sessão atual.</li>
+      <li><strong>Token de acesso:</strong> a credencial temporária de acesso ao Google Drive fica mantida apenas na memória durante a sessão aberta; ela <strong>não</strong> é gravada no armazenamento local do navegador e é descartada ao sair da conta ou fechar a página.</li>
+      <li><strong>Ações do usuário:</strong> o envio, a sobrescrita, a restauração e a exclusão de backups no Google Drive só ocorrem quando você clica nos botões correspondentes (com confirmação antes de sobrescrever, restaurar ou excluir).</li>
+    </ul>
+
+    <h2>3. Compromisso de Uso Limitado (Google API)</h2>
+    <p>O uso e a transferência de informações recebidas das APIs do Google pelo Escala360 seguem integralmente a <em>Google API Services User Data Policy</em>, incluindo os requisitos de Uso Limitado (<em>Limited Use</em>):</p>
+    <ul>
+      <li>Os dados obtidos via Google Drive são usados unicamente para realizar backup e restauração das informações do próprio usuário.</li>
+      <li>Não vendemos, não alugamos e não compartilhamos esses dados com terceiros, anunciantes ou corretores de dados.</li>
+      <li>Não utilizamos esses dados para publicidade personalizada nem para treinamento de modelos de inteligência artificial.</li>
+    </ul>
+
+    <h2>4. Arquivos exportados e compartilhados</h2>
+    <p>Quando você exporta ou compartilha arquivos pelo app (JSON, CSV ou Excel <code>.xlsx</code>), inclusive pelo menu de compartilhamento do celular (<em>Web Share API</em>), o arquivo é entregue ao destino escolhido por você. Esses arquivos podem conter nomes e matrículas de colaboradores; guarde-os em local seguro e evite publicá-los em locais públicos.</p>
+
+    <h2>5. Seus direitos e exclusão de dados (LGPD)</h2>
+    <p>Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode exercer controle total sobre suas informações diretamente no aplicativo e na sua conta Google:</p>
+    <ul>
+      <li><strong>Apagar dados do aparelho:</strong> exclua registros/colaboradores dentro do próprio Escala360 ou limpe os dados do site nas configurações do navegador.</li>
+      <li><strong>Apagar backups no Google Drive:</strong> use o botão <em>Excluir</em> na aba Backup do app ou apague os arquivos diretamente no seu Google Drive.</li>
+      <li><strong>Revogar acesso ao Google:</strong> acesse <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a> e remova o acesso do Escala360 a qualquer momento.</li>
+    </ul>
+
+    <h2>6. Segurança e alterações desta política</h2>
+    <p>A comunicação com os serviços de autenticação e API do Google Drive ocorre por conexão segura (HTTPS). Esta Política de Privacidade pode ser atualizada periodicamente; a data da última revisão estará sempre indicada no topo desta página.</p>
+
+    <h2>7. Contato</h2>
+    <p>Em caso de dúvidas sobre esta Política de Privacidade ou sobre o funcionamento do Escala360, entre em contato pelo e-mail: <a href="mailto:marcoafstrab98@gmail.com">marcoafstrab98@gmail.com</a>.</p>
+  </article>
+</main>
+
+<footer>
+  Escala360 · <a href="./index.html">Abrir aplicativo</a> · <a href="./termos.html">Termos de Serviço</a>
+</footer>
+</body>
+</html>
