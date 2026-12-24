@@ -1337,6 +1337,10 @@ function consolidatedOverviewHTML(st){
  if(st.status!=='signed_in'||wsList.length<2)return '';
  const ov=st.overview||{loading:false,loadedAt:'',units:[],totals:null,error:''};
  const t=ov.totals;
+ const quickList=`<div class="drive-list" style="margin-bottom:10px">${wsList.map(w=>{
+  const isAct=w.workspaceId===st.activeWorkspaceId;
+  return `<div class="sync-member"><div><b>${esc(w.name)}</b> <span class="sync-role ${esc(w.role||'supervisor')}">${esc(roleLabel(w.role||'supervisor'))}</span></div><button type="button" class="${isAct?'':'primary'}" data-sync-connect="${esc(w.workspaceId)}" ${st.busy||isAct?'disabled':''}>${isAct?'Aberta agora':'Abrir equipe'}</button></div>`;
+ }).join('')}</div>`;
  const summaryHTML=t?`<div class="mgr-kpis">
   <div class="mgr-kpi"><b>${ov.units.length}</b>Unidades</div>
   <div class="mgr-kpi"><b>${t.activeToday}</b>Ativos hoje</div>
@@ -1356,18 +1360,24 @@ function consolidatedOverviewHTML(st){
   </div>`;
  }).join('')}</div>`:'';
  return `<div class="mgr-panel">
-  <div class="sec-head" style="margin-bottom:6px"><div><b style="color:var(--navy);font-size:14px">Visão gerencial · Todas as unidades (${wsList.length})</b><div class="sub">${ov.loadedAt?'Atualizado em '+new Date(ov.loadedAt).toLocaleTimeString('pt-BR'):'Consolide indicadores de todas as equipes vinculadas à sua conta e entre no detalhe quando quiser.'}</div></div>
-   <button type="button" id="sync-overview" class="primary" ${ov.loading||st.online===false?'disabled':''}>${ov.loading?'Carregando...':t?'Atualizar visão geral':'Carregar todas as unidades'}</button>
+  <div class="sec-head" style="margin-bottom:6px"><div><b style="color:var(--navy);font-size:14px">Outras equipes e unidades (${wsList.length})</b><div class="sub">${ov.loadedAt?'Atualizado em '+new Date(ov.loadedAt).toLocaleTimeString('pt-BR'):'Toque em "Abrir equipe" para trocar de unidade ou consolide os números de hoje abaixo.'}</div></div>
+   <button type="button" id="sync-overview" class="primary" ${ov.loading||st.online===false?'disabled':''}>${ov.loading?'Carregando...':t?'Atualizar resumo geral':'Ver resumo de todas'}</button>
   </div>
+  ${quickList}
   ${ov.error?`<p class="drive-error" role="alert">${esc(ov.error)}</p>`:''}
   ${summaryHTML}
  </div>`;
+}
+function whereOtherTeamsHintHTML(wsCount){
+ if(wsCount>=2)return '';
+ return `<div class="cov-banner" style="margin-top:10px"><b>Onde ver outras equipes?</b><br>• <b>Setores desta mesma equipe:</b> filtre por <b>Setor</b> ou <b>Letra</b> no topo da aba <b>Escala</b> ou <b>Mensal</b>.<br>• <b>Unidades de outros supervisores:</b> entre com o código da unidade acima. Quando sua conta tiver <b>2 ou mais unidades</b>, a lista para alternar entre elas aparece aqui, na aba <b>Escala</b> e no <b>Dashboard</b>.</div>`;
 }
 function teamSyncSectionHTML(){
  const st=window.syncState||{status:'loading',online:true};
  const online=st.online!==false;
  const netPill=online?'<span class="sync-pill ok">Online</span>':'<span class="sync-pill off">Offline · consulta local ativa</span>';
- const err=st.error?`<p class="drive-error" role="alert">${esc(st.error)}</p>`:'';
+ const retryBtn=st.error&&st.status==='signed_in'?`<div style="margin-top:6px"><button type="button" id="sync-retry-load" ${st.busy||!online?'disabled':''}>Tentar novamente</button></div>`:'';
+ const err=st.error?`<div class="drive-error" role="alert">${esc(st.error)}${retryBtn}</div>`:'';
  const note=st.notice?`<p class="warn drive-note">${esc(st.notice)}</p>`:'';
  let body='';
  if(st.status==='loading'){
@@ -1393,7 +1403,7 @@ function teamSyncSectionHTML(){
    </div>
   </div>`;
  }else if(st.activeWorkspaceId&&st.activeWorkspace){
-  const ws=st.activeWorkspace,isOwner=ws.ownerId===st.user.uid,myRole=st.myRole||'supervisor',isViewer=myRole==='viewer';
+  const ws=st.activeWorkspace,isOwner=ws.ownerId===st.user.uid,myRole=st.myRole||'supervisor',isViewer=myRole==='viewer',wsCount=(st.workspaces||[]).length;
   const syncLabel=isViewer?'Somente leitura (nuvem)':!online?(st.pendingPush?'Alterações locais aguardando sinal':'Modo offline (cache local)'):st.syncing?'Sincronizando...':st.pendingPush?'Pendente de envio':'Sincronizado em tempo real';
   const syncCls=isViewer?'ok':!online||st.pendingPush?'warn':'ok';
   const membersHTML=(st.members||[]).map(m=>{
@@ -1407,13 +1417,23 @@ function teamSyncSectionHTML(){
   ${!isViewer&&ws.inviteCode?`<div class="sync-code-box"><div><span class="sub" style="display:block">Código de <b>Supervisão (pode editar)</b></span><code>${esc(ws.inviteCode)}</code></div><button type="button" data-sync-copy="${esc(ws.inviteCode)}">Copiar</button></div>`:''}
   ${ws.viewerCode?`<div class="sync-code-box"><div><span class="sub" style="display:block">Código de <b>Gerência (somente leitura)</b></span><code>${esc(ws.viewerCode)}</code></div><button type="button" data-sync-copy="${esc(ws.viewerCode)}">Copiar</button></div>`:(isOwner?`<p style="margin:8px 0"><button type="button" id="sync-genviewer" class="full" ${st.busy||!online?'disabled':''}>Gerar código somente leitura (Gerência / Coordenação)</button></p>`:'')}
   <p class="sub">${st.lastSyncAt?'Última sincronização: '+new Date(st.lastSyncAt).toLocaleString('pt-BR'):'Dados disponíveis também para consulta offline neste aparelho.'}</p>
-  <div class="drive-actions" style="margin-top:8px">${isViewer?'':`<button type="button" id="sync-push" class="primary" ${st.busy||!online?'disabled':''}>${ic('cloud')}Sincronizar agora</button>`}<button type="button" id="sync-disconnect" ${st.busy?'disabled':''}>${(st.workspaces||[]).length>=2?'Trocar de unidade / modo local':'Usar só neste aparelho'}</button></div>
+  <div class="drive-actions" style="margin-top:8px">${isViewer?'':`<button type="button" id="sync-push" class="primary" ${st.busy||!online?'disabled':''}>${ic('cloud')}Sincronizar agora</button>`}<button type="button" id="sync-disconnect" ${st.busy?'disabled':''}>${wsCount>=2?'Trocar de unidade / modo local':'Usar só neste aparelho'}</button></div>
   <details style="margin-top:8px"><summary class="sub"><b>Acessos na unidade (${(st.members||[]).length})</b></summary><div class="sync-members">${membersHTML}</div></details>
+  <details style="margin-top:8px"><summary class="sub"><b>Entrar em outra equipe ou criar nova unidade</b></summary>
+   <div style="padding-top:6px">
+    <label for="sync-joincode">Entrar com código de outra equipe</label>
+    <div class="sync-row"><input id="sync-joincode" maxlength="12" style="text-transform:uppercase" placeholder="Ex.: A7K9M2P4"><button type="button" id="sync-join" ${st.busy||!online?'disabled':''}>Entrar</button></div>
+    <label for="sync-newname">Ou criar outra unidade isolada</label>
+    <div class="sync-row"><input id="sync-newname" maxlength="60" placeholder="Ex.: Turno Operação Norte"><button type="button" id="sync-create" class="primary" ${st.busy||!online?'disabled':''}>Criar unidade</button></div>
+   </div>
+  </details>
   ${consolidatedOverviewHTML(st)}
+  ${whereOtherTeamsHintHTML(wsCount)}
   <div style="margin-top:10px;text-align:right"><button type="button" id="sync-signout" ${st.busy?'disabled':''}>Sair da conta</button></div>`;
  }else{
-  const listHTML=(st.workspaces||[]).length
-   ?`<h3>Suas unidades compartilhadas</h3><div class="drive-list">${st.workspaces.map(w=>`<div class="sync-member"><div><b>${esc(w.name)}</b> <span class="sync-role ${esc(w.role||'supervisor')}">${esc(roleLabel(w.role||'supervisor'))}</span>${w.inviteCode?`<span class="sub" style="display:block">Código ${esc(w.inviteCode)}</span>`:''}</div><button type="button" class="primary" data-sync-connect="${esc(w.workspaceId)}" ${st.busy?'disabled':''}>Entrar</button></div>`).join('')}</div>`
+  const wsList=st.workspaces||[];
+  const listHTML=wsList.length
+   ?`<h3>Suas unidades compartilhadas</h3><div class="drive-list">${wsList.map(w=>`<div class="sync-member"><div><b>${esc(w.name)}</b> <span class="sync-role ${esc(w.role||'supervisor')}">${esc(roleLabel(w.role||'supervisor'))}</span>${w.inviteCode?`<span class="sub" style="display:block">Código ${esc(w.inviteCode)}</span>`:''}</div><button type="button" class="primary" data-sync-connect="${esc(w.workspaceId)}" ${st.busy?'disabled':''}>Entrar</button></div>`).join('')}</div>`
    :'';
   body=`<div class="drive-account"><div><strong>${esc(st.user.name||st.user.email||'Conectado')}</strong><span class="sub">${esc(st.user.email||'')} · crie sua unidade ou entre com um código</span></div><button type="button" id="sync-signout" ${st.busy?'disabled':''}>Sair</button></div>
   <label for="sync-newname">Criar minha unidade isolada na nuvem</label>
@@ -1421,7 +1441,8 @@ function teamSyncSectionHTML(){
   <label for="sync-joincode">Ou entrar com código de supervisão ou gerência</label>
   <div class="sync-row"><input id="sync-joincode" maxlength="12" style="text-transform:uppercase" placeholder="Ex.: A7K9M2P4"><button type="button" id="sync-join" ${st.busy||!online?'disabled':''}>Entrar</button></div>
   ${listHTML}
-  ${consolidatedOverviewHTML(st)}`;
+  ${consolidatedOverviewHTML(st)}
+  ${whereOtherTeamsHintHTML(wsList.length)}`;
  }
  return `<section><h2>${ic('cloud')}Sincronização em equipe e contas</h2><div style="margin-bottom:8px">${netPill}</div>${err}${note}${body}</section>`;
 }
@@ -1784,12 +1805,14 @@ Escala(){const baseAll=staff().sort(sortPeople),sectors=allSectors(),all=baseAll
  const activeFilters=[sectorFilter?`Setor ${sectorFilter}`:'',teamFilter?`Letra ${teamFilter}`:'',scaleFilter?scaleFilter:'',filter?STAT[filter]:''].filter(Boolean);
  const secSel=sectors.length?`<div><label for="f-sector">Setor</label><select id="f-sector" class="full">${options(['',...sectors],sectorFilter,s=>s||'Todos os setores')}</select></div>`:'';
  const filterSelects=`<div class="escala-filters">${secSel}<div><label for="f-team">Letra</label><select id="f-team" class="full">${options(['',...TEAMS],teamFilter,t=>t||'Todas as letras')}</select></div><div><label for="f-scale">Escala</label><select id="f-scale" class="full">${options(['',...SCALES],scaleFilter,sc=>sc||'Todas as escalas')}</select></div></div>`;
- return datebar()+(db.people.length?'':'<p class="warn"><b>Nenhum colaborador cadastrado.</b> Abra a aba Backup e importe o cadastro (CSV) ou restaure um backup (JSON).</p>')+(h?`<p class="warn"><b>${esc(h.type)}:</b> ${esc(h.name)}</p>`:'')+`<section>${stats(all)}${filterSelects}<div class="kpi"><span><b>${all.length}</b>${teamFilter||scaleFilter||sectorFilter?`Filtrados (de ${baseAll.length})`:'Efetivo ativo'}</span><button type="button" class="kpi-btn ${filter==='HE_MAN'?'on':''}" data-filter="HE_MAN" aria-pressed="${filter==='HE_MAN'}" title="Filtrar colaboradores com HE manual nesta data"><b>${duration(heMinutes(today))}</b>HE manual · ${heManCount} colab.</button><button type="button" class="kpi-btn ${filter==='HE_PREV'?'on':''}" data-filter="HE_PREV" aria-pressed="${filter==='HE_PREV'}" title="Filtrar colaboradores com HE 100% prevista nesta data"><b>${duration(prevMin)}</b>HE 100% prevista · ${prevPeople.length} colab.</button></div>${baseAll.length>=2&&!isCloudReadOnly()?`<div class="escala-quick-bar"><button type="button" id="escala-swap">${ic('repeat')}Permuta / troca de turno</button></div>`:''}</section>`
+ const multiWs=(window.syncState?.status==='signed_in'&&(window.syncState?.workspaces||[]).length>=2)?window.syncState.workspaces:[];
+ const quickBtns=[baseAll.length>=2&&!isCloudReadOnly()?`<button type="button" id="escala-swap">${ic('repeat')}Troca de turno</button>`:'',multiWs.length?`<button type="button" id="escala-switch-unit">${ic('users')}Outras equipes (${multiWs.length})</button>`:''].filter(Boolean).join('');
+ return datebar()+(db.people.length?'':'<p class="warn"><b>Nenhum colaborador cadastrado.</b> Abra a aba Backup e importe o cadastro (CSV) ou restaure um backup (JSON).</p>')+(h?`<p class="warn"><b>${esc(h.type)}:</b> ${esc(h.name)}</p>`:'')+`<section>${stats(all)}${filterSelects}<div class="kpi"><span><b>${all.length}</b>${teamFilter||scaleFilter||sectorFilter?`Filtrados (de ${baseAll.length})`:'Efetivo ativo'}</span><button type="button" class="kpi-btn ${filter==='HE_MAN'?'on':''}" data-filter="HE_MAN" aria-pressed="${filter==='HE_MAN'}" title="Filtrar colaboradores com HE manual nesta data"><b>${duration(heMinutes(today))}</b>HE manual · ${heManCount} colab.</button><button type="button" class="kpi-btn ${filter==='HE_PREV'?'on':''}" data-filter="HE_PREV" aria-pressed="${filter==='HE_PREV'}" title="Filtrar colaboradores com HE 100% prevista nesta data"><b>${duration(prevMin)}</b>HE 100% prevista · ${prevPeople.length} colab.</button></div>${quickBtns?`<div class="escala-quick-bar" style="display:flex;flex-wrap:wrap;gap:8px">${quickBtns}</div>`:''}</section>`
  +(activeFilters.length?`<div class="filterbar"><span>Filtro ativo: <b>${esc(activeFilters.join(' · '))}</b> (${shownCount} colab.)</span><button data-clearfilters="1">Limpar filtros</button></div>`:'')
  +(shownCount?'':(baseAll.length?'<p class="muted" style="text-align:center">Nenhum colaborador corresponde aos filtros selecionados.</p>':''))
  +TIMES.map(t=>{const l=work.filter(p=>shift(p,date).time===t),[c,i,n]=TURN[t];return group(t,c,i,t.replace(' · ADM',''),n,l,`${l.filter(p=>shift(p,date).code==='PRS').length} de ${l.length} presentes`)}).join('')
  +group('Folgas','g-folga','rest','Folgas','',off,off.length)+group('Sem','','help','Sem horário','',rest,rest.length)
- +'<p class="warn">Lance feriados e pontes do ADM como FLG.</p><section class="history"><details><summary>Histórico geral</summary>'+histHTML(db.history)+`</details>${swapAuditRecords().length?`<details style="margin-top:10px"><summary>Auditoria de permutas (${swapAuditRecords().length})</summary>${swapAuditHTML()}</details>`:''}</section>`},
+ +'<p class="warn">Lance feriados e pontes do ADM como FLG.</p><section class="history"><details><summary>Histórico geral</summary>'+histHTML(db.history)+`</details>${swapAuditRecords().length?`<details style="margin-top:10px"><summary>Histórico de trocas de turno (${swapAuditRecords().length})</summary>${swapAuditHTML()}</details>`:''}</section>`},
 Mensal(){const k=monthKey(date),start=measureStart(k),end=measureEnd(k),sectors=allSectors();
  const modeSwitch=`<div class="seg" style="margin:0 0 12px"><button data-mensal="individual" class="${mensalMode==='individual'?'on':''}">Individual</button><button data-mensal="team" class="${mensalMode==='team'?'on':''}">Equipe inteira</button></div>`;
  const secSel=sectors.length?`<div><label for="f-sector">Setor</label><select id="f-sector" class="full">${options(['',...sectors],sectorFilter,s=>s||'Todos os setores')}</select></div>`:'';
@@ -1851,7 +1874,7 @@ Painel(){
   ${pwaInstallSectionHTML()}
   ${teamSyncSectionHTML()}
   <section><h2>${ic('settings')}Identificação, filtro e módulos</h2><p class="muted">Configurações gerais da operação, setor padrão neste aparelho, tema visual e recursos no menu.</p><label for="cp-unit">Empresa ou unidade (opcional)</label><input id="cp-unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central" ${ro?'disabled':''}><label for="cp-defsector">Setor padrão neste dispositivo (opcional)</label><input id="cp-defsector" list="dl-sectors" class="full" maxlength="60" value="${esc(defSec)}" placeholder="Todos os setores"><datalist id="dl-sectors">${sectors.map(s=>`<option value="${esc(s)}">`).join('')}</datalist><p class="sub" style="margin:4px 0 0">Se preenchido, o app já abre filtrado no seu setor (sem impedir ver outros setores quando quiser).</p><label class="theme-switch-row" for="cp-theme"><span class="theme-switch-info"><span class="card-ico purple">${ic('moon')}</span><div><strong>Tema noturno</strong><span class="sub">Reduz o brilho da tela em ambientes escuros</span></div></span><input type="checkbox" id="cp-theme" class="switch-pill" role="switch" ${dark?'checked':''}></label><div id="cp-navmode-wrap" class="cp-navmode-wrap"><label for="cp-navmode">Navegação mobile e tablet</label><select id="cp-navmode" class="full" ${canSwitchNav?'':'disabled'}><option value="drawer" ${navMode!=='bottom'?'selected':''}>Menu superior (padrão)</option><option value="bottom" ${navMode==='bottom'?'selected':''}>Barra inferior fixa</option></select><p class="sub" style="margin:4px 0 0">Na barra inferior, o Painel fica no topo.</p></div><div class="cov-rules" style="margin-top:12px"><div class="sec-head" style="margin-bottom:6px"><div><b style="color:var(--navy);font-size:13.8px">Dashboard executivo</b><div class="sub">Indicadores, gráficos e alertas operacionais</div></div><span class="card-ico blue">${ic('dashboard')}</span></div><label class="cov-check" style="margin-top:4px"><input type="checkbox" id="cp-dash" ${showDash?'checked':''}>Exibir aba Dashboard no menu principal (por último)</label><p style="margin:10px 0 0"><button type="button" id="cp-opendash" class="full">${ic('dashboard')}Abrir Dashboard executivo</button></p></div></section>
-  <section><h2>${ic('flag')}Regras CLT, cobertura e permuta</h2><p class="muted">Critérios usados na validação de permutas, sugestão de cobertura e alertas de horas extras.</p><div class="cov-rule-grid"><div><label for="cp-rest">Descanso mín. CLT (h)</label><input id="cp-rest" type="number" min="11" max="48" step="1" value="${Math.max(11,rules.minRestHours)}"></div><div><label for="cp-he">Alerta HE/mês (h)</label><input id="cp-he" type="number" min="0" max="200" step="1" value="${rules.maxMonthlyHeHours}"></div><div><label for="cp-days">Máx. dias seguidos (6x3)</label><input id="cp-days" type="number" min="1" max="14" step="1" value="${rules.maxConsecDays}"></div><div><label for="cp-nights">Máx. noites seguidas (4x4)</label><input id="cp-nights" type="number" min="1" max="14" step="1" value="${rules.maxConsecNights}"></div></div><label for="cp-streakmode">Ao exceder dias ou noites seguidas</label><select id="cp-streakmode" class="full"><option value="block" ${rules.streakMode!=='confirm'?'selected':''}>Bloquear operação automaticamente</option><option value="confirm" ${rules.streakMode==='confirm'?'selected':''}>Alertar e exigir confirmação</option></select><label class="cov-check"><input type="checkbox" id="cp-role" ${rules.sameRoleOnly?'checked':''}>Bloquear função diferente na cobertura (na permuta é obrigatório)</label><label class="cov-check"><input type="checkbox" id="cp-scale" ${rules.allowCrossScale?'checked':''}>Permitir cruzar escalas (como Atenção)</label><div class="cp-actions"><button type="button" id="cp-reset">Padrão CLT</button><button type="button" id="cp-save" class="primary">${ic('check')}Salvar configurações</button></div></section>
+  <section><h2>${ic('flag')}Regras de descanso e troca de turno</h2><p class="muted">Limites usados para validar trocas de turno, sugerir coberturas e alertar sobre horas extras.</p><div class="cov-rule-grid"><div><label for="cp-rest">Descanso mín. entre turnos (h)</label><input id="cp-rest" type="number" min="11" max="48" step="1" value="${Math.max(11,rules.minRestHours)}"></div><div><label for="cp-he">Alerta HE/mês (h)</label><input id="cp-he" type="number" min="0" max="200" step="1" value="${rules.maxMonthlyHeHours}"></div><div><label for="cp-days">Máx. dias seguidos (6x3)</label><input id="cp-days" type="number" min="1" max="14" step="1" value="${rules.maxConsecDays}"></div><div><label for="cp-nights">Máx. noites seguidas (4x4)</label><input id="cp-nights" type="number" min="1" max="14" step="1" value="${rules.maxConsecNights}"></div></div><label for="cp-streakmode">Ao exceder dias ou noites seguidas</label><select id="cp-streakmode" class="full"><option value="block" ${rules.streakMode!=='confirm'?'selected':''}>Bloquear operação automaticamente</option><option value="confirm" ${rules.streakMode==='confirm'?'selected':''}>Alertar e exigir confirmação</option></select><label class="cov-check"><input type="checkbox" id="cp-role" ${rules.sameRoleOnly?'checked':''}>Bloquear função diferente na cobertura (na troca de turno é obrigatório)</label><label class="cov-check"><input type="checkbox" id="cp-scale" ${rules.allowCrossScale?'checked':''}>Permitir cruzar escalas (como Atenção)</label><div class="cp-actions"><button type="button" id="cp-reset">Padrão CLT</button><button type="button" id="cp-save" class="primary">${ic('check')}Salvar configurações</button></div></section>
  </div><p class="painel-legal">Escala360 · <a href="./privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> · <a href="./termos.html" target="_blank" rel="noopener noreferrer">Termos de Serviço</a></p>`;
 }
 };
@@ -2073,12 +2096,12 @@ function evaluateSwap(p1,p2,mode,d1,d2,rules,opt={}){
  const addWarn=m=>{if(!warns.includes(m))warns.push(m)};
  const addNote=m=>{if(!notes.includes(m))notes.push(m)};
  const empty={level:'block',blocks,warns,notes,changes,summary,nightAlert:false,nightImpact:{changed:false,p1Delta:0,p2Delta:0,summary:''},streakConfirmNeeded:false,minObservedRest:null};
- if(!p1||!p2){addBlock('Selecione dois colaboradores da mesma função para permutar.');return empty}
+ if(!p1||!p2){addBlock('Escolha os dois colegas da mesma função para trocar.');return empty}
  if(p1.id===p2.id){addBlock('Escolha dois colaboradores diferentes.');return empty}
- if(!validDate(d1)){addBlock('Informe uma data válida para a permuta.');return empty}
+ if(!validDate(d1)){addBlock('Informe uma data válida para a troca.');return empty}
  const sameRole=norm2(p1.role)===norm2(p2.role);
- if(!sameRole)addBlock(`Troca permitida apenas entre colaboradores da mesma função (${p1.role} × ${p2.role}).`);
- if(p1.scale!==p2.scale){if(!rules.allowCrossScale)addBlock(`Escala diferente (${p1.scale} × ${p2.scale}).`);else addWarn(`Escala diferente (${p1.scale} × ${p2.scale})`)}
+ if(!sameRole)addBlock(`A troca só vale entre colegas da mesma função (${p1.role} × ${p2.role}).`);
+ if(p1.scale!==p2.scale){if(!rules.allowCrossScale)addBlock(`Escalas diferentes (${p1.scale} × ${p2.scale}).`);else addWarn(`Escalas diferentes (${p1.scale} × ${p2.scale})`)}
  const hasPeriod=(p,d)=>db.periods.some(r=>r.pid===p.id&&d>=r.start&&d<=r.end);
  const mandatoryRest=Math.max(11,Number(rules.minRestHours)||11);
  const maxDays=Math.max(1,Number(rules.maxConsecDays)||6);
@@ -2088,10 +2111,10 @@ function evaluateSwap(p1,p2,mode,d1,d2,rules,opt={}){
  const ov={},checks=[];
  const assignShift=(p,d,nextCode,nextTime,partner,swapDate)=>{
   const k=p.id+'|'+d;
-  if(ov[k]){addBlock(`Conflito de sobreposição: ${p.name} teria dois turnos simultâneos em ${fmt(d)}.`);return}
+  if(ov[k]){addBlock(`Conflito de horário: ${p.name} ficaria com dois turnos no mesmo dia (${fmt(d)}).`);return}
   const existingChg=db.changes?.[k];
-  if(existingChg?.coverFor)addBlock(`Conflito de horário: ${p.name} já possui cobertura ativa em ${fmt(d)}.`);
-  if(existingChg?.swapWith)addBlock(`${p.name} já possui uma permuta ativa em ${fmt(d)}; desfaça antes de registrar outra.`);
+  if(existingChg?.coverFor)addBlock(`${p.name} já está cobrindo um colega em ${fmt(d)}.`);
+  if(existingChg?.swapWith)addBlock(`${p.name} já tem uma troca registrada em ${fmt(d)}; desfaça antes de fazer outra.`);
   const orig=shift(p,d);
   const cleanTime=nextCode==='PRS'?nextTime:'';
   ov[k]={code:nextCode,time:cleanTime};
@@ -2119,8 +2142,8 @@ function evaluateSwap(p1,p2,mode,d1,d2,rules,opt={}){
     prevShift=ps;
     const restBefore=target.start-(pspan.end-24);
     minObservedRest=minObservedRest===null?restBefore:Math.min(minObservedRest,restBefore);
-    if(restBefore<0)addBlock(`Sobreposição de horário (${p.name} em ${fmt(d)}): turno anterior (${ps.time}) colide com ${nextTime}.`);
-    else if(restBefore<mandatoryRest)addBlock(`Art. 66 CLT (${p.name} em ${fmt(d)}): intervalo de apenas ${restBefore}h após ${ps.time} (mín. obrigatório ${mandatoryRest}h).`);
+    if(restBefore<0)addBlock(`Conflito de horário (${p.name} em ${fmt(d)}): bate com o turno anterior (${ps.time}).`);
+    else if(restBefore<mandatoryRest)addBlock(`Descanso curto (${p.name} em ${fmt(d)}): só ${restBefore}h livre após ${ps.time} (mínimo obrigatório: ${mandatoryRest}h).`);
    }
   }
   if(active(p,nextD)){
@@ -2129,56 +2152,56 @@ function evaluateSwap(p1,p2,mode,d1,d2,rules,opt={}){
     nextShift=ns;
     const restAfter=(nspan.start+24)-target.end;
     minObservedRest=minObservedRest===null?restAfter:Math.min(minObservedRest,restAfter);
-    if(restAfter<0)addBlock(`Sobreposição de horário (${p.name} em ${fmt(d)}): ${nextTime} colide com o turno seguinte (${ns.time}).`);
-    else if(restAfter<mandatoryRest)addBlock(`Art. 66 CLT (${p.name} em ${fmt(d)}): intervalo de apenas ${restAfter}h até ${ns.time} (mín. obrigatório ${mandatoryRest}h).`);
+    if(restAfter<0)addBlock(`Conflito de horário (${p.name} em ${fmt(d)}): ${nextTime} bate com o turno seguinte (${ns.time}).`);
+    else if(restAfter<mandatoryRest)addBlock(`Descanso curto (${p.name} em ${fmt(d)}): só ${restAfter}h livre até ${ns.time} (mínimo obrigatório: ${mandatoryRest}h).`);
    }
   }
   const streak=consecutiveStreakWithDay(p,d,ovMap);
   if(streak>maxDays){
-   const msg=`Limite de dias seguidos (${p.name} em ${fmt(d)}): ${streak} dias consecutivos (máx. ${maxDays})`;
+   const msg=`Muitos dias seguidos sem folga (${p.name} em ${fmt(d)}): ${streak} dias seguidos (máximo: ${maxDays})`;
    if(streakMode==='confirm'){addWarn(msg+' — exige confirmação.');streakConfirmNeeded=true}
-   else addBlock(`Art. 67 CLT — ${msg}.`);
+   else addBlock(msg+'.');
   }
   const nightStreak=consecutiveNightsWithDay(p,d,ovMap);
   if(nightStreak>maxNights){
-   const msg=`Limite de noites seguidas (${p.name} em ${fmt(d)}): ${nightStreak} noites consecutivas (máx. ${maxNights})`;
+   const msg=`Muitas noites seguidas (${p.name} em ${fmt(d)}): ${nightStreak} noites seguidas (máximo: ${maxNights})`;
    if(streakMode==='confirm'){addWarn(msg+' — exige confirmação.');streakConfirmNeeded=true}
    else addBlock(msg+'.');
   }
   if((prevShift&&SHIFT_SPAN[prevShift.time]?.night!==target.night)||(nextShift&&SHIFT_SPAN[nextShift.time]?.night!==target.night)){
-   addWarn(`${p.name.split(' ')[0]} (${short(d)}): inversão diurno/noturno próxima`);
+   addWarn(`${p.name.split(' ')[0]} (${short(d)}): muda entre dia e noite em dias seguidos`);
   }
-  if(holiday(d)&&p.scale!=='ADM')addNote(`${p.name.split(' ')[0]} trabalha em feriado/ponte (${short(d)} · HE 100% prevista)`);
+  if(holiday(d)&&p.scale!=='ADM')addNote(`${p.name.split(' ')[0]} trabalha no feriado (${short(d)} · gera HE 100%)`);
  };
 
  if(mode==='same'){
   if(!active(p1,d1))addBlock(`${p1.name} está inativo em ${fmt(d1)}.`);
   if(!active(p2,d1))addBlock(`${p2.name} está inativo em ${fmt(d1)}.`);
-  if(hasPeriod(p1,d1)||hasPeriod(p2,d1))addBlock(`Existe um período lançado em ${fmt(d1)}; exclua-o antes de permutar.`);
+  if(hasPeriod(p1,d1)||hasPeriod(p2,d1))addBlock(`Existe férias ou afastamento lançado em ${fmt(d1)}; exclua antes de trocar.`);
   const s1=shift(p1,d1),s2=shift(p2,d1);
   if(['FER','FLT','?'].includes(s1.code))addBlock(`${p1.name} está como ${LABEL[s1.code]||s1.code} em ${fmt(d1)}.`);
   if(['FER','FLT','?'].includes(s2.code))addBlock(`${p2.name} está como ${LABEL[s2.code]||s2.code} em ${fmt(d1)}.`);
-  if(s1.code===s2.code&&s1.time===s2.time)addBlock('Os dois colaboradores já possuem exatamente o mesmo turno/status nesta data.');
+  if(s1.code===s2.code&&s1.time===s2.time)addBlock('Os dois já estão exatamente com o mesmo turno/folga nessa data.');
   assignShift(p1,d1,s2.code,s2.time,p2,'');
   assignShift(p2,d1,s1.code,s1.time,p1,'');
-  summary.push(`${fmt(d1)}: ${p1.name.split(' ')[0]} assume ${s2.code==='PRS'?s2.time:'Folga (FLG)'} · ${p2.name.split(' ')[0]} assume ${s1.code==='PRS'?s1.time:'Folga (FLG)'}`);
+  summary.push(`${fmt(d1)}: ${p1.name.split(' ')[0]} fica com ${s2.code==='PRS'?s2.time:'Folga'} · ${p2.name.split(' ')[0]} fica com ${s1.code==='PRS'?s1.time:'Folga'}`);
  }else if(mode==='comp'){
-  if(!validDate(d2)){addBlock('Informe a data de compensação.');return empty}
+  if(!validDate(d2)){addBlock('Escolha o dia da devolução.');return empty}
   const compDays=[1,2,4].includes(Number(opt.compDays))?Number(opt.compDays):1;
   const compShift=['orig','split_ab','split_ba'].includes(opt.compShift)?opt.compShift:'orig';
   const d1End=addDays(d1,compDays-1),d2End=addDays(d2,compDays-1);
-  if(d1<=d2End&&d2<=d1End){addBlock('As datas da folga e da compensação não podem se sobrepor.');return empty}
+  if(d1<=d2End&&d2<=d1End){addBlock('As datas da folga e da devolução não podem cair nos mesmos dias.');return empty}
   for(let k=0;k<compDays;k++){
    const da=addDays(d1,k),dbDay=addDays(d2,k);
    for(const [p,d] of [[p1,da],[p2,da],[p1,dbDay],[p2,dbDay]]){
     if(!active(p,d))addBlock(`${p.name} está inativo em ${fmt(d)}.`);
-    if(hasPeriod(p,d))addBlock(`${p.name} possui período lançado em ${fmt(d)}; exclua antes de permutar.`);
+    if(hasPeriod(p,d))addBlock(`${p.name} tem férias/afastamento em ${fmt(d)}; exclua antes de trocar.`);
    }
    const s1a=shift(p1,da),s2a=shift(p2,da),s1b=shift(p1,dbDay),s2b=shift(p2,dbDay);
-   if(s1a.code!=='PRS'||!s1a.time)addBlock(`${p1.name} precisa estar escalado (PRS) em ${fmt(da)}.`);
-   if(s2a.code!=='FLG')addBlock(`${p2.name} precisa estar de folga (FLG) em ${fmt(da)} para cobrir ${p1.name.split(' ')[0]}.`);
-   if(s2b.code!=='PRS'||!s2b.time)addBlock(`${p2.name} precisa estar escalado (PRS) em ${fmt(dbDay)}.`);
-   if(s1b.code!=='FLG')addBlock(`${p1.name} precisa estar de folga (FLG) em ${fmt(dbDay)} para compensar ${p2.name.split(' ')[0]}.`);
+   if(s1a.code!=='PRS'||!s1a.time)addBlock(`${p1.name} precisa estar escalado para trabalhar em ${fmt(da)}.`);
+   if(s2a.code!=='FLG')addBlock(`${p2.name} precisa estar de folga em ${fmt(da)} para cobrir ${p1.name.split(' ')[0]}.`);
+   if(s2b.code!=='PRS'||!s2b.time)addBlock(`${p2.name} precisa estar escalado para trabalhar em ${fmt(dbDay)}.`);
+   if(s1b.code!=='FLG')addBlock(`${p1.name} precisa estar de folga em ${fmt(dbDay)} para devolver o dia.`);
    const tB=compShift==='split_ab'?'19h–07h':compShift==='split_ba'?'07h–19h':(s1a.time||'');
    const tA=compShift==='split_ab'?'07h–19h':compShift==='split_ba'?'19h–07h':(s2b.time||'');
    assignShift(p1,da,'FLG','',p2,dbDay);
@@ -2186,28 +2209,28 @@ function evaluateSwap(p1,p2,mode,d1,d2,rules,opt={}){
    assignShift(p1,dbDay,'PRS',tA,p2,da);
    assignShift(p2,dbDay,'FLG','',p1,da);
    if(compDays===1){
-    summary.push(`${fmt(da)}: ${p2.name.split(' ')[0]} trabalha ${tB||'PRS'} e ${p1.name.split(' ')[0]} folga (FLG)`);
-    summary.push(`${fmt(dbDay)}: ${p1.name.split(' ')[0]} trabalha ${tA||'PRS'} e ${p2.name.split(' ')[0]} folga (FLG)`);
+    summary.push(`${fmt(da)}: ${p2.name.split(' ')[0]} trabalha (${tB||'PRS'}) e ${p1.name.split(' ')[0]} folga`);
+    summary.push(`${fmt(dbDay)}: ${p1.name.split(' ')[0]} trabalha (${tA||'PRS'}) e ${p2.name.split(' ')[0]} folga`);
    }
   }
   if(compDays>1){
    const bLbl=compShift==='split_ab'?'19h–07h':compShift==='split_ba'?'07h–19h':'horário da escala';
    const aLbl=compShift==='split_ab'?'07h–19h':compShift==='split_ba'?'19h–07h':'horário da escala';
-   summary.push(`${short(d1)} a ${short(d1End)} (${compDays}d): ${p2.name.split(' ')[0]} trabalha (${bLbl}) e ${p1.name.split(' ')[0]} folga (FLG)`);
-   summary.push(`${short(d2)} a ${short(d2End)} (${compDays}d): ${p1.name.split(' ')[0]} trabalha (${aLbl}) e ${p2.name.split(' ')[0]} folga (FLG)`);
+   summary.push(`${short(d1)} a ${short(d1End)} (${compDays}d): ${p2.name.split(' ')[0]} trabalha (${bLbl}) e ${p1.name.split(' ')[0]} folga`);
+   summary.push(`${short(d2)} a ${short(d2End)} (${compDays}d): ${p1.name.split(' ')[0]} trabalha (${aLbl}) e ${p2.name.split(' ')[0]} folga`);
   }
-  if(!holiday(d1)&&!holiday(d2))addNote('Compensação em dias normais não gera HE 100% automática.');
+  if(!holiday(d1)&&!holiday(d2))addNote('Troca em dias normais não gera hora extra automática.');
  }else{
-  if(!validDate(d2)){addBlock('Informe a data final do período.');return empty}
-  if(d2<d1){addBlock('A data final deve ser igual ou posterior à data inicial.');return empty}
+  if(!validDate(d2)){addBlock('Informe a data final do bloco.');return empty}
+  if(d2<d1){addBlock('A data final precisa ser igual ou depois da data inicial.');return empty}
   const spanDays=Math.round((utc(d2)-utc(d1))/864e5)+1;
-  if(spanDays>14){addBlock('Limite máximo de 14 dias por bloco de permuta.');return empty}
+  if(spanDays>14){addBlock('Escolha no máximo 14 dias por vez.');return empty}
   const blockType=['split_ab','split_ba','mirror'].includes(opt.blockType)?opt.blockType:'split_ab';
   let anyDiff=false;
   for(let d=d1;d<=d2;d=addDays(d,1)){
    if(!active(p1,d))addBlock(`${p1.name} está inativo em ${fmt(d)}.`);
    if(!active(p2,d))addBlock(`${p2.name} está inativo em ${fmt(d)}.`);
-   if(hasPeriod(p1,d)||hasPeriod(p2,d))addBlock(`Existe um período lançado em ${fmt(d)}; exclua antes de permutar.`);
+   if(hasPeriod(p1,d)||hasPeriod(p2,d))addBlock(`Existe férias/afastamento em ${fmt(d)}; exclua antes de trocar.`);
    const s1=shift(p1,d),s2=shift(p2,d);
    if(['FER','FLT','?'].includes(s1.code))addBlock(`${p1.name} está como ${LABEL[s1.code]||s1.code} em ${fmt(d)}.`);
    if(['FER','FLT','?'].includes(s2.code))addBlock(`${p2.name} está como ${LABEL[s2.code]||s2.code} em ${fmt(d)}.`);
@@ -2216,8 +2239,8 @@ function evaluateSwap(p1,p2,mode,d1,d2,rules,opt={}){
     assignShift(p1,d,s2.code,s2.time,p2,'');
     assignShift(p2,d,s1.code,s1.time,p1,'');
    }else{
-    if(s1.code!=='PRS')addBlock(`${p1.name} não está escalado (PRS) em ${fmt(d)}. Para trocar folgas entre letras, use "Inverter escala" ou "Compensação".`);
-    if(s2.code!=='PRS')addBlock(`${p2.name} não está escalado (PRS) em ${fmt(d)}. Para trocar folgas entre letras, use "Inverter escala" ou "Compensação".`);
+    if(s1.code!=='PRS')addBlock(`${p1.name} está de folga em ${fmt(d)}. Para trocar folgas entre letras, use "Trocar escala completa dia a dia" ou "Folga por outro dia".`);
+    if(s2.code!=='PRS')addBlock(`${p2.name} está de folga em ${fmt(d)}. Para trocar folgas entre letras, use "Trocar escala completa dia a dia" ou "Folga por outro dia".`);
     const t1=blockType==='split_ab'?'07h–19h':'19h–07h';
     const t2=blockType==='split_ab'?'19h–07h':'07h–19h';
     if(s1.time!==t1||s2.time!==t2)anyDiff=true;
@@ -2225,22 +2248,22 @@ function evaluateSwap(p1,p2,mode,d1,d2,rules,opt={}){
     assignShift(p2,d,'PRS',t2,p1,'');
    }
   }
-  if(!anyDiff)addBlock('Não há alteração de turno entre os dois colaboradores neste período.');
+  if(!anyDiff)addBlock('Os horários já estão iguais ao escolhido neste período.');
   if(blockType==='mirror'){
-   summary.push(`${short(d1)} a ${short(d2)} (${spanDays} dia(s)): ${p1.name.split(' ')[0]} e ${p2.name.split(' ')[0]} trocam a escala entre si.`);
+   summary.push(`${short(d1)} a ${short(d2)} (${spanDays} dia(s)): ${p1.name.split(' ')[0]} e ${p2.name.split(' ')[0]} trocam toda a escala entre si.`);
   }else{
    const t1=blockType==='split_ab'?'07h–19h':'19h–07h',t2=blockType==='split_ab'?'19h–07h':'07h–19h';
-   summary.push(`${short(d1)} a ${short(d2)} (${spanDays} dia(s)): ${p1.name.split(' ')[0]} trabalha ${t1} · ${p2.name.split(' ')[0]} trabalha ${t2}`);
+   summary.push(`${short(d1)} a ${short(d2)} (${spanDays} dia(s)): ${p1.name.split(' ')[0]} faz ${t1} · ${p2.name.split(' ')[0]} faz ${t2}`);
   }
-  addNote('Turnos em dias normais do bloco não geram HE 100% automática.');
+  addNote('Dias normais do bloco não geram hora extra automática.');
  }
 
- // Executa análise obrigatória de interjornada (Art. 66 CLT >= 11h), sobreposição e sequência em todos os turnos válidos
+ // Confere descanso mínimo (>= 11h), sobreposição e sequência de dias/noites
  for(const [p,d,t] of checks){
   if(t&&SHIFT_SPAN[t])checkRestAndStreak(p,d,t,ov);
  }
 
- // Análise de impacto no adicional noturno (22h às 05h)
+ // Confere alteração de horário noturno (22h às 05h)
  let n1Before=0,n1After=0,n2Before=0,n2After=0;
  const nMonths1Before=new Set(),nMonths1After=new Set(),nMonths2Before=new Set(),nMonths2After=new Set();
  for(const c of changes){
@@ -2259,12 +2282,12 @@ function evaluateSwap(p1,p2,mode,d1,d2,rules,opt={}){
  const crossMonthNight=[...nMonths1Before].some(m=>!nMonths1After.has(m))||[...nMonths1After].some(m=>!nMonths1Before.has(m))||[...nMonths2Before].some(m=>!nMonths2After.has(m))||[...nMonths2After].some(m=>!nMonths2Before.has(m));
  const nightChanged=(p1Delta!==0||p2Delta!==0||crossMonthNight);
  const fmtDelta=v=>(v>0?'+':'')+v+'h';
- const nightSummary=nightChanged?`${p1.name.split(' ')[0]}: ${n1Before}h→${n1After}h (${fmtDelta(p1Delta)}) · ${p2.name.split(' ')[0]}: ${n2Before}h→${n2After}h (${fmtDelta(p2Delta)}) entre 22h e 05h`:'';
+ const nightSummary=nightChanged?`${p1.name.split(' ')[0]}: ${n1Before}h → ${n1After}h (${fmtDelta(p1Delta)}) · ${p2.name.split(' ')[0]}: ${n2Before}h → ${n2After}h (${fmtDelta(p2Delta)}) no horário noturno (22h–05h)`:'';
  if(nightChanged){
-  addWarn('Esta troca altera o adicional noturno. Exigir ciência dos colaboradores.');
+  addWarn('Altera horas noturnas (22h–05h) — confirmar ciência dos colaboradores.');
  }
  if(!blocks.length&&minObservedRest!==null){
-  addNote(`Interjornada Art. 66 CLT validada (menor intervalo: ${minObservedRest}h ≥ ${mandatoryRest}h)`);
+  addNote(`Descanso entre turnos OK (mínimo livre de ${minObservedRest}h · exige ${mandatoryRest}h)`);
  }
  const level=blocks.length?'block':warns.length?'warn':'ok';
  return {level,blocks,warns,notes,changes,summary,nightAlert:nightChanged,nightImpact:{changed:nightChanged,p1Before:n1Before,p1After:n1After,p1Delta,p2Before:n2Before,p2After:n2After,p2Delta,crossMonth:crossMonthNight,summary:nightSummary},streakConfirmNeeded,minObservedRest};
@@ -2273,20 +2296,20 @@ function evaluateSwap(p1,p2,mode,d1,d2,rules,opt={}){
 const swapAuditRecords=()=>[...(db.history||[])].filter(h=>h&&h.audit).reverse();
 function swapAuditHTML(){
  const list=swapAuditRecords();
- if(!list.length)return '<p class="muted">Nenhuma permuta registrada ainda.</p>';
- return `<div style="margin:6px 0 8px"><button type="button" id="sw-audit-csv">${ic('save')}Exportar auditoria de permutas (CSV)</button></div>`+list.map(h=>{
+ if(!list.length)return '<p class="muted">Nenhuma troca de turno registrada ainda.</p>';
+ return `<div style="margin:6px 0 8px"><button type="button" id="sw-audit-csv">${ic('save')}Exportar histórico de trocas (CSV)</button></div>`+list.map(h=>{
   const a=h.audit,req=a.requester||{},acc=a.accepter||{};
-  const modeLbl=a.mode==='comp'?'Compensação':a.mode==='block'?'Período / 4x4':'Mesmo dia';
-  const rows=(a.items||[]).map(it=>`<div class="sub">• ${fmt(it.date)} · <b>${esc(it.name)}</b>: Original <b>${esc(it.origCode)}${it.origTime?' ('+esc(it.origTime)+')':''}</b> → Novo <b>${esc(it.newCode)}${it.newTime?' ('+esc(it.newTime)+')':''}</b></div>`).join('');
-  return `<div class="swap-audit-card"><div><b>${new Date(a.at).toLocaleString('pt-BR')}</b> · <span class="cov-chip">${modeLbl}</span>${a.nightAlert?` <span class="cov-chip warn">Adic. noturno${a.nightAck?' · Ciência OK':''}</span>`:''}</div><span class="sub"><b>Solicitou:</b> ${esc(req.name)} (Mat. ${esc(req.id)} · ${esc(req.role)})</span><span class="sub"><b>Aceitou:</b> ${esc(acc.name)} (Mat. ${esc(acc.id)} · ${esc(acc.role)})</span>${a.nightSummary?`<span class="sub"><b>22h–05h:</b> ${esc(a.nightSummary)}</span>`:''}${rows}${a.note?`<span class="sub"><b>Motivo:</b> ${esc(a.note)}</span>`:''}</div>`;
+  const modeLbl=a.mode==='comp'?'Folga por outro dia':a.mode==='block'?'Vários dias (4x4)':'Mesmo dia';
+  const rows=(a.items||[]).map(it=>`<div class="sub">• ${fmt(it.date)} · <b>${esc(it.name)}</b>: Era <b>${esc(it.origCode)}${it.origTime?' ('+esc(it.origTime)+')':''}</b> → Ficou <b>${esc(it.newCode)}${it.newTime?' ('+esc(it.newTime)+')':''}</b></div>`).join('');
+  return `<div class="swap-audit-card"><div><b>${new Date(a.at).toLocaleString('pt-BR')}</b> · <span class="cov-chip">${modeLbl}</span>${a.nightAlert?` <span class="cov-chip warn">Adic. noturno${a.nightAck?' · Ciência OK':''}</span>`:''}</div><span class="sub"><b>Quem pediu:</b> ${esc(req.name)} (Mat. ${esc(req.id)} · ${esc(req.role)})</span><span class="sub"><b>Quem aceitou:</b> ${esc(acc.name)} (Mat. ${esc(acc.id)} · ${esc(acc.role)})</span>${a.nightSummary?`<span class="sub"><b>22h–05h:</b> ${esc(a.nightSummary)}</span>`:''}${rows}${a.note?`<span class="sub"><b>Motivo:</b> ${esc(a.note)}</span>`:''}</div>`;
  }).join('');
 }
 function swapAuditCSV(){
  const list=swapAuditRecords();
- const rows=[['Data/Hora registro','ID Permuta','Modalidade','Solicitante Mat.','Solicitante Nome','Solicitante Função','Aceitou Mat.','Aceitou Nome','Aceitou Função','Data do turno','Colaborador','Escala original','Horário original','Nova escala','Novo horário','Impacto adic. noturno (22h-05h)','Ciência colaboradores','Observação']];
+ const rows=[['Data/Hora registro','ID Troca','Tipo da troca','Solicitante Mat.','Solicitante Nome','Solicitante Função','Aceitou Mat.','Aceitou Nome','Aceitou Função','Data do turno','Colaborador','Escala original','Horário original','Nova escala','Novo horário','Impacto adic. noturno (22h-05h)','Ciência colaboradores','Observação']];
  for(const h of list){
   const a=h.audit,req=a.requester||{},acc=a.accepter||{};
-  const modeLbl=a.mode==='comp'?'Compensação':a.mode==='block'?'Período / 4x4':'Mesmo dia';
+  const modeLbl=a.mode==='comp'?'Folga por outro dia':a.mode==='block'?'Vários dias (4x4)':'Mesmo dia';
   for(const it of a.items||[]){
    rows.push([new Date(a.at).toLocaleString('pt-BR'),a.id,modeLbl,req.id||'',req.name||'',req.role||'',acc.id||'',acc.name||'',acc.role||'',fmt(it.date),it.name||'',it.origCode||'',it.origTime||'',it.newCode||'',it.newTime||'',a.nightSummary||'Sem alteração',a.nightAlert?(a.nightAck?'Sim':'Pendente'):'N/A',a.note||'']);
   }
@@ -2294,9 +2317,29 @@ function swapAuditCSV(){
  return csvText(rows);
 }
 
+function unitSwitchDialog(){
+ const st=window.syncState||{};
+ const list=st.workspaces||[];
+ if(!list.length)return notify('Nenhuma unidade compartilhada carregada. Abra Painel → Sincronização em equipe.');
+ const o=document.createElement('div');o.className='overlay';
+ const rows=list.map(w=>{
+  const isAct=w.workspaceId===st.activeWorkspaceId;
+  return `<div class="sync-member"><div><b>${esc(w.name)}</b> <span class="sync-role ${esc(w.role||'supervisor')}">${esc(roleLabel(w.role||'supervisor'))}</span></div><button type="button" class="${isAct?'':'primary'}" data-pickws="${esc(w.workspaceId)}" ${isAct?'disabled':''}>${isAct?'Aberta agora':'Abrir'}</button></div>`;
+ }).join('');
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${ic('users')}Suas equipes na nuvem</h2><p class="muted">Escolha qual unidade deseja visualizar ou editar agora.</p><div class="drive-list" style="border-top:0;padding-top:0">${rows}</div><div class="row" style="margin-top:12px"><button type="button" id="ws-topainel">Ver resumo no Painel</button><button type="button" id="ws-close" class="primary">Fechar</button></div></div>`;
+ document.body.append(o);
+ o.onclick=e=>{
+  const t=e.target;
+  if(t===o||t.id==='ws-close'){o.remove();return}
+  if(t.id==='ws-topainel'){o.remove();go('Painel');return}
+  const id=t.dataset?.pickws;
+  if(id){o.remove();window.escalaSync?.connectWorkspace(id,true)}
+ };
+}
+
 function swapDialog(initialPid=''){
  const list=db.people.slice().sort(sortPeople);
- if(list.length<2)return notify('Cadastre ao menos 2 colaboradores para registrar uma permuta.');
+ if(list.length<2)return notify('Cadastre ao menos 2 colaboradores para registrar uma troca de turno.');
  let mode='same',d1=date,d2=addDays(date,1),compDays=1,compShift='orig',blockType='split_ab',noteVal='',nightAck=false,streakAck=false;
  let pid1=initialPid&&find(initialPid)?initialPid:(selected&&find(selected)?selected:list[0].id);
  const sameRolePeers=id=>{const base=find(id);return base?list.filter(x=>x.id!==base.id&&norm2(x.role)===norm2(base.role)):[]};
@@ -2306,6 +2349,7 @@ function swapDialog(initialPid=''){
   const p1=find(pid1),peers=sameRolePeers(pid1);
   if(!peers.some(x=>x.id===pid2))pid2=peers[0]?.id||'';
   const p2=find(pid2),rules=getCovRules();
+  const fn1=p1?p1.name.split(' ')[0]:'1',fn2=p2?p2.name.split(' ')[0]:'2';
   const ev=evaluateSwap(p1,p2,mode,d1,d2,rules,{compDays,compShift,blockType});
   if(!ev.nightAlert)nightAck=false;
   if(!ev.streakConfirmNeeded)streakAck=false;
@@ -2314,39 +2358,45 @@ function swapDialog(initialPid=''){
   const canSave=ev.level!=='block'&&!needNight&&!needStreak;
   const s1=p1?shift(p1,d1):null,s2=p2?shift(p2,d1):null;
   const tagCls=ev.level==='ok'?'ok':ev.level==='warn'?'warn':'block';
-  const tagTxt=ev.level==='ok'?'Apta pela CLT':ev.level==='warn'?'Atenção — validar':'Impedida';
+  const tagTxt=ev.level==='ok'?'Tudo certo':ev.level==='warn'?'Atenção — confirmar':'Não permitida';
   const fmtOpt=x=>`${x.name} (${x.team} · ${x.role})`;
   const p1Opts=options(list.map(x=>x.id),pid1,id=>fmtOpt(find(id)));
   const p2Opts=peers.length?options(peers.map(x=>x.id),pid2,id=>fmtOpt(find(id))):`<option value="">Nenhum colega na função (${esc(p1?.role||'')})</option>`;
-  const dateInputs=mode==='same'
-   ?`<div><label for="sw-d1">Data da troca</label><input type="date" id="sw-d1" class="full" value="${d1}"></div><div style="display:flex;align-items:flex-end"><button type="button" id="sw-flip" class="full" ${!p2?'disabled':''}>Inverter A ↔ B</button></div>`
+  const modeHelp=mode==='same'
+   ?'Os dois trocam entre si o que fariam nessa mesma data (quem folga cobre o outro, ou invertem o turno).'
    :mode==='comp'
-   ?`<div><label for="sw-d1">Data 1 (folga de A / B cobre)</label><input type="date" id="sw-d1" class="full" value="${d1}"></div><div><label for="sw-d2">Data 2 (compensação: A cobre B)</label><input type="date" id="sw-d2" class="full" value="${d2}"></div>`
-   :`<div><label for="sw-d1">Data inicial (De)</label><input type="date" id="sw-d1" class="full" value="${d1}"></div><div><label for="sw-d2">Data final (Até · máx. 14 dias)</label><input type="date" id="sw-d2" class="full" value="${d2}"></div>`;
+   ?`${fn2} trabalha na folga para cobrir ${fn1}, e ${fn1} devolve o dia em outra data.`
+   :'Ideal para escala 4x4 ou vários dias seguidos: define quem fica de dia (07h–19h) e quem fica à noite (19h–07h), ou inverte a escala.';
+  const dateInputs=mode==='same'
+   ?`<div><label for="sw-d1">Qual dia?</label><input type="date" id="sw-d1" class="full" value="${d1}"></div><div style="display:flex;align-items:flex-end"><button type="button" id="sw-flip" class="full" ${!p2?'disabled':''}>Trocar lados (${esc(fn1)} ↔ ${esc(fn2)})</button></div>`
+   :mode==='comp'
+   ?`<div><label for="sw-d1">Dia que ${esc(fn1)} folga (${esc(fn2)} trabalha)</label><input type="date" id="sw-d1" class="full" value="${d1}"></div><div><label for="sw-d2">Dia que ${esc(fn1)} devolve (${esc(fn2)} folga)</label><input type="date" id="sw-d2" class="full" value="${d2}"></div>`
+   :`<div><label for="sw-d1">Começa em</label><input type="date" id="sw-d1" class="full" value="${d1}"></div><div><label for="sw-d2">Termina em (até 14 dias)</label><input type="date" id="sw-d2" class="full" value="${d2}"></div>`;
   const extraOpts=mode==='comp'
-   ?`<div class="swap-grid" style="margin-top:6px"><div><label for="sw-cdays">Duração da troca</label><select id="sw-cdays" class="full"><option value="1" ${compDays===1?'selected':''}>1 dia</option><option value="2" ${compDays===2?'selected':''}>2 dias seguidos</option><option value="4" ${compDays===4?'selected':''}>4 dias seguidos (bloco 4x4)</option></select></div><div><label for="sw-cshift">Horário na compensação</label><select id="sw-cshift" class="full"><option value="orig" ${compShift==='orig'?'selected':''}>Conforme escala original</option><option value="split_ab" ${compShift==='split_ab'?'selected':''}>A: 07h–19h · B: 19h–07h</option><option value="split_ba" ${compShift==='split_ba'?'selected':''}>A: 19h–07h · B: 07h–19h</option></select></div></div>`
+   ?`<div class="swap-grid" style="margin-top:6px"><div><label for="sw-cdays">Quantos dias?</label><select id="sw-cdays" class="full"><option value="1" ${compDays===1?'selected':''}>1 dia</option><option value="2" ${compDays===2?'selected':''}>2 dias seguidos</option><option value="4" ${compDays===4?'selected':''}>4 dias seguidos (4x4)</option></select></div><div><label for="sw-cshift">Horários na troca</label><select id="sw-cshift" class="full"><option value="orig" ${compShift==='orig'?'selected':''}>Manter horário da escala</option><option value="split_ab" ${compShift==='split_ab'?'selected':''}>${esc(fn1)} de dia (07h–19h) · ${esc(fn2)} à noite (19h–07h)</option><option value="split_ba" ${compShift==='split_ba'?'selected':''}>${esc(fn1)} à noite (19h–07h) · ${esc(fn2)} de dia (07h–19h)</option></select></div></div>`
    :mode==='block'
-   ?`<label for="sw-btype">Modelo no período (4x4 / bloco)</label><select id="sw-btype" class="full"><option value="split_ab" ${blockType==='split_ab'?'selected':''}>4x4 Fixo · A em 07h–19h e B em 19h–07h</option><option value="split_ba" ${blockType==='split_ba'?'selected':''}>4x4 Fixo · A em 19h–07h e B em 07h–19h</option><option value="mirror" ${blockType==='mirror'?'selected':''}>Inverter turnos dia a dia entre A e B</option></select>`
+   ?`<label for="sw-btype">Como ficam os horários?</label><select id="sw-btype" class="full"><option value="split_ab" ${blockType==='split_ab'?'selected':''}>4x4: ${esc(fn1)} de dia (07h–19h) · ${esc(fn2)} à noite (19h–07h)</option><option value="split_ba" ${blockType==='split_ba'?'selected':''}>4x4: ${esc(fn1)} à noite (19h–07h) · ${esc(fn2)} de dia (07h–19h)</option><option value="mirror" ${blockType==='mirror'?'selected':''}>Inverter a escala completa dia a dia entre os dois</option></select>`
    :'';
   const audits=swapAuditRecords();
-  o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${ic('repeat')}Permuta / troca de turno</h2><p class="muted">Troca permitida somente entre colaboradores da <b>mesma função</b> (${esc(p1?.role||'—')}). Interjornada mín. <b>${Math.max(11,rules.minRestHours)}h</b> · máx. <b>${rules.maxConsecDays} dias</b> / <b>${rules.maxConsecNights} noites</b> seguidas.</p>
-  <div class="seg" style="margin:8px 0 10px;grid-template-columns:repeat(3,minmax(0,1fr))"><button type="button" data-swmode="same" class="${mode==='same'?'on':''}">Mesmo dia</button><button type="button" data-swmode="comp" class="${mode==='comp'?'on':''}">Compensação</button><button type="button" data-swmode="block" class="${mode==='block'?'on':''}">Período / 4x4</button></div>
+  o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${ic('repeat')}Troca de turno</h2><p class="muted">Troca apenas entre colegas da mesma função (<b>${esc(p1?.role||'—')}</b>). O app confere sozinho o descanso mínimo de <b>${Math.max(11,rules.minRestHours)}h</b> entre turnos.</p>
+  <div class="seg" style="margin:8px 0 6px;grid-template-columns:repeat(3,minmax(0,1fr))"><button type="button" data-swmode="same" class="${mode==='same'?'on':''}">Mesmo dia</button><button type="button" data-swmode="comp" class="${mode==='comp'?'on':''}">Folga por outro dia</button><button type="button" data-swmode="block" class="${mode==='block'?'on':''}">Vários dias (4x4)</button></div>
+  <p class="sub" style="margin:0 0 8px">${modeHelp}</p>
   <div class="swap-grid">
-   <div><label for="sw-p1">Colaborador A (Solicitante)</label><select id="sw-p1" class="full">${p1Opts}</select>${s1?`<div class="sub" style="margin-top:3px">Em ${short(d1)}: <b>${esc(s1.code)}</b>${s1.time?' · '+esc(s1.time):''}</div>`:''}</div>
-   <div><label for="sw-p2">Colaborador B (Quem aceita · mesma função)</label><select id="sw-p2" class="full" ${!peers.length?'disabled':''}>${p2Opts}</select>${s2?`<div class="sub" style="margin-top:3px">Em ${short(d1)}: <b>${esc(s2.code)}</b>${s2.time?' · '+esc(s2.time):''}</div>`:''}</div>
+   <div><label for="sw-p1">1. Quem pediu a troca</label><select id="sw-p1" class="full">${p1Opts}</select>${s1?`<div class="sub" style="margin-top:3px">Em ${short(d1)}: <b>${esc(s1.code==='FLG'?'Folga':s1.code)}</b>${s1.time?' · '+esc(s1.time):''}</div>`:''}</div>
+   <div><label for="sw-p2">2. Quem vai trocar (mesma função)</label><select id="sw-p2" class="full" ${!peers.length?'disabled':''}>${p2Opts}</select>${s2?`<div class="sub" style="margin-top:3px">Em ${short(d1)}: <b>${esc(s2.code==='FLG'?'Folga':s2.code)}</b>${s2.time?' · '+esc(s2.time):''}</div>`:''}</div>
   </div>
   <div class="swap-grid" style="margin-top:6px">${dateInputs}</div>
   ${extraOpts}
-  ${mode!=='same'?`<p style="margin:8px 0 0"><button type="button" id="sw-flip" class="full" ${!p2?'disabled':''}>Inverter Solicitante A ↔ Aceite B</button></p>`:''}
-  <label for="sw-note">Motivo / observação (opcional)</label><input id="sw-note" class="full" value="${esc(noteVal)}" placeholder="Ex.: acordo entre operadores, 4x4 turno fixo">
-  <div class="swap-box ${tagCls}"><div class="swap-head"><strong>Simulação e análise CLT</strong><span class="heprev-tag ${ev.level==='ok'?'ok':ev.level==='warn'?'warn':''}">${tagTxt}</span></div>
+  ${mode!=='same'?`<p style="margin:8px 0 0"><button type="button" id="sw-flip" class="full" ${!p2?'disabled':''}>Trocar lados (${esc(fn1)} ↔ ${esc(fn2)})</button></p>`:''}
+  <label for="sw-note">Motivo / observação (opcional)</label><input id="sw-note" class="full" value="${esc(noteVal)}" placeholder="Ex.: acordo entre operadores">
+  <div class="swap-box ${tagCls}"><div class="swap-head"><strong>Como vai ficar a troca</strong><span class="heprev-tag ${ev.level==='ok'?'ok':ev.level==='warn'?'warn':''}">${tagTxt}</span></div>
    ${ev.summary.map(line=>`<div class="swap-line">• ${esc(line)}</div>`).join('')}
    <div class="cov-chips">${ev.blocks.map(m=>`<span class="cov-chip block">${esc(m)}</span>`).join('')}${ev.warns.map(m=>`<span class="cov-chip warn">${esc(m)}</span>`).join('')}${ev.notes.map(m=>`<span class="cov-chip ok">${esc(m)}</span>`).join('')}</div>
   </div>
-  ${ev.nightAlert?`<div class="night-alert-box" role="alert"><strong>Esta troca altera o adicional noturno. Exigir ciência dos colaboradores.</strong><span>${esc(ev.nightImpact.summary)}</span><label class="cov-check"><input type="checkbox" id="sw-nightack" ${nightAck?'checked':''}>Confirmo que os colaboradores estão cientes da alteração no adicional noturno (22h–05h).</label></div>`:''}
-  ${ev.streakConfirmNeeded?`<div class="night-alert-box" role="alert"><strong>Limite de dias/noites seguidas excedido.</strong><span>Regra configurada para exigir confirmação do supervisor.</span><label class="cov-check"><input type="checkbox" id="sw-streakack" ${streakAck?'checked':''}>Confirmo a ciência e autorização para exceder o limite configurado.</label></div>`:''}
-  <div class="row"><button type="button" id="sw-cancel">Cancelar</button><button type="button" id="sw-save" class="primary" ${canSave?'':'disabled'}>Confirmar permuta</button></div>
-  <details class="cov-rules" style="margin-top:10px"><summary>Auditoria de permutas e histórico original (${audits.length})</summary>${swapAuditHTML()}</details></div>`;
+  ${ev.nightAlert?`<div class="night-alert-box" role="alert"><strong>Esta troca altera o adicional noturno. Exigir ciência dos colaboradores.</strong><span>${esc(ev.nightImpact.summary)}</span><label class="cov-check"><input type="checkbox" id="sw-nightack" ${nightAck?'checked':''}>Confirmo que os colaboradores estão cientes da mudança no adicional noturno (22h–05h).</label></div>`:''}
+  ${ev.streakConfirmNeeded?`<div class="night-alert-box" role="alert"><strong>Passou do limite de dias ou noites seguidas.</strong><span>Confirme abaixo se o supervisor autorizou esta sequência.</span><label class="cov-check"><input type="checkbox" id="sw-streakack" ${streakAck?'checked':''}>Confirmo que autorizo fazer esta sequência de dias/noites.</label></div>`:''}
+  <div class="row"><button type="button" id="sw-cancel">Cancelar</button><button type="button" id="sw-save" class="primary" ${canSave?'':'disabled'}>Confirmar troca</button></div>
+  <details class="cov-rules" style="margin-top:10px"><summary>Histórico de trocas registradas (${audits.length})</summary>${swapAuditHTML()}</details></div>`;
   o.querySelector('#sw-p1').onchange=e=>{pid1=e.target.value;nightAck=false;streakAck=false;paint()};
   const p2el=o.querySelector('#sw-p2');if(p2el)p2el.onchange=e=>{pid2=e.target.value;nightAck=false;streakAck=false;paint()};
   o.querySelector('#sw-d1').onchange=e=>{if(e.target.value){d1=e.target.value;if(mode==='block'&&d2<d1)d2=addDays(d1,3);nightAck=false;streakAck=false;paint()}};
@@ -2362,7 +2412,7 @@ function swapDialog(initialPid=''){
  o.onclick=async e=>{
   const t=e.target;
   if(t===o||t.id==='sw-cancel'){o.remove();return}
-  if(t.closest?.('#sw-audit-csv')){download(`auditoria-permutas-${iso(new Date())}.csv`,swapAuditCSV(),'text/csv;charset=utf-8');notify('Auditoria de permutas exportada em CSV.');return}
+  if(t.closest?.('#sw-audit-csv')){download(`trocas-de-turno-${iso(new Date())}.csv`,swapAuditCSV(),'text/csv;charset=utf-8');notify('Histórico de trocas exportado em CSV.');return}
   if(t.dataset?.swmode){
    const nextMode=t.dataset.swmode;
    if(nextMode==='block'&&mode!=='block')d2=addDays(d1,3);
@@ -2373,11 +2423,11 @@ function swapDialog(initialPid=''){
   if(t.id==='sw-save'){
    if(guardReadOnly())return;
    const p1=find(pid1),p2=find(pid2),rules=getCovRules(),ev=evaluateSwap(p1,p2,mode,d1,d2,rules,{compDays,compShift,blockType});
-   if(ev.level==='block')return notify(ev.blocks[0]||'Permuta impedida pelas regras CLT.');
-   if(ev.nightAlert&&!nightAck)return notify('Confirme a ciência dos colaboradores sobre o adicional noturno.');
-   if(ev.streakConfirmNeeded&&!streakAck)return notify('Confirme a autorização para exceder o limite de dias/noites seguidas.');
+   if(ev.level==='block')return notify(ev.blocks[0]||'Esta troca não é permitida pelas regras de descanso.');
+   if(ev.nightAlert&&!nightAck)return notify('Marque a confirmação sobre a mudança no adicional noturno.');
+   if(ev.streakConfirmNeeded&&!streakAck)return notify('Marque a autorização para a sequência de dias/noites.');
    const note=($('sw-note')?.value||'').trim();
-   const confirmMsg=`Confirmar permuta?\n\nSolicitante: ${p1.name}\nQuem aceitou: ${p2.name}\n\n${ev.summary.join('\n')}${ev.warns.length?'\n\nAlertas: '+ev.warns.join(' · '):''}`;
+   const confirmMsg=`Confirmar troca de turno?\n\nQuem pediu: ${p1.name}\nQuem aceitou: ${p2.name}\n\n${ev.summary.join('\n')}${ev.warns.length?'\n\nAvisos: '+ev.warns.join(' · '):''}`;
    if(!await ask(confirmMsg))return;
    const swapId='sw_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
    const nowIso=new Date().toISOString();
@@ -2403,7 +2453,7 @@ function swapDialog(initialPid=''){
     db.changes[c.pid+'|'+c.date]=entry;
    }
    const origSnippet=auditItems.slice(0,4).map(it=>`${short(it.date)} ${it.name.split(' ')[0]}: ${it.origCode}${it.origTime?'('+it.origTime+')':''}→${it.newCode}${it.newTime?'('+it.newTime+')':''}`).join(' · ');
-   const desc=`Solicitante: ${p1.name} (${p1.id}) · Aceite: ${p2.name} (${p2.id}) · ${ev.summary.join(' | ')} · Orig→Novo: ${origSnippet}${ev.nightAlert?' · Ciência adic. noturno OK':''}${note?' · '+note:''}`;
+   const desc=`Quem pediu: ${p1.name} (${p1.id}) · Aceitou: ${p2.name} (${p2.id}) · ${ev.summary.join(' | ')} · Antes→Depois: ${origSnippet}${ev.nightAlert?' · Ciência adic. noturno OK':''}${note?' · '+note:''}`;
    db.history.push({
     at:nowIso,
     id:p1.id,
@@ -2428,7 +2478,7 @@ function swapDialog(initialPid=''){
     }
    });
    db.history.push({at:nowIso,id:p2.id,name:p2.name,date:mode==='comp'?d2:d1,code:'PERMUTA',note:desc,swapRef:swapId});
-   o.remove();commit();notify('Permuta registrada com auditoria e escala original preservada.');
+   o.remove();commit();notify('Troca de turno registrada e histórico salvo.');
   }
  };
 }
@@ -2439,7 +2489,7 @@ function dialog(id){
  const swReq=swEntry?.requestedBy?find(swEntry.requestedBy):null,swAcc=swEntry?.acceptedBy?find(swEntry.acceptedBy):null;
  const periods=db.periods.map((r,i)=>r.pid===p.id?`<div class="line"><div class="sub">${LABEL[r.code]}: ${fmt(r.start)} a ${fmt(r.end)}${r.time?' · '+esc(r.time):''}${r.note?' · '+esc(r.note):''}</div><button data-del="${i}">Excluir</button></div>`:'').join('');
  const o=document.createElement('div');o.className='overlay';
- o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${esc(p.name)}</h2><p class="muted">Mat. ${esc(p.id)} · ${esc(p.team)} · ${esc(p.role)} · ${fmt(date)}</p>${swEntry?`<div class="swap-box"><div class="swap-line"><b>⇄ Permuta ativa:</b> com ${esc(swPartner?.name||swEntry.swapWith)}${swEntry.swapDate?' · compensação em '+fmt(swEntry.swapDate):''}</div>${swReq||swAcc?`<div class="swap-line">Solicitou: <b>${esc(swReq?.name||swEntry.requestedBy)}</b> · Aceitou: <b>${esc(swAcc?.name||swEntry.acceptedBy)}</b></div>`:''}${swEntry.origCode?`<div class="swap-line">Escala original preservada: <b>${esc(swEntry.origCode)}${swEntry.origTime?' ('+esc(swEntry.origTime)+')':''}</b>${swEntry.nightAck?' · Ciência adic. noturno OK':''}</div>`:''}${swEntry.swapNote?`<div class="swap-line">Motivo: ${esc(swEntry.swapNote)}</div>`:''}</div>`:''}<div class="choices">${CODES.map(c=>`<button data-c="${c}" class="${c} ${c===choice?'selected':''}"><b>${c}</b><span>${LABEL[c]}</span></button>`).join('')}</div><div id="timewrap"><label>Horário</label><select id="dtime" class="full">${options(['',...TIMES],s.time,t=>t||'Selecione')}</select></div><div id="until"><label>Até (opcional: mude a data para lançar um período)</label><input type="date" id="dend" class="full" value="${date}" min="${date}"></div><label>Observação / motivo (ex.: afastamento, treinamento — sem dados médicos)</label><input id="dnote" class="full">${db.changes[k]?'<p><button id="revert" class="full">Voltar à escala prevista</button></p>':''}<p><button id="openhe" class="full">＋ Lançar / consultar HE (${duration(heMinutes(heDay(p.id,date)))})</button></p><p><button id="openswap" class="full">⇄ Permuta / troca de turno</button></p><p><button id="opencov" class="full">⇄ Sugerir cobertura (base CLT)</button></p><div class="row"><button id="cancel">Fechar</button><button class="primary" id="ok">Salvar</button></div>${periods?'<h3>Períodos</h3>'+periods:''}<details><summary>Histórico do colaborador</summary>${histHTML(db.history.filter(h=>h.id?h.id===p.id:h.name===p.name))}</details></div>`;
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${esc(p.name)}</h2><p class="muted">Mat. ${esc(p.id)} · ${esc(p.team)} · ${esc(p.role)} · ${fmt(date)}</p>${swEntry?`<div class="swap-box"><div class="swap-line"><b>⇄ Troca de turno:</b> com ${esc(swPartner?.name||swEntry.swapWith)}${swEntry.swapDate?' · devolução em '+fmt(swEntry.swapDate):''}</div>${swReq||swAcc?`<div class="swap-line">Pediu: <b>${esc(swReq?.name||swEntry.requestedBy)}</b> · Aceitou: <b>${esc(swAcc?.name||swEntry.acceptedBy)}</b></div>`:''}${swEntry.origCode?`<div class="swap-line">Escala original salva: <b>${esc(swEntry.origCode)}${swEntry.origTime?' ('+esc(swEntry.origTime)+')':''}</b>${swEntry.nightAck?' · Ciência adic. noturno OK':''}</div>`:''}${swEntry.swapNote?`<div class="swap-line">Motivo: ${esc(swEntry.swapNote)}</div>`:''}</div>`:''}<div class="choices">${CODES.map(c=>`<button data-c="${c}" class="${c} ${c===choice?'selected':''}"><b>${c}</b><span>${LABEL[c]}</span></button>`).join('')}</div><div id="timewrap"><label>Horário</label><select id="dtime" class="full">${options(['',...TIMES],s.time,t=>t||'Selecione')}</select></div><div id="until"><label>Até (opcional: mude a data para lançar um período)</label><input type="date" id="dend" class="full" value="${date}" min="${date}"></div><label>Observação / motivo (ex.: afastamento, treinamento — sem dados médicos)</label><input id="dnote" class="full">${db.changes[k]?'<p><button id="revert" class="full">Voltar à escala prevista</button></p>':''}<p><button id="openhe" class="full">＋ Lançar / consultar HE (${duration(heMinutes(heDay(p.id,date)))})</button></p><p><button id="openswap" class="full">⇄ Trocar turno com colega</button></p><p><button id="opencov" class="full">⇄ Sugerir cobertura (base CLT)</button></p><div class="row"><button id="cancel">Fechar</button><button class="primary" id="ok">Salvar</button></div>${periods?'<h3>Períodos</h3>'+periods:''}<details><summary>Histórico do colaborador</summary>${histHTML(db.history.filter(h=>h.id?h.id===p.id:h.name===p.name))}</details></div>`;
  document.body.append(o);const close=()=>o.remove();
  const toggle=()=>{o.querySelector('#until').hidden=!PERIOD_CODES.includes(choice);o.querySelector('#timewrap').hidden=['FER','FLG','FLT'].includes(choice)};toggle();
  o.onclick=async e=>{const t=e.target,c=t.dataset.c;
@@ -2683,10 +2733,12 @@ document.addEventListener('click',async e=>{
   }catch(err){notify('Não foi possível restaurar o ponto anterior.')}
  }
  else if(b.id==='escala-swap'){if(!guardReadOnly())swapDialog()}
- else if(b.id==='sw-audit-csv'){download(`auditoria-permutas-${iso(new Date())}.csv`,swapAuditCSV(),'text/csv;charset=utf-8');notify('Auditoria de permutas exportada em CSV.')}
+ else if(b.id==='escala-switch-unit'){unitSwitchDialog()}
+ else if(b.id==='sw-audit-csv'){download(`trocas-de-turno-${iso(new Date())}.csv`,swapAuditCSV(),'text/csv;charset=utf-8');notify('Histórico de trocas exportado em CSV.')}
  else if(b.id==='pwa-install'){await triggerGuidedInstall()}
  else if(b.id==='pwa-guide'){showInstallGuideDialog()}
  else if(b.id==='sync-signin'){window.escalaSync?.signIn()}
+ else if(b.id==='sync-retry-load'){window.escalaSync?.reloadWorkspaces?.()}
  else if(d.syncmode){if(window.syncState){window.syncState.authMode=d.syncmode;window.syncState.emailInput=$('sync-email')?.value||'';window.syncState.nameInput=$('sync-name')?.value||'';window.syncState.error='';window.syncState.notice='';render()}}
  else if(b.id==='sync-email-signin'){window.escalaSync?.signInEmail($('sync-email')?.value||'',$('sync-pass')?.value||'')}
  else if(b.id==='sync-email-signup'){window.escalaSync?.signUpEmail($('sync-name')?.value||'',$('sync-email')?.value||'',$('sync-pass')?.value||'')}
@@ -3266,8 +3318,9 @@ async function completeVerifiedSignIn(user){
   cachedAccessToken=null;
   setState({status:'signed_out',user:null,files:[],error:'',notice:hasGoogle?'Para sua segurança, clique em "Entrar com Google" para reconectar ao Google Drive nesta sessão.':'O backup direto no Google Drive requer entrar com uma conta Google nesta seção.'});
  }
+ setSyncState({status:'signed_in',user:{uid:user.uid,name:dispName,email:user.email||''},busy:true,error:''});
+ try{await upsertUserProfile(user)}catch(e){console.warn('upsertUserProfile warning:',e)}
  try{
-  await upsertUserProfile(user);
   const workspaces=await listUserWorkspaces(user);
   setSyncState({status:'signed_in',user:{uid:user.uid,name:dispName,email:user.email||''},workspaces,busy:false,error:'',notice:''});
   const savedWs=db.prefs?.cloudWorkspaceId;
@@ -3275,7 +3328,13 @@ async function completeVerifiedSignIn(user){
    await connectWorkspace(savedWs,false);
   }
  }catch(err){
-  setSyncState({status:'signed_in',user:{uid:user.uid,name:dispName,email:user.email||''},busy:false,error:'Erro ao carregar unidades na nuvem.'});
+  console.error('loadWorkspaces error:',err);
+  const raw=String(err?.message||err||'');
+  let detail='Erro ao carregar unidades na nuvem.';
+  if(/quota exceeded/i.test(raw))detail='Limite diário gratuito do banco na nuvem atingido. Os dados locais continuam funcionando e a cota renova amanhã.';
+  else if(/permission|insufficient/i.test(raw))detail='Sem permissão para carregar unidades na nuvem. Recarregue a página ou entre novamente com seu e-mail confirmado.';
+  else if(/offline|network|unavailable/i.test(raw))detail='Sem conexão com o banco na nuvem no momento; o modo offline segue ativo.';
+  setSyncState({status:'signed_in',user:{uid:user.uid,name:dispName,email:user.email||''},busy:false,error:detail});
  }
 }
 
@@ -3429,6 +3488,7 @@ async function checkVerification(){
   const u=auth.currentUser;
   currentUser=u;
   if(u.emailVerified){
+   try{await u.getIdToken(true)}catch(e){}
    await completeVerifiedSignIn(u);
    notify('E-mail confirmado! Sincronização em nuvem liberada.');
   }else{
@@ -3555,7 +3615,7 @@ window.addEventListener('offline',()=>{
 });
 
 window.escalaDrive={signIn:signInDrive,signOut:doSignOut,listFiles,uploadNew,overwrite,restore,remove};
-window.escalaSync={signIn:signInSync,signInEmail,signUpEmail,checkVerification,resendVerification,resetPassword,signOut:doSignOut,createWorkspace,createViewerCode,joinByCode,connectWorkspace,toggleMemberRole,loadOverview,pushStateNow,schedulePush,disconnectLocal,removeMember};
+window.escalaSync={signIn:signInSync,signInEmail,signUpEmail,checkVerification,resendVerification,resetPassword,signOut:doSignOut,createWorkspace,createViewerCode,joinByCode,connectWorkspace,toggleMemberRole,loadOverview,pushStateNow,schedulePush,disconnectLocal,removeMember,reloadWorkspaces:()=>currentUser&&completeVerifiedSignIn(currentUser)};
 initFirebaseApp();
 </script><script>
 (()=>{

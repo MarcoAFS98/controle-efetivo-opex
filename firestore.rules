@@ -166,8 +166,7 @@ service cloud.firestore {
       match /workspaces/{workspaceId} {
         allow get: if isOwner(userId) && isValidId(workspaceId);
         allow list: if isVerifiedUser()
-          && request.auth.uid == userId
-          && resource.data.workspaceId is string;
+          && request.auth.uid == userId;
         allow create: if isOwner(userId)
           && isValidId(workspaceId)
           && isValidUserWorkspaceLink(incoming())
@@ -243,8 +242,7 @@ service cloud.firestore {
       match /members/{memberId} {
         allow get: if isValidId(workspaceId) && isValidId(memberId) && isMember(workspaceId);
         allow list: if isValidId(workspaceId)
-          && isMember(workspaceId)
-          && resource.data.uid is string;
+          && isMember(workspaceId);
         allow create: if isVerifiedUser()
           && isValidId(workspaceId)
           && isValidId(memberId)
