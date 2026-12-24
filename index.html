@@ -94,9 +94,13 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37
 .app-shell{min-height:100dvh;display:flex;flex-direction:column}
 .sidebar{display:none}
 .mobile-header{background:var(--shell-bg);color:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid rgba(255,255,255,.08)}
-.mobile-header .mbar{display:flex;align-items:center;padding:8px max(10px,env(safe-area-inset-left,0px)) 8px max(10px,env(safe-area-inset-right,0px))}
+.nav-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--warn-solid);border:1.5px solid var(--surface);pointer-events:none}
+.mobile-header .mbar{display:flex;align-items:center;gap:8px;padding:8px max(10px,env(safe-area-inset-left,0px)) 8px max(10px,env(safe-area-inset-right,0px))}
 .m-brand-btn{position:relative;display:flex;align-items:center;gap:10px;width:100%;flex:1;min-width:0;min-height:44px;padding:4px 10px 4px 6px;border:1px solid rgba(255,255,255,.16);border-radius:11px;background:rgba(255,255,255,.07);color:#fff;text-align:left;justify-content:flex-start;white-space:normal}
 .m-brand-btn:hover:not(:disabled){background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
+.m-ctrl-top{width:42px;height:42px;min-height:42px;padding:0;flex:none;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#E2E8F0}
+.m-ctrl-top:hover:not(:disabled){background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32);color:#fff}
+.m-ctrl-top.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.4)}
 .m-brand-txt{min-width:0;flex:1}
 .m-brand-top{display:flex;align-items:center;gap:6px}
 .m-brand-chev{width:16px;height:16px;color:#93C5FD;transition:transform .18s ease;flex:none}
@@ -130,8 +134,23 @@ main{flex:1;padding-block:12px calc(22px + env(safe-area-inset-bottom,0px))}
 .app-footer-upd{font-size:12px;color:var(--ink2);margin-bottom:4px;font-variant-numeric:tabular-nums}
 .app-footer p{margin:0}
 
-/* bottom nav oculto por padrão no mobile (menu abre pelo ícone Escala360) */
+/* bottom nav oculto por padrão no mobile; opcional no Painel de Controle */
 .bottom-nav{display:none}
+@media(max-width:959px){
+  [data-nav="bottom"] .m-brand-btn{background:transparent;border-color:transparent;padding-left:2px;pointer-events:none;cursor:default}
+  [data-nav="bottom"] .m-brand-chev,[data-nav="bottom"] .m-brand-btn .nav-dot,[data-nav="bottom"] .m-backdrop,[data-nav="bottom"] .m-drawer{display:none!important}
+  [data-nav="bottom"] main{padding-block:12px calc(76px + env(safe-area-inset-bottom,0px))}
+  [data-nav="bottom"] .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:26;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--surface);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));box-shadow:0 -4px 16px rgba(11,31,58,.08)}
+  [data-nav="bottom"] .bottom-nav.cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}
+  [data-nav="bottom"] .bottom-nav button{position:relative;flex-direction:column;gap:2px;min-height:52px;padding:4px 2px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:10.5px;font-weight:600;line-height:1.15;min-width:0}
+  [data-nav="bottom"] .bottom-nav button .i{width:18px;height:18px}
+  [data-nav="bottom"] .bottom-nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  [data-nav="bottom"] .bottom-nav button:hover:not(:disabled){background:var(--soft);color:var(--navy)}
+  [data-nav="bottom"] .bottom-nav button.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+  [data-nav="bottom"] .bottom-nav .nav-dot{top:6px;right:calc(50% - 16px);border-color:var(--surface)}
+  [data-nav="bottom"] .pwa-update-bar{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  [data-theme="dark"][data-nav="bottom"] .bottom-nav{box-shadow:0 -6px 20px rgba(0,0,0,.45)}
+}
 
 /* cards & typography */
 section,.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px 12px;margin:0 0 12px;box-shadow:var(--shadow-sm)}
@@ -236,10 +255,18 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
 .he-line{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:12px;color:var(--muted)}
 .he-line button{min-height:34px;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600;color:var(--warn);background:var(--warn-bg);border-color:var(--warn-bd);white-space:normal;text-align:left}
 .he-line b{color:var(--ink)}
-.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;border-top:1px solid var(--line);padding-top:9px;text-align:center;font-size:11px;color:var(--muted)}
-.kpi>span{padding:0 3px;min-width:0;overflow-wrap:anywhere}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;border-top:1px solid var(--line);padding-top:9px;text-align:center;font-size:11px;color:var(--muted);align-items:stretch}
+.kpi>span,.kpi .kpi-btn{padding:6px 4px;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .kpi b{display:block;font-size:14.5px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
-.kpi span+span{border-left:1px solid var(--line)}
+.kpi .kpi-btn{border:1px solid var(--line);border-radius:9px;min-height:52px;background:var(--soft);color:var(--muted);font-size:11px;font-weight:600;line-height:1.25;white-space:normal;gap:1px}
+.kpi .kpi-btn:hover:not(:disabled){border-color:var(--accent-border);background:var(--accent-soft)}
+.kpi .kpi-btn.on{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd);box-shadow:inset 0 -3px 0 var(--warn-solid)}
+.kpi .kpi-btn.on b{color:var(--warn)}
+.he-dur-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.he-dur-grid label{margin:6px 0 4px}
+.he-calc{margin-top:8px;padding:8px 10px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--soft);font-size:12.5px;color:var(--muted);line-height:1.35}
+.he-calc.ok{border-color:var(--accent-border);background:var(--accent-soft);color:var(--navy)}
+.he-calc.err{border-color:var(--flt-bd);background:var(--flt-bg);color:var(--flt-ink)}
 
 /* filtros */
 .escala-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
@@ -624,7 +651,7 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
     <div class="sb-foot">Base atualizada<strong id="sb-updated">—</strong><div style="margin-top:6px">Versão 6.0 · Offline-first</div></div>
   </aside>
   <div class="workspace">
-    <header class="mobile-header"><div class="mbar"><button type="button" id="m-brand-btn" class="m-brand-btn" aria-expanded="false" aria-controls="m-drawer" aria-label="Abrir menu principal"><img class="logo" src="./icon-192.png" alt=""><div class="m-brand-txt"><div class="m-brand-top"><h1 class="brand-word">Escala<em>360</em></h1><svg class="m-brand-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div><p id="unitname"></p></div><span id="m-pending-dot" class="nav-dot" hidden aria-hidden="true"></span></button></div></header>
+    <header class="mobile-header"><div class="mbar"><button type="button" id="m-brand-btn" class="m-brand-btn" aria-expanded="false" aria-controls="m-drawer" aria-label="Abrir menu principal"><img class="logo" src="./icon-192.png" alt=""><div class="m-brand-txt"><div class="m-brand-top"><h1 class="brand-word">Escala<em>360</em></h1><svg class="m-brand-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div><p id="unitname"></p></div><span id="m-pending-dot" class="nav-dot" hidden aria-hidden="true"></span></button><button type="button" id="m-ctrl-top" class="m-ctrl-top" data-openctrl="1" aria-label="Abrir Painel de Controle" title="Painel de Controle" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div></header>
     <div id="m-backdrop" class="m-backdrop" aria-hidden="true"></div>
     <nav id="m-drawer" class="m-drawer" aria-label="Menu de seções" aria-hidden="true"></nav>
     <div class="topbar"><div class="topbar-left"><div class="topbar-title" id="topbar-title">Escala operacional</div><div class="topbar-sub" id="topbar-sub">Posição do dia</div></div><div class="topbar-actions" id="topbar-actions"></div></div>
@@ -657,7 +684,23 @@ function applyTheme(){
   if(tc)tc.setAttribute('content',dark?'#070D19':'#0B1F3A');
  }
 }
+function applyNavMode(){
+ const bottom=db.prefs?.navMode==='bottom';
+ if(typeof document!=='undefined'&&document.documentElement){
+  if(bottom)document.documentElement.dataset.nav='bottom';
+  else delete document.documentElement.dataset.nav;
+ }
+ const topBtn=document.getElementById('m-ctrl-top'),brandBtn=document.getElementById('m-brand-btn');
+ if(topBtn)topBtn.hidden=!bottom;
+ if(brandBtn){
+  brandBtn.setAttribute('aria-label',bottom?'Escala360':'Abrir menu principal');
+  if(bottom)brandBtn.setAttribute('tabindex','-1');else brandBtn.removeAttribute('tabindex');
+  if(bottom)brandBtn.setAttribute('aria-expanded','false');
+ }
+ if(bottom&&typeof setMobileMenu==='function'&&mobileMenuOpen)setMobileMenu(false);
+}
 applyTheme();
+applyNavMode();
 const BACKUP_META_KEY='efetivo19-last-backup-v1';
 const PERIOD_CODES=['FER','FLT','FLG','PRS'];
 function migrateLegacy(data){
@@ -760,12 +803,62 @@ async function handleHePrevAction(p,d,act){
  if(act==='reset'){delete db.hePrev[k];log(p,d,'HE PREVISTA RESTAURADA',duration(raw||0));commit();notify('Previsão automática restaurada.');return true}
  return false;
 }
+function parseHeInput(hRaw,mRaw){
+ const hs=String(hRaw??'').trim(),ms=String(mRaw??'').trim();
+ if(!hs&&!ms)return {minutes:0,error:''};
+ let hMin=0,mMin=0;
+ if(hs){
+  const hm=hs.match(/^(\d+)\s*[:hH]\s*(\d{1,2})$/);
+  const mo=hs.match(/^(\d+)\s*m(?:in)?$/i);
+  if(hm){
+   const hh=Number(hm[1]),mm=Number(hm[2]);
+   if(!Number.isFinite(hh)||!Number.isFinite(mm)||mm>=60)return {minutes:0,error:'Use minutos entre 00 e 59 ao digitar no formato 1h21 ou 1:21.'};
+   hMin=hh*60+mm;
+  }else if(mo){
+   hMin=Number(mo[1]);
+  }else{
+   const dec=Number(hs.replace(',','.'));
+   if(!Number.isFinite(dec)||dec<0)return {minutes:0,error:'Valor de horas inválido. Use ex.: 1, 1,5 ou 1h21.'};
+   hMin=Math.round(dec*60);
+  }
+ }
+ if(ms){
+  const mv=Number(ms.replace(',','.'));
+  if(!Number.isFinite(mv)||mv<0||!Number.isInteger(mv))return {minutes:0,error:'Informe minutos inteiros positivos (ex.: 21 ou 81).'};
+  mMin=mv;
+ }
+ const total=hMin+mMin;
+ if(total<1||total>1440)return {minutes:0,error:'Informe entre 1 minuto e 24 horas (1440 min).'};
+ return {minutes:total,error:''};
+}
 function heDialog(id){
  const p=find(id);if(!p)return;const list=heDay(id,date);const o=document.createElement('div');o.className='overlay';
- o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>Hora extra (HE)</h2><p class="muted">${esc(p.name)} · ${fmt(date)}</p>${hePrevBoxHTML(p,date)}<label>Tipo de HE</label><select id="hetype" class="full"><option>Extensão de jornada</option><option>Convocação na folga</option><option>Cobertura de falta</option><option>Atividade extra</option></select><label>Adicional</label><select id="hepercent" class="full"><option value="50">50% · Após expediente</option><option value="100">100% · Feriado / ponte / folga</option></select><label>Quantidade de horas</label><input id="hehours" type="number" min="0.25" max="24" step="0.25" placeholder="Ex.: 2 ou 1,5" class="full"><label>Observação / motivo</label><input id="henote" class="full" placeholder="Ex.: cobertura de ausência"><p class="muted">50% após expediente; 100% em convocação na folga ou feriado/ponte. A previsão automática não deve ser lançada novamente como HE manual. Para gerar a previsão na folga, registre presença e horário na escala.</p><div class="row"><button id="heclose">Fechar</button><button id="hesave" class="primary">Lançar HE</button></div><h3>HE nesta data · ${duration(heMinutes(list))}</h3>${list.map(h=>`<div class="line"><div>${esc(h.type)} · ${h.percent||50}% · ${duration(h.minutes)}<div class="sub">${esc(h.note)}</div></div><button data-heremove="${esc(h.id)}">Excluir</button></div>`).join('')||'<p class="muted">Nenhum lançamento.</p>'}</div>`;
- document.body.append(o);const rest=planned(p,date).code==='FLG';const holidayWork=!!holidayMinutes(p,date);const updateRate=()=>{$('hepercent').value=($('hetype').value==='Extensão de jornada'&&!rest&&!holidayWork)?'50':'100'};updateRate();$('hetype').onchange=updateRate;o.onclick=async e=>{const t=e.target;if(t===o||t.id==='heclose'){o.remove();return}
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>Hora extra (HE)</h2><p class="muted">${esc(p.name)} · ${fmt(date)}</p>${hePrevBoxHTML(p,date)}<label>Tipo de HE</label><select id="hetype" class="full"><option>Extensão de jornada</option><option>Convocação na folga</option><option>Cobertura de falta</option><option>Atividade extra</option></select><label>Adicional</label><select id="hepercent" class="full"><option value="50">50% · Após expediente</option><option value="100">100% · Feriado / ponte / folga</option></select><div class="he-dur-grid"><div><label for="hehours">Horas (ou 1h21)</label><input id="hehours" type="text" inputmode="decimal" placeholder="Ex.: 1, 1,5 ou 1h21" class="full"></div><div><label for="hemins">Minutos</label><input id="hemins" type="number" min="0" max="1440" step="1" inputmode="numeric" placeholder="Ex.: 21 ou 81" class="full"></div></div><div id="hecalc" class="he-calc">Informe horas, minutos ou ambos (ex.: <b>21</b> min, <b>1h21</b> ou <b>81</b> min).</div><label>Observação / motivo</label><input id="henote" class="full" placeholder="Ex.: cobertura de ausência"><p class="muted">50% após expediente; 100% em convocação na folga ou feriado/ponte. A previsão automática não deve ser lançada novamente como HE manual. Para gerar a previsão na folga, registre presença e horário na escala.</p><div class="row"><button id="heclose">Fechar</button><button id="hesave" class="primary">Lançar HE</button></div><h3>HE nesta data · ${duration(heMinutes(list))}</h3>${list.map(h=>`<div class="line"><div>${esc(h.type)} · ${h.percent||50}% · ${duration(h.minutes)}<div class="sub">${esc(h.note)}</div></div><button data-heremove="${esc(h.id)}">Excluir</button></div>`).join('')||'<p class="muted">Nenhum lançamento.</p>'}</div>`;
+ document.body.append(o);
+ const rest=planned(p,date).code==='FLG';const holidayWork=!!holidayMinutes(p,date);
+ const updateRate=()=>{$('hepercent').value=($('hetype').value==='Extensão de jornada'&&!rest&&!holidayWork)?'50':'100'};
+ const updateCalc=()=>{
+  const el=$('hecalc');if(!el)return;
+  const r=parseHeInput($('hehours').value,$('hemins').value);
+  if(r.error){el.className='he-calc err';el.textContent=r.error;return}
+  if(!r.minutes){el.className='he-calc';el.innerHTML='Informe horas, minutos ou ambos (ex.: <b>21</b> min, <b>1h21</b> ou <b>81</b> min).';return}
+  const dec=(r.minutes/60).toFixed(2).replace('.',',');
+  el.className='he-calc ok';
+  el.innerHTML=`Total convertido: <b>${duration(r.minutes)}</b> (${r.minutes} min · ${dec} h)`;
+ };
+ updateRate();$('hetype').onchange=updateRate;$('hehours').oninput=updateCalc;$('hemins').oninput=updateCalc;
+ o.onclick=async e=>{const t=e.target;if(t===o||t.id==='heclose'){o.remove();return}
  if(t.dataset.heprev){const [act,hd]=t.dataset.heprev.split('|');if(await handleHePrevAction(p,hd,act)){o.remove();heDialog(id)}return}
- if(t.id==='hesave'){const hours=Number($('hehours').value),minutes=Math.round(hours*60),type=$('hetype').value,note=$('henote').value.trim();if(!Number.isFinite(hours)||hours<.25||hours>24||!Number.isInteger(hours*4))return notify('Informe de 0,25 a 24 horas, em intervalos de 15 minutos.');if(heMinutes(list)+minutes>1440)return notify('O total de HE não pode ultrapassar 24 horas no dia.');if(!note)return notify('Informe o motivo da HE.');db.he.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),pid:id,date,type,minutes,note,percent:Number($('hepercent').value)});log(p,date,'HE',`${type} · ${duration(minutes)} · ${note}`);o.remove();commit();heDialog(id)}
+ if(t.id==='hesave'){
+  const parsed=parseHeInput($('hehours').value,$('hemins').value);
+  if(parsed.error)return notify(parsed.error);
+  if(!parsed.minutes)return notify('Informe a duração da HE em horas ou minutos (ex.: 21 min ou 1h21).');
+  const minutes=parsed.minutes,type=$('hetype').value,note=$('henote').value.trim();
+  if(heMinutes(list)+minutes>1440)return notify('O total de HE não pode ultrapassar 24 horas no dia.');
+  if(!note)return notify('Informe o motivo da HE.');
+  db.he.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),pid:id,date,type,minutes,note,percent:Number($('hepercent').value)});
+  log(p,date,'HE',`${type} · ${duration(minutes)} · ${note}`);o.remove();commit();heDialog(id);
+ }
  if(t.dataset.heremove){const h=db.he.find(x=>x.id===t.dataset.heremove);if(h&&await ask('Excluir este lançamento de HE?')){db.he=db.he.filter(x=>x.id!==h.id);log(p,date,'HE EXCLUÍDA',`${h.type} · ${duration(h.minutes)}`);o.remove();commit();heDialog(id)}}};
 }
 const PATHS={
@@ -831,10 +924,16 @@ function shiftChangeInfo(p,d){
  }
  return null;
 }
-const STAT={PRS:'Presente',FLG:'Folga',FLT:'Falta',FER:'Férias','?':'A confirmar'};
+const STAT={PRS:'Presente',FLG:'Folga',FLT:'Falta',FER:'Férias','?':'A confirmar',HE_MAN:'HE manual',HE_PREV:'HE 100% prevista'};
 const stats=all=>`<div class="stats">${CODES.map(k=>`<button class="stat ${tone(k)} ${filter===k?'on':''}" data-filter="${k}" aria-pressed="${filter===k}"><b>${all.filter(p=>shift(p,date).code===k).length}</b>${STAT[k]}</button>`).join('')}</div>`;
+function matchesEscalaFilter(p){
+ if(!filter)return true;
+ if(filter==='HE_MAN')return heDay(p.id,date).length>0;
+ if(filter==='HE_PREV')return holidayMinutes(p,date)>0;
+ return shift(p,date).code===filter;
+}
 const TURN={'07h–15h':['g-manha','sun','Manhã'],'15h–23h':['g-tarde','dusk','Tarde'],'07h–19h':['g-diurno','sun','Diurno'],'19h–07h':['g-noturno','moon','Noturno'],'07h–17h · ADM':['g-adm','case','ADM']};
-function group(key,cls,icon,title,sub,list,count){const shown=filter?list.filter(p=>shift(p,date).code===filter):list;if(!shown.length)return '';
+function group(key,cls,icon,title,sub,list,count){const shown=list.filter(matchesEscalaFilter);if(!shown.length)return '';
  return `<details class="panel group ${cls}" data-group="${esc(key)}" ${closed.has(key)?'':'open'}><summary>${ic(icon)}<b>${title}</b><small>${sub}</small><span class="count">${count}</span>${ic('down')}</summary>${shown.map(person).join('')}</details>`}
 const block=(title,body)=>`<section><h2>${title}</h2>${body||'<p class="muted">Nada para mostrar.</p>'}</section>`;
 function calendar(p,start,end){let cells=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(x=>`<i>${x}</i>`).join('');
@@ -967,7 +1066,7 @@ function backupSummary(o){
  const c=Object.keys(o.changes||{}).length,per=(o.periods||[]).length,he=(o.he||[]).length,hol=(o.holidays||[]).length;
  return `${o.people.length} colaborador(es) · ${c} alteração(ões) · ${per} período(s) · ${he} HE · ${hol} feriado(s)`;
 }
-function applyBackup(o,source='JSON local'){db=o;db.periods||=[];db.he||=[];db.holidays||=[];if(!db.hePrev||typeof db.hePrev!=='object'||Array.isArray(db.hePrev))db.hePrev={};if(!db.prefs||typeof db.prefs!=='object'||Array.isArray(db.prefs))db.prefs={};migrateLegacy(db);applyTheme();save();markBackupSynced(source)}
+function applyBackup(o,source='JSON local'){db=o;db.periods||=[];db.he||=[];db.holidays||=[];if(!db.hePrev||typeof db.hePrev!=='object'||Array.isArray(db.hePrev))db.hePrev={};if(!db.prefs||typeof db.prefs!=='object'||Array.isArray(db.prefs))db.prefs={};migrateLegacy(db);applyTheme();applyNavMode();save();markBackupSynced(source)}
 function formatBytes(n){const v=Number(n);if(!Number.isFinite(v)||v<=0)return '';return v<1024?v+' B':v<1048576?(v/1024).toFixed(1).replace('.',',')+' KB':(v/1048576).toFixed(1).replace('.',',')+' MB'}
 window.driveState={status:'loading',user:null,files:[],busy:false,loadingFiles:false,error:'',notice:''};
 const googleIconSVG=`<svg class="gsi-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
@@ -1337,11 +1436,15 @@ const views={
 Escala(){const baseAll=staff().sort(sortPeople),all=baseAll.filter(p=>(!teamFilter||p.team===teamFilter)&&(!scaleFilter||p.scale===scaleFilter));
  const work=all.filter(p=>shift(p,date).code!=='FLG'),off=all.filter(p=>shift(p,date).code==='FLG'),allowedIds=new Set(all.map(p=>p.id)),today=db.he.filter(h=>h.date===date&&allowedIds.has(h.pid)),h=holiday(date);
  const rest=work.filter(p=>!TIMES.includes(shift(p,date).time));
+ const heManCount=new Set(today.map(x=>x.pid)).size;
+ const prevPeople=all.filter(p=>holidayMinutes(p,date)>0);
+ const prevMin=prevPeople.reduce((n,p)=>n+holidayMinutes(p,date),0);
+ const shownCount=all.filter(matchesEscalaFilter).length;
  const activeFilters=[teamFilter?`Letra ${teamFilter}`:'',scaleFilter?scaleFilter:'',filter?STAT[filter]:''].filter(Boolean);
  const filterSelects=`<div class="escala-filters"><div><label for="f-team">Letra</label><select id="f-team" class="full">${options(['',...TEAMS],teamFilter,t=>t||'Todas as letras')}</select></div><div><label for="f-scale">Escala</label><select id="f-scale" class="full">${options(['',...SCALES],scaleFilter,sc=>sc||'Todas as escalas')}</select></div></div>`;
- return datebar()+(db.people.length?'':'<p class="warn"><b>Nenhum colaborador cadastrado.</b> Abra a aba Backup e importe o cadastro (CSV) ou restaure um backup (JSON).</p>')+(h?`<p class="warn"><b>${esc(h.type)}:</b> ${esc(h.name)}</p>`:'')+`<section>${stats(all)}${filterSelects}<div class="kpi"><span><b>${all.length}</b>${teamFilter||scaleFilter?`Filtrados (de ${baseAll.length})`:'Efetivo ativo'}</span><span><b>${duration(heMinutes(today))}</b>HE manual · ${new Set(today.map(h=>h.pid)).size} colab.</span><span><b>${duration(all.reduce((n,p)=>n+holidayMinutes(p,date),0))}</b>HE 100% prevista</span></div></section>`
- +(activeFilters.length?`<div class="filterbar"><span>Filtro ativo: <b>${esc(activeFilters.join(' · '))}</b></span><button data-clearfilters="1">Limpar filtros</button></div>`:'')
- +(all.length?'':(baseAll.length?'<p class="muted" style="text-align:center">Nenhum colaborador corresponde aos filtros selecionados.</p>':''))
+ return datebar()+(db.people.length?'':'<p class="warn"><b>Nenhum colaborador cadastrado.</b> Abra a aba Backup e importe o cadastro (CSV) ou restaure um backup (JSON).</p>')+(h?`<p class="warn"><b>${esc(h.type)}:</b> ${esc(h.name)}</p>`:'')+`<section>${stats(all)}${filterSelects}<div class="kpi"><span><b>${all.length}</b>${teamFilter||scaleFilter?`Filtrados (de ${baseAll.length})`:'Efetivo ativo'}</span><button type="button" class="kpi-btn ${filter==='HE_MAN'?'on':''}" data-filter="HE_MAN" aria-pressed="${filter==='HE_MAN'}" title="Filtrar colaboradores com HE manual nesta data"><b>${duration(heMinutes(today))}</b>HE manual · ${heManCount} colab.</button><button type="button" class="kpi-btn ${filter==='HE_PREV'?'on':''}" data-filter="HE_PREV" aria-pressed="${filter==='HE_PREV'}" title="Filtrar colaboradores com HE 100% prevista nesta data"><b>${duration(prevMin)}</b>HE 100% prevista · ${prevPeople.length} colab.</button></div></section>`
+ +(activeFilters.length?`<div class="filterbar"><span>Filtro ativo: <b>${esc(activeFilters.join(' · '))}</b> (${shownCount} colab.)</span><button data-clearfilters="1">Limpar filtros</button></div>`:'')
+ +(shownCount?'':(baseAll.length?'<p class="muted" style="text-align:center">Nenhum colaborador corresponde aos filtros selecionados.</p>':''))
  +TIMES.map(t=>{const l=work.filter(p=>shift(p,date).time===t),[c,i,n]=TURN[t];return group(t,c,i,t.replace(' · ADM',''),n,l,`${l.filter(p=>shift(p,date).code==='PRS').length} de ${l.length} presentes`)}).join('')
  +group('Folgas','g-folga','rest','Folgas','',off,off.length)+group('Sem','','help','Sem horário','',rest,rest.length)
  +'<p class="warn">Lance feriados e pontes do ADM como FLG.</p><section class="history"><details><summary>Histórico geral</summary>'+histHTML(db.history)+'</details></section>'},
@@ -1395,9 +1498,9 @@ Dashboard(){
  return toolbar+kpis+charts+lower;
 },
 Painel(){
- const rules=getCovRules(),showDash=Boolean(db.prefs?.showDashboard),dark=db.prefs?.theme==='dark';
+ const rules=getCovRules(),showDash=Boolean(db.prefs?.showDashboard),dark=db.prefs?.theme==='dark',navMode=db.prefs?.navMode==='bottom'?'bottom':'drawer';
  return `<div class="backup-grid">
-  <section><h2>${ic('settings')}Identificação, aparência e módulos</h2><p class="muted">Configurações gerais da operação, tema visual e recursos exibidos no menu.</p><label for="cp-unit">Empresa ou unidade (opcional)</label><input id="cp-unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central"><label class="theme-switch-row" for="cp-theme"><span class="theme-switch-info"><span class="card-ico purple">${ic('moon')}</span><div><strong>Tema noturno</strong><span class="sub">Reduz o brilho da tela em ambientes escuros</span></div></span><input type="checkbox" id="cp-theme" class="switch-pill" role="switch" ${dark?'checked':''}></label><div class="cov-rules" style="margin-top:12px"><div class="sec-head" style="margin-bottom:6px"><div><b style="color:var(--navy);font-size:13.8px">Dashboard executivo</b><div class="sub">Indicadores, gráficos e alertas operacionais</div></div><span class="card-ico blue">${ic('dashboard')}</span></div><label class="cov-check" style="margin-top:4px"><input type="checkbox" id="cp-dash" ${showDash?'checked':''}>Exibir aba Dashboard no menu principal (por último)</label><p style="margin:10px 0 0"><button type="button" id="cp-opendash" class="full">${ic('dashboard')}Abrir Dashboard executivo</button></p></div></section>
+  <section><h2>${ic('settings')}Identificação, aparência e módulos</h2><p class="muted">Configurações gerais da operação, tema visual e recursos exibidos no menu.</p><label for="cp-unit">Empresa ou unidade (opcional)</label><input id="cp-unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central"><label class="theme-switch-row" for="cp-theme"><span class="theme-switch-info"><span class="card-ico purple">${ic('moon')}</span><div><strong>Tema noturno</strong><span class="sub">Reduz o brilho da tela em ambientes escuros</span></div></span><input type="checkbox" id="cp-theme" class="switch-pill" role="switch" ${dark?'checked':''}></label><label for="cp-navmode">Menu no celular e tablet</label><select id="cp-navmode" class="full"><option value="drawer" ${navMode!=='bottom'?'selected':''}>Menu superior recolhível no ícone Escala360 (padrão)</option><option value="bottom" ${navMode==='bottom'?'selected':''}>Abas fixas na parte inferior + engrenagem no topo</option></select><p class="sub" style="margin:4px 0 0">No modo com abas embaixo, o Painel de Controle fica no ícone de engrenagem no topo da tela.</p><div class="cov-rules" style="margin-top:12px"><div class="sec-head" style="margin-bottom:6px"><div><b style="color:var(--navy);font-size:13.8px">Dashboard executivo</b><div class="sub">Indicadores, gráficos e alertas operacionais</div></div><span class="card-ico blue">${ic('dashboard')}</span></div><label class="cov-check" style="margin-top:4px"><input type="checkbox" id="cp-dash" ${showDash?'checked':''}>Exibir aba Dashboard no menu principal (por último)</label><p style="margin:10px 0 0"><button type="button" id="cp-opendash" class="full">${ic('dashboard')}Abrir Dashboard executivo</button></p></div></section>
   <section><h2>${ic('flag')}Regras de cobertura (base CLT)</h2><p class="muted">Critérios usados na sugestão automática de cobertura e alertas de horas extras.</p><div class="cov-rule-grid"><div><label for="cp-rest">Descanso mín. (h)</label><input id="cp-rest" type="number" min="0" max="48" step="1" value="${rules.minRestHours}"></div><div><label for="cp-days">Máx. dias seguidos</label><input id="cp-days" type="number" min="1" max="14" step="1" value="${rules.maxConsecDays}"></div><div><label for="cp-he">Alerta HE/mês (h)</label><input id="cp-he" type="number" min="0" max="200" step="1" value="${rules.maxMonthlyHeHours}"></div></div><label class="cov-check"><input type="checkbox" id="cp-role" ${rules.sameRoleOnly?'checked':''}>Bloquear função diferente</label><label class="cov-check"><input type="checkbox" id="cp-scale" ${rules.allowCrossScale?'checked':''}>Permitir cruzar escalas (como Atenção)</label><div class="cp-actions"><button type="button" id="cp-reset">Padrão CLT</button><button type="button" id="cp-save" class="primary">${ic('check')}Salvar configurações</button></div></section>
  </div>`;
 }
@@ -1645,6 +1748,7 @@ function setMobileMenu(open){
 }
 function render(){
  applyTheme();
+ applyNavMode();
  if(!views[tab])tab='Escala';
  const LONG_LBL={Escala:'Escala operacional',Mensal:'Fechamento mensal',Cadastro:'Cadastro de colaboradores',Feriados:'Feriados e pontes',Backup:'Backup e relatórios',Dashboard:'Dashboard executivo',Painel:'Painel de Controle'};
  const unitTxt=db.unit?`${db.unit} · ${LONG_LBL[tab]||tab}`:(LONG_LBL[tab]||tab);
@@ -1683,8 +1787,9 @@ function render(){
  const navEl=$('nav');
  navEl.className='bottom-nav'+(menuTabs.length===6?' cols-6':'');
  navEl.innerHTML=menuTabs.map(t=>`<button class="${t===tab?'active':''}" data-tab="${t}"${t==='Backup'&&pending?' aria-label="Backup (alterações pendentes)" title="Há alterações sem backup"':''}>${ic(NAV[t])}<span>${SHORT_LBL[t]||t}</span>${t==='Backup'&&pending?'<span class="nav-dot" aria-hidden="true"></span>':''}</button>`).join('');
- const sbCtrl=$('sb-ctrl');
+ const sbCtrl=$('sb-ctrl'),mCtrlTop=$('m-ctrl-top');
  if(sbCtrl)sbCtrl.classList.toggle('active',ctrlActive);
+ if(mCtrlTop)mCtrlTop.classList.toggle('active',ctrlActive);
  const tt=$('topbar-title'),ts=$('topbar-sub'),ta=$('topbar-actions');
  if(tt)tt.textContent=LONG_LBL[tab]||tab;
  if(ts)ts.textContent=SUB_LBL[tab]||'';
@@ -1705,7 +1810,7 @@ function render(){
 document.addEventListener('click',async e=>{
  if(e.target?.id==='m-backdrop'){setMobileMenu(false);return}
  const b=e.target.closest('button');if(!b||b.closest('.overlay'))return;const d=b.dataset;
- if(b.id==='m-brand-btn'){setMobileMenu(!mobileMenuOpen);return}
+ if(b.id==='m-brand-btn'){if(db.prefs?.navMode!=='bottom')setMobileMenu(!mobileMenuOpen);return}
  if(d.tab){setMobileMenu(false);tab=d.tab;filter='';teamFilter='';scaleFilter='';render();scrollTo(0,0)}
  else if(d.openctrl){setMobileMenu(false);tab='Painel';filter='';render();scrollTo(0,0)}
  else if(b.id==='cp-opendash'){setMobileMenu(false);tab='Dashboard';filter='';render();scrollTo(0,0)}
@@ -1723,7 +1828,7 @@ document.addEventListener('click',async e=>{
   if(!Number.isFinite(days)||days<1||days>14)return notify('Máximo de dias seguidos deve ficar entre 1 e 14.');
   if(!Number.isFinite(he)||he<0||he>200)return notify('Alerta de HE deve ficar entre 0 e 200h (0 desativa).');
   db.unit=$('cp-unit').value.trim();
-  db.prefs={...(db.prefs||{}),showDashboard:$('cp-dash').checked,theme:$('cp-theme')?.checked?'dark':'light'};
+  db.prefs={...(db.prefs||{}),showDashboard:$('cp-dash').checked,theme:$('cp-theme')?.checked?'dark':'light',navMode:$('cp-navmode')?.value==='bottom'?'bottom':'drawer'};
   db.rules={minRestHours:rest,maxConsecDays:days,maxMonthlyHeHours:he,sameRoleOnly:$('cp-role').checked,allowCrossScale:$('cp-scale').checked};
   commit();notify('Configurações salvas.');
  }
@@ -1791,6 +1896,13 @@ document.addEventListener('change',async e=>{
   if($('updated'))$('updated').textContent=updTxt;
   if($('sb-updated'))$('sb-updated').textContent=updTxt;
   notify(el.checked?'Tema noturno ativado.':'Tema claro ativado.');
+  return;
+ }
+ if(el.id==='cp-navmode'){
+  const mode=el.value==='bottom'?'bottom':'drawer';
+  db.prefs={...(db.prefs||{}),navMode:mode};
+  applyNavMode();save();render();
+  notify(mode==='bottom'?'Abas fixas embaixo e engrenagem no topo ativadas.':'Menu superior recolhível (padrão) ativado.');
   return;
  }
  const f=el.files?.[0];if(!f)return;
