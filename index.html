@@ -119,6 +119,137 @@ nav button.active{box-shadow:inset 0 3px 0 #f7901e;color:var(--navy)}
 .date-panel .date-actions button{min-height:38px}
 #splash{position:fixed;inset:0;z-index:60;background:#0b1f3a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 #splash img{width:112px;height:112px;border-radius:26px;border:1px solid #ffffff26}#splash strong{font-size:36.8px;letter-spacing:-.03em}#splash span{color:#b9cbe0;font-size:16.1px}
+.ask p{white-space:pre-line;margin-top:0}
+.gsi-material-button{background-color:#fff;border:1px solid #747775;border-radius:20px;color:#1f1f1f;font-family:"Roboto",system-ui,-apple-system,sans-serif;font-size:14.9px;font-weight:600;height:44px;min-height:44px;padding:0 16px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:background-color .15s,box-shadow .15s}
+.gsi-material-button:hover:not(:disabled){background-color:#f8fafd;box-shadow:0 1px 3px #0b1f3a26}
+.gsi-material-button:disabled{opacity:.6;cursor:not-allowed}
+.gsi-material-button .gsi-icon{width:20px;height:20px;flex:none;display:block}
+.drive-account{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--soft);margin-bottom:10px}
+.drive-account>div{min-width:0;overflow-wrap:anywhere}
+.drive-account strong{display:block;font-size:14.9px;color:var(--navy)}
+.drive-account .sub{display:block;font-size:12.6px}
+.drive-account button{min-height:36px;padding:4px 12px;font-size:13.8px;flex:none}
+.drive-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}
+@media(min-width:520px){.drive-actions{grid-template-columns:1fr 1fr}}
+.drive-list{border-top:1px solid var(--line);margin-top:8px;padding-top:4px}
+.drive-file{padding:9px 0;border-bottom:1px solid var(--line)}
+.drive-file:last-child{border-bottom:0}
+.drive-file strong{display:block;font-size:14.3px;overflow-wrap:anywhere;color:var(--ink)}
+.drive-file .sub{display:block;font-size:12.6px;margin-top:2px}
+.drive-file-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.drive-file-actions button{min-height:34px;padding:4px 10px;font-size:13.2px}
+.drive-error{background:var(--flt-bg);color:var(--flt);border:1px solid #eec4c9;border-radius:10px;padding:8px 10px;font-size:13.8px;margin:8px 0}
+.drive-note{margin:8px 0}
+.import-err{background:var(--flt-bg);color:var(--flt);border:1px solid #eec4c9;border-radius:10px;padding:10px 12px;font-size:13.8px;margin-top:8px}
+.import-err strong{display:block;margin-bottom:4px}
+.import-err ul{margin:6px 0 8px 18px;padding:0;line-height:1.45}
+.import-err li{margin:2px 0;overflow-wrap:anywhere}
+.import-err button{margin-top:4px;background:var(--surface);color:var(--navy);border-color:var(--line)}
+.cov-banner{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.2px;color:var(--muted);margin:8px 0}
+.cov-banner b{color:var(--navy)}
+.cov-rules{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0}
+.cov-rules summary{cursor:pointer;font-size:13.8px;font-weight:650;color:var(--navy)}
+.cov-rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.cov-rule-grid label{margin:0 0 3px;font-size:12.6px}
+.cov-rule-grid input[type=number]{min-height:38px;padding:5px 8px;width:100%}
+.cov-check{display:flex;align-items:center;gap:8px;font-size:13.2px;color:var(--ink);font-weight:500;margin:8px 0 0;min-height:28px}
+.cov-check input{width:18px;height:18px;min-height:18px;margin:0;padding:0}
+.cov-h{font-size:14.3px;font-weight:750;margin:12px 0 6px;padding:5px 9px;border-radius:8px;display:flex;justify-content:space-between;align-items:center}
+.cov-h.ok{background:var(--prs-bg);color:var(--prs)}
+.cov-h.warn{background:var(--warn-bg);color:var(--warn)}
+.cov-h.block{background:var(--flt-bg);color:var(--flt)}
+.cov-item{border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:7px;background:var(--surface)}
+.cov-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cov-top>div{min-width:0;overflow-wrap:anywhere}
+.cov-top strong{display:block;font-size:14.5px;color:var(--ink)}
+.cov-top .sub{display:block;font-size:12.6px}
+.cov-top button{min-height:36px;padding:4px 12px;font-size:13.2px;flex:none}
+.cov-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.cov-chip{font-size:11.8px;font-weight:700;border-radius:6px;padding:2px 6px;background:var(--accent-soft);color:#0a5866}
+.cov-chip.warn{background:var(--warn-bg);color:var(--warn)}
+.cov-chip.block{background:var(--flt-bg);color:var(--flt)}
+.cov-chip.ok{background:var(--prs-bg);color:var(--prs)}
+.cov-block-list summary{cursor:pointer;list-style:none}
+.cov-block-list summary::-webkit-details-marker{display:none}
+button:disabled{opacity:.6;cursor:not-allowed}
+/* barra compacta de medição na aba Mensal */
+.month-panel{padding:8px 10px}
+.month-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center}
+.month-nav>button{min-height:40px;padding:4px 10px;font-size:13.8px;white-space:nowrap}
+.month-nav .pick.month{grid-column:auto;margin:0;min-height:40px}
+/* destaque sutil de troca de horário no turno (4x4 / 6x3) */
+.day.chg{box-shadow:inset 0 -3.5px 0 #f7901e}
+.mrow.chg{border-left:4px solid #f7901e;padding-left:8px;background:#fffbf2}
+.mrow.today.chg{background:#f0f8f9}
+.chg-pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:4px;background:var(--warn-bg);color:var(--warn)}
+/* grade mensal da equipe inteira */
+.tgrid-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 10px}
+.tgrid-kpi{border-radius:10px;padding:7px 6px;text-align:center;font-size:12px;font-weight:650;line-height:1.2}
+.tgrid-kpi b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.tgrid-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:68vh;background:var(--surface)}
+.tgrid{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:12px}
+.tgrid th,.tgrid td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0;text-align:center;vertical-align:middle}
+.tgrid th{background:var(--navy);color:#fff;font-weight:700;position:sticky;top:0;z-index:2;height:40px;min-width:34px;font-variant-numeric:tabular-nums}
+.tgrid th.hol{text-decoration:underline;text-underline-offset:3px}
+.tgrid th.today{background:var(--accent);box-shadow:inset 0 -3px 0 #f7901e}
+.tgrid th small{display:block;font-size:10px;font-weight:500;color:#b8cfe0;line-height:1}
+.tgrid th.today small{color:#e3f1f3}
+.tgrid .sticky-col{position:sticky;left:0;z-index:1;background:var(--surface);text-align:left;min-width:152px;max-width:185px;padding:5px 8px;box-shadow:2px 0 4px #0b1f3a12}
+.tgrid thead th.sticky-col{z-index:3;background:var(--navy);color:#fff;font-size:12.5px}
+.tgrid .sticky-col strong{display:block;font-size:12.6px;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tgrid .sticky-col small{display:block;font-size:10.8px;color:var(--muted);line-height:1.2;white-space:nowrap}
+.tgrid .gcell{border:0;border-radius:0;min-height:36px;height:36px;width:34px;padding:0;display:flex;align-items:center;justify-content:center;font-size:10.4px;font-weight:800;letter-spacing:.02em;position:relative;background:var(--surface);color:var(--muted)}
+.tgrid .gcell.PRS{background:var(--prs-bg);color:var(--prs)}
+.tgrid .gcell.FLG{background:var(--flg-bg);color:var(--flg)}
+.tgrid .gcell.FLT{background:var(--flt);color:#fff}
+.tgrid .gcell.FER{background:var(--fer-bg);color:var(--fer)}
+.tgrid .gcell.ina{background:#f5f7fa;color:#9aa7b6}
+.tgrid .gcell.today{box-shadow:inset 0 0 0 1.5px var(--navy)}
+.tgrid .gcell.chg{box-shadow:inset 0 -3px 0 #f7901e}
+.tgrid .gcell.today.chg{box-shadow:inset 0 0 0 1.5px var(--navy),inset 0 -3.5px 0 #f7901e}
+.tgrid .gcell.he::after{content:"";position:absolute;top:2px;right:2px;width:5px;height:5px;border-radius:50%;background:#f7901e}
+/* filtros da aba Escala */
+.escala-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.escala-filters label{margin:0 0 3px;font-size:12.5px}
+.escala-filters select{min-height:40px;padding:4px 8px;font-size:14px}
+/* lembrete discreto de backup pendente */
+nav button{position:relative}
+.nav-dot{position:absolute;top:6px;right:calc(50% - 16px);width:8px;height:8px;border-radius:50%;background:#f7901e;border:1.5px solid var(--surface)}
+.backup-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;margin:0 0 12px;border-radius:10px;border:1px solid #f0d7a6;background:var(--warn-bg);color:var(--warn);font-size:13.2px;font-weight:600}
+.backup-bar-actions{display:flex;gap:6px;flex-shrink:0}
+.backup-bar button{min-height:32px;padding:3px 9px;font-size:12.8px;border-color:#e5c382}
+.backup-bar button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.backup-status{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;margin:0 0 10px;font-size:13.5px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.backup-status.dirty{border-color:#f0d7a6;background:var(--warn-bg);color:var(--warn)}
+.backup-status.ok{border-color:#c4e0e5;background:var(--accent-soft);color:var(--accent)}
+/* confirmação/descarte de HE 100% prevista */
+.heprev-box{border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0;background:var(--soft)}
+.heprev-box.warn{border-color:#f0d7a6;background:var(--warn-bg)}
+.heprev-box.done{border-color:#b8dec8;background:var(--prs-bg)}
+.heprev-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.heprev-actions button{min-height:34px;padding:4px 10px;font-size:12.8px}
+.heprev-item{padding:10px 0;border-bottom:1px solid var(--line)}
+.heprev-item:last-of-type{border-bottom:0}
+.heprev-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.heprev-tag{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.heprev-tag.ok{background:var(--prs-bg);color:var(--prs)}
+.heprev-tag.warn{background:var(--warn-bg);color:var(--warn)}
+.anchor-preview{font-size:13px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0}
+/* botões lado a lado para baixar / compartilhar */
+.share-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch}
+.share-row>button{white-space:nowrap}
+.share-row .share-btn{padding:6px 12px}
+/* aviso de nova versão do app (PWA) */
+.pwa-update-bar{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:45;max-width:520px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--navy);color:#fff;font-size:13.8px;font-weight:600;box-shadow:0 10px 26px #0b1d3055}
+.pwa-update-actions{display:flex;gap:6px;flex-shrink:0}
+.pwa-update-bar button{min-height:34px;padding:4px 10px;font-size:13px;border-radius:8px;border:1px solid #ffffff44;background:transparent;color:#fff}
+.pwa-update-bar button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(min-width:720px){
+ .month-nav>button{padding:4px 14px}
+ .tgrid .sticky-col{min-width:190px;max-width:230px}
+ .nav-dot{top:8px;right:10px}
+ .pwa-update-bar{bottom:20px}
+}
 </style></head><body>
 <div id="splash"><img src="./icon-192.png" alt=""><strong>Escala<em>360</em></strong><span>Gestão inteligente de escalas</span></div>
 <header><div class="inner"><img class="logo" src="./icon-192.png" alt=""><div><h1>Escala<em>360</em></h1><p id="unitname"></p></div><div class="upd">Base atualizada<strong id="updated">—</strong></div></div></header>
@@ -133,11 +264,21 @@ const TEAMS=['A','B','C','D','ADM','Férias'],SCALES=['4x4 (12hrs)','6x3','ADM',
 // Fonte única do rodízio: [dias, horário, nome do bloco]
 const RULES={'4x4 (12hrs)':{off:{A:0,B:4,C:2,D:6},blocks:[[2,'07h–19h','Diurno'],[2,'19h–07h','Noturno'],[4,'','Folga']]},
 '6x3':{off:{A:7,B:4,C:1},blocks:[[3,'07h–15h','Manhã'],[3,'15h–23h','Tarde'],[3,'','Folga']]}};
-let db={"people": [], "changes": {}, "history": [], "periods": [], "he": []},persistent=true;
+let db={"people": [], "changes": {}, "history": [], "periods": [], "he": [], "hePrev": {}},persistent=true;
 try{const s=localStorage.getItem(KEY);if(s)db=JSON.parse(s)}catch(e){persistent=false}
 db.periods||=[];
 db.he||=[];
 db.holidays||=[];
+if(!db.hePrev||typeof db.hePrev!=='object'||Array.isArray(db.hePrev))db.hePrev={};
+const DEFAULT_ANCHOR='2026-12-16';
+const BACKUP_META_KEY='efetivo19-last-backup-v1';
+const PERIOD_CODES=['FER','FLT','FLG','PRS'];
+const getAnchorDate=()=>validDate(db.anchorDate)?db.anchorDate:DEFAULT_ANCHOR;
+function anchorSummary(d){
+ if(!validDate(d))return 'Data-âncora inválida.';
+ const show=(sc,teams)=>teams.map(t=>{const r=RULES[sc],len=r.blocks.reduce((s,b)=>s+b[0],0),i=r.off[t];let end=0;for(const [n,,nm] of r.blocks){end+=n;if(i<end)return `${t}: ${nm}`}return `${t}: ?`}).join(', ');
+ return `Na data-âncora ${fmt(d)} → 4x4 (${show('4x4 (12hrs)',['A','B','C','D'])}) · 6x3 (${show('6x3',['A','B','C'])})`;
+}
 function migrateLegacy(data){
  for(const p of data.people||[]){if(p.team==='X')p.team='ADM'}
  for(const r of data.periods||[]){if(r.code==='AFA'){r.code='FLT';r.legacyAfa=true}}
@@ -176,19 +317,19 @@ const staff=()=>db.people.filter(p=>active(p,date));
 function planned(p,d){
  const r=RULES[p.scale];
  if(r){const off=r.off[p.team];if(off===undefined)return {code:'?',time:'',label:'Escala a confirmar'};
-  const len=r.blocks.reduce((s,b)=>s+b[0],0),i=(((Math.round((utc(d)-Date.UTC(2026,11,16))/864e5)+off)%len)+len)%len;let end=0;
+  const len=r.blocks.reduce((s,b)=>s+b[0],0),i=(((Math.round((utc(d)-utc(getAnchorDate()))/864e5)+off)%len)+len)%len;let end=0;
   for(const [n,time,name] of r.blocks){end+=n;if(i<end)return {code:time?'PRS':'FLG',time,label:`Dia ${i+1}/${len} · ${name}`}}}
  if(p.scale==='ADM' && db.holidays.some(h=>h.date===d))return {code:'FLG',time:'',label:'ADM · Feriado / ponte'};
  if(p.scale==='ADM'){const w=new Date(utc(d)).getUTCDay(),off=w===0||w===6;return {code:off?'FLG':'PRS',time:off?'':'07h–17h · ADM',label:off?'ADM · Folga':'ADM · Dia útil'}}
  if(p.scale==='Férias')return {code:'FER',time:'',label:'Férias · confirmar período'};
  return {code:'?',time:'',label:'Escala a confirmar'};
 }
-// Prioridade: lançamento do dia > período > escala prevista
+// Prioridade: período > lançamento do dia > escala prevista
 function shift(p,d){
  const base=planned(p,d),c=db.changes[p.id+'|'+d];
  // Períodos explícitos prevalecem sobre lançamentos diários anteriores.
  const r=db.periods.find(x=>x.pid===p.id&&d>=x.start&&d<=x.end);
- if(r)return {code:r.code,time:'',label:`${LABEL[r.code]} até ${fmt(r.end)}`};
+ if(r)return {code:r.code,time:r.code==='PRS'?(r.time||base.time):'',label:`${LABEL[r.code]}${r.note?' · '+r.note:''} até ${fmt(r.end)}`,period:true};
  if(c)return {code:c.code,time:c.code==='FLG'||c.code==='FER'?'':(c.time||base.time),label:'Lançado · previsto '+base.code,manual:true};
  return base;
 }
@@ -206,12 +347,43 @@ const sortPeople=(a,b)=>teamKey(a.team).localeCompare(teamKey(b.team),'pt-BR')||
 const heDay=(id,d)=>db.he.filter(h=>h.pid===id&&h.date===d);
 const heMinutes=list=>list.reduce((n,h)=>n+Number(h.minutes||0),0);
 const holiday=d=>db.holidays.find(h=>h.date===d);
-const holidayMinutes=(p,d)=>{const s=shift(p,d);if(s.code!=='PRS')return 0;const base=planned(p,d);if(!(base.code==='FLG'||(holiday(d)&&p.scale!=='ADM')))return 0;const t=s.time||'';return t.includes('07h–19h')||t.includes('19h–07h')?720:t.includes('07h–15h')||t.includes('15h–23h')?480:t.includes('07h–17h')?600:0};
+const holidayMinutesRaw=(p,d)=>{const s=shift(p,d);if(s.code!=='PRS')return 0;const base=planned(p,d);if(!(base.code==='FLG'||(holiday(d)&&p.scale!=='ADM')))return 0;const t=s.time||'';return t.includes('07h–19h')||t.includes('19h–07h')?720:t.includes('07h–15h')||t.includes('15h–23h')?480:t.includes('07h–17h')?600:0};
+const hePrevEntry=(pid,d)=>db.hePrev?.[pid+'|'+d]||null;
+const holidayMinutes=(p,d)=>{const st=hePrevEntry(p.id,d)?.status;if(st==='discarded'||st==='converted')return 0;return holidayMinutesRaw(p,d)};
 const duration=n=>`${Math.floor(n/60)}h${String(n%60).padStart(2,'0')}`;
+function hePrevBoxHTML(p,d){
+ const raw=holidayMinutesRaw(p,d);if(!raw||!active(p,d))return '';
+ const ent=hePrevEntry(p.id,d),st=ent?.status||'pending',reason=holiday(d)?holiday(d).type+': '+holiday(d).name:'Trabalho em dia de folga';
+ const hasManual=heDay(p.id,d).length>0;
+ const cls=st==='confirmed'?'done':hasManual&&st==='pending'?'warn':'';
+ const lbl=st==='confirmed'?'Confirmada (100% prevista)':st==='converted'?'Convertida em HE lançada':st==='discarded'?'Descartada':(d>iso(new Date())?'Projeção':'Pendente de confirmação');
+ const btns=st==='pending'?`<button type="button" class="primary" data-heprev="confirm|${d}">Confirmar prevista</button><button type="button" data-heprev="convert|${d}">Converter em HE 100%</button><button type="button" class="danger" data-heprev="discard|${d}">Descartar</button>`
+  :st==='confirmed'?`<button type="button" data-heprev="convert|${d}">Converter em HE 100%</button><button type="button" class="danger" data-heprev="discard|${d}">Descartar</button><button type="button" data-heprev="reset|${d}">Voltar pendente</button>`
+  :`<button type="button" data-heprev="reset|${d}">Restaurar previsão</button>`;
+ return `<div class="heprev-box ${cls}"><b>HE 100% prevista · ${duration(raw)}</b> <span class="heprev-tag ${st==='confirmed'?'ok':hasManual&&st==='pending'?'warn':''}">${lbl}</span><div class="sub">${esc(reason)}${hasManual&&st==='pending'?' · Há HE lançada neste dia: descarte ou converta para evitar soma dupla.':''}</div><div class="heprev-actions">${btns}</div></div>`;
+}
+async function handleHePrevAction(p,d,act){
+ const k=p.id+'|'+d,raw=holidayMinutesRaw(p,d);if(!raw&&act!=='reset')return notify('Não há previsão automática nesta data.');
+ if(act==='confirm'){db.hePrev[k]={status:'confirmed',minutes:raw,at:new Date().toISOString()};log(p,d,'HE PREVISTA CONFIRMADA',duration(raw));commit();notify('HE 100% prevista confirmada.');return true}
+ if(act==='convert'){
+  if(!await ask(`Converter ${duration(raw)} previstos em ${fmt(d)} para lançamento manual de HE 100%? A previsão automática será removida deste dia para evitar soma dupla.`))return false;
+  db.he.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),pid:p.id,date:d,type:holiday(d)?'Feriado / ponte':'Convocação na folga',minutes:raw,note:'Convertida da previsão automática',percent:100});
+  db.hePrev[k]={status:'converted',minutes:raw,at:new Date().toISOString()};
+  log(p,d,'HE CONVERTIDA',`${duration(raw)} · 100%`);commit();notify('Convertida em HE lançada 100%.');return true;
+ }
+ if(act==='discard'){
+  if(!await ask(`Descartar a previsão de ${duration(raw)} em ${fmt(d)} para ${p.name}? Você poderá restaurá-la depois.`))return false;
+  db.hePrev[k]={status:'discarded',minutes:raw,at:new Date().toISOString()};
+  log(p,d,'HE PREVISTA DESCARTADA',duration(raw));commit();notify('Previsão de HE descartada.');return true;
+ }
+ if(act==='reset'){delete db.hePrev[k];log(p,d,'HE PREVISTA RESTAURADA',duration(raw||0));commit();notify('Previsão automática restaurada.');return true}
+ return false;
+}
 function heDialog(id){
  const p=find(id);if(!p)return;const list=heDay(id,date);const o=document.createElement('div');o.className='overlay';
- o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>Hora extra (HE)</h2><p class="muted">${esc(p.name)} · ${fmt(date)}</p><label>Tipo de HE</label><select id="hetype" class="full"><option>Extensão de jornada</option><option>Convocação na folga</option><option>Cobertura de falta</option><option>Atividade extra</option></select><label>Adicional</label><select id="hepercent" class="full"><option value="50">50% · Após expediente</option><option value="100">100% · Feriado / ponte / folga</option></select><label>Quantidade de horas</label><input id="hehours" type="number" min="0.25" max="24" step="0.25" placeholder="Ex.: 2 ou 1,5" class="full"><label>Observação / motivo</label><input id="henote" class="full" placeholder="Ex.: cobertura de ausência"><p class="muted">50% após expediente; 100% em convocação na folga ou feriado/ponte. A previsão automática não deve ser lançada novamente como HE manual. Para gerar a previsão na folga, registre presença e horário na escala.</p><div class="row"><button id="heclose">Fechar</button><button id="hesave" class="primary">Lançar HE</button></div><h3>HE nesta data · ${duration(heMinutes(list))}</h3>${list.map(h=>`<div class="line"><div>${esc(h.type)} · ${h.percent||50}% · ${duration(h.minutes)}<div class="sub">${esc(h.note)}</div></div><button data-heremove="${esc(h.id)}">Excluir</button></div>`).join('')||'<p class="muted">Nenhum lançamento.</p>'}</div>`;
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>Hora extra (HE)</h2><p class="muted">${esc(p.name)} · ${fmt(date)}</p>${hePrevBoxHTML(p,date)}<label>Tipo de HE</label><select id="hetype" class="full"><option>Extensão de jornada</option><option>Convocação na folga</option><option>Cobertura de falta</option><option>Atividade extra</option></select><label>Adicional</label><select id="hepercent" class="full"><option value="50">50% · Após expediente</option><option value="100">100% · Feriado / ponte / folga</option></select><label>Quantidade de horas</label><input id="hehours" type="number" min="0.25" max="24" step="0.25" placeholder="Ex.: 2 ou 1,5" class="full"><label>Observação / motivo</label><input id="henote" class="full" placeholder="Ex.: cobertura de ausência"><p class="muted">50% após expediente; 100% em convocação na folga ou feriado/ponte. A previsão automática não deve ser lançada novamente como HE manual. Para gerar a previsão na folga, registre presença e horário na escala.</p><div class="row"><button id="heclose">Fechar</button><button id="hesave" class="primary">Lançar HE</button></div><h3>HE nesta data · ${duration(heMinutes(list))}</h3>${list.map(h=>`<div class="line"><div>${esc(h.type)} · ${h.percent||50}% · ${duration(h.minutes)}<div class="sub">${esc(h.note)}</div></div><button data-heremove="${esc(h.id)}">Excluir</button></div>`).join('')||'<p class="muted">Nenhum lançamento.</p>'}</div>`;
  document.body.append(o);const rest=planned(p,date).code==='FLG';const holidayWork=!!holidayMinutes(p,date);const updateRate=()=>{$('hepercent').value=($('hetype').value==='Extensão de jornada'&&!rest&&!holidayWork)?'50':'100'};updateRate();$('hetype').onchange=updateRate;o.onclick=async e=>{const t=e.target;if(t===o||t.id==='heclose'){o.remove();return}
+ if(t.dataset.heprev){const [act,hd]=t.dataset.heprev.split('|');if(await handleHePrevAction(p,hd,act)){o.remove();heDialog(id)}return}
  if(t.id==='hesave'){const hours=Number($('hehours').value),minutes=Math.round(hours*60),type=$('hetype').value,note=$('henote').value.trim();if(!Number.isFinite(hours)||hours<.25||hours>24||!Number.isInteger(hours*4))return notify('Informe de 0,25 a 24 horas, em intervalos de 15 minutos.');if(heMinutes(list)+minutes>1440)return notify('O total de HE não pode ultrapassar 24 horas no dia.');if(!note)return notify('Informe o motivo da HE.');db.he.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),pid:id,date,type,minutes,note,percent:Number($('hepercent').value)});log(p,date,'HE',`${type} · ${duration(minutes)} · ${note}`);o.remove();commit();heDialog(id)}
  if(t.dataset.heremove){const h=db.he.find(x=>x.id===t.dataset.heremove);if(h&&await ask('Excluir este lançamento de HE?')){db.he=db.he.filter(x=>x.id!==h.id);log(p,date,'HE EXCLUÍDA',`${h.type} · ${duration(h.minutes)}`);o.remove();commit();heDialog(id)}}};
 }
@@ -219,9 +391,9 @@ const PATHS={calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d=
 users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M16 5a3.5 3.5 0 010 6.5M18 14.5c2 .8 3.2 2.7 3.5 5.5"/>',flag:'<path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/>',save:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
 sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',dusk:'<path d="M3 18h18M7 18a5 5 0 0110 0M12 5v5M9 8l3 3 3-3"/>',moon:'<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
 case:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18"/>',rest:'<path d="M5 8h11v6a5 5 0 01-5 5H10a5 5 0 01-5-5zM16 10h2a2.5 2.5 0 010 5h-2M8 3v2M12 3v2"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17h.01"/>',
-left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',down:'<path d="M5 9l7 7 7-7"/>',more:'<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/>',plus:'<path d="M12 5v14M5 12h14"/>'};
+left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',down:'<path d="M5 9l7 7 7-7"/>',more:'<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/>',plus:'<path d="M12 5v14M5 12h14"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>'};
 const ic=n=>`<svg class="i ${n==='down'?'chev':''}" viewBox="0 0 24 24" aria-hidden="true">${PATHS[n]}</svg>`;
-let filter='',calMode='cal',query='';const closed=new Set();
+let filter='',teamFilter='',scaleFilter='',calMode='cal',mensalMode='individual',query='',dismissedBackupAt='';const closed=new Set();
 const tone=c=>c==='?'?'t-unk':'t-'+c;
 const ava=t=>`<span class="ava tm-${esc(t)}" title="Letra ${esc(t)}">${esc(t==='Férias'?'Fé':t)}</span>`;
 const badge=c=>`<span class="tag ${c==='?'?'':esc(c)}">${esc(c)}</span>`;
@@ -233,7 +405,21 @@ const measureStart=k=>{const [y,m]=k.split('-').map(Number);return iso(new Date(
 const measureEnd=k=>k+'-15';
 const short=d=>fmt(d).slice(0,5);
 const monthName=k=>{const w=new Intl.DateTimeFormat('pt-BR',{month:'long',timeZone:'UTC'}).format(new Date(utc(k+'-01')));return w[0].toUpperCase()+w.slice(1)+'/'+k.slice(0,4)};
+const shiftMonthKey=(k,delta)=>{const [y,m]=k.split('-').map(Number);return iso(new Date(y,m-1+delta,1)).slice(0,7)};
 const datebar=()=>{const k=monthKey(date);return `<section class="date-panel"><label class="pick">${ic('calendar')}<span>${fmt(date)} - ${weekday(date)}</span><input type="date" id="date" value="${date}" aria-label="Data de consulta"></label><div class="date-actions"><button data-move="-1">${ic('left')}Anterior</button><button data-move="0" class="primary">Hoje</button><button data-move="1">Próximo${ic('right')}</button></div><label class="pick month"><span>Medição ${monthName(k)}</span><span>· ${short(measureStart(k))} a ${short(measureEnd(k))} ▾</span><input type="month" id="monthfilter" value="${k}" aria-label="Mês da medição"></label></section>`};
+const monthbar=()=>{const k=monthKey(date);return `<section class="month-panel"><div class="month-nav"><button data-mstep="-1" aria-label="Mês anterior">${ic('left')}Anterior</button><label class="pick month"><span>Medição ${monthName(k)}</span><span>· ${short(measureStart(k))} a ${short(measureEnd(k))} ▾</span><input type="month" id="monthfilter" value="${k}" aria-label="Mês da medição"></label><button data-mstep="1" aria-label="Próximo mês">Próximo${ic('right')}</button></div></section>`};
+// Detecta troca de horário (ex.: 07h–19h → 19h–07h) apenas em escalas de turno (4x4 / 6x3)
+function shiftChangeInfo(p,d){
+ if(p.scale!=='4x4 (12hrs)'&&p.scale!=='6x3')return null;
+ if(!active(p,d))return null;
+ const s=shift(p,d);if(s.code!=='PRS'||!s.time)return null;
+ for(let i=1;i<=10;i++){
+  const prevD=addDays(d,-i);if(!active(p,prevD))continue;
+  const ps=shift(p,prevD);
+  if(ps.code==='PRS'&&ps.time){return ps.time!==s.time?{from:ps.time,to:s.time}:null}
+ }
+ return null;
+}
 const STAT={PRS:'Presente',FLG:'Folga',FLT:'Falta',FER:'Férias','?':'A confirmar'};
 const stats=all=>`<div class="stats">${CODES.map(k=>`<button class="stat ${tone(k)} ${filter===k?'on':''}" data-filter="${k}" aria-pressed="${filter===k}"><b>${all.filter(p=>shift(p,date).code===k).length}</b>${STAT[k]}</button>`).join('')}</div>`;
 const TURN={'07h–15h':['g-manha','sun','Manhã'],'15h–23h':['g-tarde','dusk','Tarde'],'07h–19h':['g-diurno','sun','Diurno'],'19h–07h':['g-noturno','moon','Noturno'],'07h–17h · ADM':['g-adm','case','ADM']};
@@ -242,28 +428,55 @@ function group(key,cls,icon,title,sub,list,count){const shown=filter?list.filter
 const block=(title,body)=>`<section><h2>${title}</h2>${body||'<p class="muted">Nada para mostrar.</p>'}</section>`;
 function calendar(p,start,end){let cells=['S','T','Q','Q','S','S','D'].map(x=>`<i>${x}</i>`).join('');
  cells+='<span></span>'.repeat((new Date(utc(start)).getUTCDay()+6)%7);
- for(let d=start;d<=end;d=addDays(d,1)){const on=active(p,d),s=shift(p,d),he=heDay(p.id,d).length||holidayMinutes(p,d);
-  cells+=`<button class="day ${on?tone(s.code):''} ${d===iso(new Date())?'today':''} ${holiday(d)?'hol':''} ${on&&he?'he':''}" data-monthday="${d}" aria-label="${fmt(d)} ${on?LABEL[s.code]:'Inativo'}"><b>${+d.slice(8)}</b><span>${on?s.code:'—'}</span><span>${on&&s.time?s.time.slice(0,3)+(TURN[s.time]?.[0]==='g-adm'?' ADM':''):'&nbsp;'}</span></button>`}
- return `<div class="cal">${cells}</div><p class="legend">● laranja: HE lançada ou prevista · dia sublinhado: feriado/ponte · toque no dia para lançar.</p>`}
+ for(let d=start;d<=end;d=addDays(d,1)){const on=active(p,d),s=shift(p,d),he=heDay(p.id,d).length||holidayMinutes(p,d),chg=on?shiftChangeInfo(p,d):null;
+  const hourTxt=on&&s.time?`${chg?'⇄ ':''}${s.time.slice(0,3)}${TURN[s.time]?.[0]==='g-adm'?' ADM':''}`:'&nbsp;';
+  cells+=`<button class="day ${on?tone(s.code):''} ${d===iso(new Date())?'today':''} ${holiday(d)?'hol':''} ${on&&he?'he':''} ${chg?'chg':''}" data-monthday="${d}" title="${chg?esc(`Troca de horário: ${chg.from} → ${chg.to}`):''}" aria-label="${fmt(d)} ${on?LABEL[s.code]:'Inativo'}${chg?` · Troca de horário para ${chg.to}`:''}"><b>${+d.slice(8)}</b><span>${on?s.code:'—'}</span><span>${hourTxt}</span></button>`}
+ return `<div class="cal">${cells}</div><p class="legend">● laranja: HE lançada ou prevista · faixa laranja na base (⇄): troca de horário no turno · dia sublinhado: feriado/ponte · toque no dia para lançar.</p>`}
 function monthList(p,start,end){let rows='';
- for(let d=start;d<=end;d=addDays(d,1)){const s=shift(p,d),on=active(p,d);
-  rows+=`<button class="mrow ${d===iso(new Date())?'today':''}" data-monthday="${d}"><span><b>${short(d)}</b><br><span class="sub">${weekday(d)}</span></span>${on?badge(s.code):'<span class="tag">—</span>'}<span>${on?esc(s.time||LABEL[s.code]):'Inativo'}${holidayMinutes(p,d)?' · HE 100% prevista '+duration(holidayMinutes(p,d)):''}${heDay(p.id,d).length?' · HE lançada '+duration(heMinutes(heDay(p.id,d))):''}</span></button>`}
- return rows}
+ for(let d=start;d<=end;d=addDays(d,1)){const s=shift(p,d),on=active(p,d),chg=on?shiftChangeInfo(p,d):null;
+  rows+=`<button class="mrow ${d===iso(new Date())?'today':''} ${chg?'chg':''}" data-monthday="${d}"><span><b>${short(d)}</b><br><span class="sub">${weekday(d)}</span></span>${on?badge(s.code):'<span class="tag">—</span>'}<span>${on?esc(s.time||LABEL[s.code]):'Inativo'}${chg?`<span class="chg-pill">⇄ ${esc(chg.from.slice(0,3))}→${esc(chg.to.slice(0,3))}</span>`:''}${holidayMinutes(p,d)?' · HE 100% prevista '+duration(holidayMinutes(p,d)):''}${heDay(p.id,d).length?' · HE lançada '+duration(heMinutes(heDay(p.id,d))):''}</span></button>`}
+ return rows+`<p class="legend">Faixa lateral laranja (⇄): dia em que o turno muda de horário.</p>`}
+function teamGrid(start,end){
+ const days=[];for(let d=start;d<=end;d=addDays(d,1))days.push(d);
+ const people=db.people.filter(p=>days.some(d=>active(p,d))).sort((a,b)=>a.name.trim().localeCompare(b.name.trim(),'pt-BR',{sensitivity:'base'})||String(a.id).localeCompare(String(b.id),'pt-BR'));
+ if(!people.length)return '<p class="muted">Nenhum colaborador ativo nesta medição.</p>';
+ const today=iso(new Date()),wd=d=>weekday(d)[0];
+ let totFlt=0,totFer=0;
+ const bodyRows=people.map(p=>{
+  const tds=days.map(d=>{
+   const on=active(p,d),s=shift(p,d),he=on&&(heDay(p.id,d).length||holidayMinutes(p,d)),chg=on?shiftChangeInfo(p,d):null;
+   if(on){if(s.code==='FLT')totFlt++;if(s.code==='FER')totFer++}
+   const cls=`gcell ${on?esc(s.code==='?'?'unk':s.code):'ina'} ${d===today?'today':''} ${he?'he':''} ${chg?'chg':''}`;
+   const tip=`${p.name} · ${fmt(d)} · ${on?(LABEL[s.code]||s.code)+(s.time?' ('+s.time+')':''):'Inativo'}${chg?` · Troca: ${chg.from} → ${chg.to}`:''}`;
+   return `<td><button class="${cls}" data-gridcell="${esc(p.id)}|${d}" title="${esc(tip)}" aria-label="${esc(tip)}">${on?esc(s.code):'—'}</button></td>`;
+  }).join('');
+  return `<tr><td class="sticky-col"><strong>${esc(p.name)}</strong><small>${esc(p.team)} · ${esc(p.scale)}</small></td>${tds}</tr>`;
+ }).join('');
+ const headCells=days.map(d=>`<th class="${d===today?'today':''} ${holiday(d)?'hol':''}" title="${esc(fmt(d)+(holiday(d)?' · '+holiday(d).type+': '+holiday(d).name:''))}">${d.slice(8)}<small>${wd(d)}</small></th>`).join('');
+ return `<div class="tgrid-kpis"><div class="tgrid-kpi t-PRS"><b>${people.length}</b>Ativos na medição</div><div class="tgrid-kpi t-FLT"><b>${totFlt}</b>Faltas (FLT)</div><div class="tgrid-kpi t-FER"><b>${totFer}</b>Dias de férias</div></div><div class="tgrid-wrap"><table class="tgrid"><thead><tr><th class="sticky-col">Colaborador</th>${headCells}</tr></thead><tbody>${bodyRows}</tbody></table></div><p class="legend">● laranja: HE lançada ou prevista · faixa laranja na base: troca de horário no turno · dia sublinhado: feriado/ponte · toque em qualquer célula para editar.</p>`;
+}
 // HE do colaborador na medição: itens por dia (lançadas + 100% prevista)
 function heItems(p,start,end){const today=iso(new Date()),out=[];
  for(let d=start;d<=end;d=addDays(d,1)){const list=heDay(p.id,d);
   for(const h of list)out.push({d,kind:(h.percent||50)===100?'100':'50',min:Number(h.minutes),tag:'Lançada',text:h.type+(h.note?' · '+h.note:'')});
   const m=active(p,d)?holidayMinutes(p,d):0;
-  if(m)out.push({d,kind:'prev',min:m,tag:d>today?'Projeção':'Prevista',text:(holiday(d)?holiday(d).type+': '+holiday(d).name:'Trabalho em dia de folga')+(list.length?' · há HE lançada neste dia, confira para não somar duas vezes':'')})}
+  if(m){const st=hePrevEntry(p.id,d)?.status||'pending';out.push({d,kind:'prev',status:st,min:m,tag:st==='confirmed'?'Confirmada':d>today?'Projeção':'Prevista',text:(holiday(d)?holiday(d).type+': '+holiday(d).name:'Trabalho em dia de folga')+(list.length&&st==='pending'?' · há HE lançada neste dia, descarte ou converta para evitar soma dupla':'')})}}
  return out}
 const HEKIND={'50':'HE lançada 50%','100':'HE lançada 100%',prev:'HE 100% prevista'};
 function heChips(p,start,end){const items=heItems(p,start,end);
  const chips=Object.keys(HEKIND).sort((a,b)=>['50','100','prev'].indexOf(a)-['50','100','prev'].indexOf(b)).map(k=>{const n=items.filter(x=>x.kind===k).reduce((t,x)=>t+x.min,0);return n?`<button data-hekind="${k}">${HEKIND[k]} <b>${duration(n)}</b> ›</button>`:''}).join('');
  return chips?`<div class="he-line">${chips}</div>`:''}
-function heListDialog(kind){const p=find(selected);if(!p)return;const k=monthKey(date),items=heItems(p,measureStart(k),measureEnd(k)).filter(x=>x.kind===kind);
+function heListDialog(kind){const p=find(selected);if(!p)return;const k=monthKey(date),start=measureStart(k),end=measureEnd(k),items=heItems(p,start,end).filter(x=>x.kind===kind);
+ const archived=[];
+ if(kind==='prev')for(let d=start;d<=end;d=addDays(d,1)){const ent=hePrevEntry(p.id,d);if(ent&&(ent.status==='discarded'||ent.status==='converted'))archived.push({d,ent})}
  const o=document.createElement('div');o.className='overlay';
- o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${HEKIND[kind]} · ${duration(items.reduce((t,x)=>t+x.min,0))}</h2><p class="muted">${esc(p.name)} · Medição ${monthName(k)}</p>${items.map(x=>`<div class="line"><div><b>${fmt(x.d)} · ${weekday(x.d)}</b> · ${duration(x.min)}<div class="sub">${esc(x.text)}</div></div><span class="note">${x.tag}</span></div>`).join('')}${kind==='prev'?'<p class="muted"><b>Projeção:</b> data futura. <b>Prevista:</b> data de hoje ou passada, calculada pela escala; confirme se a jornada foi cumprida.</p>':''}<button class="full" data-x="1">Fechar</button></div>`;
- document.body.append(o);o.onclick=e=>{if(e.target===o||e.target.dataset.x)o.remove()}}
+ const body=kind==='prev'
+  ?(items.map(x=>`<div class="heprev-item"><div class="heprev-head"><div><b>${fmt(x.d)} · ${weekday(x.d)}</b> · ${duration(x.min)}<div class="sub">${esc(x.text)}</div></div><span class="heprev-tag ${x.status==='confirmed'?'ok':''}">${x.tag}</span></div><div class="heprev-actions">${x.status==='pending'?`<button type="button" class="primary" data-heprev="confirm|${x.d}">Confirmar</button><button type="button" data-heprev="convert|${x.d}">Converter em HE 100%</button><button type="button" class="danger" data-heprev="discard|${x.d}">Descartar</button>`:`<button type="button" data-heprev="convert|${x.d}">Converter em HE 100%</button><button type="button" class="danger" data-heprev="discard|${x.d}">Descartar</button><button type="button" data-heprev="reset|${x.d}">Voltar pendente</button>`}</div></div>`).join('')||'<p class="muted">Nenhuma previsão ativa neste período.</p>')
+   +(archived.length?`<details style="margin-top:10px"><summary class="sub">Descartadas / convertidas (${archived.length})</summary>${archived.map(a=>`<div class="line"><div><b>${fmt(a.d)}</b> · ${duration(a.ent.minutes||0)}<div class="sub">${a.ent.status==='converted'?'Convertida em HE lançada 100%':'Descartada'}</div></div><button type="button" data-heprev="reset|${a.d}">Restaurar</button></div>`).join('')}</details>`:'')
+  :items.map(x=>`<div class="line"><div><b>${fmt(x.d)} · ${weekday(x.d)}</b> · ${duration(x.min)}<div class="sub">${esc(x.text)}</div></div><span class="note">${x.tag}</span></div>`).join('');
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${HEKIND[kind]} · ${duration(items.reduce((t,x)=>t+x.min,0))}</h2><p class="muted">${esc(p.name)} · Medição ${monthName(k)}</p>${body}${kind==='prev'?'<p class="muted" style="margin-top:10px"><b>Confirmar:</b> mantém a previsão como validada (sem duplicar). <b>Converter:</b> cria lançamento manual de HE 100% e desativa a previsão automática. <b>Descartar:</b> remove dos totais caso a jornada não tenha sido cumprida.</p>':''}<button class="full" data-x="1">Fechar</button></div>`;
+ document.body.append(o);o.onclick=async e=>{const t=e.target;if(t===o||t.dataset.x){o.remove();return}
+  if(t.dataset.heprev){const [act,hd]=t.dataset.heprev.split('|');if(await handleHePrevAction(p,hd,act)){o.remove();heListDialog(kind)}}}}
 function summary(p,start,end){const n={PRS:0,FLG:0,FLT:0,FER:0,'?':0};let h50=0,h100=0,prev=0;
  for(let d=start;d<=end;d=addDays(d,1)){if(active(p,d))n[shift(p,d).code]++;for(const h of heDay(p.id,d))(h.percent||50)===100?h100+=Number(h.minutes):h50+=Number(h.minutes);prev+=holidayMinutes(p,d)}
  return `<div class="stats">${CODES.map(k=>`<div class="stat ${tone(k)}" style="border-radius:10px;display:flex;justify-content:center;align-items:center"><b>${n[k]}</b>${STAT[k]}</div>`).join('')}</div>${heChips(p,start,end)}`}
@@ -271,23 +484,276 @@ const norm2=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLower
 function cadRows(){const list=db.people.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')).filter(p=>norm2([p.name,p.id,p.role,p.team,p.scale].join(' ')).includes(norm2(query)));
  return list.map(p=>{const st=statusLabel(p);return `<button class="person action ${st.startsWith('Inativo')?'off':''}" data-menu="${esc(p.id)}">${ava(p.team)}<div><span class="name">${esc(p.name)}</span><span class="meta">${esc(p.id)} · ${esc(p.role)}</span><span class="meta">${esc(p.scale)}</span>${st==='Ativo'?'':`<span class="note">${esc(st)}</span>`}</div>${ic('more')}</button>`}).join('')||'<p class="muted" style="padding:0 12px">Nenhum colaborador encontrado.</p>'}
 const csvText=rows=>'\uFEFF'+rows.map(r=>r.map(v=>{v=String(v??'');return /[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\r\n')+'\r\n';
-function download(name,text,type){const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function downloadBlob(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+function download(name,text,type){downloadBlob(name,new Blob([text],{type}))}
+async function shareFile(name,data,type,title='Escala360'){
+ const blob=data instanceof Blob?data:new Blob([data],{type});
+ try{
+  if(typeof File!=='undefined'&&navigator.share&&navigator.canShare){
+   const file=new File([blob],name,{type:type||blob.type});
+   if(navigator.canShare({files:[file]})){
+    await navigator.share({title,text:name,files:[file]});
+    return 'shared';
+   }
+  }
+ }catch(err){
+  if(err?.name==='AbortError')return 'cancelled';
+ }
+ downloadBlob(name,blob);
+ notify('Envio direto não disponível neste navegador; o arquivo foi baixado.');
+ return 'downloaded';
+}
 const peopleCSV=()=>csvText([['Matrícula','Nome','Letra','Escala','Função'],...db.people.map(p=>[p.id,p.name,p.team,p.scale,p.role])]);
 const holidaysCSV=()=>csvText([['Data','Tipo','Descrição'],...db.holidays.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(h=>[fmt(h.date),h.type,h.name])]);
+const peopleTemplateCSV=()=>csvText([
+ ['Matrícula','Nome','Letra','Escala','Função'],
+ ['1001','João Silva (EXEMPLO)','A','4x4 (12hrs)','Operador'],
+ ['1002','Ana Costa (EXEMPLO)','B','4x4 (12hrs)','Operadora'],
+ ['1003','Maria Souza (EXEMPLO)','C','6x3','Auxiliar'],
+ ['1004','Carlos Lima (EXEMPLO)','ADM','ADM','Supervisor'],
+ ['1005','Lucas Pereira (EXEMPLO)','Férias','Férias','Técnico']
+]);
+const holidaysTemplateCSV=()=>csvText([
+ ['Data','Tipo','Descrição'],
+ ['25/12/2026','Feriado','Natal (EXEMPLO)'],
+ ['31/12/2026','Ponte','Ponte de Ano Novo (EXEMPLO)']
+]);
+function buildBackupPayload(){return JSON.stringify({...db,app:'Escala360',schemaVersion:1,exportedAt:new Date().toISOString()},null,2)}
+function getBackupMeta(){try{const raw=localStorage.getItem(BACKUP_META_KEY);return raw?JSON.parse(raw):null}catch(e){return null}}
+function markBackupSynced(target='JSON local'){
+ try{localStorage.setItem(BACKUP_META_KEY,JSON.stringify({at:new Date().toISOString(),target,dbUpdatedAt:db.updatedAt||''}))}catch(e){}
+ dismissedBackupAt='';
+ render();
+}
+window.markBackupSynced=markBackupSynced;
+function hasAnyData(){return db.people.length>0||Object.keys(db.changes||{}).length>0||db.periods.length>0||db.he.length>0||db.holidays.length>0}
+function isBackupPending(){
+ if(!hasAnyData())return false;
+ const m=getBackupMeta();
+ if(!m||!m.at)return true;
+ if(!db.updatedAt)return false;
+ return db.updatedAt!==m.dbUpdatedAt&&new Date(db.updatedAt).getTime()>new Date(m.at).getTime();
+}
+function backupStatusHTML(){
+ const m=getBackupMeta(),pending=isBackupPending();
+ if(!hasAnyData())return '<div class="backup-status">Ainda não há dados para fazer backup.</div>';
+ if(pending){
+  const last=m?.at?`Último backup em ${new Date(m.at).toLocaleString('pt-BR')} (${esc(m.target||'local')}).`:'Nenhum backup realizado ainda neste aparelho.';
+  return `<div class="backup-status dirty"><div><b>Backup pendente</b><div class="sub">${last} Exporte JSON local ou envie para o Google Drive.</div></div></div>`;
+ }
+ return `<div class="backup-status ok"><div><b>Backup em dia</b><div class="sub">Último backup em ${new Date(m.at).toLocaleString('pt-BR')} (${esc(m.target||'local')}).</div></div></div>`;
+}
+function validateBackup(o){
+ if(!o||typeof o!=='object'||Array.isArray(o))throw Error('Backup inválido.');
+ if(!Array.isArray(o.people)||!o.people.every(p=>p&&p.id&&p.name&&p.scale&&p.team&&p.role)||!o.changes||typeof o.changes!=='object'||Array.isArray(o.changes)||!Array.isArray(o.history))throw Error('Backup inválido.');
+ for(const k of ['periods','he','holidays'])if(o[k]!==undefined&&!Array.isArray(o[k]))throw Error(`Campo "${k}" inválido no backup.`);
+ if(o.hePrev!==undefined&&(!o.hePrev||typeof o.hePrev!=='object'||Array.isArray(o.hePrev)))throw Error('Campo "hePrev" inválido no backup.');
+ if(o.anchorDate!==undefined&&o.anchorDate!==''&&!validDate(o.anchorDate))throw Error('Campo "anchorDate" inválido no backup.');
+ return o;
+}
+function backupSummary(o){
+ const c=Object.keys(o.changes||{}).length,per=(o.periods||[]).length,he=(o.he||[]).length,hol=(o.holidays||[]).length;
+ return `${o.people.length} colaborador(es) · ${c} alteração(ões) · ${per} período(s) · ${he} HE · ${hol} feriado(s)`;
+}
+function applyBackup(o,source='JSON local'){db=o;db.periods||=[];db.he||=[];db.holidays||=[];if(!db.hePrev||typeof db.hePrev!=='object'||Array.isArray(db.hePrev))db.hePrev={};migrateLegacy(db);save();markBackupSynced(source)}
+function formatBytes(n){const v=Number(n);if(!Number.isFinite(v)||v<=0)return '';return v<1024?v+' B':v<1048576?(v/1024).toFixed(1).replace('.',',')+' KB':(v/1048576).toFixed(1).replace('.',',')+' MB'}
+window.driveState={status:'loading',user:null,files:[],busy:false,loadingFiles:false,error:'',notice:''};
+const googleIconSVG=`<svg class="gsi-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
+function driveSectionHTML(){
+ const st=window.driveState||{status:'loading',user:null,files:[],busy:false,loadingFiles:false,error:'',notice:''};
+ const err=st.error?`<p class="drive-error" role="alert">${esc(st.error)}</p>`:'';
+ const note=st.notice?`<p class="warn drive-note">${esc(st.notice)}</p>`:'';
+ if(st.status==='signed_in'&&st.user){
+  const list=st.loadingFiles?'<p class="muted">Carregando backups do Google Drive...</p>'
+   :st.files.length?`<div class="drive-list">${st.files.map(f=>`<div class="drive-file"><strong>${esc(f.name)}</strong><span class="sub">${f.modifiedTime?'Atualizado em '+new Date(f.modifiedTime).toLocaleString('pt-BR'):'Data indisponível'}${f.size?' · '+formatBytes(f.size):''}</span><div class="drive-file-actions"><button class="primary" data-drive-restore="${esc(f.id)}" ${st.busy?'disabled':''}>Baixar e restaurar</button><button data-drive-update="${esc(f.id)}" ${st.busy?'disabled':''}>Sobrescrever</button><button class="danger" data-drive-delete="${esc(f.id)}" ${st.busy?'disabled':''}>Excluir</button></div></div>`).join('')}</div>`
+   :'<p class="muted">Nenhum backup do Escala360 encontrado no Google Drive.</p>';
+  return `<section><h2>Backup online (Google Drive)</h2><div class="drive-account"><div><strong>${esc(st.user.name||'Conta Google')}</strong><span class="sub">${esc(st.user.email||'')}</span></div><button id="drive-signout" ${st.busy?'disabled':''}>Sair</button></div>${err}${note}<div class="drive-actions"><button id="drive-upload" class="primary" ${st.busy?'disabled':''}>${ic('save')}Enviar novo backup</button><button id="drive-refresh" ${st.busy||st.loadingFiles?'disabled':''}>Atualizar lista</button></div><p class="sub">O Escala360 acessa apenas os arquivos de backup criados por este aplicativo.</p><h3>Backups no Google Drive</h3>${list}</section>`;
+ }
+ const disabled=st.status==='loading'||st.status==='unavailable'||st.busy;
+ const label=st.status==='loading'?'Carregando conexão Google...':st.busy?'Conectando...':'Entrar com Google';
+ return `<section><h2>Backup online (Google Drive)</h2><p class="muted">Entre com sua conta Google para enviar e restaurar backups do Escala360 direto no seu Google Drive. O aplicativo acessa apenas os arquivos criados por ele.</p>${err}${note}<button id="drive-signin" class="gsi-material-button" ${disabled?'disabled':''}>${googleIconSVG}<span>${label}</span></button></section>`;
+}
+// Gerador local de planilha Excel (.xlsx) sem bibliotecas externas (ZIP sem compressão)
+const crc32Table=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[i]=c>>>0}return t})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=crc32Table[(c^u8[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function makeZipBlob(files){
+ const enc=new TextEncoder(),locals=[],centrals=[];let offset=0;
+ const w16=(a,o,v)=>{a[o]=v&255;a[o+1]=(v>>>8)&255};
+ const w32=(a,o,v)=>{a[o]=v&255;a[o+1]=(v>>>8)&255;a[o+2]=(v>>>16)&255;a[o+3]=(v>>>24)&255};
+ for(const f of files){
+  const nm=enc.encode(f.name),data=typeof f.data==='string'?enc.encode(f.data):f.data,crc=crc32(data);
+  const lh=new Uint8Array(30+nm.length);
+  w32(lh,0,0x04034b50);w16(lh,4,20);w16(lh,6,0x0800);w16(lh,12,0x5998);
+  w32(lh,14,crc);w32(lh,18,data.length);w32(lh,22,data.length);w16(lh,26,nm.length);lh.set(nm,30);
+  locals.push(lh,data);
+  const ch=new Uint8Array(46+nm.length);
+  w32(ch,0,0x02014b50);w16(ch,4,20);w16(ch,6,20);w16(ch,8,0x0800);w16(ch,14,0x5998);
+  w32(ch,16,crc);w32(ch,20,data.length);w32(ch,24,data.length);w16(ch,28,nm.length);w32(ch,42,offset);ch.set(nm,46);
+  centrals.push(ch);offset+=lh.length+data.length;
+ }
+ const csize=centrals.reduce((s,b)=>s+b.length,0),end=new Uint8Array(22);
+ w32(end,0,0x06054b50);w16(end,8,files.length);w16(end,10,files.length);w32(end,12,csize);w32(end,16,offset);
+ return new Blob([...locals,...centrals,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const xmlEsc=s=>String(s??'').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+function colName(i){let s='',n=i;do{s=String.fromCharCode(65+(n%26))+s;n=Math.floor(n/26)-1}while(n>=0);return s}
+const xCell=(c,r,s,v,t,f)=>{
+ const ref=colName(c)+r;
+ if(f)return `<c r="${ref}" s="${s}"><f>${xmlEsc(f)}</f><v>${Number(v)||0}</v></c>`;
+ if(t==='n')return `<c r="${ref}" s="${s}"><v>${Number(v)||0}</v></c>`;
+ if(v===''||v===null||v===undefined)return `<c r="${ref}" s="${s}"/>`;
+ return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xmlEsc(v)}</t></is></c>`;
+};
+function xStyles(){
+ const font=(sz,b,col)=>`<font><sz val="${sz}"/><b val="${b?1:0}"/><color rgb="${col}"/><name val="Calibri"/></font>`;
+ const fill=argb=>`<fill><patternFill patternType="solid"><fgColor rgb="${argb}"/><bgColor indexed="64"/></patternFill></fill>`;
+ const bdr=col=>`<border><left style="thin"><color rgb="${col}"/></left><right style="thin"><color rgb="${col}"/></right><top style="thin"><color rgb="${col}"/></top><bottom style="thin"><color rgb="${col}"/></bottom><diagonal/></border>`;
+ const xf=(fi,fl,bd,al,nf=0)=>`<xf numFmtId="${nf}" fontId="${fi}" fillId="${fl}" borderId="${bd}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"${nf?' applyNumberFormat="1"':''}><alignment horizontal="${al[0]}" vertical="center" wrapText="${al[1]?1:0}"/></xf>`;
+ const fonts=[font(11,0,'FF14263A'),font(11,1,'FFFFFFFF'),font(11,1,'FF14263A'),font(13,1,'FFFFFFFF')];
+ const fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>',fill('FF1B365D'),fill('FF92D050'),fill('FF7030A0'),fill('FFFF0000'),fill('FF00B0F0'),fill('FFE9EDF2'),fill('FFF2F5F9'),fill('FFFFF5DC')];
+ const bdrs=['<border><left/><right/><top/><bottom/><diagonal/></border>',bdr('FFBFBFBF'),bdr('FF2F4F75')];
+ const xfs=[
+  xf(0,0,0,['left',0]),xf(1,2,2,['right',0]),xf(3,2,2,['center',0]),xf(1,2,2,['center',1]),xf(1,2,2,['left',0]),
+  xf(1,3,1,['center',0]),xf(1,4,1,['center',0]),xf(1,5,1,['center',0]),xf(1,6,1,['center',0]),xf(2,7,1,['center',0]),
+  xf(0,0,1,['center',0]),xf(0,0,1,['left',0]),xf(0,0,1,['center',0]),xf(0,0,1,['center',0]),xf(0,0,1,['right',0],2),
+  xf(2,8,1,['left',0]),xf(2,8,1,['center',0]),xf(2,8,1,['right',0],2),xf(3,2,2,['center',0],2),xf(1,2,2,['left',1]),
+  xf(2,9,1,['center',1])
+ ];
+ return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="${bdrs.length}">${bdrs.join('')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs></styleSheet>`;
+}
+function xSheet(rows,widths,freeze,merges,heights){
+ const maxCol=Math.max(1,...widths.map((_,i)=>i+1));
+ const dim=`A1:${colName(maxCol-1)}${Math.max(1,rows.length)}`;
+ const pane=freeze?`<pane xSplit="${freeze[0]}" ySplit="${freeze[1]}" topLeftCell="${colName(freeze[0])}${freeze[1]+1}" activePane="bottomRight" state="frozen"/>`:'';
+ const cols=widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('');
+ const data=rows.map((cells,ri)=>{const r=ri+1,ht=heights?.[r]?` ht="${heights[r]}" customHeight="1"`:'';return `<row r="${r}"${ht}>${cells.join('')}</row>`}).join('');
+ const mg=merges?.length?`<mergeCells count="${merges.length}">${merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>`:'';
+ return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="${dim}"/><sheetViews><sheetView workbookViewId="0">${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="20"/><cols>${cols}</cols><sheetData>${data}</sheetData>${mg}</worksheet>`;
+}
+async function exportMeasurementXlsx(k,shareMode=false){
+ const start=measureStart(k),end=measureEnd(k);
+ const days=[];for(let d=start;d<=end;d=addDays(d,1))days.push(d);
+ const people=db.people.filter(p=>days.some(d=>active(p,d))).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+ if(!people.length)return notify('Não há colaboradores ativos neste período para exportar.');
+ const nd=days.length,lastDayCol=colName(nd),lastRow=people.length+2,sumCol=nd+1;
+ const tot={PRS:0,FLG:0,FLT:0,FER:0,h50:0,h100:0,prev:0};
+ const perRows=people.map(p=>{
+  const cnt={PRS:0,FLG:0,FLT:0,FER:0,ina:0};let m50=0,m100=0,mprev=0;
+  const cells=days.map(d=>{
+   if(!active(p,d)){cnt.ina++;return {code:'',st:10}}
+   const c=shift(p,d).code;
+   if(cnt[c]!==undefined)cnt[c]++;
+   for(const h of heDay(p.id,d))(h.percent||50)===100?m100+=Number(h.minutes):m50+=Number(h.minutes);
+   mprev+=holidayMinutes(p,d);
+   const st=c==='PRS'?5:c==='FLG'?6:c==='FLT'?7:c==='FER'?8:9;
+   return {code:c,st};
+  });
+  tot.PRS+=cnt.PRS;tot.FLG+=cnt.FLG;tot.FLT+=cnt.FLT;tot.FER+=cnt.FER;tot.h50+=m50;tot.h100+=m100;tot.prev+=mprev;
+  return {p,cnt,m50,m100,mprev,cells};
+ });
+ // Aba 1: Medição (mesmo layout visual do print: -16..-15, cores PRS/FLG/FLT/FER)
+ const totalCols1=nd+8;
+ const r1=Array.from({length:totalCols1},(_,c)=>xCell(c,1,1,''));
+ const merges1=[];
+ const putBanner=(c0,c1,lbl,val,formula,sty=2)=>{
+  if(c1>c0)merges1.push(`${colName(c0)}1:${colName(c1)}1`);
+  r1[c0]=xCell(c0,1,1,lbl);
+  r1[c1+1]=xCell(c1+1,1,sty,val,'n',formula);
+ };
+ putBanner(0,0,'FALTAS:',tot.FLT,`COUNTIF(B3:${lastDayCol}${lastRow},"FLT")`,2);
+ putBanner(3,4,'PRS:',tot.PRS,`COUNTIF(B3:${lastDayCol}${lastRow},"PRS")`,2);
+ putBanner(7,8,'FLG:',tot.FLG,`COUNTIF(B3:${lastDayCol}${lastRow},"FLG")`,2);
+ putBanner(11,12,'FER:',tot.FER,`COUNTIF(B3:${lastDayCol}${lastRow},"FER")`,2);
+ putBanner(15,17,'HE 50% (h):',+(tot.h50/60).toFixed(2),`SUM(${colName(sumCol+4)}3:${colName(sumCol+4)}${lastRow})`,18);
+ putBanner(20,22,'HE 100% (h):',+(tot.h100/60).toFixed(2),`SUM(${colName(sumCol+5)}3:${colName(sumCol+5)}${lastRow})`,18);
+ putBanner(25,27,'HE PREV (h):',+(tot.prev/60).toFixed(2),`SUM(${colName(sumCol+6)}3:${colName(sumCol+6)}${lastRow})`,18);
+ const r2=[xCell(0,2,19,'EFETIVO -- DIA DO MÊS'),...days.map((d,i)=>xCell(i+1,2,3,'-'+d.slice(8))),
+  xCell(sumCol,2,20,'PRS'),xCell(sumCol+1,2,20,'FLG'),xCell(sumCol+2,2,20,'FLT'),xCell(sumCol+3,2,20,'FER'),
+  xCell(sumCol+4,2,20,'HE 50% (h)'),xCell(sumCol+5,2,20,'HE 100% (h)'),xCell(sumCol+6,2,20,'HE Prev. (h)')];
+ const mRows=[r1,r2,...perRows.map((x,i)=>{
+  const rn=i+3,rng=`B${rn}:${lastDayCol}${rn}`;
+  return [xCell(0,rn,4,x.p.name.toUpperCase()),
+   ...x.cells.map((c,ci)=>xCell(ci+1,rn,c.st,c.code)),
+   xCell(sumCol,rn,13,x.cnt.PRS,'n',`COUNTIF(${rng},"PRS")`),
+   xCell(sumCol+1,rn,13,x.cnt.FLG,'n',`COUNTIF(${rng},"FLG")`),
+   xCell(sumCol+2,rn,13,x.cnt.FLT,'n',`COUNTIF(${rng},"FLT")`),
+   xCell(sumCol+3,rn,13,x.cnt.FER,'n',`COUNTIF(${rng},"FER")`),
+   xCell(sumCol+4,rn,14,+(x.m50/60).toFixed(2),'n'),
+   xCell(sumCol+5,rn,14,+(x.m100/60).toFixed(2),'n'),
+   xCell(sumCol+6,rn,14,+(x.mprev/60).toFixed(2),'n')];
+ })];
+ const w1=[38,...days.map(()=>5.2),6,6,6,6,11,11.5,11.5];
+ // Aba 2: Resumo HE
+ const h2=['Matrícula','Nome','Função','Letra','Escala','PRS','FLG','FLT','FER','Inativo','HE 50% (h)','HE 100% (h)','HE Prev. (h)','Total HE (h)'];
+ const resRows=[h2.map((t,i)=>xCell(i,1,i<2?19:3,t)),...perRows.map((x,i)=>{
+  const rn=i+2,h50=+(x.m50/60).toFixed(2),h100=+(x.m100/60).toFixed(2),hpr=+(x.mprev/60).toFixed(2),ht=+(h50+h100+hpr).toFixed(2);
+  return [xCell(0,rn,12,x.p.id),xCell(1,rn,11,x.p.name.toUpperCase()),xCell(2,rn,11,x.p.role),xCell(3,rn,12,x.p.team),xCell(4,rn,12,x.p.scale),
+   xCell(5,rn,13,x.cnt.PRS,'n'),xCell(6,rn,13,x.cnt.FLG,'n'),xCell(7,rn,13,x.cnt.FLT,'n'),xCell(8,rn,13,x.cnt.FER,'n'),xCell(9,rn,13,x.cnt.ina,'n'),
+   xCell(10,rn,14,h50,'n'),xCell(11,rn,14,h100,'n'),xCell(12,rn,14,hpr,'n'),xCell(13,rn,14,ht,'n',`SUM(K${rn}:M${rn})`)];
+ })];
+ const tr=perRows.length+2,lr=tr-1;
+ resRows.push([xCell(0,tr,15,'TOTAL'),xCell(1,tr,15,`${perRows.length} colaborador(es)`),xCell(2,tr,15,''),xCell(3,tr,15,''),xCell(4,tr,15,''),
+  xCell(5,tr,16,tot.PRS,'n',`SUM(F2:F${lr})`),xCell(6,tr,16,tot.FLG,'n',`SUM(G2:G${lr})`),xCell(7,tr,16,tot.FLT,'n',`SUM(H2:H${lr})`),xCell(8,tr,16,tot.FER,'n',`SUM(I2:I${lr})`),
+  xCell(9,tr,16,perRows.reduce((s,x)=>s+x.cnt.ina,0),'n',`SUM(J2:J${lr})`),
+  xCell(10,tr,17,+(tot.h50/60).toFixed(2),'n',`SUM(K2:K${lr})`),xCell(11,tr,17,+(tot.h100/60).toFixed(2),'n',`SUM(L2:L${lr})`),
+  xCell(12,tr,17,+(tot.prev/60).toFixed(2),'n',`SUM(M2:M${lr})`),xCell(13,tr,17,+((tot.h50+tot.h100+tot.prev)/60).toFixed(2),'n',`SUM(N2:N${lr})`)]);
+ // Aba 3: Lançamentos HE
+ const heDetail=[];
+ for(const p of people)for(const item of heItems(p,start,end)){
+  heDetail.push({d:item.d,id:p.id,name:p.name.toUpperCase(),tag:item.tag,kind:item.kind==='50'?'50%':item.kind==='100'?'100%':'100% (Prev.)',min:item.min,text:item.text});
+ }
+ heDetail.sort((a,b)=>a.d.localeCompare(b.d)||a.name.localeCompare(b.name,'pt-BR'));
+ const h3=['Data','Dia','Matrícula','Nome','Origem','Adicional','Duração','Horas (dec.)','Detalhe / Motivo'];
+ const heRows=[h3.map((t,i)=>xCell(i,1,i===3||i===8?19:3,t)),...heDetail.map((x,i)=>{
+  const rn=i+2;
+  return [xCell(0,rn,12,fmt(x.d)),xCell(1,rn,12,weekday(x.d)),xCell(2,rn,12,x.id),xCell(3,rn,11,x.name),
+   xCell(4,rn,12,x.tag),xCell(5,rn,12,x.kind),xCell(6,rn,12,duration(x.min)),xCell(7,rn,14,+(x.min/60).toFixed(2),'n'),xCell(8,rn,11,x.text)];
+ })];
+ if(!heDetail.length)heRows.push([xCell(0,2,11,'Nenhum lançamento ou previsão de HE neste período.'),...Array.from({length:8},(_,i)=>xCell(i+1,2,11,''))]);
+ const nsC='http://schemas.openxmlformats.org/package/2006/content-types';
+ const nsR='http://schemas.openxmlformats.org/package/2006/relationships';
+ const nsS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+ const nsD='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+ const blob=makeZipBlob([
+  {name:'[Content_Types].xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="${nsC}"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`},
+  {name:'_rels/.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${nsR}"><Relationship Id="rId1" Type="${nsD}/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+  {name:'xl/workbook.xml',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${nsS}" xmlns:r="${nsD}"><sheets><sheet name="Medição" sheetId="1" r:id="rId1"/><sheet name="Resumo HE" sheetId="2" r:id="rId2"/><sheet name="Lançamentos HE" sheetId="3" r:id="rId3"/></sheets></workbook>`},
+  {name:'xl/_rels/workbook.xml.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${nsR}"><Relationship Id="rId1" Type="${nsD}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${nsD}/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="${nsD}/worksheet" Target="worksheets/sheet3.xml"/><Relationship Id="rId4" Type="${nsD}/styles" Target="styles.xml"/></Relationships>`},
+  {name:'xl/styles.xml',data:xStyles()},
+  {name:'xl/worksheets/sheet1.xml',data:xSheet(mRows,w1,[1,2],merges1,{1:26,2:24})},
+  {name:'xl/worksheets/sheet2.xml',data:xSheet(resRows,[12,34,20,9,14,7,7,7,7,8,12,12,12,12],[0,1],[],{1:24})},
+  {name:'xl/worksheets/sheet3.xml',data:xSheet(heRows,[12,14,12,32,12,13,10,12,42],[0,1],[],{1:24})}
+ ]);
+ const fname=`medicao-escala360-${k}.xlsx`;
+ if(shareMode){
+  const res=await shareFile(fname,blob,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',`Medição ${monthName(k)}`);
+  if(res==='shared')notify(`Medição ${monthName(k)} compartilhada.`);
+ }else{
+  downloadBlob(fname,blob);
+  notify(`Medição ${monthName(k)} exportada em Excel (.xlsx).`);
+ }
+}
 const views={
-Escala(){const all=staff().sort(sortPeople),work=all.filter(p=>shift(p,date).code!=='FLG'),off=all.filter(p=>shift(p,date).code==='FLG'),today=db.he.filter(h=>h.date===date),h=holiday(date);
+Escala(){const baseAll=staff().sort(sortPeople),all=baseAll.filter(p=>(!teamFilter||p.team===teamFilter)&&(!scaleFilter||p.scale===scaleFilter));
+ const work=all.filter(p=>shift(p,date).code!=='FLG'),off=all.filter(p=>shift(p,date).code==='FLG'),allowedIds=new Set(all.map(p=>p.id)),today=db.he.filter(h=>h.date===date&&allowedIds.has(h.pid)),h=holiday(date);
  const rest=work.filter(p=>!TIMES.includes(shift(p,date).time));
- return datebar()+(db.people.length?'':'<p class="warn"><b>Nenhum colaborador cadastrado.</b> Abra a aba Backup e importe o cadastro (CSV) ou restaure um backup (JSON).</p>')+(h?`<p class="warn"><b>${esc(h.type)}:</b> ${esc(h.name)}</p>`:'')+`<section>${stats(all)}<div class="kpi"><span><b>${all.length}</b>Efetivo ativo</span><span><b>${duration(heMinutes(today))}</b>HE manual · ${new Set(today.map(h=>h.pid)).size} colab.</span><span><b>${duration(all.reduce((n,p)=>n+holidayMinutes(p,date),0))}</b>HE 100% prevista</span></div></section>`
- +(filter?`<div class="filterbar"><span>Mostrando somente: <b>${STAT[filter]}</b></span><button data-filter="${filter}">Mostrar todos</button></div>`:'')
+ const activeFilters=[teamFilter?`Letra ${teamFilter}`:'',scaleFilter?scaleFilter:'',filter?STAT[filter]:''].filter(Boolean);
+ const filterSelects=`<div class="escala-filters"><div><label for="f-team">Letra</label><select id="f-team" class="full">${options(['',...TEAMS],teamFilter,t=>t||'Todas as letras')}</select></div><div><label for="f-scale">Escala</label><select id="f-scale" class="full">${options(['',...SCALES],scaleFilter,sc=>sc||'Todas as escalas')}</select></div></div>`;
+ return datebar()+(db.people.length?'':'<p class="warn"><b>Nenhum colaborador cadastrado.</b> Abra a aba Backup e importe o cadastro (CSV) ou restaure um backup (JSON).</p>')+(h?`<p class="warn"><b>${esc(h.type)}:</b> ${esc(h.name)}</p>`:'')+`<section>${stats(all)}${filterSelects}<div class="kpi"><span><b>${all.length}</b>${teamFilter||scaleFilter?`Filtrados (de ${baseAll.length})`:'Efetivo ativo'}</span><span><b>${duration(heMinutes(today))}</b>HE manual · ${new Set(today.map(h=>h.pid)).size} colab.</span><span><b>${duration(all.reduce((n,p)=>n+holidayMinutes(p,date),0))}</b>HE 100% prevista</span></div></section>`
+ +(activeFilters.length?`<div class="filterbar"><span>Filtro ativo: <b>${esc(activeFilters.join(' · '))}</b></span><button data-clearfilters="1">Limpar filtros</button></div>`:'')
+ +(all.length?'':(baseAll.length?'<p class="muted" style="text-align:center">Nenhum colaborador corresponde aos filtros selecionados.</p>':''))
  +TIMES.map(t=>{const l=work.filter(p=>shift(p,date).time===t),[c,i,n]=TURN[t];return group(t,c,i,t.replace(' · ADM',''),n,l,`${l.filter(p=>shift(p,date).code==='PRS').length} de ${l.length} presentes`)}).join('')
  +group('Folgas','g-folga','rest','Folgas','',off,off.length)+group('Sem','','help','Sem horário','',rest,rest.length)
  +'<p class="warn">Lance feriados e pontes do ADM como FLG.</p><section class="history"><details><summary>Histórico geral</summary>'+histHTML(db.history)+'</details></section>'},
-Mensal(){const p=find(selected)||db.people[0];if(!p)return block('Mensal','');selected=p.id;
- const start=measureStart(monthKey(date)),end=measureEnd(monthKey(date));
- return datebar()+`<section><label for="who" style="margin-top:0">Colaborador</label><select id="who" class="full">${peopleOptions(db.people)}</select><p class="muted">${esc(p.role)} · Letra ${esc(p.team)} · ${esc(p.scale)}</p>${summary(p,start,end)}</section><section><h2>${fmt(start)} a ${fmt(end)}</h2><div class="seg"><button data-cal="cal" class="${calMode==='cal'?'on':''}">Calendário</button><button data-cal="list" class="${calMode==='list'?'on':''}">Lista</button></div>${calMode==='cal'?calendar(p,start,end):monthList(p,start,end)}</section>`},
+Mensal(){const k=monthKey(date),start=measureStart(k),end=measureEnd(k);
+ const modeSwitch=`<div class="seg" style="margin:0 0 10px"><button data-mensal="individual" class="${mensalMode==='individual'?'on':''}">Individual</button><button data-mensal="team" class="${mensalMode==='team'?'on':''}">Equipe inteira</button></div>`;
+ if(!db.people.length)return monthbar()+block('Mensal','<p class="muted">Nenhum colaborador cadastrado.</p>');
+ if(mensalMode==='team')return monthbar()+`<section>${modeSwitch}<h2>Grade da equipe · ${fmt(start)} a ${fmt(end)}</h2>${teamGrid(start,end)}</section>`;
+ const p=find(selected)||db.people[0];selected=p.id;
+ return monthbar()+`<section>${modeSwitch}<label for="who" style="margin-top:0">Colaborador</label><select id="who" class="full">${peopleOptions(db.people)}</select><p class="muted">${esc(p.role)} · Letra ${esc(p.team)} · ${esc(p.scale)}</p>${summary(p,start,end)}</section><section><h2>${fmt(start)} a ${fmt(end)}</h2><div class="seg"><button data-cal="cal" class="${calMode==='cal'?'on':''}">Calendário</button><button data-cal="list" class="${calMode==='list'?'on':''}">Lista</button></div>${calMode==='cal'?calendar(p,start,end):monthList(p,start,end)}</section>`},
 Cadastro(){return `<div class="tools"><input id="search" type="search" placeholder="Buscar nome, matrícula ou função" aria-label="Buscar colaborador" value="${esc(query)}"><button class="primary" id="add">${ic('plus')}Incluir</button></div><div id="edit"></div><section class="list"><h2>Colaboradores · ${db.people.filter(p=>active(p,iso(new Date()))).length} ativos de ${db.people.length}</h2><div id="cadlist">${cadRows()}</div></section>`},
 Feriados(){return `<section><h2>Feriados e pontes</h2><label>Data</label><input type="date" id="hdate" class="full" value="${date}"><label>Tipo</label><select id="htype" class="full"><option>Feriado</option><option>Ponte</option></select><label>Descrição</label><input id="hname" class="full" placeholder="Ex.: Natal"><p><button id="hsave" class="primary full">Salvar data</button></p><details><summary class="sub">Como a regra é aplicada</summary><p class="muted">ADM: folga prevista no feriado/ponte. Turnos: HE 100% prevista quando houver jornada. Trabalho lançado como presença em dia de folga: HE 100% prevista. Extensão normal: HE 50%. Confira os horários e as regras do acordo antes de fechar a medição.</p></details></section>`+block('Datas cadastradas',db.holidays.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(h=>`<div class="line"><div><b>${fmt(h.date)}</b> · ${esc(h.type)}<div class="sub">${esc(h.name)}</div></div><button class="danger" data-hdel="${esc(h.date)}">Excluir</button></div>`).join(''))},
-Backup(){return `<section><h2>Identificação da operação</h2><label for="unit">Empresa ou unidade (opcional)</label><input id="unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central"><p><button id="unitsave" class="primary full">Salvar identificação</button></p></section><section><h2>Backup local</h2><p class="muted">Exporte antes de atualizar o app ou trocar de aparelho. Restaurar substitui os dados atuais.</p><button id="export" class="primary full">${ic('save')}Exportar backup JSON</button><label>Restaurar backup JSON</label><input type="file" id="import" class="full" accept=".json"></section><section><h2>Exportar em CSV</h2><p class="muted">Mesmo formato aceito pela importação. O CSV não leva lançamentos, HE, férias nem inativações: para isso use o backup JSON. O arquivo do cadastro contém dados pessoais; não publique.</p><p><button id="csvpeople" class="full">${ic('save')}Exportar cadastro (CSV)</button></p><button id="csvhol" class="full">${ic('save')}Exportar feriados e pontes (CSV)</button></section><section><h2>Importar feriados e pontes</h2><p class="muted">CSV ou Excel (.xlsx), colunas Data, Tipo e Descrição. Use Feriado ou Ponte. No Excel, aba Feriados. Datas em AAAA-MM-DD ou DD/MM/AAAA. Atualiza as datas informadas, sem apagar as demais.</p><input type="file" id="hsheet" class="full" accept=".csv,.xlsx"><div id="hpreview"></div></section><section><h2>Importar cadastro</h2><p class="muted">Excel (.xlsx, aba Cadastro) ou CSV UTF-8 com Matrícula, Nome, Letra, Escala e Função. Ausentes na planilha não são excluídos.</p><input type="file" id="sheet" class="full" accept=".xlsx,.csv"><div id="preview"></div></section>`}
+Backup(){const mk=monthKey(date),anc=getAnchorDate();return `<section><h2>Identificação da operação</h2><label for="unit">Empresa ou unidade (opcional)</label><input id="unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central"><p><button id="unitsave" class="primary full">Salvar identificação</button></p></section><section><h2>Data-âncora do rodízio</h2><p class="muted">Define o dia inicial de referência para calcular os ciclos automáticos das escalas <b>4x4 (12hrs)</b> e <b>6x3</b>. Padrão original: <b>${fmt(DEFAULT_ANCHOR)}</b>. Alterar essa data recalcula apenas os dias projetados (lançamentos manuais e períodos permanecem salvos).</p><label for="anchordate">Data de referência</label><input type="date" id="anchordate" class="full" value="${esc(anc)}"><div class="anchor-preview" id="anchorprev">${esc(anchorSummary(anc))}</div><div class="row"><button id="anchorreset">Padrão (16/12/2026)</button><button id="anchorsave" class="primary">Salvar data-âncora</button></div></section><section><h2>Backup local</h2>${backupStatusHTML()}<p class="muted">Exporte antes de atualizar o app ou trocar de aparelho. No celular, use <b>Compartilhar</b> para enviar direto por WhatsApp ou e-mail. Restaurar substitui os dados atuais.</p><div class="share-row"><button id="export" class="primary">${ic('save')}Exportar JSON</button><button id="sharejson" class="share-btn" aria-label="Compartilhar backup JSON">${ic('share')}Compartilhar</button></div><label>Restaurar backup JSON</label><input type="file" id="import" class="full" accept=".json"></section>${driveSectionHTML()}<section><h2>Fechamento da medição (Excel)</h2><p class="muted">Gera arquivo <b>.xlsx</b> pronto para copiar/colar na sua planilha (aba <b>Medição</b> de <b>-16</b> a <b>-15</b> com as cores PRS/FLG/FLT/FER), além das abas <b>Resumo HE</b> e <b>Lançamentos HE</b>.</p><label for="xlsmonth">Mês da medição</label><input type="month" id="xlsmonth" class="full" value="${mk}"><p class="sub" id="xlsrange">Período: ${fmt(measureStart(mk))} a ${fmt(measureEnd(mk))}</p><div class="share-row"><button id="xlsexport" class="primary">${ic('save')}Baixar Excel (.xlsx)</button><button id="xlsshare" class="share-btn" aria-label="Compartilhar medição em Excel">${ic('share')}Compartilhar</button></div></section><section><h2>Exportar em CSV</h2><p class="muted">Mesmo formato aceito pela importação. O CSV não leva lançamentos, HE, férias nem inativações: para isso use o backup JSON. O arquivo do cadastro contém dados pessoais; não publique.</p><div class="share-row" style="margin-bottom:8px"><button id="csvpeople">${ic('save')}Exportar cadastro (CSV)</button><button id="sharecsvpeople" class="share-btn" aria-label="Compartilhar cadastro CSV">${ic('share')}Compartilhar</button></div><div class="share-row"><button id="csvhol">${ic('save')}Exportar feriados (CSV)</button><button id="sharecsvhol" class="share-btn" aria-label="Compartilhar feriados CSV">${ic('share')}Compartilhar</button></div></section><section><h2>Importar feriados e pontes</h2><p class="muted">CSV ou Excel (.xlsx), colunas Data, Tipo e Descrição. Use Feriado ou Ponte. No Excel, aba Feriados. Datas em AAAA-MM-DD ou DD/MM/AAAA. Atualiza as datas informadas, sem apagar as demais.</p><p><button id="tplhol" class="full">${ic('save')}Baixar planilha modelo (CSV)</button></p><input type="file" id="hsheet" class="full" accept=".csv,.xlsx"><div id="hpreview"></div></section><section><h2>Importar cadastro</h2><p class="muted">Use a planilha modelo para evitar erros de formato. Aceita Excel (.xlsx, aba Cadastro) ou CSV UTF-8. Apague as linhas de exemplo antes de enviar. Ausentes na planilha não são excluídos.</p><p><button id="tplpeople" class="full">${ic('save')}Baixar planilha modelo (CSV)</button></p><details style="margin:6px 0 10px"><summary class="sub">Ver colunas e valores aceitos</summary><p class="muted"><b>Colunas obrigatórias:</b> Matrícula, Nome, Letra, Escala e Função.<br><b>Letra:</b> ${TEAMS.join(', ')}<br><b>Escala:</b> ${SCALES.join(', ')}<br><b>Dica Excel:</b> se salvar em .xlsx, mantenha os dados na aba chamada <b>Cadastro</b>.</p></details><input type="file" id="sheet" class="full" accept=".xlsx,.csv"><div id="preview"></div></section>`}
 };
 const histHTML=list=>list.slice().reverse().map(h=>`<div class="line"><div>${fmt(h.date)} · ${esc(h.name)}<div class="sub">${esc(h.code)}${h.id?' · Mat. '+esc(h.id):''}${h.note?' · '+esc(h.note):''}${h.at?' · registrado '+new Date(h.at).toLocaleString('pt-BR'):''}</div></div></div>`).join('')||'<p class="muted">Nenhum lançamento.</p>';
 // Janelas próprias (substituem alert/confirm do navegador)
@@ -299,37 +765,154 @@ function menuDialog(id){const p=find(id);if(!p)return;const open=inactiveList(p)
  o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${esc(p.name)}</h2><p class="muted">Mat. ${esc(p.id)} · ${esc(p.role)} · ${esc(statusLabel(p))}</p><div class="sheet-actions"><button data-act="edit">Editar cadastro</button><button data-act="records">Ver lançamentos</button><button data-act="toggle">${open?'Reativar':'Inativar'} colaborador</button><button data-act="delete" class="danger sep">Excluir cadastro</button><button data-act="close">Fechar</button></div></div>`;
  document.body.append(o);o.onclick=e=>{const a=e.target.dataset.act;if(!a&&e.target!==o)return;o.remove();if(a==='edit')editForm(p);if(a==='records')recordsDialog(id);if(a==='toggle')inactivityDialog(id,open);if(a==='delete')deletePerson(id)}}
 
+const CLT_RULES_DEFAULT={minRestHours:11,maxConsecDays:6,maxMonthlyHeHours:44,sameRoleOnly:false,allowCrossScale:true};
+const getCovRules=()=>{const r=db.rules||{};return {
+ minRestHours:Math.max(0,Number.isFinite(Number(r.minRestHours))?Number(r.minRestHours):CLT_RULES_DEFAULT.minRestHours),
+ maxConsecDays:Math.max(1,Number.isFinite(Number(r.maxConsecDays))?Number(r.maxConsecDays):CLT_RULES_DEFAULT.maxConsecDays),
+ maxMonthlyHeHours:Math.max(0,Number.isFinite(Number(r.maxMonthlyHeHours))?Number(r.maxMonthlyHeHours):CLT_RULES_DEFAULT.maxMonthlyHeHours),
+ sameRoleOnly:Boolean(r.sameRoleOnly),
+ allowCrossScale:r.allowCrossScale===undefined?true:Boolean(r.allowCrossScale)
+}};
+// Janelas em horas relativas ao início do dia (00h); 19h–07h termina às 31h (07h do dia seguinte)
+const SHIFT_SPAN={'07h–15h':{start:7,end:15,night:false,min:480},'15h–23h':{start:15,end:23,night:true,min:480},'07h–19h':{start:7,end:19,night:false,min:720},'19h–07h':{start:19,end:31,night:true,min:720},'07h–17h · ADM':{start:7,end:17,night:false,min:600}};
+function monthlyHeStats(p,d){
+ const k=monthKey(d),start=measureStart(k),end=measureEnd(k);let manual=0,prev=0;
+ for(let x=start;x<=end;x=addDays(x,1)){manual+=heMinutes(heDay(p.id,x));if(active(p,x))prev+=holidayMinutes(p,x)}
+ return {manual,prev,total:manual+prev};
+}
+function consecutiveStreakWithDay(p,d){
+ let before=0,after=0;
+ for(let i=1;i<=14;i++){const x=addDays(d,-i);if(active(p,x)&&shift(p,x).code==='PRS')before++;else break}
+ for(let i=1;i<=14;i++){const x=addDays(d,i);if(active(p,x)&&shift(p,x).code==='PRS')after++;else break}
+ return before+1+after;
+}
+function evaluateCoverage(cand,absent,d,time,rules){
+ const blocks=[],warns=[],notes=[],target=SHIFT_SPAN[time];
+ if(!target)blocks.push('Horário de cobertura inválido.');
+ if(!active(cand,d))blocks.push('Inativo nesta data.');
+ const cur=shift(cand,d);
+ if(cur.code==='FER')blocks.push(`Em férias (FER)${cur.label&&cur.label.includes('até')?' · '+cur.label:''}.`);
+ else if(cur.code==='FLT')blocks.push(`Com falta / afastamento (FLT)${cur.label&&cur.label.includes('até')?' · '+cur.label:''}.`);
+ else if(cur.code==='PRS')blocks.push(`Já escalado neste dia (${cur.time||'PRS'}).`);
+ else if(cur.code!=='FLG')blocks.push(`Status a confirmar (${cur.code}).`);
+ let restBefore=null,restAfter=null,prevShift=null,nextShift=null;
+ const prevD=addDays(d,-1),nextD=addDays(d,1);
+ if(target&&active(cand,prevD)){
+  const ps=shift(cand,prevD),pspan=SHIFT_SPAN[ps.time];
+  if(ps.code==='PRS'&&pspan){
+   prevShift=ps;
+   restBefore=target.start-(pspan.end-24);
+   if(restBefore<0)blocks.push(`Conflito com turno anterior (${ps.time}).`);
+   else if(restBefore<rules.minRestHours)blocks.push(`Art. 66 CLT: saiu às ${String(pspan.end%24).padStart(2,'0')}h (só ${restBefore}h de descanso; mín. ${rules.minRestHours}h).`);
+  }
+ }
+ if(target&&active(cand,nextD)){
+  const ns=shift(cand,nextD),nspan=SHIFT_SPAN[ns.time];
+  if(ns.code==='PRS'&&nspan){
+   nextShift=ns;
+   restAfter=(nspan.start+24)-target.end;
+   if(restAfter<0)blocks.push(`Conflito com turno seguinte (${ns.time}).`);
+   else if(restAfter<rules.minRestHours)blocks.push(`Art. 66 CLT: entra às ${String(nspan.start).padStart(2,'0')}h amanhã (só ${restAfter}h de descanso; mín. ${rules.minRestHours}h).`);
+  }
+ }
+ const streak=consecutiveStreakWithDay(cand,d);
+ if(streak>rules.maxConsecDays)blocks.push(`Art. 67 CLT: ficaria ${streak} dias seguidos sem folga (máx. ${rules.maxConsecDays}).`);
+ const sameRole=norm2(cand.role)===norm2(absent.role);
+ if(!sameRole){if(rules.sameRoleOnly)blocks.push(`Função diferente (${cand.role}).`);else warns.push(`Função diferente (${cand.role})`)}
+ if(cand.scale!==absent.scale){if(!rules.allowCrossScale)blocks.push(`Escala diferente (${cand.scale}).`);else warns.push(`Escala diferente (${cand.scale})`)}
+ if(target&&((prevShift&&SHIFT_SPAN[prevShift.time]?.night!==target.night)||(nextShift&&SHIFT_SPAN[nextShift.time]?.night!==target.night))){
+  warns.push('Inversão diurno/noturno próxima');
+ }
+ const he=monthlyHeStats(cand,d),targetMin=target?target.min:0,projected=he.total+targetMin;
+ if(rules.maxMonthlyHeHours>0&&projected>rules.maxMonthlyHeHours*60){
+  warns.push(`HE na medição iria para ${duration(projected)} (alerta: ${rules.maxMonthlyHeHours}h)`);
+ }
+ if(target&&target.night)notes.push('Adic. noturno (Art. 73 CLT)');
+ if(cur.code==='FLG'||(holiday(d)&&cand.scale!=='ADM'))notes.push(`HE 100% prevista · ${duration(targetMin)}`);
+ const level=blocks.length?'block':warns.length?'warn':'ok';
+ return {cand,level,blocks,warns,notes,restBefore,restAfter,streak,heTotal:he.total,projected,targetMin};
+}
+function coverageDialog(absentId,d){
+ const absent=find(absentId);if(!absent)return;
+ const sAbs=shift(absent,d),pAbs=planned(absent,d);
+ let targetTime=TIMES.includes(sAbs.time)?sAbs.time:TIMES.includes(pAbs.time)?pAbs.time:'07h–19h';
+ const o=document.createElement('div');o.className='overlay';
+ function paint(){
+  const rules=getCovRules();
+  const evals=db.people.filter(p=>p.id!==absent.id).map(p=>evaluateCoverage(p,absent,d,targetTime,rules));
+  const byFair=(a,b)=>a.heTotal-b.heTotal||a.cand.name.localeCompare(b.cand.name,'pt-BR');
+  const oks=evals.filter(x=>x.level==='ok').sort(byFair);
+  const warns=evals.filter(x=>x.level==='warn').sort(byFair);
+  const blocks=evals.filter(x=>x.level==='block').sort((a,b)=>a.cand.name.localeCompare(b.cand.name,'pt-BR'));
+  const card=(x,cls)=>`<div class="cov-item"><div class="cov-top"><div><strong>${esc(x.cand.name)}</strong><span class="sub">Letra ${esc(x.cand.team)} · ${esc(x.cand.role)} · ${esc(x.cand.scale)}</span><span class="sub">Descanso: ${x.restBefore===null?'livre':x.restBefore+'h'} antes · ${x.restAfter===null?'livre':x.restAfter+'h'} depois · ${x.streak} dia(s) seguido(s) · HE mês: ${duration(x.heTotal)}</span></div>${cls==='block'?'':`<button class="${cls==='ok'?'primary':''}" data-covpick="${esc(x.cand.id)}">Escalar</button>`}</div><div class="cov-chips">${x.blocks.map(m=>`<span class="cov-chip block">${esc(m)}</span>`).join('')}${x.warns.map(m=>`<span class="cov-chip warn">${esc(m)}</span>`).join('')}${cls!=='block'?x.notes.map(m=>`<span class="cov-chip">${esc(m)}</span>`).join(''):''}</div></div>`;
+  o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>Sugerir cobertura (base CLT)</h2><p class="muted">Cobrindo <b>${esc(absent.name)}</b> · ${esc(absent.role)} · ${esc(absent.scale)} · ${fmt(d)}</p><label for="covtime">Horário a cobrir</label><select id="covtime" class="full">${options(TIMES,targetTime)}</select><div class="cov-banner"><b>Critérios ativos:</b> descanso mín. <b>${rules.minRestHours}h</b> (Art. 66 CLT) · máx. <b>${rules.maxConsecDays} dias seguidos</b> (Art. 67 CLT) · ${rules.maxMonthlyHeHours>0?`alerta HE <b>${rules.maxMonthlyHeHours}h</b>/medição`:'sem alerta de HE'}. Ordenado por menor HE acumulada no mês.</div><details class="cov-rules"><summary>Ajustar regras de cobertura</summary><div class="cov-rule-grid"><div><label for="cr-rest">Descanso mín. (h)</label><input id="cr-rest" type="number" min="0" max="48" step="1" value="${rules.minRestHours}"></div><div><label for="cr-days">Máx. dias seguidos</label><input id="cr-days" type="number" min="1" max="14" step="1" value="${rules.maxConsecDays}"></div><div><label for="cr-he">Alerta HE/mês (h)</label><input id="cr-he" type="number" min="0" max="200" step="1" value="${rules.maxMonthlyHeHours}"></div></div><label class="cov-check"><input type="checkbox" id="cr-role" ${rules.sameRoleOnly?'checked':''}>Bloquear função diferente</label><label class="cov-check"><input type="checkbox" id="cr-scale" ${rules.allowCrossScale?'checked':''}>Permitir cruzar escalas (como Atenção)</label><div class="row" style="margin-top:10px"><button type="button" id="cr-reset">Padrão CLT</button><button type="button" class="primary" id="cr-save">Aplicar regras</button></div></details><div class="cov-h ok"><span>Aptos para cobertura</span><span>${oks.length}</span></div>${oks.map(x=>card(x,'ok')).join('')||'<p class="muted">Nenhum candidato totalmente apto para este horário.</p>'}<div class="cov-h warn"><span>Atenção — exige validação</span><span>${warns.length}</span></div>${warns.map(x=>card(x,'warn')).join('')||'<p class="muted">Nenhum candidato na faixa de atenção.</p>'}<details class="cov-block-list"><summary class="cov-h block"><span>Impedidos (não escalar)</span><span>${blocks.length} ▾</span></summary>${blocks.map(x=>card(x,'block')).join('')||'<p class="muted">Nenhum impedido.</p>'}</details><p class="sub">Sugestão operacional baseada nas regras gerais da CLT. Confirme sempre conforme o acordo coletivo (ACT/CCT) vigente antes de convocar.</p><button class="full" id="covclose">Fechar</button></div>`;
+  o.querySelector('#covtime').onchange=e=>{targetTime=e.target.value;paint()};
+ }
+ document.body.append(o);paint();
+ o.onclick=async e=>{
+  const t=e.target;
+  if(t===o||t.id==='covclose'){o.remove();return}
+  if(t.id==='cr-reset'){db.rules={...CLT_RULES_DEFAULT};save();notify('Regras restauradas para o padrão CLT.');paint();return}
+  if(t.id==='cr-save'){
+   const rest=Number($('cr-rest').value),days=Number($('cr-days').value),he=Number($('cr-he').value);
+   if(!Number.isFinite(rest)||rest<0||rest>48)return notify('Descanso mínimo deve ficar entre 0 e 48h.');
+   if(!Number.isFinite(days)||days<1||days>14)return notify('Máximo de dias seguidos deve ficar entre 1 e 14.');
+   if(!Number.isFinite(he)||he<0||he>200)return notify('Alerta de HE deve ficar entre 0 e 200h (0 desativa).');
+   db.rules={minRestHours:rest,maxConsecDays:days,maxMonthlyHeHours:he,sameRoleOnly:$('cr-role').checked,allowCrossScale:$('cr-scale').checked};
+   save();notify('Regras de cobertura atualizadas.');paint();return;
+  }
+  if(t.dataset.covpick){
+   const rules=getCovRules(),cand=find(t.dataset.covpick);if(!cand)return;
+   const ev=evaluateCoverage(cand,absent,d,targetTime,rules);
+   if(ev.level==='block')return notify('Este colaborador está impedido pelas regras atuais.');
+   const extra=[...ev.warns,...ev.notes].join(' · ');
+   const msg=`Escalar ${cand.name} em ${fmt(d)} (${targetTime}) para cobrir ${absent.name}?\n\nDescanso: ${ev.restBefore===null?'livre':ev.restBefore+'h'} antes · ${ev.restAfter===null?'livre':ev.restAfter+'h'} depois · ${ev.streak} dia(s) seguido(s)${extra?'\nAlertas: '+extra:''}`;
+   if(!await ask(msg))return;
+   db.changes[cand.id+'|'+d]={code:'PRS',time:targetTime,coverFor:absent.id};
+   log(cand,d,'COBERTURA',`Cobriu ${absent.name} (${absent.id}) · ${targetTime}${ev.warns.length?' · Alertas: '+ev.warns.join(', '):''}`);
+   o.remove();commit();notify(`Cobertura lançada para ${cand.name}.`);
+  }
+ };
+}
+
 function dialog(id){
  const p=find(id);if(!p)return;const s=shift(p,date),k=p.id+'|'+date;let choice=s.code;
- const periods=db.periods.map((r,i)=>r.pid===p.id?`<div class="line"><div class="sub">${LABEL[r.code]}: ${fmt(r.start)} a ${fmt(r.end)}</div><button data-del="${i}">Excluir</button></div>`:'').join('');
+ const periods=db.periods.map((r,i)=>r.pid===p.id?`<div class="line"><div class="sub">${LABEL[r.code]}: ${fmt(r.start)} a ${fmt(r.end)}${r.time?' · '+esc(r.time):''}${r.note?' · '+esc(r.note):''}</div><button data-del="${i}">Excluir</button></div>`:'').join('');
  const o=document.createElement('div');o.className='overlay';
- o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${esc(p.name)}</h2><p class="muted">Mat. ${esc(p.id)} · ${esc(p.team)} · ${esc(p.role)} · ${fmt(date)}</p><div class="choices">${CODES.map(c=>`<button data-c="${c}" class="${c} ${c===choice?'selected':''}"><b>${c}</b><span>${LABEL[c]}</span></button>`).join('')}</div><label>Horário</label><select id="dtime" class="full">${options(['',...TIMES],s.time,t=>t||'Selecione')}</select><div id="until"><label>Até (mude a data para lançar um período)</label><input type="date" id="dend" class="full" value="${date}" min="${date}"></div><label>Observação (sem dados médicos)</label><input id="dnote" class="full">${db.changes[k]?'<p><button id="revert" class="full">Voltar à escala prevista</button></p>':''}<p><button id="openhe" class="full">＋ Lançar / consultar HE (${duration(heMinutes(heDay(p.id,date)))})</button></p><div class="row"><button id="cancel">Fechar</button><button class="primary" id="ok">Salvar</button></div>${periods?'<h3>Períodos</h3>'+periods:''}<details><summary>Histórico do colaborador</summary>${histHTML(db.history.filter(h=>h.id?h.id===p.id:h.name===p.name))}</details></div>`;
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${esc(p.name)}</h2><p class="muted">Mat. ${esc(p.id)} · ${esc(p.team)} · ${esc(p.role)} · ${fmt(date)}</p><div class="choices">${CODES.map(c=>`<button data-c="${c}" class="${c} ${c===choice?'selected':''}"><b>${c}</b><span>${LABEL[c]}</span></button>`).join('')}</div><div id="timewrap"><label>Horário</label><select id="dtime" class="full">${options(['',...TIMES],s.time,t=>t||'Selecione')}</select></div><div id="until"><label>Até (opcional: mude a data para lançar um período)</label><input type="date" id="dend" class="full" value="${date}" min="${date}"></div><label>Observação / motivo (ex.: afastamento, treinamento — sem dados médicos)</label><input id="dnote" class="full">${db.changes[k]?'<p><button id="revert" class="full">Voltar à escala prevista</button></p>':''}<p><button id="openhe" class="full">＋ Lançar / consultar HE (${duration(heMinutes(heDay(p.id,date)))})</button></p><p><button id="opencov" class="full">⇄ Sugerir cobertura (base CLT)</button></p><div class="row"><button id="cancel">Fechar</button><button class="primary" id="ok">Salvar</button></div>${periods?'<h3>Períodos</h3>'+periods:''}<details><summary>Histórico do colaborador</summary>${histHTML(db.history.filter(h=>h.id?h.id===p.id:h.name===p.name))}</details></div>`;
  document.body.append(o);const close=()=>o.remove();
- const toggle=()=>o.querySelector('#until').hidden=!['FER'].includes(choice);toggle();
+ const toggle=()=>{o.querySelector('#until').hidden=!PERIOD_CODES.includes(choice);o.querySelector('#timewrap').hidden=['FER','FLG','FLT'].includes(choice)};toggle();
  o.onclick=async e=>{const t=e.target,c=t.dataset.c;
   if(t.id==='openhe'){close();heDialog(id);return}
+  if(t.id==='opencov'){close();coverageDialog(id,date);return}
   if(c){choice=c;o.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('selected',b===t));toggle()}
   if(t===o||t.id==='cancel')close();
   if(t.dataset.del){const r=db.periods[+t.dataset.del];if(await ask('Excluir este período?')){db.periods.splice(+t.dataset.del,1);log(p,r.start,'CANCELADO',LABEL[r.code]+' até '+fmt(r.end));close();commit();dialog(id)}}
   if(t.id==='revert'){delete db.changes[k];log(p,date,'PREVISTO','Lançamento desfeito');close();commit()}
-  if(t.id==='ok'){const time=$('dtime').value,end=$('dend').value,note=$('dnote').value;
-   if(!CODES.includes(choice))return notify('Selecione um status.');if(['FER'].includes(choice)&&(!end||end<date))return notify('Informe uma data final válida.');if(db.periods.some(r=>r.pid===p.id&&date>=r.start&&date<=r.end))return notify('Existe um período nesta data. Exclua-o antes de alterar.');if(choice==='PRS'&&!time)return notify('Selecione o horário.');
-   if(['FER'].includes(choice)&&end>date){if(db.periods.some(r=>r.pid===p.id&&date<=r.end&&end>=r.start))return notify('Já existe um período nessas datas.');db.periods.push({pid:p.id,code:choice,start:date,end});log(p,date,choice,`até ${fmt(end)} ${note}`)}
-   else{db.changes[k]={code:choice,time};log(p,date,choice,note)}
+  if(t.id==='ok'){const time=$('dtime').value,end=$('dend').value,note=$('dnote').value.trim();
+   if(!CODES.includes(choice))return notify('Selecione um status.');
+   const canPeriod=PERIOD_CODES.includes(choice);
+   if(canPeriod&&(!end||end<date))return notify('Informe uma data final válida.');
+   if(db.periods.some(r=>r.pid===p.id&&date>=r.start&&date<=r.end))return notify('Existe um período nesta data. Exclua-o antes de alterar.');
+   if(choice==='PRS'&&!time)return notify('Selecione o horário.');
+   if(canPeriod&&end>date){if(db.periods.some(r=>r.pid===p.id&&date<=r.end&&end>=r.start))return notify('Já existe um período nessas datas.');db.periods.push({pid:p.id,code:choice,start:date,end,time:choice==='PRS'?time:'',note});log(p,date,choice,`até ${fmt(end)}${note?' · '+note:''}`)}
+   else{db.changes[k]={code:choice,time:choice==='PRS'?time:''};log(p,date,choice,note)}
    close();commit()}};
 }
 async function deletePerson(id){const p=find(id);if(!p)return;if(!await ask('Excluir definitivamente o cadastro de '+p.name+' e todos os seus lançamentos e histórico neste aparelho? Esta ação não pode ser desfeita.'))return;
- db.people=db.people.filter(x=>x.id!==id);db.periods=db.periods.filter(x=>x.pid!==id);db.he=db.he.filter(x=>x.pid!==id);for(const k of Object.keys(db.changes))if(k.startsWith(id+'|'))delete db.changes[k];db.history=db.history.filter(h=>h.id?h.id!==id:h.name!==p.name);if(selected===id)selected='';commit()}
+ db.people=db.people.filter(x=>x.id!==id);db.periods=db.periods.filter(x=>x.pid!==id);db.he=db.he.filter(x=>x.pid!==id);for(const k of Object.keys(db.changes))if(k.startsWith(id+'|'))delete db.changes[k];for(const k of Object.keys(db.hePrev||{}))if(k.startsWith(id+'|'))delete db.hePrev[k];db.history=db.history.filter(h=>h.id?h.id!==id:h.name!==p.name);if(selected===id)selected='';commit()}
 function recordsDialog(id){const p=find(id);if(!p)return;const o=document.createElement('div');o.className='overlay';
  const changes=Object.entries(db.changes).filter(([k])=>k.startsWith(id+'|')).map(([k,v])=>({kind:'change',key:k,label:fmt(k.slice(id.length+1))+' · '+(LABEL[v.code]||v.code)}));
- const periods=db.periods.filter(r=>r.pid===id).map(r=>({kind:'period',key:db.periods.indexOf(r),label:fmt(r.start)+' a '+fmt(r.end)+' · '+LABEL[r.code]}));
+ const periods=db.periods.filter(r=>r.pid===id).map(r=>({kind:'period',key:db.periods.indexOf(r),label:fmt(r.start)+' a '+fmt(r.end)+' · '+LABEL[r.code]+(r.note?' · '+r.note:'')}));
  const hes=db.he.filter(h=>h.pid===id).map(h=>({kind:'he',key:h.id,label:fmt(h.date)+' · HE '+duration(h.minutes)+' · '+h.type}));
+ const prevs=Object.entries(db.hePrev||{}).filter(([k])=>k.startsWith(id+'|')).map(([k,v])=>({kind:'heprev',key:k,label:fmt(k.slice(id.length+1))+' · HE prevista '+(v.status==='confirmed'?'confirmada':v.status==='converted'?'convertida':'descartada')+' · '+duration(v.minutes||0)}));
  const hist=db.history.filter(h=>h.id?h.id===id:h.name===p.name).map(h=>({kind:'history',key:db.history.indexOf(h),label:fmt(h.date)+' · Histórico · '+h.code}));
- const entries=[...changes,...periods,...hes,...hist];o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>Lançamentos · ${esc(p.name)}</h2><p class="muted">Exclusão definitiva. A escala prevista volta a valer quando um lançamento é removido.</p>${entries.map((r,i)=>`<div class="line"><div>${esc(r.label)}</div><button data-remove="${i}">Excluir</button></div>`).join('')||'<p>Nenhum lançamento.</p>'}<button id="recclose" class="full">Fechar</button></div>`;document.body.append(o);
+ const entries=[...changes,...periods,...hes,...prevs,...hist];o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>Lançamentos · ${esc(p.name)}</h2><p class="muted">Exclusão definitiva. A escala prevista volta a valer quando um lançamento é removido.</p>${entries.map((r,i)=>`<div class="line"><div>${esc(r.label)}</div><button data-remove="${i}">Excluir</button></div>`).join('')||'<p>Nenhum lançamento.</p>'}<button id="recclose" class="full">Fechar</button></div>`;document.body.append(o);
  o.onclick=async e=>{const t=e.target;if(t===o||t.id==='recclose'){o.remove();return}if(t.dataset.remove===undefined)return;const r=entries[+t.dataset.remove];if(!await ask('Excluir definitivamente este registro?'))return;
  if(r.kind==='change'){delete db.changes[r.key];const d=r.key.slice(id.length+1);db.history=db.history.filter(h=>!(h.id===id&&h.date===d))}
  if(r.kind==='period'){const a=db.periods[r.key];db.periods.splice(r.key,1);db.history=db.history.filter(h=>!(h.id===id&&h.date===a.start&&h.code===a.code))}
  if(r.kind==='he'){const he=db.he.find(x=>x.id===r.key);db.he=db.he.filter(h=>h.id!==r.key);db.history=db.history.filter(h=>!(h.id===id&&h.date===he.date&&h.code==='HE'&&h.note===`${he.type} · ${duration(he.minutes)} · ${he.note}`))}
+ if(r.kind==='heprev')delete db.hePrev[r.key];
  if(r.kind==='history')db.history.splice(r.key,1);o.remove();commit();recordsDialog(id)};
 }
 function editForm(p){
@@ -339,30 +922,68 @@ function editForm(p){
   if(!v.id||!v.name||!v.role)return notify('Preencha matrícula, nome e função.');if(!p&&find(v.id))return notify('Matrícula já cadastrada.');
   p?Object.assign(p,v):db.people.push(v);commit()};
 }
+function showImportError(boxId,title,issues,tplKind){
+ const box=$(boxId);if(!box)return;
+ const shown=issues.slice(0,20),extra=issues.length-shown.length;
+ const list=shown.length?`<ul>${shown.map(m=>`<li>${esc(m)}</li>`).join('')}${extra>0?`<li>...e mais ${extra} erro(s).</li>`:''}</ul>`:'';
+ const btnId=tplKind==='people'?'tplpeople':'tplhol';
+ const hint=tplKind==='people'?'Baixe a planilha modelo preenchida com exemplos fictícios, corrija os dados e envie novamente.':'Baixe a planilha modelo de feriados com exemplos fictícios, corrija as datas e envie novamente.';
+ box.innerHTML=`<div class="import-err" role="alert"><strong>${esc(title)}</strong>${list}<p style="margin:6px 0">${hint}</p><button type="button" class="full" data-tpl-dl="${btnId}">${ic('save')}Baixar planilha modelo (CSV)</button></div>`;
+ notify(title);
+}
 function prepareImport(rows){
  const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
- const head=(rows.shift()||[]).map(norm),cols=[['matricula','id'],['nome'],['letra','equipe'],['escala'],['funcao']].map(a=>head.findIndex(h=>a.includes(h)));
- if(cols.includes(-1))throw Error('Cabeçalho esperado: Matrícula, Nome, Letra, Escala, Função.');
- const seen=new Set(),items=rows.map((r,i)=>{let [id,name,team,scale,role]=cols.map(j=>String(r[j]??'').trim());
-  team=TEAMS.find(t=>norm(t)===(norm(team)==='x'?'adm':norm(team)));scale=SCALES.find(t=>norm(t)===norm(scale));
-  if(!id||!name||!role||!team||!scale)throw Error('Dados inválidos na linha '+(i+2));if(seen.has(id))throw Error('Matrícula duplicada: '+id);seen.add(id);return {id,name,team,scale,role}});
- if(!items.length)throw Error('Cadastro vazio.');const up=items.filter(p=>find(p.id)).length;
- $('preview').innerHTML=`<p><strong>Prévia:</strong> ${items.length} registros · ${up} existentes · ${items.length-up} novos.</p><button class="primary" id="apply">Confirmar importação</button>`;
+ const rawHead=(rows.shift()||[]).map(x=>String(x??'').trim());
+ const head=rawHead.map(norm),labels=['Matrícula','Nome','Letra','Escala','Função'];
+ const keys=[['matricula','id'],['nome'],['letra','equipe'],['escala'],['funcao']];
+ const cols=keys.map(a=>head.findIndex(h=>a.includes(h)));
+ const missing=labels.filter((_,idx)=>cols[idx]===-1);
+ if(missing.length){
+  const found=rawHead.filter(Boolean).join(', ')||'(nenhum cabeçalho encontrado)';
+  return showImportError('preview','Planilha fora do padrão de colunas',[`Colunas faltando: ${missing.join(', ')}`,`Colunas encontradas: ${found}`,'Colunas esperadas: Matrícula, Nome, Letra, Escala, Função'], 'people');
+ }
+ const seen=new Set(),issues=[],items=[];
+ rows.forEach((r,i)=>{
+  const line=i+2;
+  const [id,name,rawTeam,rawScale,role]=cols.map(j=>String(r[j]??'').trim());
+  const team=TEAMS.find(t=>norm(t)===(norm(rawTeam)==='x'?'adm':norm(rawTeam)));
+  const scale=SCALES.find(t=>norm(t)===norm(rawScale));
+  let ok=true;
+  if(!id){issues.push(`Linha ${line}: Matrícula vazia.`);ok=false}
+  else if(seen.has(id)){issues.push(`Linha ${line}: Matrícula duplicada ("${id}").`);ok=false}
+  else seen.add(id);
+  if(!name){issues.push(`Linha ${line}: Nome vazio.`);ok=false}
+  if(!role){issues.push(`Linha ${line}: Função vazia.`);ok=false}
+  if(!team){issues.push(`Linha ${line}: Letra inválida ("${rawTeam||'vazio'}"). Aceitas: ${TEAMS.join(', ')}.`);ok=false}
+  if(!scale){issues.push(`Linha ${line}: Escala inválida ("${rawScale||'vazio'}"). Aceitas: ${SCALES.join(', ')}.`);ok=false}
+  if(ok)items.push({id,name,team,scale,role});
+ });
+ if(issues.length)return showImportError('preview',`Foram encontrados ${issues.length} erro(s) na planilha`,issues,'people');
+ if(!items.length)return showImportError('preview','Planilha sem colaboradores',['Nenhuma linha preenchida abaixo do cabeçalho.'],'people');
+ const up=items.filter(p=>find(p.id)).length,examples=items.filter(p=>/\(exemplo\)/i.test(p.name)).length;
+ $('preview').innerHTML=(examples?`<p class="warn"><b>Atenção:</b> foram encontradas ${examples} linha(s) com "(EXEMPLO)" no nome. Apague-as na planilha se não quiser importá-las.</p>`:'')+`<p><strong>Prévia:</strong> ${items.length} registros · ${up} existentes · ${items.length-up} novos.</p><button class="primary" id="apply">Confirmar importação</button>`;
  $('apply').onclick=async()=>{if(!await ask('Aplicar atualização do cadastro?'))return;const map=new Map(db.people.map(p=>[p.id,p]));items.forEach(p=>map.set(p.id,{...map.get(p.id),...p}));db.people=[...map.values()];commit();notify('Cadastro importado. Confira as escalas.')};
 }
 function render(){
  $('unitname').textContent=db.unit||'Gestão inteligente de escalas';
  $('updated').textContent=db.updatedAt?new Date(db.updatedAt).toLocaleString('pt-BR'):'Sem registro';
+ const pending=isBackupPending();
  const NAV={Escala:'grid',Mensal:'calendar',Cadastro:'users',Feriados:'flag',Backup:'save'};
- $('nav').innerHTML=Object.keys(views).map(t=>`<button class="${t===tab?'active':''}" data-tab="${t}">${ic(NAV[t])}${t}</button>`).join('');
- $('content').innerHTML=(persistent?'':'<p class="warn">Armazenamento local indisponível. Exporte o backup.</p>')+views[tab]();
+ $('nav').innerHTML=Object.keys(views).map(t=>`<button class="${t===tab?'active':''}" data-tab="${t}"${t==='Backup'&&pending?' aria-label="Backup (alterações pendentes)" title="Há alterações sem backup"':''}>${ic(NAV[t])}${t}${t==='Backup'&&pending?'<span class="nav-dot" aria-hidden="true"></span>':''}</button>`).join('');
+ const banner=pending&&tab!=='Backup'&&dismissedBackupAt!==(db.updatedAt||'init')?`<div class="backup-bar" role="status"><span>Há alterações ainda não salvas em backup.</span><div class="backup-bar-actions"><button type="button" class="primary" data-backupgo="1">Fazer backup</button><button type="button" data-backupdismiss="1" aria-label="Fechar aviso">Agora não</button></div></div>`:'';
+ $('content').innerHTML=(persistent?'':'<p class="warn">Armazenamento local indisponível. Exporte o backup.</p>')+banner+views[tab]();
 }
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||b.closest('.overlay'))return;const d=b.dataset;
- if(d.tab){tab=d.tab;filter='';render();scrollTo(0,0)}
+ if(d.tab){tab=d.tab;filter='';teamFilter='';scaleFilter='';render();scrollTo(0,0)}
+ else if(d.backupgo){tab='Backup';filter='';teamFilter='';scaleFilter='';render();scrollTo(0,0)}
+ else if(d.backupdismiss){dismissedBackupAt=db.updatedAt||'init';render()}
+ else if(d.clearfilters){filter='';teamFilter='';scaleFilter='';render()}
  else if(d.filter){filter=filter===d.filter?'':d.filter;render()}
  else if(d.hekind)heListDialog(d.hekind);
  else if(d.cal){calMode=d.cal;render()}
+ else if(d.mensal){mensalMode=d.mensal;render()}
+ else if(d.mstep){date=measureStart(shiftMonthKey(monthKey(date),+d.mstep));render()}
  else if(d.menu)menuDialog(d.menu);
  else if(d.move){date=d.move==='0'?iso(new Date()):addDays(date,+d.move);render()}
  else if(d.person)dialog(d.person);
@@ -371,13 +992,27 @@ document.addEventListener('click',async e=>{
  else if(b.id==='add')editForm();
  else if(d.edit)editForm(find(d.edit));
  else if(d.monthday){date=d.monthday;dialog(selected)}
+ else if(d.gridcell){const [pid,gd]=d.gridcell.split('|');selected=pid;date=gd;dialog(pid)}
  else if(d.records)recordsDialog(d.records);
  else if(d.delete)deletePerson(d.delete);
  else if(d.toggle){const p=find(d.toggle);inactivityDialog(p.id,inactiveList(p).some(r=>!r.end))}
  else if(b.id==='unitsave'){db.unit=$('unit').value.trim();commit();notify('Identificação salva.')}
- else if(b.id==='csvpeople'){if(!db.people.length)return notify('Não há colaboradores para exportar.');download(`cadastro-escala360-${iso(new Date())}.csv`,peopleCSV(),'text/csv;charset=utf-8')}
- else if(b.id==='csvhol'){if(!db.holidays.length)return notify('Não há datas para exportar.');download(`feriados-escala360-${iso(new Date())}.csv`,holidaysCSV(),'text/csv;charset=utf-8')}
- else if(b.id==='export'){const u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`backup-escala360-${iso(new Date())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+ else if(b.id==='anchorsave'){const v=$('anchordate')?.value;if(!validDate(v))return notify('Informe uma data-âncora válida.');if(v===getAnchorDate())return notify('A data-âncora já está configurada para '+fmt(v)+'.');if(!await ask(`Alterar a data-âncora do rodízio para ${fmt(v)}?\n\nIsso recalculará os turnos projetados de todas as escalas 4x4 e 6x3. Lançamentos manuais e períodos não serão alterados.`))return;db.anchorDate=v;commit();notify('Data-âncora atualizada para '+fmt(v)+'.')}
+ else if(b.id==='anchorreset'){if(getAnchorDate()===DEFAULT_ANCHOR)return notify('A data-âncora já está no padrão (16/12/2026).');if(!await ask('Restaurar a data-âncora do rodízio para o padrão original (16/12/2026)?'))return;delete db.anchorDate;commit();notify('Data-âncora restaurada para 16/12/2026.')}
+ else if(b.id==='xlsexport'||b.id==='xlsshare'){const mk=$('xlsmonth')?.value||monthKey(date);if(!/^\d{4}-\d{2}$/.test(mk))return notify('Selecione um mês válido para a medição.');await exportMeasurementXlsx(mk,b.id==='xlsshare')}
+ else if(b.id==='csvpeople'||b.id==='sharecsvpeople'){if(!db.people.length)return notify('Não há colaboradores para exportar.');const fn=`cadastro-escala360-${iso(new Date())}.csv`;if(b.id==='sharecsvpeople'){if(await shareFile(fn,peopleCSV(),'text/csv;charset=utf-8','Cadastro Escala360')==='shared')notify('Cadastro compartilhado.')}else download(fn,peopleCSV(),'text/csv;charset=utf-8')}
+ else if(b.id==='csvhol'||b.id==='sharecsvhol'){if(!db.holidays.length)return notify('Não há datas para exportar.');const fn=`feriados-escala360-${iso(new Date())}.csv`;if(b.id==='sharecsvhol'){if(await shareFile(fn,holidaysCSV(),'text/csv;charset=utf-8','Feriados Escala360')==='shared')notify('Feriados compartilhados.')}else download(fn,holidaysCSV(),'text/csv;charset=utf-8')}
+ else if(b.id==='tplpeople'||d.tplDl==='tplpeople'){download('modelo-cadastro-escala360.csv',peopleTemplateCSV(),'text/csv;charset=utf-8');notify('Modelo de cadastro baixado. Apague as linhas de exemplo antes de importar.')}
+ else if(b.id==='tplhol'||d.tplDl==='tplhol'){download('modelo-feriados-escala360.csv',holidaysTemplateCSV(),'text/csv;charset=utf-8');notify('Modelo de feriados baixado. Apague as linhas de exemplo antes de importar.')}
+ else if(b.id==='export'){download(`backup-escala360-${iso(new Date())}.json`,buildBackupPayload(),'application/json');markBackupSynced('JSON local');notify('Backup JSON exportado.')}
+ else if(b.id==='sharejson'){const fn=`backup-escala360-${iso(new Date())}.json`,res=await shareFile(fn,buildBackupPayload(),'application/json','Backup Escala360');if(res!=='cancelled'){markBackupSynced('JSON local');if(res==='shared')notify('Backup JSON compartilhado.')}}
+ else if(b.id==='drive-signin')window.escalaDrive?.signIn();
+ else if(b.id==='drive-signout')window.escalaDrive?.signOut();
+ else if(b.id==='drive-upload')window.escalaDrive?.uploadNew();
+ else if(b.id==='drive-refresh')window.escalaDrive?.listFiles();
+ else if(d.driveRestore)window.escalaDrive?.restore(d.driveRestore);
+ else if(d.driveUpdate)window.escalaDrive?.overwrite(d.driveUpdate);
+ else if(d.driveDelete)window.escalaDrive?.remove(d.driveDelete);
 });
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.group;if(k)e.target.open?closed.delete(k):closed.add(k)},true);
 document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;$('cadlist').innerHTML=cadRows()}});
@@ -386,19 +1021,57 @@ document.addEventListener('change',async e=>{
  const el=e.target;
  if(el.id==='date'&&el.value){date=el.value;render()}
  if(el.id==='monthfilter'&&el.value){date=measureStart(el.value);render()}
+ if(el.id==='xlsmonth'&&el.value){const r=$('xlsrange');if(r)r.textContent=`Período: ${fmt(measureStart(el.value))} a ${fmt(measureEnd(el.value))}`}
+ if(el.id==='anchordate'){const r=$('anchorprev');if(r)r.textContent=anchorSummary(el.value)}
+ if(el.id==='f-team'){teamFilter=el.value;render()}
+ if(el.id==='f-scale'){scaleFilter=el.value;render()}
  if(el.id==='who'){selected=el.value;if(tab==='Mensal')render()}
  const f=el.files?.[0];if(!f)return;
  try{
-  if(el.id==='import'){const o=JSON.parse(await f.text());if(!Array.isArray(o.people)||!o.people.every(p=>p.id&&p.name&&p.scale&&p.team&&p.role)||!o.changes||!Array.isArray(o.history))throw Error('Backup inválido.');if(await ask('Substituir os dados atuais pelo backup?')){db=o;db.periods||=[];db.he||=[];
-db.holidays||=[];migrateLegacy(db);commit()}}
-  if(el.id==='hsheet')prepareHolidays(/\.csv$/i.test(f.name)?parseCSV(await f.text()):await readWorkbook(f,'feriados'));
-  if(el.id==='sheet')prepareImport(/\.csv$/i.test(f.name)?parseCSV(await f.text()):await readWorkbook(f));
- }catch(err){notify('Não foi possível importar: '+err.message)}
+  if(el.id==='import'){const o=validateBackup(JSON.parse(await f.text()));if(await ask(`Substituir os dados atuais pelo backup?\n\n${backupSummary(o)}`))applyBackup(o,'JSON local')}
+  if(el.id==='hsheet'){$('hpreview').innerHTML='';prepareHolidays(/\.csv$/i.test(f.name)?parseCSV(await f.text()):await readWorkbook(f,'feriados'))}
+  if(el.id==='sheet'){$('preview').innerHTML='';prepareImport(/\.csv$/i.test(f.name)?parseCSV(await f.text()):await readWorkbook(f))}
+ }catch(err){
+  if(el.id==='sheet')showImportError('preview','Não foi possível ler a planilha de cadastro',[err.message],'people');
+  else if(el.id==='hsheet')showImportError('hpreview','Não foi possível ler a planilha de feriados',[err.message],'hol');
+  else notify('Não foi possível importar: '+err.message);
+ }
  el.value='';
 });
 function validateHoliday(h){if(!/^\d{4}-\d{2}-\d{2}$/.test(h.date)||!Number.isFinite(utc(h.date))||new Date(utc(h.date)).toISOString().slice(0,10)!==h.date)throw Error('Data inválida: '+h.date);if(!['Feriado','Ponte'].includes(h.type))throw Error('Tipo deve ser Feriado ou Ponte.');if(!h.name)throw Error('Informe a descrição.');}
 function upsertHolidays(items){const map=new Map(db.holidays.map(h=>[h.date,h]));items.forEach(h=>map.set(h.date,h));db.holidays=[...map.values()];}
-function prepareHolidays(rows){const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();const head=(rows.shift()||[]).map(norm),cols=['data','tipo','descricao'].map(k=>head.indexOf(k));if(cols.some(i=>i<0))throw Error('Use as colunas Data, Tipo e Descrição.');const seen=new Set();const items=rows.map(r=>{let [date,type,name]=cols.map(i=>String(r[i]??'').trim());if(/^\d{2}\/\d{2}\/\d{4}$/.test(date))date=date.split('/').reverse().join('-');else if(/^\d{5}$/.test(date)){date=new Date(Date.UTC(1899,11,30)+Number(date)*86400000).toISOString().slice(0,10)}type=norm(type)==='feriado'?'Feriado':norm(type)==='ponte'?'Ponte':type;const h={date,type,name};validateHoliday(h);if(seen.has(date))throw Error('Data duplicada: '+date);seen.add(date);return h});if(!items.length)throw Error('Planilha vazia.');$('hpreview').innerHTML=`<p>${items.length} datas válidas; ${items.filter(h=>holiday(h.date)).length} serão atualizadas.</p><button id="happly" class="primary">Confirmar importação</button>`;$('happly').onclick=async()=>{if(await ask('Aplicar feriados e pontes?')){upsertHolidays(items);commit()}};}
+function prepareHolidays(rows){
+ const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+ const rawHead=(rows.shift()||[]).map(x=>String(x??'').trim());
+ const head=rawHead.map(norm),labels=['Data','Tipo','Descrição'],keys=['data','tipo','descricao'];
+ const cols=keys.map(k=>head.indexOf(k));
+ const missing=labels.filter((_,idx)=>cols[idx]<0);
+ if(missing.length){
+  const found=rawHead.filter(Boolean).join(', ')||'(nenhum cabeçalho encontrado)';
+  return showImportError('hpreview','Planilha de feriados fora do padrão',[`Colunas faltando: ${missing.join(', ')}`,`Colunas encontradas: ${found}`,'Colunas esperadas: Data, Tipo, Descrição'],'hol');
+ }
+ const seen=new Set(),issues=[],items=[];
+ rows.forEach((r,i)=>{
+  const line=i+2;
+  let [rawDate,rawType,name]=cols.map(idx=>String(r[idx]??'').trim());
+  let d=rawDate;
+  if(/^\d{2}\/\d{2}\/\d{4}$/.test(d))d=d.split('/').reverse().join('-');
+  else if(/^\d{5}$/.test(d))d=new Date(Date.UTC(1899,11,30)+Number(d)*86400000).toISOString().slice(0,10);
+  const type=norm(rawType)==='feriado'?'Feriado':norm(rawType)==='ponte'?'Ponte':'';
+  let ok=true;
+  if(!validDate(d)){issues.push(`Linha ${line}: Data inválida ("${rawDate||'vazio'}"). Use DD/MM/AAAA ou AAAA-MM-DD.`);ok=false}
+  else if(seen.has(d)){issues.push(`Linha ${line}: Data duplicada ("${rawDate}").`);ok=false}
+  else seen.add(d);
+  if(!type){issues.push(`Linha ${line}: Tipo inválido ("${rawType||'vazio'}"). Use: Feriado ou Ponte.`);ok=false}
+  if(!name){issues.push(`Linha ${line}: Descrição vazia.`);ok=false}
+  if(ok)items.push({date:d,type,name});
+ });
+ if(issues.length)return showImportError('hpreview',`Foram encontrados ${issues.length} erro(s) na planilha`,issues,'hol');
+ if(!items.length)return showImportError('hpreview','Planilha sem datas',['Nenhuma linha preenchida abaixo do cabeçalho.'],'hol');
+ const examples=items.filter(h=>/\(exemplo\)/i.test(h.name)).length;
+ $('hpreview').innerHTML=(examples?`<p class="warn"><b>Atenção:</b> foram encontradas ${examples} linha(s) com "(EXEMPLO)" na descrição. Apague-as se não quiser importá-las.</p>`:'')+`<p>${items.length} datas válidas; ${items.filter(h=>holiday(h.date)).length} serão atualizadas.</p><button id="happly" class="primary">Confirmar importação</button>`;
+ $('happly').onclick=async()=>{if(await ask('Aplicar feriados e pontes?')){upsertHolidays(items);commit()}};
+}
 function parseCSV(text){
  text=text.replace(/^\uFEFF/,'');let first=text.split(/\r?\n/)[0],sep=first.includes(';')?';':',';let rows=[],row=[],cell='',quoted=false;
  for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}else if(!quoted&&c===sep){row.push(cell.trim());cell=''}else if(!quoted&&(c==='\n'||c==='\r')){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell.trim());if(row.some(Boolean))rows.push(row);row=[];cell=''}else cell+=c}if(quoted)throw Error('Aspas não fechadas.');row.push(cell.trim());if(row.some(Boolean))rows.push(row);return rows;
@@ -420,4 +1093,221 @@ async function readWorkbook(file,sheetName='cadastro'){
 render();
 
 const sp=document.getElementById('splash'),hide=()=>sp.remove();try{if(sessionStorage.getItem('nx-splash'))hide();else{sessionStorage.setItem('nx-splash','1');setTimeout(hide,1100);sp.onclick=hide}}catch(e){hide()}
-</script><script>if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));}</script></body></html>
+</script><script type="module">
+const DRIVE_SCOPES=['https://www.googleapis.com/auth/drive.file'];
+const st=window.driveState;
+let auth=null,provider=null,fbAuth=null,isSigningIn=false,cachedAccessToken=null;
+const rerenderBackup=()=>{if(tab==='Backup')render()};
+const setState=patch=>{Object.assign(st,patch);rerenderBackup()};
+const findFile=id=>st.files.find(f=>f.id===id);
+
+function clearToken(message=''){
+ cachedAccessToken=null;
+ setState({status:'signed_out',user:null,files:[],busy:false,loadingFiles:false,error:message,notice:''});
+}
+
+async function driveFetch(url,opts={}){
+ if(!cachedAccessToken){clearToken('Sua sessão do Google expirou. Entre novamente.');throw Error('Sessão expirada.')}
+ const res=await fetch(url,{...opts,headers:{...(opts.headers||{}),Authorization:`Bearer ${cachedAccessToken}`}});
+ if(res.status===401){clearToken('Sua sessão do Google expirou. Entre novamente para acessar o Google Drive.');throw Error('Sessão expirada.')}
+ if(!res.ok){
+  let detail='';
+  try{const body=await res.json();detail=body?.error?.message||''}catch(e){}
+  throw Error(detail||`Erro do Google Drive (${res.status}).`);
+ }
+ return res;
+}
+
+async function listFiles(){
+ if(!cachedAccessToken)return;
+ setState({loadingFiles:true,error:''});
+ try{
+  const q=encodeURIComponent("trashed = false and mimeType = 'application/json'");
+  const url=`https://www.googleapis.com/drive/v3/files?q=${q}&orderBy=modifiedTime%20desc&fields=files(id,name,modifiedTime,size,description,appProperties)&pageSize=25`;
+  const data=await (await driveFetch(url)).json();
+  setState({files:Array.isArray(data.files)?data.files:[],loadingFiles:false,error:''});
+ }catch(err){
+  if(st.status==='signed_in')setState({loadingFiles:false,error:'Não foi possível listar backups: '+err.message});
+ }
+}
+
+async function initDriveAuth(){
+ try{
+  const cfgRes=await fetch('./firebase-applet-config.json',{cache:'no-cache'});
+  if(!cfgRes.ok)throw Error('Configuração do Google Drive indisponível.');
+  const firebaseConfig=await cfgRes.json();
+  if(!firebaseConfig?.apiKey||!firebaseConfig?.authDomain||!firebaseConfig?.projectId)throw Error('Configuração do Google Drive incompleta.');
+  const [{initializeApp},authMod]=await Promise.all([
+   import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
+   import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js')
+  ]);
+  fbAuth=authMod;
+  const app=initializeApp(firebaseConfig);
+  auth=fbAuth.getAuth(app);
+  provider=new fbAuth.GoogleAuthProvider();
+  for(const s of DRIVE_SCOPES)provider.addScope(s);
+  provider.setCustomParameters({prompt:'select_account'});
+  fbAuth.onAuthStateChanged(auth,user=>{
+   if(user){
+    if(cachedAccessToken){
+     setState({status:'signed_in',user:{name:user.displayName||'',email:user.email||''},notice:''});
+    }else if(!isSigningIn){
+     cachedAccessToken=null;
+     setState({status:'signed_out',user:null,files:[],error:'',notice:'Para sua segurança, clique em "Entrar com Google" para reconectar ao Google Drive nesta sessão.'});
+    }
+   }else{
+    cachedAccessToken=null;
+    setState({status:'signed_out',user:null,files:[],error:'',notice:''});
+   }
+  });
+ }catch(err){
+  setState({status:'unavailable',error:'',notice:'Backup online indisponível offline ou sem configuração. O backup local continua funcionando normalmente.'});
+ }
+}
+
+async function signIn(){
+ if(!auth||!provider||!fbAuth)return;
+ isSigningIn=true;
+ setState({busy:true,error:'',notice:''});
+ try{
+  const result=await fbAuth.signInWithPopup(auth,provider);
+  const credential=fbAuth.GoogleAuthProvider.credentialFromResult(result);
+  if(!credential?.accessToken)throw Error('Não foi possível obter acesso ao Google Drive.');
+  cachedAccessToken=credential.accessToken;
+  setState({status:'signed_in',user:{name:result.user.displayName||'',email:result.user.email||''},busy:false,error:'',notice:''});
+  await listFiles();
+ }catch(err){
+  cachedAccessToken=null;
+  const msg=err?.code==='auth/popup-closed-by-user'?'Login cancelado.'
+   :err?.code==='auth/popup-blocked'?'Popup bloqueado pelo navegador. Permita popups para entrar com o Google.'
+   :'Não foi possível entrar com o Google. Verifique sua conexão e tente novamente.';
+  setState({status:'signed_out',user:null,files:[],busy:false,error:msg});
+ }finally{
+  isSigningIn=false;
+ }
+}
+
+async function doSignOut(){
+ if(!auth||!fbAuth)return;
+ setState({busy:true,error:''});
+ try{await fbAuth.signOut(auth)}catch(e){}
+ clearToken('');
+ notify('Desconectado do Google Drive.');
+}
+
+async function uploadNew(){
+ if(!cachedAccessToken)return;
+ setState({busy:true,error:''});
+ try{
+  const now=new Date();
+  const stamp=`${iso(now)}-${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}`;
+  const name=`backup-escala360-${stamp}.json`;
+  const metadata={name,mimeType:'application/json',description:'Backup Escala360',appProperties:{app:'escala360',schemaVersion:'1'}};
+  const form=new FormData();
+  form.append('metadata',new Blob([JSON.stringify(metadata)],{type:'application/json'}));
+  form.append('file',new Blob([buildBackupPayload()],{type:'application/json'}));
+  await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,modifiedTime,size',{method:'POST',body:form});
+  window.markBackupSynced?.('Google Drive');
+  setState({busy:false,error:''});
+  notify('Backup enviado para o Google Drive.');
+  await listFiles();
+ }catch(err){
+  if(st.status==='signed_in')setState({busy:false,error:'Falha ao enviar backup: '+err.message});
+ }
+}
+
+async function overwrite(fileId){
+ const f=findFile(fileId);if(!f||!cachedAccessToken)return;
+ if(!await ask(`Sobrescrever o arquivo "${f.name}" no Google Drive com os dados atuais deste aparelho?`))return;
+ setState({busy:true,error:''});
+ try{
+  await driveFetch(`https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(fileId)}?uploadType=media&fields=id,name,modifiedTime,size`,{
+   method:'PATCH',
+   headers:{'Content-Type':'application/json'},
+   body:buildBackupPayload()
+  });
+  window.markBackupSynced?.('Google Drive');
+  setState({busy:false,error:''});
+  notify('Backup atualizado no Google Drive.');
+  await listFiles();
+ }catch(err){
+  if(st.status==='signed_in')setState({busy:false,error:'Falha ao atualizar backup: '+err.message});
+ }
+}
+
+async function restore(fileId){
+ const f=findFile(fileId);if(!f||!cachedAccessToken)return;
+ setState({busy:true,error:''});
+ try{
+  const res=await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`);
+  const o=validateBackup(await res.json());
+  setState({busy:false});
+  if(!await ask(`Substituir os dados atuais pelo backup "${f.name}" do Google Drive?\n\n${backupSummary(o)}`))return;
+  applyBackup(o,'Google Drive');
+  notify('Backup restaurado do Google Drive.');
+ }catch(err){
+  if(st.status==='signed_in')setState({busy:false,error:'Falha ao restaurar backup: '+err.message});
+ }
+}
+
+async function remove(fileId){
+ const f=findFile(fileId);if(!f||!cachedAccessToken)return;
+ if(!await ask(`Excluir definitivamente "${f.name}" do Google Drive? Esta ação não pode ser desfeita.`))return;
+ setState({busy:true,error:''});
+ try{
+  await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}`,{method:'DELETE'});
+  setState({busy:false,error:''});
+  notify('Backup excluído do Google Drive.');
+  await listFiles();
+ }catch(err){
+  if(st.status==='signed_in')setState({busy:false,error:'Falha ao excluir backup: '+err.message});
+ }
+}
+
+window.escalaDrive={signIn,signOut:doSignOut,listFiles,uploadNew,overwrite,restore,remove};
+initDriveAuth();
+</script><script>
+(()=>{
+ if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
+ let waitingWorker=null,userAcceptedUpdate=false,reloading=false;
+ function showUpdateBanner(worker){
+  waitingWorker=worker;
+  if(document.querySelector('.pwa-update-bar'))return;
+  const bar=document.createElement('div');
+  bar.className='pwa-update-bar';
+  bar.setAttribute('role','status');
+  bar.innerHTML='<span>Nova versão disponível.</span><div class="pwa-update-actions"><button type="button" data-pwa="later">Depois</button><button type="button" class="primary" data-pwa="update">Atualizar agora</button></div>';
+  document.body.append(bar);
+  bar.onclick=e=>{
+   const a=e.target.dataset?.pwa;
+   if(a==='later'){bar.remove();return}
+   if(a==='update'&&waitingWorker){
+    userAcceptedUpdate=true;
+    e.target.disabled=true;
+    e.target.textContent='Atualizando...';
+    waitingWorker.postMessage({type:'SKIP_WAITING'});
+   }
+  };
+ }
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(!userAcceptedUpdate||reloading)return;
+  reloading=true;
+  location.reload();
+ });
+ window.addEventListener('load',async()=>{
+  try{
+   const reg=await navigator.serviceWorker.register('./sw.js');
+   if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner(reg.waiting);
+   reg.addEventListener('updatefound',()=>{
+    const w=reg.installing;if(!w)return;
+    w.addEventListener('statechange',()=>{
+     if(w.state==='installed'&&navigator.serviceWorker.controller)showUpdateBanner(w);
+    });
+   });
+   document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible')reg.update().catch(()=>{});
+   });
+  }catch(err){console.error(err)}
+ });
+})();
+</script></body></html>
