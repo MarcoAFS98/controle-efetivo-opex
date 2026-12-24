@@ -26,13 +26,16 @@ const PUBLIC_FILES = new Map([
 ]);
 
 app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     return next();
   }
   const entry = PUBLIC_FILES.get(req.path);
   if (entry) {
     res.type(entry.type);
-    if (req.path === '/sw.js' || req.path === '/index.html' || req.path === '/' || req.path === '/firebase-applet-config.json') {
+    if (req.path === '/sw.js' || req.path === '/index.html' || req.path === '/' || req.path === '/firebase-applet-config.json' || req.path === '/privacidade.html' || req.path === '/termos.html') {
       res.set('Cache-Control', 'no-cache');
     }
     return res.sendFile(path.join(__dirname, entry.file));

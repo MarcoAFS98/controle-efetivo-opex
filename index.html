@@ -180,7 +180,7 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
 
 /* dashboard executivo */
 .dash-toolbar{display:flex;flex-direction:column;gap:10px;padding:12px}
-.dash-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.dash-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .dash-filters label{margin:0 0 3px;font-size:11.8px;color:var(--muted)}
 .dash-filters select{min-height:38px;padding:5px 8px;font-size:13px}
 .exec-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
@@ -269,7 +269,7 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
 .he-calc.err{border-color:var(--flt-bd);background:var(--flt-bg);color:var(--flt-ink)}
 
 /* filtros */
-.escala-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.escala-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
 .escala-filters label{margin:0 0 3px;font-size:11.8px;color:var(--muted)}
 .escala-filters select{min-height:38px;padding:5px 8px;font-size:13px}
 .filterbar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin:0 0 12px;padding:8px 10px;background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:var(--radius-sm);color:var(--navy);flex-wrap:wrap}
@@ -545,8 +545,8 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
   .backup-grid{gap:14px}
   .two-col{grid-template-columns:360px minmax(0,1fr)}
   .dash-toolbar{flex-direction:row;align-items:center;justify-content:space-between;padding:12px 14px}
-  .dash-filters{display:flex;gap:10px;align-items:flex-end}
-  .dash-filters>div{min-width:155px}
+  .dash-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+  .dash-filters>div{min-width:135px}
   .dash-toolbar .month-nav{flex:1;max-width:520px}
 }
 
@@ -642,6 +642,66 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
 [data-theme="dark"] .swal2-html-container{color:var(--ink2)!important}
 [data-theme="dark"] .swal2-cancel{background:var(--soft)!important;color:var(--ink)!important;border:1px solid var(--line-strong)!important}
 [data-theme="dark"] .toast,[data-theme="dark"] .pwa-update-bar{border:1px solid var(--line-strong)}
+
+/* permuta de turno, PWA instalada e sincronização em equipe */
+.swap-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}
+@media(min-width:520px){.swap-grid{grid-template-columns:1fr 1fr}}
+.swap-box{border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px;margin:10px 0;background:var(--soft)}
+.swap-box.ok{border-color:var(--prs-bd);background:var(--prs-bg)}
+.swap-box.warn{border-color:var(--warn-bd);background:var(--warn-bg)}
+.swap-box.block{border-color:var(--flt-bd);background:var(--flt-bg)}
+.swap-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.swap-head strong{font-size:13.5px;color:var(--navy)}
+.swap-line{font-size:12.5px;color:var(--ink2);margin:3px 0;line-height:1.35}
+.sync-pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--muted)}
+.sync-pill.ok{background:var(--prs-bg);color:var(--prs-ink);border-color:var(--prs-bd)}
+.sync-pill.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}
+.sync-pill.off{background:var(--flt-bg);color:var(--flt-ink);border-color:var(--flt-bd)}
+.sync-code-box{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border:1px dashed var(--accent-border);border-radius:var(--radius-sm);background:var(--accent-soft);margin:8px 0}
+.sync-code-box code{font-size:15px;font-weight:800;letter-spacing:.1em;color:var(--navy);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.sync-code-box button{min-height:34px;padding:4px 10px;font-size:12.2px;flex:none}
+.sync-row{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin-top:8px}
+.sync-row>input{flex:1 1 180px;min-width:0}
+.sync-row>button{flex:0 0 auto}
+.sync-members{margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+.sync-member{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;font-size:12.5px;border-bottom:1px solid var(--line)}
+.sync-member:last-child{border-bottom:0}
+.sync-member button{min-height:30px;padding:3px 9px;font-size:11.5px}
+.pwa-steps{margin:8px 0 0;padding-left:18px;font-size:13.2px;color:var(--ink2);line-height:1.55}
+.pwa-steps li{margin:4px 0}
+.escala-quick-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.escala-quick-bar button{flex:1 1 180px;min-height:38px;padding:6px 10px;font-size:13px}
+.night-alert-box{border:1px solid var(--warn-bd);background:var(--warn-bg);color:var(--warn);border-radius:var(--radius-sm);padding:10px 12px;margin:8px 0;font-size:12.6px}
+.night-alert-box strong{display:block;font-size:13px;margin-bottom:3px}
+.night-alert-box .cov-check{margin-top:6px;font-weight:600}
+.swap-audit-card{border:1px solid var(--line);border-radius:var(--radius-sm);padding:9px 11px;margin:7px 0;background:var(--surface);font-size:12.4px}
+.swap-audit-card .sub{display:block;margin-top:2px;font-size:11.8px}
+.readonly-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;margin:0 0 12px;border-radius:var(--radius-sm);border:1px solid var(--fer-bd);background:var(--fer-bg);color:var(--fer-ink);font-size:12.8px;font-weight:600;flex-wrap:wrap}
+.sync-or{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.sync-or::before,.sync-or::after{content:'';flex:1;height:1px;background:var(--line)}
+.sync-auth-box{border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px;background:var(--soft);margin-top:8px}
+.sync-auth-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.sync-auth-actions>button{flex:1 1 140px}
+.sync-link-btn{background:transparent;border:0;color:var(--accent);font-size:12.5px;font-weight:600;padding:4px 2px;min-height:30px;text-decoration:underline;cursor:pointer}
+.sync-role{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.sync-role.owner{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-border)}
+.sync-role.supervisor{background:var(--prs-bg);color:var(--prs-ink);border-color:var(--prs-bd)}
+.sync-role.viewer{background:var(--fer-bg);color:var(--fer-ink);border-color:var(--fer-bd)}
+.sync-member-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mgr-panel{border:1px solid var(--accent-border);background:var(--surface);border-radius:var(--radius);padding:13px 12px;margin:12px 0 0}
+.mgr-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin:10px 0}
+.mgr-kpi{border:1px solid var(--line);border-radius:8px;padding:7px 8px;background:var(--soft);text-align:center;font-size:11px;color:var(--muted)}
+.mgr-kpi b{display:block;font-size:16px;color:var(--navy);font-variant-numeric:tabular-nums}
+.mgr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:8px}
+.mgr-card{border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 11px;background:var(--soft);display:flex;flex-direction:column;gap:6px}
+.mgr-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.mgr-card-top strong{font-size:13.8px;color:var(--navy);overflow-wrap:anywhere}
+.mgr-card-meta{display:flex;flex-wrap:wrap;gap:5px;font-size:11.8px;color:var(--ink2)}
+.mgr-card-stats{display:flex;flex-wrap:wrap;gap:6px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mgr-card-stats span{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.painel-legal{margin:18px 0 4px;text-align:center;font-size:12px;color:var(--muted);line-height:1.5}
+.painel-legal a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.painel-legal a:hover{color:var(--accent)}
 </style></head><body>
 <div id="splash"><img src="./icon-192.png" alt=""><strong>Escala<em>360</em></strong><span>Gestão operacional de efetivo e escalas</span></div>
 <div class="app-shell">
@@ -733,6 +793,7 @@ const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(utc(d))&&new D
 function inactiveList(p){return [...(p.inactive||[]),...(p.off?[{start:p.off,reason:'Registro anterior'}]:[])].sort((a,b)=>a.start.localeCompare(b.start))}
 function statusLabel(p){const today=iso(new Date()),r=inactiveAt(p,today),future=inactiveList(p).find(x=>x.start>today&&!x.end);return r?'Inativo desde '+fmt(r.start):future?'Inativação agendada para '+fmt(future.start):'Ativo'}
 function inactivityDialog(id,reactivate=false){
+ if(guardReadOnly())return;
  const p=find(id);if(!p)return;const today=iso(new Date()),list=inactiveList(p),open=list.find(r=>!r.end);if(reactivate&&!open)return;
  const o=document.createElement('div');o.className='overlay';
  o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${reactivate?'Reativar':'Inativar'} colaborador</h2><p>${esc(p.name)} · ${esc(p.id)}</p><p class="muted">${reactivate?'A escala voltará a contar a partir da data informada.':'O cadastro e o histórico serão mantidos. O colaborador deixará de contar na escala a partir da data informada.'}</p><label>Data de ${reactivate?'reativação':'inativação'}</label><input type="date" id="offdate" class="full" value="${reactivate&&open.start>today?open.start:today}" ${reactivate?'min="'+open.start+'"':'min="'+today+'"'}>${reactivate?'':`<label>Motivo</label><select id="offreason" class="full"><option value="">Selecione</option>${options(['Desligamento','Transferência de setor','Alteração de contrato','Outro'],'')}</select>`}<label>Observação (opcional)</label><input id="offnote" class="full" placeholder="Sem dados sensíveis"><div class="row"><button id="offcancel">Cancelar</button><button class="primary" id="offsave">Confirmar</button></div></div>`;
@@ -758,19 +819,23 @@ function planned(p,d){
  return {code:'?',time:'',label:'Escala a confirmar'};
 }
 // Prioridade: período > lançamento do dia > escala prevista
-function shift(p,d){
- const base=planned(p,d),c=db.changes[p.id+'|'+d];
+function shift(p,d,ov){
+ const base=planned(p,d),k=p.id+'|'+d,o=ov&&ov[k],c=o||db.changes[k];
  // Períodos explícitos prevalecem sobre lançamentos diários anteriores.
  const r=db.periods.find(x=>x.pid===p.id&&d>=x.start&&d<=x.end);
  if(r)return {code:r.code,time:r.code==='PRS'?(r.time||base.time):'',label:`${LABEL[r.code]}${r.note?' · '+r.note:''} até ${fmt(r.end)}`,period:true};
- if(c)return {code:c.code,time:c.code==='FLG'||c.code==='FER'?'':(c.time||base.time),label:'Lançado · previsto '+base.code,manual:true};
+ if(c)return {code:c.code,time:c.code==='FLG'||c.code==='FER'?'':(c.time||base.time),label:o?'Simulação de permuta':c.swapWith?'Permuta · previsto '+base.code:'Lançado · previsto '+base.code,manual:true,swap:Boolean(c.swapWith)};
  return base;
 }
 function returnInfo(p,d){
  if(shift(p,d).code!=='FLG')return '';const next=addDays(d,1),s=shift(p,next);
  return active(p,next)&&s.code==='PRS'&&s.time?'Retorno amanhã às '+s.time.slice(0,3):'';
 }
-function save(){db.updatedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(db));persistent=true}catch(e){persistent=false;notify('Não foi possível salvar. Exporte um backup antes de fechar.')}}
+const isCloudReadOnly=()=>{const st=window.syncState;return Boolean(st?.status==='signed_in'&&st?.activeWorkspaceId&&st?.myRole==='viewer')};
+const guardReadOnly=()=>{if(!isCloudReadOnly())return false;notify('Modo somente leitura: apenas consulta e exportação liberadas para seu perfil.');return true};
+const sectorName=p=>String(p?.sector||'').trim();
+function allSectors(){const set=new Set();for(const p of db.people||[]){const s=sectorName(p);if(s)set.add(s)}const def=String(db.prefs?.defaultSector||'').trim();if(def)set.add(def);return [...set].sort((a,b)=>a.localeCompare(b,'pt-BR'))}
+function save(opts={}){db.updatedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(db));persistent=true}catch(e){persistent=false;notify('Não foi possível salvar. Exporte um backup antes de fechar.')}if(!opts?.skipCloud&&!isCloudReadOnly())window.escalaSync?.schedulePush?.()}
 const log=(p,d,code,note)=>db.history.push({at:new Date().toISOString(),id:p.id,name:p.name,date:d,code,note:note||''});
 const commit=()=>{save();render()};
 const options=(list,sel,text=x=>x)=>list.map(v=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(text(v))}</option>`).join('');
@@ -780,7 +845,7 @@ const sortPeople=(a,b)=>teamKey(a.team).localeCompare(teamKey(b.team),'pt-BR')||
 const heDay=(id,d)=>db.he.filter(h=>h.pid===id&&h.date===d);
 const heMinutes=list=>list.reduce((n,h)=>n+Number(h.minutes||0),0);
 const holiday=d=>db.holidays.find(h=>h.date===d);
-const holidayMinutesRaw=(p,d)=>{const s=shift(p,d);if(s.code!=='PRS')return 0;const base=planned(p,d);if(!(base.code==='FLG'||(holiday(d)&&p.scale!=='ADM')))return 0;const t=s.time||'';return t.includes('07h–19h')||t.includes('19h–07h')?720:t.includes('07h–15h')||t.includes('15h–23h')?480:t.includes('07h–17h')?600:0};
+const holidayMinutesRaw=(p,d)=>{const chg=db.changes?.[p.id+'|'+d];if(chg?.swapWith&&!holiday(d))return 0;const s=shift(p,d);if(s.code!=='PRS')return 0;const base=planned(p,d);if(!(base.code==='FLG'||(holiday(d)&&p.scale!=='ADM')))return 0;const t=s.time||'';return t.includes('07h–19h')||t.includes('19h–07h')?720:t.includes('07h–15h')||t.includes('15h–23h')?480:t.includes('07h–17h')?600:0};
 const hePrevEntry=(pid,d)=>db.hePrev?.[pid+'|'+d]||null;
 const holidayMinutes=(p,d)=>{const st=hePrevEntry(p.id,d)?.status;if(st==='discarded'||st==='converted')return 0;return holidayMinutesRaw(p,d)};
 const duration=n=>`${Math.floor(n/60)}h${String(n%60).padStart(2,'0')}`;
@@ -796,6 +861,7 @@ function hePrevBoxHTML(p,d){
  return `<div class="heprev-box ${cls}"><b>HE 100% prevista · ${duration(raw)}</b> <span class="heprev-tag ${st==='confirmed'?'ok':hasManual&&st==='pending'?'warn':''}">${lbl}</span><div class="sub">${esc(reason)}${hasManual&&st==='pending'?' · Há HE lançada neste dia: descarte ou converta para evitar soma dupla.':''}</div><div class="heprev-actions">${btns}</div></div>`;
 }
 async function handleHePrevAction(p,d,act){
+ if(guardReadOnly())return false;
  const k=p.id+'|'+d,raw=holidayMinutesRaw(p,d);if(!raw&&act!=='reset')return notify('Não há previsão automática nesta data.');
  if(act==='confirm'){db.hePrev[k]={status:'confirmed',minutes:raw,at:new Date().toISOString()};log(p,d,'HE PREVISTA CONFIRMADA',duration(raw));commit();notify('HE 100% prevista confirmada.');return true}
  if(act==='convert'){
@@ -859,6 +925,7 @@ function heDialog(id){
  o.onclick=async e=>{const t=e.target;if(t===o||t.id==='heclose'){o.remove();return}
  if(t.dataset.heprev){const [act,hd]=t.dataset.heprev.split('|');if(await handleHePrevAction(p,hd,act)){o.remove();heDialog(id)}return}
  if(t.id==='hesave'){
+  if(guardReadOnly())return;
   const parsed=parseHeInput($('hehours').value,$('hemins').value);
   if(parsed.error)return notify(parsed.error);
   if(!parsed.minutes)return notify('Informe a duração da HE em horas ou minutos (ex.: 21 min ou 1h21).');
@@ -868,7 +935,7 @@ function heDialog(id){
   db.he.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),pid:id,date,type,minutes,note,percent:Number($('hepercent').value)});
   log(p,date,'HE',`${type} · ${duration(minutes)} · ${note}`);o.remove();commit();heDialog(id);
  }
- if(t.dataset.heremove){const h=db.he.find(x=>x.id===t.dataset.heremove);if(h&&await ask('Excluir este lançamento de HE?')){db.he=db.he.filter(x=>x.id!==h.id);log(p,date,'HE EXCLUÍDA',`${h.type} · ${duration(h.minutes)}`);o.remove();commit();heDialog(id)}}};
+ if(t.dataset.heremove){if(guardReadOnly())return;const h=db.he.find(x=>x.id===t.dataset.heremove);if(h&&await ask('Excluir este lançamento de HE?')){db.he=db.he.filter(x=>x.id!==h.id);log(p,date,'HE EXCLUÍDA',`${h.type} · ${duration(h.minutes)}`);o.remove();commit();heDialog(id)}}};
 }
 const PATHS={
  dashboard:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
@@ -905,13 +972,13 @@ const PATHS={
  settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'
 };
 const ic=n=>`<svg class="i ${n==='down'?'chev':''}" viewBox="0 0 24 24" aria-hidden="true">${PATHS[n]||PATHS.help}</svg>`;
-let filter='',teamFilter='',scaleFilter='',calMode='cal',mensalMode='individual',query='',dismissedBackupAt='';const closed=new Set();
+let filter='',teamFilter='',scaleFilter='',sectorFilter=String(db.prefs?.defaultSector||'').trim(),calMode='cal',mensalMode='individual',query='',dismissedBackupAt='';const closed=new Set();
 const tone=c=>c==='?'?'t-unk':'t-'+c;
 const ava=t=>`<span class="ava tm-${esc(t)}" title="Letra ${esc(t)}">${esc(t==='Férias'?'Fé':t)}</span>`;
 const badge=c=>`<span class="tag ${c==='?'?'':esc(c)}">${esc(c)}</span>`;
 function coverForOnDate(absentId,d){const suf='|'+d;for(const [k,v] of Object.entries(db.changes||{})){if(k.endsWith(suf)&&v&&v.coverFor===absentId){const cp=find(k.slice(0,-suf.length));if(cp)return cp}}return null}
-function person(p){const s=shift(p,date),r=returnInfo(p,date),he=heMinutes(heDay(p.id,date)),hh=holidayMinutes(p,date),chg=shiftChangeInfo(p,date),cov=s.code==='FLT'?coverForOnDate(p.id,date):null;
- return `<button class="person action" data-person="${esc(p.id)}">${ava(p.team)}<div><span class="name">${esc(p.name)}</span><span class="meta">${esc(p.role)} · ${esc(s.label.replace(/ · (Manhã|Tarde|Diurno|Noturno)$/,''))}</span>${chg?`<span class="note he-note">⇄ ${esc(chg.from.slice(0,3))}→${esc(chg.to.slice(0,3))}</span>`:''}${r?`<span class="note">${r}</span>`:''}${s.code==='FLT'?(cov?`<span class="note cov-ok">Coberto por ${esc(cov.name.split(' ')[0])}</span>`:`<span class="note cov-miss">Sem cobertura</span>`):''}${hh?`<span class="note he-note">HE 100% prev. · ${duration(hh)}</span>`:''}${he?`<span class="note he-note">HE · ${duration(he)}</span>`:''}</div>${badge(s.code)}</button>`}
+function person(p){const s=shift(p,date),r=returnInfo(p,date),he=heMinutes(heDay(p.id,date)),hh=holidayMinutes(p,date),chg=shiftChangeInfo(p,date),cov=s.code==='FLT'?coverForOnDate(p.id,date):null,ce=db.changes?.[p.id+'|'+date],sw=ce?.swapWith?find(ce.swapWith):null,sec=sectorName(p);
+ return `<button class="person action" data-person="${esc(p.id)}">${ava(p.team)}<div><span class="name">${esc(p.name)}</span><span class="meta">${esc(p.role)}${sec?' · '+esc(sec):''} · ${esc(s.label.replace(/ · (Manhã|Tarde|Diurno|Noturno)$/,''))}</span>${ce?.swapWith?`<span class="note">⇄ Permuta${sw?' · '+esc(sw.name.split(' ')[0]):''}${ce.swapDate?' ('+short(ce.swapDate)+')':''}</span>`:''}${chg?`<span class="note he-note">⇄ ${esc(chg.from.slice(0,3))}→${esc(chg.to.slice(0,3))}</span>`:''}${r?`<span class="note">${r}</span>`:''}${s.code==='FLT'?(cov?`<span class="note cov-ok">Coberto por ${esc(cov.name.split(' ')[0])}</span>`:`<span class="note cov-miss">Sem cobertura</span>`):''}${hh?`<span class="note he-note">HE 100% prev. · ${duration(hh)}</span>`:''}${he?`<span class="note he-note">HE · ${duration(he)}</span>`:''}</div>${badge(s.code)}</button>`}
 const weekday=d=>{const w=new Intl.DateTimeFormat('pt-BR',{weekday:'long',timeZone:'UTC'}).format(new Date(utc(d))).replace('-feira','');return w[0].toUpperCase()+w.slice(1)};
 const monthKey=d=>{const [y,m,n]=d.split('-').map(Number);return iso(new Date(y,m-1+(n>=16?1:0),1)).slice(0,7)};
 const measureStart=k=>{const [y,m]=k.split('-').map(Number);return iso(new Date(y,m-2,16))};
@@ -958,7 +1025,7 @@ function monthList(p,start,end){let rows='';
  return rows+`<p class="legend">Faixa lateral âmbar (⇄): dia em que o turno muda de horário.</p>`}
 function teamGrid(start,end){
  const days=[];for(let d=start;d<=end;d=addDays(d,1))days.push(d);
- const people=db.people.filter(p=>days.some(d=>active(p,d))&&(!teamFilter||p.team===teamFilter)&&(!scaleFilter||p.scale===scaleFilter)).sort((a,b)=>a.name.trim().localeCompare(b.name.trim(),'pt-BR',{sensitivity:'base'})||String(a.id).localeCompare(String(b.id),'pt-BR'));
+ const people=db.people.filter(p=>days.some(d=>active(p,d))&&(!teamFilter||p.team===teamFilter)&&(!scaleFilter||p.scale===scaleFilter)&&(!sectorFilter||sectorName(p)===sectorFilter)).sort((a,b)=>a.name.trim().localeCompare(b.name.trim(),'pt-BR',{sensitivity:'base'})||String(a.id).localeCompare(String(b.id),'pt-BR'));
  if(!people.length)return '<p class="muted">Nenhum colaborador ativo nesta medição com os filtros selecionados.</p>';
  const today=iso(new Date()),wd=d=>weekday(d)[0];
  let totPrs=0,totFlt=0,totFer=0,totHe=0;
@@ -970,7 +1037,8 @@ function teamGrid(start,end){
    const tip=`${p.name} · ${fmt(d)} · ${on?(LABEL[s.code]||s.code)+(s.time?' ('+s.time+')':''):'Inativo'}${hm?' · HE '+duration(hm):''}${chg?` · Troca: ${chg.from} → ${chg.to}`:''}`;
    return `<td><button class="${cls}" data-gridcell="${esc(p.id)}|${d}" title="${esc(tip)}" aria-label="${esc(tip)}">${on?esc(s.code):'—'}</button></td>`;
   }).join('');
-  return `<tr><td class="sticky-col"><strong>${esc(p.name)}</strong><small>${esc(p.team)} · ${esc(p.scale)}</small></td>${tds}</tr>`;
+  const sec=sectorName(p);
+  return `<tr><td class="sticky-col"><strong>${esc(p.name)}</strong><small>${esc(p.team)} · ${esc(p.scale)}${sec?' · '+esc(sec):''}</small></td>${tds}</tr>`;
  }).join('');
  const absRate=(totPrs+totFlt)>0?((totFlt/(totPrs+totFlt))*100).toFixed(1).replace('.',',')+'%':'0,0%';
  const headCells=days.map(d=>`<th class="${d===today?'today':''} ${holiday(d)?'hol':''}" title="${esc(fmt(d)+(holiday(d)?' · '+holiday(d).type+': '+holiday(d).name:''))}">${d.slice(8)}<small>${wd(d)}</small></th>`).join('');
@@ -1002,9 +1070,10 @@ function summary(p,start,end){const n={PRS:0,FLG:0,FLT:0,FER:0,'?':0};let h50=0,
  for(let d=start;d<=end;d=addDays(d,1)){if(active(p,d))n[shift(p,d).code]++;for(const h of heDay(p.id,d))(h.percent||50)===100?h100+=Number(h.minutes):h50+=Number(h.minutes);prev+=holidayMinutes(p,d)}
  return `<div class="stats">${CODES.map(k=>`<div class="stat ${tone(k)}" style="border-radius:10px;display:flex;justify-content:center;align-items:center"><b>${n[k]}</b>${STAT[k]}</div>`).join('')}</div>${heChips(p,start,end)}`}
 const norm2=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function cadRows(){const list=db.people.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')).filter(p=>norm2([p.name,p.id,p.role,p.team,p.scale].join(' ')).includes(norm2(query)));
- return list.map(p=>{const st=statusLabel(p);return `<button class="person action ${st.startsWith('Inativo')?'off':''}" data-menu="${esc(p.id)}">${ava(p.team)}<div><span class="name">${esc(p.name)}</span><span class="meta">${esc(p.id)} · ${esc(p.role)}</span><span class="meta">${esc(p.scale)}</span>${st==='Ativo'?'':`<span class="note">${esc(st)}</span>`}</div>${ic('more')}</button>`}).join('')||'<p class="muted" style="padding:0 12px">Nenhum colaborador encontrado.</p>'}
-const csvText=rows=>'\uFEFF'+rows.map(r=>r.map(v=>{v=String(v??'');return /[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\r\n')+'\r\n';
+function cadRows(){const list=db.people.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')).filter(p=>norm2([p.name,p.id,p.role,sectorName(p),p.team,p.scale].join(' ')).includes(norm2(query)));
+ return list.map(p=>{const st=statusLabel(p),sec=sectorName(p);return `<button class="person action ${st.startsWith('Inativo')?'off':''}" data-menu="${esc(p.id)}">${ava(p.team)}<div><span class="name">${esc(p.name)}</span><span class="meta">${esc(p.id)} · ${esc(p.role)}${sec?' · '+esc(sec):''}</span><span class="meta">${esc(p.scale)}</span>${st==='Ativo'?'':`<span class="note">${esc(st)}</span>`}</div>${ic('more')}</button>`}).join('')||'<p class="muted" style="padding:0 12px">Nenhum colaborador encontrado.</p>'}
+const csvSafe=v=>{let s=String(v??'');if(/^[\t\r ]*[=+\-@]/.test(s))s="'"+s;return s};
+const csvText=rows=>'\uFEFF'+rows.map(r=>r.map(v=>{v=csvSafe(v);return /[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\r\n')+'\r\n';
 function downloadBlob(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 function download(name,text,type){downloadBlob(name,new Blob([text],{type}))}
 async function shareFile(name,data,type,title='Escala360'){
@@ -1024,22 +1093,24 @@ async function shareFile(name,data,type,title='Escala360'){
  notify('Envio direto não disponível neste navegador; o arquivo foi baixado.');
  return 'downloaded';
 }
-const peopleCSV=()=>csvText([['Matrícula','Nome','Letra','Escala','Função'],...db.people.map(p=>[p.id,p.name,p.team,p.scale,p.role])]);
+const peopleCSV=()=>csvText([['Matrícula','Nome','Letra','Escala','Função','Setor'],...db.people.map(p=>[p.id,p.name,p.team,p.scale,p.role,sectorName(p)])]);
 const holidaysCSV=()=>csvText([['Data','Tipo','Descrição'],...db.holidays.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(h=>[fmt(h.date),h.type,h.name])]);
 const peopleTemplateCSV=()=>csvText([
- ['Matrícula','Nome','Letra','Escala','Função'],
- ['1001','João Silva (EXEMPLO)','A','4x4 (12hrs)','Operador'],
- ['1002','Ana Costa (EXEMPLO)','B','4x4 (12hrs)','Operadora'],
- ['1003','Maria Souza (EXEMPLO)','C','6x3','Auxiliar'],
- ['1004','Carlos Lima (EXEMPLO)','ADM','ADM','Supervisor'],
- ['1005','Lucas Pereira (EXEMPLO)','Férias','Férias','Técnico']
+ ['Matrícula','Nome','Letra','Escala','Função','Setor'],
+ ['1001','João Silva (EXEMPLO)','A','4x4 (12hrs)','Operador','Armazém 1'],
+ ['1002','Ana Costa (EXEMPLO)','B','4x4 (12hrs)','Operadora','Armazém 1'],
+ ['1003','Maria Souza (EXEMPLO)','C','6x3','Auxiliar','Expedição'],
+ ['1004','Carlos Lima (EXEMPLO)','ADM','ADM','Supervisor','Gestão'],
+ ['1005','Lucas Pereira (EXEMPLO)','Férias','Férias','Técnico','Manutenção']
 ]);
 const holidaysTemplateCSV=()=>csvText([
  ['Data','Tipo','Descrição'],
  ['25/12/2026','Feriado','Natal (EXEMPLO)'],
  ['31/12/2026','Ponte','Ponte de Ano Novo (EXEMPLO)']
 ]);
-function buildBackupPayload(){return JSON.stringify({...db,app:'Escala360',schemaVersion:1,exportedAt:new Date().toISOString()},null,2)}
+const PRE_RESTORE_KEY='efetivo19-pre-restore-v1';
+function getPreRestoreMeta(){try{const raw=localStorage.getItem(PRE_RESTORE_KEY);if(!raw)return null;const p=JSON.parse(raw);return p&&p.data?{at:p.at||'',count:(p.data.people||[]).length}:null}catch(e){return null}}
+function buildBackupPayload(){return JSON.stringify({unit:String(db.unit||''),people:db.people||[],changes:db.changes||{},periods:db.periods||[],he:db.he||[],holidays:db.holidays||[],hePrev:db.hePrev||{},rules:getCovRules(),history:db.history||[],prefs:{...(db.prefs||{})},updatedAt:db.updatedAt||'',app:'Escala360',schemaVersion:1,exportedAt:new Date().toISOString()},null,2)}
 function getBackupMeta(){try{const raw=localStorage.getItem(BACKUP_META_KEY);return raw?JSON.parse(raw):null}catch(e){return null}}
 function markBackupSynced(target='JSON local'){
  try{localStorage.setItem(BACKUP_META_KEY,JSON.stringify({at:new Date().toISOString(),target,dbUpdatedAt:db.updatedAt||''}))}catch(e){}
@@ -1056,26 +1127,65 @@ function isBackupPending(){
  return db.updatedAt!==m.dbUpdatedAt&&new Date(db.updatedAt).getTime()>new Date(m.at).getTime();
 }
 function backupStatusHTML(){
- const m=getBackupMeta(),pending=isBackupPending();
- if(!hasAnyData())return '<div class="backup-status">Ainda não há dados para fazer backup.</div>';
- if(pending){
-  const last=m?.at?`Último backup em ${new Date(m.at).toLocaleString('pt-BR')} (${esc(m.target||'local')}).`:'Nenhum backup realizado ainda neste aparelho.';
-  return `<div class="backup-status dirty"><div><b>Backup pendente</b><div class="sub">${last} Exporte JSON local ou envie para o Google Drive.</div></div></div>`;
+ const m=getBackupMeta(),pending=isBackupPending(),st=window.syncState||{};
+ const cloudLine=st.status==='signed_in'&&st.activeWorkspaceId?`<div class="sub" style="margin-top:3px">Nuvem ativa (${esc(st.activeWorkspace?.name||'Unidade')})${st.lastSyncAt?' · sincronizado em '+new Date(st.lastSyncAt).toLocaleString('pt-BR'):''}.</div>`:'';
+ if(!hasAnyData())return `<div class="backup-status"><div>Ainda não há dados para fazer backup.${cloudLine}</div></div>`;
+ const ageDays=m?.at?Math.floor((Date.now()-new Date(m.at).getTime())/864e5):999;
+ if(pending||ageDays>=7){
+  const last=m?.at?`Último arquivo de backup em ${new Date(m.at).toLocaleString('pt-BR')} (${esc(m.target||'local')}).`:'Nenhum backup em arquivo realizado ainda neste aparelho.';
+  const title=pending?'Backup em arquivo pendente':'Recomendado renovar cópia de segurança (7+ dias)';
+  return `<div class="backup-status dirty"><div><b>${title}</b><div class="sub">${last} Exporte JSON local ou envie para o Google Drive.</div>${cloudLine}</div></div>`;
  }
- return `<div class="backup-status ok"><div><b>Backup em dia</b><div class="sub">Último backup em ${new Date(m.at).toLocaleString('pt-BR')} (${esc(m.target||'local')}).</div></div></div>`;
+ return `<div class="backup-status ok"><div><b>Backup em dia</b><div class="sub">Último backup em ${new Date(m.at).toLocaleString('pt-BR')} (${esc(m.target||'local')}).</div>${cloudLine}</div></div>`;
 }
+const isPlainObj=v=>Boolean(v)&&typeof v==='object'&&!Array.isArray(v);
 function validateBackup(o){
- if(!o||typeof o!=='object'||Array.isArray(o))throw Error('Backup inválido.');
- if(!Array.isArray(o.people)||!o.people.every(p=>p&&p.id&&p.name&&p.scale&&p.team&&p.role)||!o.changes||typeof o.changes!=='object'||Array.isArray(o.changes)||!Array.isArray(o.history))throw Error('Backup inválido.');
- for(const k of ['periods','he','holidays'])if(o[k]!==undefined&&!Array.isArray(o[k]))throw Error(`Campo "${k}" inválido no backup.`);
- if(o.hePrev!==undefined&&(!o.hePrev||typeof o.hePrev!=='object'||Array.isArray(o.hePrev)))throw Error('Campo "hePrev" inválido no backup.');
- return o;
+ if(!isPlainObj(o))throw Error('Backup inválido.');
+ if(!Array.isArray(o.people)||!isPlainObj(o.changes)||!Array.isArray(o.history))throw Error('Backup inválido.');
+ if(o.people.length>500)throw Error('O backup excede o limite de 500 colaboradores.');
+ for(const p of o.people){
+  if(!isPlainObj(p)||typeof p.id!=='string'||!p.id.trim()||typeof p.name!=='string'||!p.name.trim()||typeof p.scale!=='string'||!p.scale.trim()||typeof p.team!=='string'||!p.team.trim()||typeof p.role!=='string'||!p.role.trim())throw Error('Cadastro de colaborador inválido no backup.');
+  if(p.sector!==undefined&&typeof p.sector!=='string')throw Error('Campo "sector" inválido no backup.');
+ }
+ for(const k of ['periods','he','holidays'])if(o[k]!==undefined&&(!Array.isArray(o[k])||o[k].some(x=>!isPlainObj(x))))throw Error(`Campo "${k}" inválido no backup.`);
+ for(const k of ['hePrev','rules','prefs'])if(o[k]!==undefined&&!isPlainObj(o[k]))throw Error(`Campo "${k}" inválido no backup.`);
+ if(o.unit!==undefined&&typeof o.unit!=='string')throw Error('Campo "unit" inválido no backup.');
+ const safePrefs=isPlainObj(o.prefs)?{
+  theme:o.prefs.theme==='dark'?'dark':'light',
+  navMode:o.prefs.navMode==='bottom'?'bottom':'drawer',
+  showDashboard:Boolean(o.prefs.showDashboard),
+  defaultSector:typeof o.prefs.defaultSector==='string'?o.prefs.defaultSector.trim().slice(0,60):''
+ }:{};
+ return {
+  unit:String(o.unit||'').trim().slice(0,60),
+  people:JSON.parse(JSON.stringify(o.people)),
+  changes:JSON.parse(JSON.stringify(o.changes)),
+  periods:JSON.parse(JSON.stringify(o.periods||[])),
+  he:JSON.parse(JSON.stringify(o.he||[])),
+  holidays:JSON.parse(JSON.stringify(o.holidays||[])),
+  hePrev:JSON.parse(JSON.stringify(o.hePrev||{})),
+  rules:isPlainObj(o.rules)?JSON.parse(JSON.stringify(o.rules)):{...CLT_RULES_DEFAULT},
+  history:JSON.parse(JSON.stringify(o.history.slice(-1000))),
+  prefs:safePrefs
+ };
 }
 function backupSummary(o){
  const c=Object.keys(o.changes||{}).length,per=(o.periods||[]).length,he=(o.he||[]).length,hol=(o.holidays||[]).length;
  return `${o.people.length} colaborador(es) · ${c} alteração(ões) · ${per} período(s) · ${he} HE · ${hol} feriado(s)`;
 }
-function applyBackup(o,source='JSON local'){db=o;db.periods||=[];db.he||=[];db.holidays||=[];if(!db.hePrev||typeof db.hePrev!=='object'||Array.isArray(db.hePrev))db.hePrev={};if(!db.prefs||typeof db.prefs!=='object'||Array.isArray(db.prefs))db.prefs={};migrateLegacy(db);applyTheme();applyNavMode();save();markBackupSynced(source)}
+function applyBackup(o,source='JSON local',opts={}){
+ if(isCloudReadOnly()){guardReadOnly();return false}
+ if(!opts.skipPreSnapshot&&hasAnyData()){
+  try{localStorage.setItem(PRE_RESTORE_KEY,JSON.stringify({at:new Date().toISOString(),data:JSON.parse(buildBackupPayload())}))}catch(e){}
+ }
+ const keepCloudWs=db.prefs?.cloudWorkspaceId||'';
+ db=validateBackup(o);
+ if(keepCloudWs)db.prefs={...(db.prefs||{}),cloudWorkspaceId:keepCloudWs};
+ migrateLegacy(db);
+ sectorFilter=String(db.prefs?.defaultSector||'').trim();
+ applyTheme();applyNavMode();save();markBackupSynced(source);
+ return true;
+}
 function formatBytes(n){const v=Number(n);if(!Number.isFinite(v)||v<=0)return '';return v<1024?v+' B':v<1048576?(v/1024).toFixed(1).replace('.',',')+' KB':(v/1048576).toFixed(1).replace('.',',')+' MB'}
 window.driveState={status:'loading',user:null,files:[],busy:false,loadingFiles:false,error:'',notice:''};
 const googleIconSVG=`<svg class="gsi-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
@@ -1092,6 +1202,228 @@ function driveSectionHTML(){
  const disabled=st.status==='loading'||st.status==='unavailable'||st.busy;
  const label=st.status==='loading'?'Carregando conexão Google...':st.busy?'Conectando...':'Entrar com Google';
  return `<section><h2>Backup online (Google Drive)</h2><p class="muted">Entre com sua conta Google para enviar e restaurar backups do Escala360 direto no seu Google Drive. O aplicativo acessa apenas os arquivos criados por ele.</p>${err}${note}<button id="drive-signin" class="gsi-material-button" ${disabled?'disabled':''}>${googleIconSVG}<span>${label}</span></button></section>`;
+}
+let deferredInstallPrompt=null;
+const isStandaloneApp=()=>Boolean(window.matchMedia?.('(display-mode: standalone)')?.matches||window.navigator?.standalone===true);
+const isIOSDevice=()=>/iphone|ipad|ipod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;if(tab==='Painel')render()});
+window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;notify('Escala360 instalado como aplicativo!');if(tab==='Painel')render()});
+function showInstallGuideDialog(){
+ const o=document.createElement('div');o.className='overlay';
+ const ios=isIOSDevice();
+ const steps=ios
+  ?'<ol class="pwa-steps"><li>Abra o Escala360 no navegador <b>Safari</b>.</li><li>Toque no ícone <b>Compartilhar</b> (quadrado com seta para cima).</li><li>Role a lista e escolha <b>Adicionar à Tela de Início</b>.</li><li>Confirme em <b>Adicionar</b> para usar como aplicativo.</li></ol>'
+  :'<ol class="pwa-steps"><li>Abra o menu do navegador (<b>⋮</b> no celular ou ícone de instalação na barra de endereços no PC).</li><li>Selecione <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme para criar o atalho e abrir o Escala360 em tela cheia, inclusive offline.</li></ol>';
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>Instalar Escala360 como App</h2><p class="muted">Tenha acesso rápido na tela inicial do celular ou computador, com consulta e lançamentos funcionando offline.</p>${steps}<p class="sub" style="margin-top:10px">Dica: no Android (Chrome/Edge) e computador (Chrome/Edge), o botão de instalação direta aparece automaticamente quando o navegador libera o atalho.</p><div class="row" style="margin-top:14px">${deferredInstallPrompt?'<button type="button" id="guide-install-now" class="primary">Instalar agora</button>':''}<button type="button" id="guide-close" class="${deferredInstallPrompt?'':'primary full'}">Fechar</button></div></div>`;
+ document.body.append(o);
+ o.onclick=async e=>{
+  if(e.target===o||e.target.id==='guide-close'){o.remove();return}
+  if(e.target.id==='guide-install-now'){o.remove();await triggerGuidedInstall()}
+ };
+}
+async function triggerGuidedInstall(){
+ if(isStandaloneApp())return notify('O Escala360 já está instalado neste aparelho.');
+ if(deferredInstallPrompt){
+  try{
+   await deferredInstallPrompt.prompt();
+   const choice=await deferredInstallPrompt.userChoice;
+   if(choice?.outcome==='accepted'){deferredInstallPrompt=null;notify('Instalação iniciada!');if(tab==='Painel')render();return}
+  }catch(err){}
+ }
+ showInstallGuideDialog();
+}
+function pwaInstallSectionHTML(){
+ const installed=isStandaloneApp();
+ const ready=Boolean(deferredInstallPrompt);
+ const badgeHtml=installed?'<span class="sync-pill ok">Instalado neste aparelho</span>':ready?'<span class="sync-pill ok">Pronto para instalar</span>':'<span class="sync-pill">Guia rápido disponível</span>';
+ const msg=installed
+  ?'Você já está usando o Escala360 instalado como aplicativo, com acesso rápido e modo offline ativo.'
+  :ready?'Instale o Escala360 direto na tela inicial do celular ou na área de trabalho do PC para abrir em tela cheia e consultar escalas sem internet.'
+  :'Adicione o Escala360 à tela inicial do celular ou computador para abrir como aplicativo dedicado e trabalhar offline.';
+ const actions=installed
+  ?`<button type="button" id="pwa-guide" class="full">${ic('help')}Ver dicas de uso offline</button>`
+  :ready?`<div class="share-row"><button type="button" id="pwa-install" class="primary">${ic('save')}Instalar App agora</button><button type="button" id="pwa-guide">${ic('help')}Ver passo a passo</button></div>`
+  :`<button type="button" id="pwa-guide" class="full primary">${ic('save')}Como instalar na tela inicial / PC</button>`;
+ return `<section><h2>${ic('plus')}Aplicativo (instalação guiada)</h2><div style="margin-bottom:8px">${badgeHtml}</div><p class="muted">${msg}</p>${actions}</section>`;
+}
+window.syncState={status:'loading',user:null,workspaces:[],activeWorkspaceId:db.prefs?.cloudWorkspaceId||'',activeWorkspace:null,myRole:'supervisor',members:[],busy:false,syncing:false,online:typeof navigator!=='undefined'?navigator.onLine:true,pendingPush:false,error:'',notice:'',lastSyncAt:'',authMode:'signin',emailInput:'',nameInput:'',overview:{loading:false,loadedAt:'',units:[],totals:null,error:''}};
+function buildCloudStatePayload(user){
+ const uid=user?.uid||'',name=(user?.name||user?.email||'Supervisor').trim().slice(0,100)||'Supervisor';
+ const clean=v=>JSON.parse(JSON.stringify(v===undefined?null:v));
+ const out={
+  unit:String(db.unit||'').trim().slice(0,60),
+  people:clean((db.people||[]).slice(0,500)),
+  changes:clean(db.changes&&typeof db.changes==='object'&&!Array.isArray(db.changes)?db.changes:{}),
+  periods:clean((db.periods||[]).slice(0,1000)),
+  he:clean((db.he||[]).slice(0,2000)),
+  holidays:clean((db.holidays||[]).slice(0,500)),
+  hePrev:clean(db.hePrev&&typeof db.hePrev==='object'&&!Array.isArray(db.hePrev)?db.hePrev:{}),
+  rules:clean(getCovRules()),
+  history:clean((db.history||[]).slice(-500)),
+  schemaVersion:1,
+  updatedByUid:uid,
+  updatedByName:name
+ };
+ while(out.history.length>20&&JSON.stringify(out).length>850000){out.history.shift()}
+ return out;
+}
+function applyCloudState(remote,opts={}){
+ if(!remote||typeof remote!=='object')return false;
+ const prevPrefs={...(db.prefs||{})};
+ db={
+  unit:typeof remote.unit==='string'?remote.unit:'',
+  people:Array.isArray(remote.people)?remote.people:[],
+  changes:remote.changes&&typeof remote.changes==='object'&&!Array.isArray(remote.changes)?remote.changes:{},
+  periods:Array.isArray(remote.periods)?remote.periods:[],
+  he:Array.isArray(remote.he)?remote.he:[],
+  holidays:Array.isArray(remote.holidays)?remote.holidays:[],
+  hePrev:remote.hePrev&&typeof remote.hePrev==='object'&&!Array.isArray(remote.hePrev)?remote.hePrev:{},
+  rules:remote.rules&&typeof remote.rules==='object'&&!Array.isArray(remote.rules)?remote.rules:{...CLT_RULES_DEFAULT},
+  history:Array.isArray(remote.history)?remote.history:[],
+  prefs:prevPrefs,
+  updatedAt:remote.updatedAtISO||new Date().toISOString()
+ };
+ migrateLegacy(db);
+ save({skipCloud:true});
+ if(!opts.silent)render();
+ return true;
+}
+function summarizeRemoteUnit(wsMeta,remote){
+ const people=Array.isArray(remote?.people)?remote.people:[];
+ const tempDb={
+  unit:typeof remote?.unit==='string'?remote.unit:(wsMeta?.name||''),
+  people,
+  changes:remote?.changes&&typeof remote.changes==='object'&&!Array.isArray(remote.changes)?remote.changes:{},
+  periods:Array.isArray(remote?.periods)?remote.periods:[],
+  he:Array.isArray(remote?.he)?remote.he:[],
+  holidays:Array.isArray(remote?.holidays)?remote.holidays:[],
+  hePrev:remote?.hePrev&&typeof remote.hePrev==='object'&&!Array.isArray(remote.hePrev)?remote.hePrev:{},
+  rules:remote?.rules&&typeof remote.rules==='object'&&!Array.isArray(remote.rules)?remote.rules:{...CLT_RULES_DEFAULT},
+  history:[],
+  prefs:{}
+ };
+ const prevDb=db;
+ try{
+  db=tempDb;
+  const k=monthKey(date),d=computeDashData(k,'','','');
+  const secCounts={};
+  for(const p of d.activeToday){const s=sectorName(p)||'Sem setor';secCounts[s]=(secCounts[s]||0)+1}
+  const sectors=Object.entries(secCounts).sort((a,b)=>b[1]-a[1]).map(([name,count])=>({name,count}));
+  const heMin=d.monthTot.h50+d.monthTot.h100+d.monthTot.prev;
+  return {
+   workspaceId:wsMeta.workspaceId,
+   name:wsMeta.name||tempDb.unit||'Unidade',
+   role:wsMeta.role||'supervisor',
+   activeToday:d.activeToday.length,
+   totalPeople:people.length,
+   PRS:d.todayCnt.PRS,
+   FLG:d.todayCnt.FLG,
+   FLT:d.todayCnt.FLT,
+   FER:d.todayCnt.FER,
+   heMin,
+   absRate:d.absRate,
+   sectors,
+   updatedByName:remote?.updatedByName||'',
+   updatedAtISO:remote?.updatedAt?.toDate?.()?.toISOString?.()||''
+  };
+ }finally{db=prevDb}
+}
+window.buildCloudStatePayload=buildCloudStatePayload;
+window.applyCloudState=applyCloudState;
+window.summarizeRemoteUnit=summarizeRemoteUnit;
+const roleLabel=r=>r==='owner'?'Criador':r==='viewer'?'Somente leitura':'Supervisor';
+function consolidatedOverviewHTML(st){
+ const wsList=st.workspaces||[];
+ if(st.status!=='signed_in'||wsList.length<2)return '';
+ const ov=st.overview||{loading:false,loadedAt:'',units:[],totals:null,error:''};
+ const t=ov.totals;
+ const summaryHTML=t?`<div class="mgr-kpis">
+  <div class="mgr-kpi"><b>${ov.units.length}</b>Unidades</div>
+  <div class="mgr-kpi"><b>${t.activeToday}</b>Ativos hoje</div>
+  <div class="mgr-kpi t-PRS"><b>${t.PRS}</b>Presentes</div>
+  <div class="mgr-kpi t-FLG"><b>${t.FLG}</b>Folgas</div>
+  <div class="mgr-kpi t-FLT"><b>${t.FLT}</b>Faltas</div>
+  <div class="mgr-kpi t-FER"><b>${t.FER}</b>Férias</div>
+  <div class="mgr-kpi"><b>${duration(t.heMin)}</b>HE ciclo</div>
+ </div><div class="mgr-grid">${ov.units.map(u=>{
+  const isAct=u.workspaceId===st.activeWorkspaceId;
+  const secTxt=u.sectors.slice(0,4).map(s=>`${esc(s.name)} (${s.count})`).join(' · ');
+  return `<div class="mgr-card">
+   <div class="mgr-card-top"><strong>${esc(u.name)}</strong><span class="sync-role ${esc(u.role)}">${esc(roleLabel(u.role))}</span></div>
+   <div class="mgr-card-stats"><span>Ativos: <b>${u.activeToday}</b></span><span>PRS: <b>${u.PRS}</b></span><span>FLT: <b>${u.FLT}</b></span><span>FER: <b>${u.FER}</b></span><span>HE: <b>${duration(u.heMin)}</b></span></div>
+   ${secTxt?`<div class="mgr-card-meta">Setores: ${secTxt}${u.sectors.length>4?` +${u.sectors.length-4}`:''}</div>`:''}
+   <button type="button" class="${isAct?'':'primary'}" data-sync-connect="${esc(u.workspaceId)}" ${st.busy||isAct?'disabled':''}>${isAct?'Unidade aberta':'Entrar no detalhe'}</button>
+  </div>`;
+ }).join('')}</div>`:'';
+ return `<div class="mgr-panel">
+  <div class="sec-head" style="margin-bottom:6px"><div><b style="color:var(--navy);font-size:14px">Visão gerencial · Todas as unidades (${wsList.length})</b><div class="sub">${ov.loadedAt?'Atualizado em '+new Date(ov.loadedAt).toLocaleTimeString('pt-BR'):'Consolide indicadores de todas as equipes vinculadas à sua conta e entre no detalhe quando quiser.'}</div></div>
+   <button type="button" id="sync-overview" class="primary" ${ov.loading||st.online===false?'disabled':''}>${ov.loading?'Carregando...':t?'Atualizar visão geral':'Carregar todas as unidades'}</button>
+  </div>
+  ${ov.error?`<p class="drive-error" role="alert">${esc(ov.error)}</p>`:''}
+  ${summaryHTML}
+ </div>`;
+}
+function teamSyncSectionHTML(){
+ const st=window.syncState||{status:'loading',online:true};
+ const online=st.online!==false;
+ const netPill=online?'<span class="sync-pill ok">Online</span>':'<span class="sync-pill off">Offline · consulta local ativa</span>';
+ const err=st.error?`<p class="drive-error" role="alert">${esc(st.error)}</p>`:'';
+ const note=st.notice?`<p class="warn drive-note">${esc(st.notice)}</p>`:'';
+ let body='';
+ if(st.status==='loading'){
+  body='<p class="muted">Verificando serviço de sincronização em equipe...</p>';
+ }else if(st.status==='unavailable'){
+  body=`<p class="muted">Modo local ativo. Você pode consultar e editar a escala normalmente sem conexão; quando houver internet e login, a sincronização ficará disponível.</p>`;
+ }else if(st.status==='unverified'&&st.user){
+  body=`<div class="sync-auth-box"><strong>Confirme seu e-mail para ativar a nuvem</strong><p class="muted" style="margin:6px 0">Enviamos um link de verificação para <b>${esc(st.user.email)}</b>. Abra seu e-mail (confira também o spam), clique no link e volte aqui.</p><div class="sync-auth-actions"><button type="button" id="sync-verify-check" class="primary" ${st.busy||!online?'disabled':''}>Já confirmei meu e-mail</button><button type="button" id="sync-verify-resend" ${st.busy||!online?'disabled':''}>Reenviar link</button><button type="button" id="sync-signout" ${st.busy?'disabled':''}>Trocar conta</button></div></div>`;
+ }else if(st.status!=='signed_in'||!st.user){
+  const mode=st.authMode==='signup'?'signup':'signin';
+  body=`<p class="muted">Entre com qualquer conta Google ou com seu <b>e-mail corporativo e senha</b> para isolar sua unidade na nuvem, convidar supervisores ou dar acesso somente leitura à gerência.</p>
+  <button id="sync-signin" class="gsi-material-button" ${st.busy||!online?'disabled':''}>${googleIconSVG}<span>${st.busy?'Conectando...':online?'Entrar com Google':'Sem conexão para login'}</span></button>
+  <div class="sync-or">ou com e-mail e senha</div>
+  <div class="sync-auth-box">
+   <div class="seg" style="margin:0 0 10px"><button type="button" data-syncmode="signin" class="${mode==='signin'?'on':''}">Entrar</button><button type="button" data-syncmode="signup" class="${mode==='signup'?'on':''}">Criar conta</button></div>
+   ${mode==='signup'?`<label for="sync-name">Seu nome (opcional)</label><input id="sync-name" class="full" maxlength="80" value="${esc(st.nameInput||'')}" placeholder="Ex.: João · Supervisor Norte">`:''}
+   <label for="sync-email">E-mail corporativo ou pessoal</label><input id="sync-email" type="email" class="full" autocomplete="email" value="${esc(st.emailInput||'')}" placeholder="nome@empresa.com.br">
+   <label for="sync-pass">Senha${mode==='signup'?' (mín. 6 caracteres)':''}</label><input id="sync-pass" type="password" class="full" autocomplete="${mode==='signup'?'new-password':'current-password'}" placeholder="••••••">
+   <div class="sync-auth-actions">
+    ${mode==='signup'
+     ?`<button type="button" id="sync-email-signup" class="primary" ${st.busy||!online?'disabled':''}>${st.busy?'Criando...':'Criar conta e confirmar e-mail'}</button>`
+     :`<button type="button" id="sync-email-signin" class="primary" ${st.busy||!online?'disabled':''}>${st.busy?'Entrando...':'Entrar com e-mail'}</button><button type="button" id="sync-email-reset" class="sync-link-btn" ${st.busy||!online?'disabled':''}>Esqueci a senha</button>`}
+   </div>
+  </div>`;
+ }else if(st.activeWorkspaceId&&st.activeWorkspace){
+  const ws=st.activeWorkspace,isOwner=ws.ownerId===st.user.uid,myRole=st.myRole||'supervisor',isViewer=myRole==='viewer';
+  const syncLabel=isViewer?'Somente leitura (nuvem)':!online?(st.pendingPush?'Alterações locais aguardando sinal':'Modo offline (cache local)'):st.syncing?'Sincronizando...':st.pendingPush?'Pendente de envio':'Sincronizado em tempo real';
+  const syncCls=isViewer?'ok':!online||st.pendingPush?'warn':'ok';
+  const membersHTML=(st.members||[]).map(m=>{
+   const mRole=m.role||'supervisor';
+   const toggleRoleBtn=isOwner&&m.uid!==st.user.uid?`<button type="button" data-sync-role="${esc(m.uid)}|${mRole==='viewer'?'supervisor':'viewer'}" ${st.busy?'disabled':''}>${mRole==='viewer'?'Permitir editar':'Tornar leitura'}</button>`:'';
+   const rmBtn=isOwner&&m.uid!==st.user.uid?`<button type="button" class="danger" data-sync-remove="${esc(m.uid)}" ${st.busy?'disabled':''}>Remover</button>`:'';
+   return `<div class="sync-member"><div><b>${esc(m.displayName||'Supervisor')}</b> <span class="sync-role ${esc(mRole)}">${esc(roleLabel(mRole))}</span>${m.uid===st.user.uid?' <span class="sub">(você)</span>':''}</div><div class="sync-member-acts">${toggleRoleBtn}${rmBtn}</div></div>`;
+  }).join('')||'<p class="sub">Carregando equipe...</p>';
+  body=`<div class="drive-account"><div><strong>${esc(ws.name||db.unit||'Unidade compartilhada')}</strong><span class="sub">${esc(st.user.name||st.user.email||'Usuário')} · <span class="sync-role ${esc(myRole)}">${esc(roleLabel(myRole))}</span></span></div><span class="sync-pill ${syncCls}">${syncLabel}</span></div>
+  ${isViewer?'<p class="warn" style="margin:8px 0"><b>Acesso Gerência / Coordenação (somente leitura):</b> você pode consultar todas as escalas, filtrar por setor e exportar relatórios, sem alterar os dados da unidade.</p>':''}
+  ${!isViewer&&ws.inviteCode?`<div class="sync-code-box"><div><span class="sub" style="display:block">Código de <b>Supervisão (pode editar)</b></span><code>${esc(ws.inviteCode)}</code></div><button type="button" data-sync-copy="${esc(ws.inviteCode)}">Copiar</button></div>`:''}
+  ${ws.viewerCode?`<div class="sync-code-box"><div><span class="sub" style="display:block">Código de <b>Gerência (somente leitura)</b></span><code>${esc(ws.viewerCode)}</code></div><button type="button" data-sync-copy="${esc(ws.viewerCode)}">Copiar</button></div>`:(isOwner?`<p style="margin:8px 0"><button type="button" id="sync-genviewer" class="full" ${st.busy||!online?'disabled':''}>Gerar código somente leitura (Gerência / Coordenação)</button></p>`:'')}
+  <p class="sub">${st.lastSyncAt?'Última sincronização: '+new Date(st.lastSyncAt).toLocaleString('pt-BR'):'Dados disponíveis também para consulta offline neste aparelho.'}</p>
+  <div class="drive-actions" style="margin-top:8px">${isViewer?'':`<button type="button" id="sync-push" class="primary" ${st.busy||!online?'disabled':''}>${ic('cloud')}Sincronizar agora</button>`}<button type="button" id="sync-disconnect" ${st.busy?'disabled':''}>${(st.workspaces||[]).length>=2?'Trocar de unidade / modo local':'Usar só neste aparelho'}</button></div>
+  <details style="margin-top:8px"><summary class="sub"><b>Acessos na unidade (${(st.members||[]).length})</b></summary><div class="sync-members">${membersHTML}</div></details>
+  ${consolidatedOverviewHTML(st)}
+  <div style="margin-top:10px;text-align:right"><button type="button" id="sync-signout" ${st.busy?'disabled':''}>Sair da conta</button></div>`;
+ }else{
+  const listHTML=(st.workspaces||[]).length
+   ?`<h3>Suas unidades compartilhadas</h3><div class="drive-list">${st.workspaces.map(w=>`<div class="sync-member"><div><b>${esc(w.name)}</b> <span class="sync-role ${esc(w.role||'supervisor')}">${esc(roleLabel(w.role||'supervisor'))}</span>${w.inviteCode?`<span class="sub" style="display:block">Código ${esc(w.inviteCode)}</span>`:''}</div><button type="button" class="primary" data-sync-connect="${esc(w.workspaceId)}" ${st.busy?'disabled':''}>Entrar</button></div>`).join('')}</div>`
+   :'';
+  body=`<div class="drive-account"><div><strong>${esc(st.user.name||st.user.email||'Conectado')}</strong><span class="sub">${esc(st.user.email||'')} · crie sua unidade ou entre com um código</span></div><button type="button" id="sync-signout" ${st.busy?'disabled':''}>Sair</button></div>
+  <label for="sync-newname">Criar minha unidade isolada na nuvem</label>
+  <div class="sync-row"><input id="sync-newname" maxlength="60" value="${esc(db.unit||'')}" placeholder="Ex.: Turno Operação Sul"><button type="button" id="sync-create" class="primary" ${st.busy||!online?'disabled':''}>Criar unidade</button></div>
+  <label for="sync-joincode">Ou entrar com código de supervisão ou gerência</label>
+  <div class="sync-row"><input id="sync-joincode" maxlength="12" style="text-transform:uppercase" placeholder="Ex.: A7K9M2P4"><button type="button" id="sync-join" ${st.busy||!online?'disabled':''}>Entrar</button></div>
+  ${listHTML}
+  ${consolidatedOverviewHTML(st)}`;
+ }
+ return `<section><h2>${ic('cloud')}Sincronização em equipe e contas</h2><div style="margin-bottom:8px">${netPill}</div>${err}${note}${body}</section>`;
 }
 // Gerador local de planilha Excel (.xlsx) sem bibliotecas externas (ZIP sem compressão)
 const crc32Table=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[i]=c>>>0}return t})();
@@ -1255,11 +1587,11 @@ async function exportMeasurementXlsx(k,shareMode=false){
 }
 const dashCharts=[];
 function destroyDashCharts(){while(dashCharts.length){const c=dashCharts.pop();try{c.destroy()}catch(e){}}}
-function computeDashData(k,tFilter,sFilter){
+function computeDashData(k,tFilter,sFilter,secFilter){
  const start=measureStart(k),end=measureEnd(k),days=[];
  for(let d=start;d<=end;d=addDays(d,1))days.push(d);
  const refDate=date>=start&&date<=end?date:(iso(new Date())>=start&&iso(new Date())<=end?iso(new Date()):end);
- const scoped=db.people.filter(p=>(!tFilter||p.team===tFilter)&&(!sFilter||p.scale===sFilter));
+ const scoped=db.people.filter(p=>(!tFilter||p.team===tFilter)&&(!sFilter||p.scale===sFilter)&&(!secFilter||sectorName(p)===secFilter));
  const activeToday=scoped.filter(p=>active(p,refDate));
  const todayCnt={PRS:0,FLG:0,FLT:0,FER:0,'?':0};
  const shiftDist={'Manhã (07h–15h)':0,'Tarde (15h–23h)':0,'Diurno (07h–19h)':0,'Noturno (19h–07h)':0,'ADM (07h–17h)':0,'Folga / Ausente':0};
@@ -1344,7 +1676,7 @@ function renderDashCharts(){
   [elTrend,elShift,elHe,elAbs].forEach(el=>{if(el)el.innerHTML='<div class="chart-empty">Gráficos indisponíveis nesta carga offline. Recarregue com conexão uma vez para ativar o cache local.</div>'});
   return;
  }
- const d=computeDashData(monthKey(date),teamFilter,scaleFilter);
+ const d=computeDashData(monthKey(date),teamFilter,scaleFilter,sectorFilter);
  const dark=db.prefs?.theme==='dark';
  const baseFont={fontFamily:'Inter, system-ui, sans-serif'};
  const axisLbl=dark?'#94A3B8':'#64748B';
@@ -1442,36 +1774,43 @@ function renderDashCharts(){
  }
 }
 const views={
-Escala(){const baseAll=staff().sort(sortPeople),all=baseAll.filter(p=>(!teamFilter||p.team===teamFilter)&&(!scaleFilter||p.scale===scaleFilter));
+Escala(){const baseAll=staff().sort(sortPeople),sectors=allSectors(),all=baseAll.filter(p=>(!teamFilter||p.team===teamFilter)&&(!scaleFilter||p.scale===scaleFilter)&&(!sectorFilter||sectorName(p)===sectorFilter));
  const work=all.filter(p=>shift(p,date).code!=='FLG'),off=all.filter(p=>shift(p,date).code==='FLG'),allowedIds=new Set(all.map(p=>p.id)),today=db.he.filter(h=>h.date===date&&allowedIds.has(h.pid)),h=holiday(date);
  const rest=work.filter(p=>!TIMES.includes(shift(p,date).time));
  const heManCount=new Set(today.map(x=>x.pid)).size;
  const prevPeople=all.filter(p=>holidayMinutes(p,date)>0);
  const prevMin=prevPeople.reduce((n,p)=>n+holidayMinutes(p,date),0);
  const shownCount=all.filter(matchesEscalaFilter).length;
- const activeFilters=[teamFilter?`Letra ${teamFilter}`:'',scaleFilter?scaleFilter:'',filter?STAT[filter]:''].filter(Boolean);
- const filterSelects=`<div class="escala-filters"><div><label for="f-team">Letra</label><select id="f-team" class="full">${options(['',...TEAMS],teamFilter,t=>t||'Todas as letras')}</select></div><div><label for="f-scale">Escala</label><select id="f-scale" class="full">${options(['',...SCALES],scaleFilter,sc=>sc||'Todas as escalas')}</select></div></div>`;
- return datebar()+(db.people.length?'':'<p class="warn"><b>Nenhum colaborador cadastrado.</b> Abra a aba Backup e importe o cadastro (CSV) ou restaure um backup (JSON).</p>')+(h?`<p class="warn"><b>${esc(h.type)}:</b> ${esc(h.name)}</p>`:'')+`<section>${stats(all)}${filterSelects}<div class="kpi"><span><b>${all.length}</b>${teamFilter||scaleFilter?`Filtrados (de ${baseAll.length})`:'Efetivo ativo'}</span><button type="button" class="kpi-btn ${filter==='HE_MAN'?'on':''}" data-filter="HE_MAN" aria-pressed="${filter==='HE_MAN'}" title="Filtrar colaboradores com HE manual nesta data"><b>${duration(heMinutes(today))}</b>HE manual · ${heManCount} colab.</button><button type="button" class="kpi-btn ${filter==='HE_PREV'?'on':''}" data-filter="HE_PREV" aria-pressed="${filter==='HE_PREV'}" title="Filtrar colaboradores com HE 100% prevista nesta data"><b>${duration(prevMin)}</b>HE 100% prevista · ${prevPeople.length} colab.</button></div></section>`
+ const activeFilters=[sectorFilter?`Setor ${sectorFilter}`:'',teamFilter?`Letra ${teamFilter}`:'',scaleFilter?scaleFilter:'',filter?STAT[filter]:''].filter(Boolean);
+ const secSel=sectors.length?`<div><label for="f-sector">Setor</label><select id="f-sector" class="full">${options(['',...sectors],sectorFilter,s=>s||'Todos os setores')}</select></div>`:'';
+ const filterSelects=`<div class="escala-filters">${secSel}<div><label for="f-team">Letra</label><select id="f-team" class="full">${options(['',...TEAMS],teamFilter,t=>t||'Todas as letras')}</select></div><div><label for="f-scale">Escala</label><select id="f-scale" class="full">${options(['',...SCALES],scaleFilter,sc=>sc||'Todas as escalas')}</select></div></div>`;
+ return datebar()+(db.people.length?'':'<p class="warn"><b>Nenhum colaborador cadastrado.</b> Abra a aba Backup e importe o cadastro (CSV) ou restaure um backup (JSON).</p>')+(h?`<p class="warn"><b>${esc(h.type)}:</b> ${esc(h.name)}</p>`:'')+`<section>${stats(all)}${filterSelects}<div class="kpi"><span><b>${all.length}</b>${teamFilter||scaleFilter||sectorFilter?`Filtrados (de ${baseAll.length})`:'Efetivo ativo'}</span><button type="button" class="kpi-btn ${filter==='HE_MAN'?'on':''}" data-filter="HE_MAN" aria-pressed="${filter==='HE_MAN'}" title="Filtrar colaboradores com HE manual nesta data"><b>${duration(heMinutes(today))}</b>HE manual · ${heManCount} colab.</button><button type="button" class="kpi-btn ${filter==='HE_PREV'?'on':''}" data-filter="HE_PREV" aria-pressed="${filter==='HE_PREV'}" title="Filtrar colaboradores com HE 100% prevista nesta data"><b>${duration(prevMin)}</b>HE 100% prevista · ${prevPeople.length} colab.</button></div>${baseAll.length>=2&&!isCloudReadOnly()?`<div class="escala-quick-bar"><button type="button" id="escala-swap">${ic('repeat')}Permuta / troca de turno</button></div>`:''}</section>`
  +(activeFilters.length?`<div class="filterbar"><span>Filtro ativo: <b>${esc(activeFilters.join(' · '))}</b> (${shownCount} colab.)</span><button data-clearfilters="1">Limpar filtros</button></div>`:'')
  +(shownCount?'':(baseAll.length?'<p class="muted" style="text-align:center">Nenhum colaborador corresponde aos filtros selecionados.</p>':''))
  +TIMES.map(t=>{const l=work.filter(p=>shift(p,date).time===t),[c,i,n]=TURN[t];return group(t,c,i,t.replace(' · ADM',''),n,l,`${l.filter(p=>shift(p,date).code==='PRS').length} de ${l.length} presentes`)}).join('')
  +group('Folgas','g-folga','rest','Folgas','',off,off.length)+group('Sem','','help','Sem horário','',rest,rest.length)
- +'<p class="warn">Lance feriados e pontes do ADM como FLG.</p><section class="history"><details><summary>Histórico geral</summary>'+histHTML(db.history)+'</details></section>'},
-Mensal(){const k=monthKey(date),start=measureStart(k),end=measureEnd(k);
+ +'<p class="warn">Lance feriados e pontes do ADM como FLG.</p><section class="history"><details><summary>Histórico geral</summary>'+histHTML(db.history)+`</details>${swapAuditRecords().length?`<details style="margin-top:10px"><summary>Auditoria de permutas (${swapAuditRecords().length})</summary>${swapAuditHTML()}</details>`:''}</section>`},
+Mensal(){const k=monthKey(date),start=measureStart(k),end=measureEnd(k),sectors=allSectors();
  const modeSwitch=`<div class="seg" style="margin:0 0 12px"><button data-mensal="individual" class="${mensalMode==='individual'?'on':''}">Individual</button><button data-mensal="team" class="${mensalMode==='team'?'on':''}">Equipe inteira</button></div>`;
- const tFilters=`<div class="escala-filters" style="margin:0 0 10px"><div><label for="f-team">Letra</label><select id="f-team" class="full">${options(['',...TEAMS],teamFilter,t=>t||'Todas as letras')}</select></div><div><label for="f-scale">Escala</label><select id="f-scale" class="full">${options(['',...SCALES],scaleFilter,sc=>sc||'Todas as escalas')}</select></div></div>`;
+ const secSel=sectors.length?`<div><label for="f-sector">Setor</label><select id="f-sector" class="full">${options(['',...sectors],sectorFilter,s=>s||'Todos os setores')}</select></div>`:'';
+ const tFilters=`<div class="escala-filters" style="margin:0 0 10px">${secSel}<div><label for="f-team">Letra</label><select id="f-team" class="full">${options(['',...TEAMS],teamFilter,t=>t||'Todas as letras')}</select></div><div><label for="f-scale">Escala</label><select id="f-scale" class="full">${options(['',...SCALES],scaleFilter,sc=>sc||'Todas as escalas')}</select></div></div>`;
  if(!db.people.length)return monthbar()+block('Mensal','<p class="muted">Nenhum colaborador cadastrado.</p>');
  if(mensalMode==='team')return monthbar()+`<section>${modeSwitch}<div class="sec-head"><div><h2>Grade da equipe</h2><div class="sub">Fechamento ${fmt(start)} a ${fmt(end)}</div></div></div>${tFilters}${teamGrid(start,end)}</section>`;
- const p=find(selected)||db.people[0];selected=p.id;
- return monthbar()+`<section>${modeSwitch}<label for="who" style="margin-top:0">Colaborador</label><select id="who" class="full">${peopleOptions(db.people)}</select><p class="muted">${esc(p.role)} · Letra ${esc(p.team)} · ${esc(p.scale)}</p>${summary(p,start,end)}</section><section><div class="sec-head"><div><h2>Calendário de medição</h2><div class="sub">${fmt(start)} a ${fmt(end)}</div></div><div class="seg" style="width:auto;margin:0"><button data-cal="cal" class="${calMode==='cal'?'on':''}">Calendário</button><button data-cal="list" class="${calMode==='list'?'on':''}">Lista</button></div></div>${calMode==='cal'?calendar(p,start,end):monthList(p,start,end)}</section>`},
-Cadastro(){return `<div class="tools"><input id="search" type="search" placeholder="Buscar nome, matrícula ou função" aria-label="Buscar colaborador" value="${esc(query)}"><button class="primary" id="add">${ic('plus')}Incluir</button></div><div id="edit"></div><section class="list"><h2>${ic('users')}Colaboradores · ${db.people.filter(p=>active(p,iso(new Date()))).length} ativos de ${db.people.length}</h2><div id="cadlist">${cadRows()}</div></section>`},
+ const list=sectorFilter?db.people.filter(p=>sectorName(p)===sectorFilter):db.people;
+ const baseList=list.length?list:db.people;
+ const p=baseList.find(x=>x.id===selected)||baseList[0];selected=p.id;
+ return monthbar()+`<section>${modeSwitch}${sectors.length?`<label for="f-sector" style="margin-top:0">Setor</label><select id="f-sector" class="full">${options(['',...sectors],sectorFilter,s=>s||'Todos os setores')}</select>`:''}<label for="who" style="${sectors.length?'':'margin-top:0'}">Colaborador</label><select id="who" class="full">${peopleOptions(baseList)}</select><p class="muted">${esc(p.role)}${sectorName(p)?' · '+esc(sectorName(p)):''} · Letra ${esc(p.team)} · ${esc(p.scale)}</p>${summary(p,start,end)}</section><section><div class="sec-head"><div><h2>Calendário de medição</h2><div class="sub">${fmt(start)} a ${fmt(end)}</div></div><div class="seg" style="width:auto;margin:0"><button data-cal="cal" class="${calMode==='cal'?'on':''}">Calendário</button><button data-cal="list" class="${calMode==='list'?'on':''}">Lista</button></div></div>${calMode==='cal'?calendar(p,start,end):monthList(p,start,end)}</section>`},
+Cadastro(){return `<div class="tools"><input id="search" type="search" placeholder="Buscar nome, matrícula, função ou setor" aria-label="Buscar colaborador" value="${esc(query)}"><button class="primary" id="add">${ic('plus')}Incluir</button></div><div id="edit"></div><section class="list"><h2>${ic('users')}Colaboradores · ${db.people.filter(p=>active(p,iso(new Date()))).length} ativos de ${db.people.length}</h2><div id="cadlist">${cadRows()}</div></section>`},
 Feriados(){return `<div class="two-col"><section><h2>${ic('flag')}Feriados e pontes</h2><label>Data</label><input type="date" id="hdate" class="full" value="${date}"><label>Tipo</label><select id="htype" class="full"><option>Feriado</option><option>Ponte</option></select><label>Descrição</label><input id="hname" class="full" placeholder="Ex.: Natal"><p><button id="hsave" class="primary full">Salvar data</button></p><details><summary class="sub">Como a regra é aplicada</summary><p class="muted">ADM: folga prevista no feriado/ponte. Turnos: HE 100% prevista quando houver jornada. Trabalho lançado como presença em dia de folga: HE 100% prevista. Extensão normal: HE 50%. Confira os horários e as regras do acordo antes de fechar a medição.</p></details></section>${block('Datas cadastradas',db.holidays.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(h=>`<div class="line"><div><b>${fmt(h.date)}</b> · ${esc(h.type)}<div class="sub">${esc(h.name)}</div></div><button class="danger" data-hdel="${esc(h.date)}">Excluir</button></div>`).join(''))}</div>`},
-Backup(){const mk=monthKey(date);return `<div class="backup-grid"><section><h2>${ic('settings')}Identificação da operação</h2><label for="unit">Empresa ou unidade (opcional)</label><input id="unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central"><p><button id="unitsave" class="primary full">Salvar identificação</button></p></section><section><h2>${ic('drive')}Backup local</h2>${backupStatusHTML()}<p class="muted">Exporte antes de atualizar o app ou trocar de aparelho. No celular, use <b>Compartilhar</b> para enviar direto por WhatsApp ou e-mail. Restaurar substitui os dados atuais.</p><div class="share-row"><button id="export" class="primary">${ic('save')}Exportar JSON</button><button id="sharejson" class="share-btn" aria-label="Compartilhar backup JSON">${ic('share')}Compartilhar</button></div><label>Restaurar backup JSON</label><input type="file" id="import" class="full" accept=".json"></section>${driveSectionHTML()}<section><h2>${ic('xls')}Fechamento da medição (Excel)</h2><p class="muted">Gera arquivo <b>.xlsx</b> pronto para copiar/colar na sua planilha (aba <b>Medição</b> de <b>-16</b> a <b>-15</b> com as cores PRS/FLG/FLT/FER), além das abas <b>Resumo HE</b> e <b>Lançamentos HE</b>.</p><label for="xlsmonth">Mês da medição</label><input type="month" id="xlsmonth" class="full" value="${mk}"><p class="sub" id="xlsrange">Período: ${fmt(measureStart(mk))} a ${fmt(measureEnd(mk))}</p><div class="share-row"><button id="xlsexport" class="primary">${ic('save')}Baixar Excel (.xlsx)</button><button id="xlsshare" class="share-btn" aria-label="Compartilhar medição em Excel">${ic('share')}Compartilhar</button></div></section><section><h2>${ic('save')}Exportar em CSV</h2><p class="muted">Mesmo formato aceito pela importação. O CSV não leva lançamentos, HE, férias nem inativações: para isso use o backup JSON. O arquivo do cadastro contém dados pessoais; não publique.</p><div class="share-row" style="margin-bottom:8px"><button id="csvpeople">${ic('save')}Exportar cadastro (CSV)</button><button id="sharecsvpeople" class="share-btn" aria-label="Compartilhar cadastro CSV">${ic('share')}Compartilhar</button></div><div class="share-row"><button id="csvhol">${ic('save')}Exportar feriados (CSV)</button><button id="sharecsvhol" class="share-btn" aria-label="Compartilhar feriados CSV">${ic('share')}Compartilhar</button></div></section><section><h2>${ic('upload')}Importar feriados e pontes</h2><p class="muted">CSV ou Excel (.xlsx), colunas Data, Tipo e Descrição. Use Feriado ou Ponte. No Excel, aba Feriados. Datas em AAAA-MM-DD ou DD/MM/AAAA. Atualiza as datas informadas, sem apagar as demais.</p><p><button id="tplhol" class="full">${ic('save')}Baixar planilha modelo (CSV)</button></p><input type="file" id="hsheet" class="full" accept=".csv,.xlsx"><div id="hpreview"></div></section><section><h2>${ic('upload')}Importar cadastro</h2><p class="muted">Use a planilha modelo para evitar erros de formato. Aceita Excel (.xlsx, aba Cadastro) ou CSV UTF-8. Apague as linhas de exemplo antes de enviar. Ausentes na planilha não são excluídos.</p><p><button id="tplpeople" class="full">${ic('save')}Baixar planilha modelo (CSV)</button></p><details style="margin:6px 0 10px"><summary class="sub">Ver colunas e valores aceitos</summary><p class="muted"><b>Colunas obrigatórias:</b> Matrícula, Nome, Letra, Escala e Função.<br><b>Letra:</b> ${TEAMS.join(', ')}<br><b>Escala:</b> ${SCALES.join(', ')}<br><b>Dica Excel:</b> se salvar em .xlsx, mantenha os dados na aba chamada <b>Cadastro</b>.</p></details><input type="file" id="sheet" class="full" accept=".xlsx,.csv"><div id="preview"></div></section></div>`},
+Backup(){const mk=monthKey(date),ro=isCloudReadOnly(),pre=getPreRestoreMeta();return `<div class="backup-grid"><section><h2>${ic('settings')}Identificação da operação</h2><label for="unit">Empresa ou unidade (opcional)</label><input id="unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central" ${ro?'disabled':''}><p><button id="unitsave" class="primary full" ${ro?'disabled':''}>Salvar identificação</button></p></section><section><h2>${ic('drive')}Backup local</h2>${backupStatusHTML()}<p class="muted">Exporte antes de atualizar o app, restaurar arquivos ou trocar de aparelho. No celular, use <b>Compartilhar</b> para enviar direto por WhatsApp ou e-mail. Restaurar cria um ponto de retorno automático neste aparelho.</p><div class="share-row"><button id="export" class="primary">${ic('save')}Exportar JSON</button><button id="sharejson" class="share-btn" aria-label="Compartilhar backup JSON">${ic('share')}Compartilhar</button></div><label>Restaurar backup JSON</label><input type="file" id="import" class="full" accept=".json" ${ro?'disabled':''}>${!ro&&pre?`<p style="margin:10px 0 0"><button type="button" id="restore-pre" class="full">Desfazer última restauração (${new Date(pre.at).toLocaleString('pt-BR')} · ${pre.count} colab.)</button></p>`:''}</section>${driveSectionHTML()}<section><h2>${ic('xls')}Fechamento da medição (Excel)</h2><p class="muted">Gera arquivo <b>.xlsx</b> pronto para copiar/colar na sua planilha (aba <b>Medição</b> de <b>-16</b> a <b>-15</b> com as cores PRS/FLG/FLT/FER), além das abas <b>Resumo HE</b> e <b>Lançamentos HE</b>.</p><label for="xlsmonth">Mês da medição</label><input type="month" id="xlsmonth" class="full" value="${mk}"><p class="sub" id="xlsrange">Período: ${fmt(measureStart(mk))} a ${fmt(measureEnd(mk))}</p><div class="share-row"><button id="xlsexport" class="primary">${ic('save')}Baixar Excel (.xlsx)</button><button id="xlsshare" class="share-btn" aria-label="Compartilhar medição em Excel">${ic('share')}Compartilhar</button></div></section><section><h2>${ic('save')}Exportar em CSV</h2><p class="muted">Mesmo formato aceito pela importação. O CSV não leva lançamentos, HE, férias nem inativações: para isso use o backup JSON. O arquivo do cadastro contém dados pessoais; não publique.</p><div class="share-row" style="margin-bottom:8px"><button id="csvpeople">${ic('save')}Exportar cadastro (CSV)</button><button id="sharecsvpeople" class="share-btn" aria-label="Compartilhar cadastro CSV">${ic('share')}Compartilhar</button></div><div class="share-row"><button id="csvhol">${ic('save')}Exportar feriados (CSV)</button><button id="sharecsvhol" class="share-btn" aria-label="Compartilhar feriados CSV">${ic('share')}Compartilhar</button></div></section><section><h2>${ic('upload')}Importar feriados e pontes</h2><p class="muted">CSV ou Excel (.xlsx), colunas Data, Tipo e Descrição. Use Feriado ou Ponte. No Excel, aba Feriados. Datas em AAAA-MM-DD ou DD/MM/AAAA. Atualiza as datas informadas, sem apagar as demais.</p><p><button id="tplhol" class="full">${ic('save')}Baixar planilha modelo (CSV)</button></p><input type="file" id="hsheet" class="full" accept=".csv,.xlsx" ${ro?'disabled':''}><div id="hpreview"></div></section><section><h2>${ic('upload')}Importar cadastro</h2><p class="muted">Use a planilha modelo para evitar erros de formato. Aceita Excel (.xlsx, aba Cadastro) ou CSV UTF-8. Apague as linhas de exemplo antes de enviar. Ausentes na planilha não são excluídos.</p><p><button id="tplpeople" class="full">${ic('save')}Baixar planilha modelo (CSV)</button></p><details style="margin:6px 0 10px"><summary class="sub">Ver colunas e valores aceitos</summary><p class="muted"><b>Colunas obrigatórias:</b> Matrícula, Nome, Letra, Escala e Função.<br><b>Coluna opcional:</b> Setor (para subdividir equipes).<br><b>Letra:</b> ${TEAMS.join(', ')}<br><b>Escala:</b> ${SCALES.join(', ')}<br><b>Dica Excel:</b> se salvar em .xlsx, mantenha os dados na aba chamada <b>Cadastro</b>.</p></details><input type="file" id="sheet" class="full" accept=".xlsx,.csv" ${ro?'disabled':''}><div id="preview"></div></section></div>`},
 Dashboard(){
- const k=monthKey(date),d=computeDashData(k,teamFilter,scaleFilter);
- const toolbar=`<section class="dash-toolbar"><div class="month-nav"><button data-mstep="-1" aria-label="Mês anterior">${ic('left')}Anterior</button><label class="pick month"><span>${monthName(k)}</span><span>· ${short(d.start)} a ${short(d.end)} ▾</span><input type="month" id="monthfilter" value="${k}" aria-label="Mês da medição"></label><button data-mstep="1" aria-label="Próximo mês">Próximo${ic('right')}</button></div><div class="dash-filters"><div><label for="f-team">Letra</label><select id="f-team" class="full">${options(['',...TEAMS],teamFilter,t=>t||'Todas as letras')}</select></div><div><label for="f-scale">Escala</label><select id="f-scale" class="full">${options(['',...SCALES],scaleFilter,sc=>sc||'Todas as escalas')}</select></div></div></section>`;
+ const k=monthKey(date),sectors=allSectors(),d=computeDashData(k,teamFilter,scaleFilter,sectorFilter);
+ const syncSt=window.syncState||{};
+ const secSel=sectors.length?`<div><label for="f-sector">Setor</label><select id="f-sector" class="full">${options(['',...sectors],sectorFilter,s=>s||'Todos os setores')}</select></div>`:'';
+ const toolbar=`<section class="dash-toolbar"><div class="month-nav"><button data-mstep="-1" aria-label="Mês anterior">${ic('left')}Anterior</button><label class="pick month"><span>${monthName(k)}</span><span>· ${short(d.start)} a ${short(d.end)} ▾</span><input type="month" id="monthfilter" value="${k}" aria-label="Mês da medição"></label><button data-mstep="1" aria-label="Próximo mês">Próximo${ic('right')}</button></div><div class="dash-filters">${secSel}<div><label for="f-team">Letra</label><select id="f-team" class="full">${options(['',...TEAMS],teamFilter,t=>t||'Todas as letras')}</select></div><div><label for="f-scale">Escala</label><select id="f-scale" class="full">${options(['',...SCALES],scaleFilter,sc=>sc||'Todas as escalas')}</select></div></div></section>`;
+ const multiBar=syncSt.status==='signed_in'&&(syncSt.workspaces||[]).length>=2?`<div class="filterbar"><span>Visão gerencial: você tem acesso a <b>${syncSt.workspaces.length} unidades</b> na nuvem.</span><button type="button" id="dash-overview-go">Consolidar todas as unidades</button></div>`:'';
  if(!db.people.length){
-  return toolbar+`<section class="empty-hero"><div class="empty-ico">${ic('dashboard')}</div><h2>Bem-vindo ao Escala360</h2><p>Cadastre sua equipe ou importe um backup JSON / planilha CSV na aba Backup para visualizar indicadores, gráficos gerenciais, alertas de cobertura e controle de horas extras.</p><div class="actions"><button class="primary" data-go="Cadastro">${ic('plus')}Cadastrar colaborador</button><button data-go="Backup">${ic('upload')}Importar dados / Backup</button></div></section>`;
+  return toolbar+multiBar+`<section class="empty-hero"><div class="empty-ico">${ic('dashboard')}</div><h2>Bem-vindo ao Escala360</h2><p>Cadastre sua equipe ou importe um backup JSON / planilha CSV na aba Backup para visualizar indicadores, gráficos gerenciais, alertas de cobertura e controle de horas extras.</p><div class="actions"><button class="primary" data-go="Cadastro">${ic('plus')}Cadastrar colaborador</button><button data-go="Backup">${ic('upload')}Importar dados / Backup</button></div></section>`;
  }
  const heTotalMin=d.monthTot.h50+d.monthTot.h100+d.monthTot.prev;
  const absFmt=d.absRate.toFixed(1).replace('.',',')+'%';
@@ -1504,14 +1843,16 @@ Dashboard(){
   <section><div class="sec-head"><div><h2>Alertas e necessidade de cobertura</h2><div class="sub">${d.alerts.length} ocorrência(s) identificada(s)</div></div><span class="card-ico amber">${ic('alert')}</span></div>${alertsHTML}</section>
   <section><div class="sec-head"><div><h2>Resumo operacional por letra</h2><div class="sub">Fechamento ${short(d.start)} a ${short(d.end)}</div></div><button type="button" data-go="Mensal" style="min-height:34px;padding:4px 10px;font-size:12.5px">Ver grade</button></div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>Letra</th><th>Ativos</th><th>PRS (dia)</th><th>FLG (dia)</th><th>Faltas (mês)</th><th>Férias (mês)</th><th>HE Total</th><th>Absenteísmo</th></tr></thead><tbody>${rowsHTML||'<tr><td colspan="8" style="text-align:center;color:var(--muted)">Sem registros no filtro atual.</td></tr>'}</tbody></table></div></section>
  </div>`;
- return toolbar+kpis+charts+lower;
+ return toolbar+multiBar+kpis+charts+lower;
 },
 Painel(){
- const rules=getCovRules(),showDash=Boolean(db.prefs?.showDashboard),dark=db.prefs?.theme==='dark',navMode=db.prefs?.navMode==='bottom'?'bottom':'drawer',canSwitchNav=isCompactNavViewport();
+ const rules=getCovRules(),showDash=Boolean(db.prefs?.showDashboard),dark=db.prefs?.theme==='dark',navMode=db.prefs?.navMode==='bottom'?'bottom':'drawer',canSwitchNav=isCompactNavViewport(),defSec=String(db.prefs?.defaultSector||'').trim(),sectors=allSectors(),ro=isCloudReadOnly();
  return `<div class="backup-grid">
-  <section><h2>${ic('settings')}Identificação, aparência e módulos</h2><p class="muted">Configurações gerais da operação, tema visual e recursos exibidos no menu.</p><label for="cp-unit">Empresa ou unidade (opcional)</label><input id="cp-unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central"><label class="theme-switch-row" for="cp-theme"><span class="theme-switch-info"><span class="card-ico purple">${ic('moon')}</span><div><strong>Tema noturno</strong><span class="sub">Reduz o brilho da tela em ambientes escuros</span></div></span><input type="checkbox" id="cp-theme" class="switch-pill" role="switch" ${dark?'checked':''}></label><div id="cp-navmode-wrap" class="cp-navmode-wrap"><label for="cp-navmode">Navegação mobile e tablet</label><select id="cp-navmode" class="full" ${canSwitchNav?'':'disabled'}><option value="drawer" ${navMode!=='bottom'?'selected':''}>Menu superior (padrão)</option><option value="bottom" ${navMode==='bottom'?'selected':''}>Barra inferior fixa</option></select><p class="sub" style="margin:4px 0 0">Na barra inferior, o Painel fica no topo.</p></div><div class="cov-rules" style="margin-top:12px"><div class="sec-head" style="margin-bottom:6px"><div><b style="color:var(--navy);font-size:13.8px">Dashboard executivo</b><div class="sub">Indicadores, gráficos e alertas operacionais</div></div><span class="card-ico blue">${ic('dashboard')}</span></div><label class="cov-check" style="margin-top:4px"><input type="checkbox" id="cp-dash" ${showDash?'checked':''}>Exibir aba Dashboard no menu principal (por último)</label><p style="margin:10px 0 0"><button type="button" id="cp-opendash" class="full">${ic('dashboard')}Abrir Dashboard executivo</button></p></div></section>
-  <section><h2>${ic('flag')}Regras de cobertura (base CLT)</h2><p class="muted">Critérios usados na sugestão automática de cobertura e alertas de horas extras.</p><div class="cov-rule-grid"><div><label for="cp-rest">Descanso mín. (h)</label><input id="cp-rest" type="number" min="0" max="48" step="1" value="${rules.minRestHours}"></div><div><label for="cp-days">Máx. dias seguidos</label><input id="cp-days" type="number" min="1" max="14" step="1" value="${rules.maxConsecDays}"></div><div><label for="cp-he">Alerta HE/mês (h)</label><input id="cp-he" type="number" min="0" max="200" step="1" value="${rules.maxMonthlyHeHours}"></div></div><label class="cov-check"><input type="checkbox" id="cp-role" ${rules.sameRoleOnly?'checked':''}>Bloquear função diferente</label><label class="cov-check"><input type="checkbox" id="cp-scale" ${rules.allowCrossScale?'checked':''}>Permitir cruzar escalas (como Atenção)</label><div class="cp-actions"><button type="button" id="cp-reset">Padrão CLT</button><button type="button" id="cp-save" class="primary">${ic('check')}Salvar configurações</button></div></section>
- </div>`;
+  ${pwaInstallSectionHTML()}
+  ${teamSyncSectionHTML()}
+  <section><h2>${ic('settings')}Identificação, filtro e módulos</h2><p class="muted">Configurações gerais da operação, setor padrão neste aparelho, tema visual e recursos no menu.</p><label for="cp-unit">Empresa ou unidade (opcional)</label><input id="cp-unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central" ${ro?'disabled':''}><label for="cp-defsector">Setor padrão neste dispositivo (opcional)</label><input id="cp-defsector" list="dl-sectors" class="full" maxlength="60" value="${esc(defSec)}" placeholder="Todos os setores"><datalist id="dl-sectors">${sectors.map(s=>`<option value="${esc(s)}">`).join('')}</datalist><p class="sub" style="margin:4px 0 0">Se preenchido, o app já abre filtrado no seu setor (sem impedir ver outros setores quando quiser).</p><label class="theme-switch-row" for="cp-theme"><span class="theme-switch-info"><span class="card-ico purple">${ic('moon')}</span><div><strong>Tema noturno</strong><span class="sub">Reduz o brilho da tela em ambientes escuros</span></div></span><input type="checkbox" id="cp-theme" class="switch-pill" role="switch" ${dark?'checked':''}></label><div id="cp-navmode-wrap" class="cp-navmode-wrap"><label for="cp-navmode">Navegação mobile e tablet</label><select id="cp-navmode" class="full" ${canSwitchNav?'':'disabled'}><option value="drawer" ${navMode!=='bottom'?'selected':''}>Menu superior (padrão)</option><option value="bottom" ${navMode==='bottom'?'selected':''}>Barra inferior fixa</option></select><p class="sub" style="margin:4px 0 0">Na barra inferior, o Painel fica no topo.</p></div><div class="cov-rules" style="margin-top:12px"><div class="sec-head" style="margin-bottom:6px"><div><b style="color:var(--navy);font-size:13.8px">Dashboard executivo</b><div class="sub">Indicadores, gráficos e alertas operacionais</div></div><span class="card-ico blue">${ic('dashboard')}</span></div><label class="cov-check" style="margin-top:4px"><input type="checkbox" id="cp-dash" ${showDash?'checked':''}>Exibir aba Dashboard no menu principal (por último)</label><p style="margin:10px 0 0"><button type="button" id="cp-opendash" class="full">${ic('dashboard')}Abrir Dashboard executivo</button></p></div></section>
+  <section><h2>${ic('flag')}Regras CLT, cobertura e permuta</h2><p class="muted">Critérios usados na validação de permutas, sugestão de cobertura e alertas de horas extras.</p><div class="cov-rule-grid"><div><label for="cp-rest">Descanso mín. CLT (h)</label><input id="cp-rest" type="number" min="11" max="48" step="1" value="${Math.max(11,rules.minRestHours)}"></div><div><label for="cp-he">Alerta HE/mês (h)</label><input id="cp-he" type="number" min="0" max="200" step="1" value="${rules.maxMonthlyHeHours}"></div><div><label for="cp-days">Máx. dias seguidos (6x3)</label><input id="cp-days" type="number" min="1" max="14" step="1" value="${rules.maxConsecDays}"></div><div><label for="cp-nights">Máx. noites seguidas (4x4)</label><input id="cp-nights" type="number" min="1" max="14" step="1" value="${rules.maxConsecNights}"></div></div><label for="cp-streakmode">Ao exceder dias ou noites seguidas</label><select id="cp-streakmode" class="full"><option value="block" ${rules.streakMode!=='confirm'?'selected':''}>Bloquear operação automaticamente</option><option value="confirm" ${rules.streakMode==='confirm'?'selected':''}>Alertar e exigir confirmação</option></select><label class="cov-check"><input type="checkbox" id="cp-role" ${rules.sameRoleOnly?'checked':''}>Bloquear função diferente na cobertura (na permuta é obrigatório)</label><label class="cov-check"><input type="checkbox" id="cp-scale" ${rules.allowCrossScale?'checked':''}>Permitir cruzar escalas (como Atenção)</label><div class="cp-actions"><button type="button" id="cp-reset">Padrão CLT</button><button type="button" id="cp-save" class="primary">${ic('check')}Salvar configurações</button></div></section>
+ </div><p class="painel-legal">Escala360 · <a href="./privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> · <a href="./termos.html" target="_blank" rel="noopener noreferrer">Termos de Serviço</a></p>`;
 }
 };
 const histHTML=list=>list.slice().reverse().map(h=>`<div class="line"><div>${fmt(h.date)} · ${esc(h.name)}<div class="sub">${esc(h.code)}${h.id?' · Mat. '+esc(h.id):''}${h.note?' · '+esc(h.note):''}${h.at?' · registrado '+new Date(h.at).toLocaleString('pt-BR'):''}</div></div></div>`).join('')||'<p class="muted">Nenhum lançamento.</p>';
@@ -1586,25 +1927,41 @@ function menuDialog(id){const p=find(id);if(!p)return;const open=inactiveList(p)
  document.body.append(o);o.onclick=e=>{const a=e.target.dataset.act;if(!a&&e.target!==o)return;o.remove();if(a==='edit')editForm(p);if(a==='records')recordsDialog(id);if(a==='toggle')inactivityDialog(id,open);if(a==='delete')deletePerson(id)}}
 
 
-const CLT_RULES_DEFAULT={minRestHours:11,maxConsecDays:6,maxMonthlyHeHours:44,sameRoleOnly:false,allowCrossScale:true};
+const CLT_RULES_DEFAULT={minRestHours:11,maxConsecDays:6,maxConsecNights:4,streakMode:'block',maxMonthlyHeHours:44,sameRoleOnly:false,allowCrossScale:true};
 const getCovRules=()=>{const r=db.rules||{};return {
- minRestHours:Math.max(0,Number.isFinite(Number(r.minRestHours))?Number(r.minRestHours):CLT_RULES_DEFAULT.minRestHours),
+ minRestHours:Math.max(11,Number.isFinite(Number(r.minRestHours))?Number(r.minRestHours):CLT_RULES_DEFAULT.minRestHours),
  maxConsecDays:Math.max(1,Number.isFinite(Number(r.maxConsecDays))?Number(r.maxConsecDays):CLT_RULES_DEFAULT.maxConsecDays),
+ maxConsecNights:Math.max(1,Number.isFinite(Number(r.maxConsecNights))?Number(r.maxConsecNights):CLT_RULES_DEFAULT.maxConsecNights),
+ streakMode:r.streakMode==='confirm'?'confirm':'block',
  maxMonthlyHeHours:Math.max(0,Number.isFinite(Number(r.maxMonthlyHeHours))?Number(r.maxMonthlyHeHours):CLT_RULES_DEFAULT.maxMonthlyHeHours),
  sameRoleOnly:Boolean(r.sameRoleOnly),
  allowCrossScale:r.allowCrossScale===undefined?true:Boolean(r.allowCrossScale)
 }};
 // Janelas em horas relativas ao início do dia (00h); 19h–07h termina às 31h (07h do dia seguinte)
 const SHIFT_SPAN={'07h–15h':{start:7,end:15,night:false,min:480},'15h–23h':{start:15,end:23,night:true,min:480},'07h–19h':{start:7,end:19,night:false,min:720},'19h–07h':{start:19,end:31,night:true,min:720},'07h–17h · ADM':{start:7,end:17,night:false,min:600}};
+// Horas trabalhadas dentro do intervalo noturno legal (22h às 05h -> [22, 29])
+function nightClockHours(time){
+ const sp=SHIFT_SPAN[time];
+ if(!sp)return 0;
+ return Math.max(0,Math.min(sp.end,29)-Math.max(sp.start,22));
+}
 function monthlyHeStats(p,d){
  const k=monthKey(d),start=measureStart(k),end=measureEnd(k);let manual=0,prev=0;
  for(let x=start;x<=end;x=addDays(x,1)){manual+=heMinutes(heDay(p.id,x));if(active(p,x))prev+=holidayMinutes(p,x)}
  return {manual,prev,total:manual+prev};
 }
-function consecutiveStreakWithDay(p,d){
+function consecutiveStreakWithDay(p,d,ov){
  let before=0,after=0;
- for(let i=1;i<=14;i++){const x=addDays(d,-i);if(active(p,x)&&shift(p,x).code==='PRS')before++;else break}
- for(let i=1;i<=14;i++){const x=addDays(d,i);if(active(p,x)&&shift(p,x).code==='PRS')after++;else break}
+ for(let i=1;i<=14;i++){const x=addDays(d,-i);if(active(p,x)&&shift(p,x,ov).code==='PRS')before++;else break}
+ for(let i=1;i<=14;i++){const x=addDays(d,i);if(active(p,x)&&shift(p,x,ov).code==='PRS')after++;else break}
+ return before+1+after;
+}
+function consecutiveNightsWithDay(p,d,ov){
+ const cur=shift(p,d,ov);
+ if(cur.code!=='PRS'||!SHIFT_SPAN[cur.time]?.night)return 0;
+ let before=0,after=0;
+ for(let i=1;i<=14;i++){const x=addDays(d,-i),s=active(p,x)?shift(p,x,ov):null;if(s&&s.code==='PRS'&&SHIFT_SPAN[s.time]?.night)before++;else break}
+ for(let i=1;i<=14;i++){const x=addDays(d,i),s=active(p,x)?shift(p,x,ov):null;if(s&&s.code==='PRS'&&SHIFT_SPAN[s.time]?.night)after++;else break}
  return before+1+after;
 }
 function evaluateCoverage(cand,absent,d,time,rules){
@@ -1617,14 +1974,14 @@ function evaluateCoverage(cand,absent,d,time,rules){
  else if(cur.code==='PRS')blocks.push(`Já escalado neste dia (${cur.time||'PRS'}).`);
  else if(cur.code!=='FLG')blocks.push(`Status a confirmar (${cur.code}).`);
  let restBefore=null,restAfter=null,prevShift=null,nextShift=null;
- const prevD=addDays(d,-1),nextD=addDays(d,1);
+ const prevD=addDays(d,-1),nextD=addDays(d,1),minRest=Math.max(11,rules.minRestHours);
  if(target&&active(cand,prevD)){
   const ps=shift(cand,prevD),pspan=SHIFT_SPAN[ps.time];
   if(ps.code==='PRS'&&pspan){
    prevShift=ps;
    restBefore=target.start-(pspan.end-24);
    if(restBefore<0)blocks.push(`Conflito com turno anterior (${ps.time}).`);
-   else if(restBefore<rules.minRestHours)blocks.push(`Art. 66 CLT: saiu às ${String(pspan.end%24).padStart(2,'0')}h (só ${restBefore}h de descanso; mín. ${rules.minRestHours}h).`);
+   else if(restBefore<minRest)blocks.push(`Art. 66 CLT: saiu às ${String(pspan.end%24).padStart(2,'0')}h (só ${restBefore}h de descanso; mín. ${minRest}h).`);
   }
  }
  if(target&&active(cand,nextD)){
@@ -1633,11 +1990,22 @@ function evaluateCoverage(cand,absent,d,time,rules){
    nextShift=ns;
    restAfter=(nspan.start+24)-target.end;
    if(restAfter<0)blocks.push(`Conflito com turno seguinte (${ns.time}).`);
-   else if(restAfter<rules.minRestHours)blocks.push(`Art. 66 CLT: entra às ${String(nspan.start).padStart(2,'0')}h amanhã (só ${restAfter}h de descanso; mín. ${rules.minRestHours}h).`);
+   else if(restAfter<minRest)blocks.push(`Art. 66 CLT: entra às ${String(nspan.start).padStart(2,'0')}h amanhã (só ${restAfter}h de descanso; mín. ${minRest}h).`);
   }
  }
  const streak=consecutiveStreakWithDay(cand,d);
- if(streak>rules.maxConsecDays)blocks.push(`Art. 67 CLT: ficaria ${streak} dias seguidos sem folga (máx. ${rules.maxConsecDays}).`);
+ if(streak>rules.maxConsecDays){
+  const msg=`${streak} dias seguidos sem folga (máx. ${rules.maxConsecDays})`;
+  if(rules.streakMode==='confirm')warns.push('Limite de dias seguidos: '+msg);
+  else blocks.push('Art. 67 CLT: ficaria '+msg+'.');
+ }
+ const ovCov={[cand.id+'|'+d]:{code:'PRS',time}};
+ const nightStreak=consecutiveNightsWithDay(cand,d,ovCov);
+ if(nightStreak>rules.maxConsecNights){
+  const msg=`${nightStreak} noites seguidas (máx. ${rules.maxConsecNights})`;
+  if(rules.streakMode==='confirm')warns.push('Limite de noites seguidas: '+msg);
+  else blocks.push('Limite de noites seguidas: '+msg+'.');
+ }
  const sameRole=norm2(cand.role)===norm2(absent.role);
  if(!sameRole){if(rules.sameRoleOnly)blocks.push(`Função diferente (${cand.role}).`);else warns.push(`Função diferente (${cand.role})`)}
  if(cand.scale!==absent.scale){if(!rules.allowCrossScale)blocks.push(`Escala diferente (${cand.scale}).`);else warns.push(`Escala diferente (${cand.scale})`)}
@@ -1651,7 +2019,7 @@ function evaluateCoverage(cand,absent,d,time,rules){
  if(target&&target.night)notes.push('Adic. noturno (Art. 73 CLT)');
  if(cur.code==='FLG'||(holiday(d)&&cand.scale!=='ADM'))notes.push(`HE 100% prevista · ${duration(targetMin)}`);
  const level=blocks.length?'block':warns.length?'warn':'ok';
- return {cand,level,blocks,warns,notes,restBefore,restAfter,streak,heTotal:he.total,projected,targetMin};
+ return {cand,level,blocks,warns,notes,restBefore,restAfter,streak,nightStreak,heTotal:he.total,projected,targetMin};
 }
 function coverageDialog(absentId,d){
  const absent=find(absentId);if(!absent)return;
@@ -1666,23 +2034,26 @@ function coverageDialog(absentId,d){
   const warns=evals.filter(x=>x.level==='warn').sort(byFair);
   const blocks=evals.filter(x=>x.level==='block').sort((a,b)=>a.cand.name.localeCompare(b.cand.name,'pt-BR'));
   const card=(x,cls)=>`<div class="cov-item"><div class="cov-top"><div><strong>${esc(x.cand.name)}</strong><span class="sub">Letra ${esc(x.cand.team)} · ${esc(x.cand.role)} · ${esc(x.cand.scale)}</span><span class="sub">Descanso: ${x.restBefore===null?'livre':x.restBefore+'h'} antes · ${x.restAfter===null?'livre':x.restAfter+'h'} depois · ${x.streak} dia(s) seguido(s) · HE mês: ${duration(x.heTotal)}</span></div>${cls==='block'?'':`<button class="${cls==='ok'?'primary':''}" data-covpick="${esc(x.cand.id)}">Escalar</button>`}</div><div class="cov-chips">${x.blocks.map(m=>`<span class="cov-chip block">${esc(m)}</span>`).join('')}${x.warns.map(m=>`<span class="cov-chip warn">${esc(m)}</span>`).join('')}${cls!=='block'?x.notes.map(m=>`<span class="cov-chip">${esc(m)}</span>`).join(''):''}</div></div>`;
-  o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>Sugerir cobertura (base CLT)</h2><p class="muted">Cobrindo <b>${esc(absent.name)}</b> · ${esc(absent.role)} · ${esc(absent.scale)} · ${fmt(d)}</p><label for="covtime">Horário a cobrir</label><select id="covtime" class="full">${options(TIMES,targetTime)}</select><div class="cov-banner"><b>Critérios ativos:</b> descanso mín. <b>${rules.minRestHours}h</b> (Art. 66 CLT) · máx. <b>${rules.maxConsecDays} dias seguidos</b> (Art. 67 CLT) · ${rules.maxMonthlyHeHours>0?`alerta HE <b>${rules.maxMonthlyHeHours}h</b>/medição`:'sem alerta de HE'}. Ordenado por menor HE acumulada no mês.</div><details class="cov-rules"><summary>Ajustar regras de cobertura</summary><div class="cov-rule-grid"><div><label for="cr-rest">Descanso mín. (h)</label><input id="cr-rest" type="number" min="0" max="48" step="1" value="${rules.minRestHours}"></div><div><label for="cr-days">Máx. dias seguidos</label><input id="cr-days" type="number" min="1" max="14" step="1" value="${rules.maxConsecDays}"></div><div><label for="cr-he">Alerta HE/mês (h)</label><input id="cr-he" type="number" min="0" max="200" step="1" value="${rules.maxMonthlyHeHours}"></div></div><label class="cov-check"><input type="checkbox" id="cr-role" ${rules.sameRoleOnly?'checked':''}>Bloquear função diferente</label><label class="cov-check"><input type="checkbox" id="cr-scale" ${rules.allowCrossScale?'checked':''}>Permitir cruzar escalas (como Atenção)</label><div class="row" style="margin-top:10px"><button type="button" id="cr-reset">Padrão CLT</button><button type="button" class="primary" id="cr-save">Aplicar regras</button></div></details><div class="cov-h ok"><span>Aptos para cobertura</span><span>${oks.length}</span></div>${oks.map(x=>card(x,'ok')).join('')||'<p class="muted">Nenhum candidato totalmente apto para este horário.</p>'}<div class="cov-h warn"><span>Atenção — exige validação</span><span>${warns.length}</span></div>${warns.map(x=>card(x,'warn')).join('')||'<p class="muted">Nenhum candidato na faixa de atenção.</p>'}<details class="cov-block-list"><summary class="cov-h block"><span>Impedidos (não escalar)</span><span>${blocks.length} ▾</span></summary>${blocks.map(x=>card(x,'block')).join('')||'<p class="muted">Nenhum impedido.</p>'}</details><p class="sub">Sugestão operacional baseada nas regras gerais da CLT. Confirme sempre conforme o acordo coletivo (ACT/CCT) vigente antes de convocar.</p><button class="full" id="covclose">Fechar</button></div>`;
+  o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>Sugerir cobertura (base CLT)</h2><p class="muted">Cobrindo <b>${esc(absent.name)}</b> · ${esc(absent.role)} · ${esc(absent.scale)} · ${fmt(d)}</p><label for="covtime">Horário a cobrir</label><select id="covtime" class="full">${options(TIMES,targetTime)}</select><div class="cov-banner"><b>Critérios ativos:</b> descanso mín. <b>${Math.max(11,rules.minRestHours)}h</b> (Art. 66 CLT) · máx. <b>${rules.maxConsecDays} dias</b> / <b>${rules.maxConsecNights} noites</b> seguidas (${rules.streakMode==='confirm'?'pedir confirmação':'bloqueio'}) · ${rules.maxMonthlyHeHours>0?`alerta HE <b>${rules.maxMonthlyHeHours}h</b>/medição`:'sem alerta de HE'}.</div><details class="cov-rules"><summary>Ajustar regras de cobertura</summary><div class="cov-rule-grid"><div><label for="cr-rest">Descanso mín. (h)</label><input id="cr-rest" type="number" min="11" max="48" step="1" value="${Math.max(11,rules.minRestHours)}"></div><div><label for="cr-he">Alerta HE/mês (h)</label><input id="cr-he" type="number" min="0" max="200" step="1" value="${rules.maxMonthlyHeHours}"></div><div><label for="cr-days">Máx. dias seguidos</label><input id="cr-days" type="number" min="1" max="14" step="1" value="${rules.maxConsecDays}"></div><div><label for="cr-nights">Máx. noites seguidas</label><input id="cr-nights" type="number" min="1" max="14" step="1" value="${rules.maxConsecNights}"></div></div><label for="cr-streakmode">Ao exceder dias/noites seguidas</label><select id="cr-streakmode" class="full"><option value="block" ${rules.streakMode!=='confirm'?'selected':''}>Bloquear automaticamente</option><option value="confirm" ${rules.streakMode==='confirm'?'selected':''}>Exigir confirmação (Alerta)</option></select><label class="cov-check"><input type="checkbox" id="cr-role" ${rules.sameRoleOnly?'checked':''}>Bloquear função diferente</label><label class="cov-check"><input type="checkbox" id="cr-scale" ${rules.allowCrossScale?'checked':''}>Permitir cruzar escalas (como Atenção)</label><div class="row" style="margin-top:10px"><button type="button" id="cr-reset">Padrão CLT</button><button type="button" class="primary" id="cr-save">Aplicar regras</button></div></details><div class="cov-h ok"><span>Aptos para cobertura</span><span>${oks.length}</span></div>${oks.map(x=>card(x,'ok')).join('')||'<p class="muted">Nenhum candidato totalmente apto para este horário.</p>'}<div class="cov-h warn"><span>Atenção — exige validação</span><span>${warns.length}</span></div>${warns.map(x=>card(x,'warn')).join('')||'<p class="muted">Nenhum candidato na faixa de atenção.</p>'}<details class="cov-block-list"><summary class="cov-h block"><span>Impedidos (não escalar)</span><span>${blocks.length} ▾</span></summary>${blocks.map(x=>card(x,'block')).join('')||'<p class="muted">Nenhum impedido.</p>'}</details><p class="sub">Sugestão operacional baseada nas regras gerais da CLT. Confirme sempre conforme o acordo coletivo (ACT/CCT) vigente antes de convocar.</p><button class="full" id="covclose">Fechar</button></div>`;
   o.querySelector('#covtime').onchange=e=>{targetTime=e.target.value;paint()};
  }
  document.body.append(o);paint();
  o.onclick=async e=>{
   const t=e.target;
   if(t===o||t.id==='covclose'){o.remove();return}
-  if(t.id==='cr-reset'){db.rules={...CLT_RULES_DEFAULT};save();notify('Regras restauradas para o padrão CLT.');paint();return}
+  if(t.id==='cr-reset'){if(guardReadOnly())return;db.rules={...CLT_RULES_DEFAULT};save();notify('Regras restauradas para o padrão CLT.');paint();return}
   if(t.id==='cr-save'){
-   const rest=Number($('cr-rest').value),days=Number($('cr-days').value),he=Number($('cr-he').value);
-   if(!Number.isFinite(rest)||rest<0||rest>48)return notify('Descanso mínimo deve ficar entre 0 e 48h.');
+   if(guardReadOnly())return;
+   const rest=Number($('cr-rest').value),days=Number($('cr-days').value),nights=Number($('cr-nights').value),he=Number($('cr-he').value);
+   if(!Number.isFinite(rest)||rest<11||rest>48)return notify('Descanso mínimo CLT deve ficar entre 11 e 48h.');
    if(!Number.isFinite(days)||days<1||days>14)return notify('Máximo de dias seguidos deve ficar entre 1 e 14.');
+   if(!Number.isFinite(nights)||nights<1||nights>14)return notify('Máximo de noites seguidas deve ficar entre 1 e 14.');
    if(!Number.isFinite(he)||he<0||he>200)return notify('Alerta de HE deve ficar entre 0 e 200h (0 desativa).');
-   db.rules={minRestHours:rest,maxConsecDays:days,maxMonthlyHeHours:he,sameRoleOnly:$('cr-role').checked,allowCrossScale:$('cr-scale').checked};
-   save();notify('Regras de cobertura atualizadas.');paint();return;
+   db.rules={minRestHours:rest,maxConsecDays:days,maxConsecNights:nights,streakMode:$('cr-streakmode')?.value==='confirm'?'confirm':'block',maxMonthlyHeHours:he,sameRoleOnly:$('cr-role').checked,allowCrossScale:$('cr-scale').checked};
+   save();notify('Regras atualizadas.');paint();return;
   }
   if(t.dataset.covpick){
+   if(guardReadOnly())return;
    const rules=getCovRules(),cand=find(t.dataset.covpick);if(!cand)return;
    const ev=evaluateCoverage(cand,absent,d,targetTime,rules);
    if(ev.level==='block')return notify('Este colaborador está impedido pelas regras atuais.');
@@ -1696,21 +2067,390 @@ function coverageDialog(absentId,d){
  };
 }
 
+function evaluateSwap(p1,p2,mode,d1,d2,rules,opt={}){
+ const blocks=[],warns=[],notes=[],changes=[],summary=[];
+ const addBlock=m=>{if(!blocks.includes(m))blocks.push(m)};
+ const addWarn=m=>{if(!warns.includes(m))warns.push(m)};
+ const addNote=m=>{if(!notes.includes(m))notes.push(m)};
+ const empty={level:'block',blocks,warns,notes,changes,summary,nightAlert:false,nightImpact:{changed:false,p1Delta:0,p2Delta:0,summary:''},streakConfirmNeeded:false,minObservedRest:null};
+ if(!p1||!p2){addBlock('Selecione dois colaboradores da mesma função para permutar.');return empty}
+ if(p1.id===p2.id){addBlock('Escolha dois colaboradores diferentes.');return empty}
+ if(!validDate(d1)){addBlock('Informe uma data válida para a permuta.');return empty}
+ const sameRole=norm2(p1.role)===norm2(p2.role);
+ if(!sameRole)addBlock(`Troca permitida apenas entre colaboradores da mesma função (${p1.role} × ${p2.role}).`);
+ if(p1.scale!==p2.scale){if(!rules.allowCrossScale)addBlock(`Escala diferente (${p1.scale} × ${p2.scale}).`);else addWarn(`Escala diferente (${p1.scale} × ${p2.scale})`)}
+ const hasPeriod=(p,d)=>db.periods.some(r=>r.pid===p.id&&d>=r.start&&d<=r.end);
+ const mandatoryRest=Math.max(11,Number(rules.minRestHours)||11);
+ const maxDays=Math.max(1,Number(rules.maxConsecDays)||6);
+ const maxNights=Math.max(1,Number(rules.maxConsecNights)||4);
+ const streakMode=rules.streakMode==='confirm'?'confirm':'block';
+ let minObservedRest=null,streakConfirmNeeded=false;
+ const ov={},checks=[];
+ const assignShift=(p,d,nextCode,nextTime,partner,swapDate)=>{
+  const k=p.id+'|'+d;
+  if(ov[k]){addBlock(`Conflito de sobreposição: ${p.name} teria dois turnos simultâneos em ${fmt(d)}.`);return}
+  const existingChg=db.changes?.[k];
+  if(existingChg?.coverFor)addBlock(`Conflito de horário: ${p.name} já possui cobertura ativa em ${fmt(d)}.`);
+  if(existingChg?.swapWith)addBlock(`${p.name} já possui uma permuta ativa em ${fmt(d)}; desfaça antes de registrar outra.`);
+  const orig=shift(p,d);
+  const cleanTime=nextCode==='PRS'?nextTime:'';
+  ov[k]={code:nextCode,time:cleanTime};
+  if(nextCode==='PRS')checks.push([p,d,cleanTime]);
+  changes.push({
+   pid:p.id,
+   partner:partner.id,
+   date:d,
+   swapDate:swapDate||'',
+   code:nextCode,
+   time:cleanTime,
+   origCode:orig.code,
+   origTime:orig.time||'',
+   origLabel:orig.label||''
+  });
+ };
+ const checkRestAndStreak=(p,d,nextTime,ovMap)=>{
+  const target=SHIFT_SPAN[nextTime];
+  if(!target){addBlock(`${p.name} em ${fmt(d)}: horário inválido (${nextTime||'sem horário'}).`);return}
+  const prevD=addDays(d,-1),nextD=addDays(d,1);
+  let prevShift=null,nextShift=null;
+  if(active(p,prevD)){
+   const ps=shift(p,prevD,ovMap),pspan=SHIFT_SPAN[ps.time];
+   if(ps.code==='PRS'&&pspan){
+    prevShift=ps;
+    const restBefore=target.start-(pspan.end-24);
+    minObservedRest=minObservedRest===null?restBefore:Math.min(minObservedRest,restBefore);
+    if(restBefore<0)addBlock(`Sobreposição de horário (${p.name} em ${fmt(d)}): turno anterior (${ps.time}) colide com ${nextTime}.`);
+    else if(restBefore<mandatoryRest)addBlock(`Art. 66 CLT (${p.name} em ${fmt(d)}): intervalo de apenas ${restBefore}h após ${ps.time} (mín. obrigatório ${mandatoryRest}h).`);
+   }
+  }
+  if(active(p,nextD)){
+   const ns=shift(p,nextD,ovMap),nspan=SHIFT_SPAN[ns.time];
+   if(ns.code==='PRS'&&nspan){
+    nextShift=ns;
+    const restAfter=(nspan.start+24)-target.end;
+    minObservedRest=minObservedRest===null?restAfter:Math.min(minObservedRest,restAfter);
+    if(restAfter<0)addBlock(`Sobreposição de horário (${p.name} em ${fmt(d)}): ${nextTime} colide com o turno seguinte (${ns.time}).`);
+    else if(restAfter<mandatoryRest)addBlock(`Art. 66 CLT (${p.name} em ${fmt(d)}): intervalo de apenas ${restAfter}h até ${ns.time} (mín. obrigatório ${mandatoryRest}h).`);
+   }
+  }
+  const streak=consecutiveStreakWithDay(p,d,ovMap);
+  if(streak>maxDays){
+   const msg=`Limite de dias seguidos (${p.name} em ${fmt(d)}): ${streak} dias consecutivos (máx. ${maxDays})`;
+   if(streakMode==='confirm'){addWarn(msg+' — exige confirmação.');streakConfirmNeeded=true}
+   else addBlock(`Art. 67 CLT — ${msg}.`);
+  }
+  const nightStreak=consecutiveNightsWithDay(p,d,ovMap);
+  if(nightStreak>maxNights){
+   const msg=`Limite de noites seguidas (${p.name} em ${fmt(d)}): ${nightStreak} noites consecutivas (máx. ${maxNights})`;
+   if(streakMode==='confirm'){addWarn(msg+' — exige confirmação.');streakConfirmNeeded=true}
+   else addBlock(msg+'.');
+  }
+  if((prevShift&&SHIFT_SPAN[prevShift.time]?.night!==target.night)||(nextShift&&SHIFT_SPAN[nextShift.time]?.night!==target.night)){
+   addWarn(`${p.name.split(' ')[0]} (${short(d)}): inversão diurno/noturno próxima`);
+  }
+  if(holiday(d)&&p.scale!=='ADM')addNote(`${p.name.split(' ')[0]} trabalha em feriado/ponte (${short(d)} · HE 100% prevista)`);
+ };
+
+ if(mode==='same'){
+  if(!active(p1,d1))addBlock(`${p1.name} está inativo em ${fmt(d1)}.`);
+  if(!active(p2,d1))addBlock(`${p2.name} está inativo em ${fmt(d1)}.`);
+  if(hasPeriod(p1,d1)||hasPeriod(p2,d1))addBlock(`Existe um período lançado em ${fmt(d1)}; exclua-o antes de permutar.`);
+  const s1=shift(p1,d1),s2=shift(p2,d1);
+  if(['FER','FLT','?'].includes(s1.code))addBlock(`${p1.name} está como ${LABEL[s1.code]||s1.code} em ${fmt(d1)}.`);
+  if(['FER','FLT','?'].includes(s2.code))addBlock(`${p2.name} está como ${LABEL[s2.code]||s2.code} em ${fmt(d1)}.`);
+  if(s1.code===s2.code&&s1.time===s2.time)addBlock('Os dois colaboradores já possuem exatamente o mesmo turno/status nesta data.');
+  assignShift(p1,d1,s2.code,s2.time,p2,'');
+  assignShift(p2,d1,s1.code,s1.time,p1,'');
+  summary.push(`${fmt(d1)}: ${p1.name.split(' ')[0]} assume ${s2.code==='PRS'?s2.time:'Folga (FLG)'} · ${p2.name.split(' ')[0]} assume ${s1.code==='PRS'?s1.time:'Folga (FLG)'}`);
+ }else if(mode==='comp'){
+  if(!validDate(d2)){addBlock('Informe a data de compensação.');return empty}
+  const compDays=[1,2,4].includes(Number(opt.compDays))?Number(opt.compDays):1;
+  const compShift=['orig','split_ab','split_ba'].includes(opt.compShift)?opt.compShift:'orig';
+  const d1End=addDays(d1,compDays-1),d2End=addDays(d2,compDays-1);
+  if(d1<=d2End&&d2<=d1End){addBlock('As datas da folga e da compensação não podem se sobrepor.');return empty}
+  for(let k=0;k<compDays;k++){
+   const da=addDays(d1,k),dbDay=addDays(d2,k);
+   for(const [p,d] of [[p1,da],[p2,da],[p1,dbDay],[p2,dbDay]]){
+    if(!active(p,d))addBlock(`${p.name} está inativo em ${fmt(d)}.`);
+    if(hasPeriod(p,d))addBlock(`${p.name} possui período lançado em ${fmt(d)}; exclua antes de permutar.`);
+   }
+   const s1a=shift(p1,da),s2a=shift(p2,da),s1b=shift(p1,dbDay),s2b=shift(p2,dbDay);
+   if(s1a.code!=='PRS'||!s1a.time)addBlock(`${p1.name} precisa estar escalado (PRS) em ${fmt(da)}.`);
+   if(s2a.code!=='FLG')addBlock(`${p2.name} precisa estar de folga (FLG) em ${fmt(da)} para cobrir ${p1.name.split(' ')[0]}.`);
+   if(s2b.code!=='PRS'||!s2b.time)addBlock(`${p2.name} precisa estar escalado (PRS) em ${fmt(dbDay)}.`);
+   if(s1b.code!=='FLG')addBlock(`${p1.name} precisa estar de folga (FLG) em ${fmt(dbDay)} para compensar ${p2.name.split(' ')[0]}.`);
+   const tB=compShift==='split_ab'?'19h–07h':compShift==='split_ba'?'07h–19h':(s1a.time||'');
+   const tA=compShift==='split_ab'?'07h–19h':compShift==='split_ba'?'19h–07h':(s2b.time||'');
+   assignShift(p1,da,'FLG','',p2,dbDay);
+   assignShift(p2,da,'PRS',tB,p1,dbDay);
+   assignShift(p1,dbDay,'PRS',tA,p2,da);
+   assignShift(p2,dbDay,'FLG','',p1,da);
+   if(compDays===1){
+    summary.push(`${fmt(da)}: ${p2.name.split(' ')[0]} trabalha ${tB||'PRS'} e ${p1.name.split(' ')[0]} folga (FLG)`);
+    summary.push(`${fmt(dbDay)}: ${p1.name.split(' ')[0]} trabalha ${tA||'PRS'} e ${p2.name.split(' ')[0]} folga (FLG)`);
+   }
+  }
+  if(compDays>1){
+   const bLbl=compShift==='split_ab'?'19h–07h':compShift==='split_ba'?'07h–19h':'horário da escala';
+   const aLbl=compShift==='split_ab'?'07h–19h':compShift==='split_ba'?'19h–07h':'horário da escala';
+   summary.push(`${short(d1)} a ${short(d1End)} (${compDays}d): ${p2.name.split(' ')[0]} trabalha (${bLbl}) e ${p1.name.split(' ')[0]} folga (FLG)`);
+   summary.push(`${short(d2)} a ${short(d2End)} (${compDays}d): ${p1.name.split(' ')[0]} trabalha (${aLbl}) e ${p2.name.split(' ')[0]} folga (FLG)`);
+  }
+  if(!holiday(d1)&&!holiday(d2))addNote('Compensação em dias normais não gera HE 100% automática.');
+ }else{
+  if(!validDate(d2)){addBlock('Informe a data final do período.');return empty}
+  if(d2<d1){addBlock('A data final deve ser igual ou posterior à data inicial.');return empty}
+  const spanDays=Math.round((utc(d2)-utc(d1))/864e5)+1;
+  if(spanDays>14){addBlock('Limite máximo de 14 dias por bloco de permuta.');return empty}
+  const blockType=['split_ab','split_ba','mirror'].includes(opt.blockType)?opt.blockType:'split_ab';
+  let anyDiff=false;
+  for(let d=d1;d<=d2;d=addDays(d,1)){
+   if(!active(p1,d))addBlock(`${p1.name} está inativo em ${fmt(d)}.`);
+   if(!active(p2,d))addBlock(`${p2.name} está inativo em ${fmt(d)}.`);
+   if(hasPeriod(p1,d)||hasPeriod(p2,d))addBlock(`Existe um período lançado em ${fmt(d)}; exclua antes de permutar.`);
+   const s1=shift(p1,d),s2=shift(p2,d);
+   if(['FER','FLT','?'].includes(s1.code))addBlock(`${p1.name} está como ${LABEL[s1.code]||s1.code} em ${fmt(d)}.`);
+   if(['FER','FLT','?'].includes(s2.code))addBlock(`${p2.name} está como ${LABEL[s2.code]||s2.code} em ${fmt(d)}.`);
+   if(blockType==='mirror'){
+    if(s1.code!==s2.code||s1.time!==s2.time)anyDiff=true;
+    assignShift(p1,d,s2.code,s2.time,p2,'');
+    assignShift(p2,d,s1.code,s1.time,p1,'');
+   }else{
+    if(s1.code!=='PRS')addBlock(`${p1.name} não está escalado (PRS) em ${fmt(d)}. Para trocar folgas entre letras, use "Inverter escala" ou "Compensação".`);
+    if(s2.code!=='PRS')addBlock(`${p2.name} não está escalado (PRS) em ${fmt(d)}. Para trocar folgas entre letras, use "Inverter escala" ou "Compensação".`);
+    const t1=blockType==='split_ab'?'07h–19h':'19h–07h';
+    const t2=blockType==='split_ab'?'19h–07h':'07h–19h';
+    if(s1.time!==t1||s2.time!==t2)anyDiff=true;
+    assignShift(p1,d,'PRS',t1,p2,'');
+    assignShift(p2,d,'PRS',t2,p1,'');
+   }
+  }
+  if(!anyDiff)addBlock('Não há alteração de turno entre os dois colaboradores neste período.');
+  if(blockType==='mirror'){
+   summary.push(`${short(d1)} a ${short(d2)} (${spanDays} dia(s)): ${p1.name.split(' ')[0]} e ${p2.name.split(' ')[0]} trocam a escala entre si.`);
+  }else{
+   const t1=blockType==='split_ab'?'07h–19h':'19h–07h',t2=blockType==='split_ab'?'19h–07h':'07h–19h';
+   summary.push(`${short(d1)} a ${short(d2)} (${spanDays} dia(s)): ${p1.name.split(' ')[0]} trabalha ${t1} · ${p2.name.split(' ')[0]} trabalha ${t2}`);
+  }
+  addNote('Turnos em dias normais do bloco não geram HE 100% automática.');
+ }
+
+ // Executa análise obrigatória de interjornada (Art. 66 CLT >= 11h), sobreposição e sequência em todos os turnos válidos
+ for(const [p,d,t] of checks){
+  if(t&&SHIFT_SPAN[t])checkRestAndStreak(p,d,t,ov);
+ }
+
+ // Análise de impacto no adicional noturno (22h às 05h)
+ let n1Before=0,n1After=0,n2Before=0,n2After=0;
+ const nMonths1Before=new Set(),nMonths1After=new Set(),nMonths2Before=new Set(),nMonths2After=new Set();
+ for(const c of changes){
+  const ob=c.origCode==='PRS'?nightClockHours(c.origTime):0;
+  const na=c.code==='PRS'?nightClockHours(c.time):0;
+  const mk=monthKey(c.date);
+  if(c.pid===p1.id){
+   n1Before+=ob;n1After+=na;
+   if(ob>0)nMonths1Before.add(mk);if(na>0)nMonths1After.add(mk);
+  }else if(c.pid===p2.id){
+   n2Before+=ob;n2After+=na;
+   if(ob>0)nMonths2Before.add(mk);if(na>0)nMonths2After.add(mk);
+  }
+ }
+ const p1Delta=n1After-n1Before,p2Delta=n2After-n2Before;
+ const crossMonthNight=[...nMonths1Before].some(m=>!nMonths1After.has(m))||[...nMonths1After].some(m=>!nMonths1Before.has(m))||[...nMonths2Before].some(m=>!nMonths2After.has(m))||[...nMonths2After].some(m=>!nMonths2Before.has(m));
+ const nightChanged=(p1Delta!==0||p2Delta!==0||crossMonthNight);
+ const fmtDelta=v=>(v>0?'+':'')+v+'h';
+ const nightSummary=nightChanged?`${p1.name.split(' ')[0]}: ${n1Before}h→${n1After}h (${fmtDelta(p1Delta)}) · ${p2.name.split(' ')[0]}: ${n2Before}h→${n2After}h (${fmtDelta(p2Delta)}) entre 22h e 05h`:'';
+ if(nightChanged){
+  addWarn('Esta troca altera o adicional noturno. Exigir ciência dos colaboradores.');
+ }
+ if(!blocks.length&&minObservedRest!==null){
+  addNote(`Interjornada Art. 66 CLT validada (menor intervalo: ${minObservedRest}h ≥ ${mandatoryRest}h)`);
+ }
+ const level=blocks.length?'block':warns.length?'warn':'ok';
+ return {level,blocks,warns,notes,changes,summary,nightAlert:nightChanged,nightImpact:{changed:nightChanged,p1Before:n1Before,p1After:n1After,p1Delta,p2Before:n2Before,p2After:n2After,p2Delta,crossMonth:crossMonthNight,summary:nightSummary},streakConfirmNeeded,minObservedRest};
+}
+
+const swapAuditRecords=()=>[...(db.history||[])].filter(h=>h&&h.audit).reverse();
+function swapAuditHTML(){
+ const list=swapAuditRecords();
+ if(!list.length)return '<p class="muted">Nenhuma permuta registrada ainda.</p>';
+ return `<div style="margin:6px 0 8px"><button type="button" id="sw-audit-csv">${ic('save')}Exportar auditoria de permutas (CSV)</button></div>`+list.map(h=>{
+  const a=h.audit,req=a.requester||{},acc=a.accepter||{};
+  const modeLbl=a.mode==='comp'?'Compensação':a.mode==='block'?'Período / 4x4':'Mesmo dia';
+  const rows=(a.items||[]).map(it=>`<div class="sub">• ${fmt(it.date)} · <b>${esc(it.name)}</b>: Original <b>${esc(it.origCode)}${it.origTime?' ('+esc(it.origTime)+')':''}</b> → Novo <b>${esc(it.newCode)}${it.newTime?' ('+esc(it.newTime)+')':''}</b></div>`).join('');
+  return `<div class="swap-audit-card"><div><b>${new Date(a.at).toLocaleString('pt-BR')}</b> · <span class="cov-chip">${modeLbl}</span>${a.nightAlert?` <span class="cov-chip warn">Adic. noturno${a.nightAck?' · Ciência OK':''}</span>`:''}</div><span class="sub"><b>Solicitou:</b> ${esc(req.name)} (Mat. ${esc(req.id)} · ${esc(req.role)})</span><span class="sub"><b>Aceitou:</b> ${esc(acc.name)} (Mat. ${esc(acc.id)} · ${esc(acc.role)})</span>${a.nightSummary?`<span class="sub"><b>22h–05h:</b> ${esc(a.nightSummary)}</span>`:''}${rows}${a.note?`<span class="sub"><b>Motivo:</b> ${esc(a.note)}</span>`:''}</div>`;
+ }).join('');
+}
+function swapAuditCSV(){
+ const list=swapAuditRecords();
+ const rows=[['Data/Hora registro','ID Permuta','Modalidade','Solicitante Mat.','Solicitante Nome','Solicitante Função','Aceitou Mat.','Aceitou Nome','Aceitou Função','Data do turno','Colaborador','Escala original','Horário original','Nova escala','Novo horário','Impacto adic. noturno (22h-05h)','Ciência colaboradores','Observação']];
+ for(const h of list){
+  const a=h.audit,req=a.requester||{},acc=a.accepter||{};
+  const modeLbl=a.mode==='comp'?'Compensação':a.mode==='block'?'Período / 4x4':'Mesmo dia';
+  for(const it of a.items||[]){
+   rows.push([new Date(a.at).toLocaleString('pt-BR'),a.id,modeLbl,req.id||'',req.name||'',req.role||'',acc.id||'',acc.name||'',acc.role||'',fmt(it.date),it.name||'',it.origCode||'',it.origTime||'',it.newCode||'',it.newTime||'',a.nightSummary||'Sem alteração',a.nightAlert?(a.nightAck?'Sim':'Pendente'):'N/A',a.note||'']);
+  }
+ }
+ return csvText(rows);
+}
+
+function swapDialog(initialPid=''){
+ const list=db.people.slice().sort(sortPeople);
+ if(list.length<2)return notify('Cadastre ao menos 2 colaboradores para registrar uma permuta.');
+ let mode='same',d1=date,d2=addDays(date,1),compDays=1,compShift='orig',blockType='split_ab',noteVal='',nightAck=false,streakAck=false;
+ let pid1=initialPid&&find(initialPid)?initialPid:(selected&&find(selected)?selected:list[0].id);
+ const sameRolePeers=id=>{const base=find(id);return base?list.filter(x=>x.id!==base.id&&norm2(x.role)===norm2(base.role)):[]};
+ let pid2=sameRolePeers(pid1)[0]?.id||'';
+ const o=document.createElement('div');o.className='overlay';
+ function paint(){
+  const p1=find(pid1),peers=sameRolePeers(pid1);
+  if(!peers.some(x=>x.id===pid2))pid2=peers[0]?.id||'';
+  const p2=find(pid2),rules=getCovRules();
+  const ev=evaluateSwap(p1,p2,mode,d1,d2,rules,{compDays,compShift,blockType});
+  if(!ev.nightAlert)nightAck=false;
+  if(!ev.streakConfirmNeeded)streakAck=false;
+  const needNight=ev.nightAlert&&!nightAck;
+  const needStreak=ev.streakConfirmNeeded&&!streakAck;
+  const canSave=ev.level!=='block'&&!needNight&&!needStreak;
+  const s1=p1?shift(p1,d1):null,s2=p2?shift(p2,d1):null;
+  const tagCls=ev.level==='ok'?'ok':ev.level==='warn'?'warn':'block';
+  const tagTxt=ev.level==='ok'?'Apta pela CLT':ev.level==='warn'?'Atenção — validar':'Impedida';
+  const fmtOpt=x=>`${x.name} (${x.team} · ${x.role})`;
+  const p1Opts=options(list.map(x=>x.id),pid1,id=>fmtOpt(find(id)));
+  const p2Opts=peers.length?options(peers.map(x=>x.id),pid2,id=>fmtOpt(find(id))):`<option value="">Nenhum colega na função (${esc(p1?.role||'')})</option>`;
+  const dateInputs=mode==='same'
+   ?`<div><label for="sw-d1">Data da troca</label><input type="date" id="sw-d1" class="full" value="${d1}"></div><div style="display:flex;align-items:flex-end"><button type="button" id="sw-flip" class="full" ${!p2?'disabled':''}>Inverter A ↔ B</button></div>`
+   :mode==='comp'
+   ?`<div><label for="sw-d1">Data 1 (folga de A / B cobre)</label><input type="date" id="sw-d1" class="full" value="${d1}"></div><div><label for="sw-d2">Data 2 (compensação: A cobre B)</label><input type="date" id="sw-d2" class="full" value="${d2}"></div>`
+   :`<div><label for="sw-d1">Data inicial (De)</label><input type="date" id="sw-d1" class="full" value="${d1}"></div><div><label for="sw-d2">Data final (Até · máx. 14 dias)</label><input type="date" id="sw-d2" class="full" value="${d2}"></div>`;
+  const extraOpts=mode==='comp'
+   ?`<div class="swap-grid" style="margin-top:6px"><div><label for="sw-cdays">Duração da troca</label><select id="sw-cdays" class="full"><option value="1" ${compDays===1?'selected':''}>1 dia</option><option value="2" ${compDays===2?'selected':''}>2 dias seguidos</option><option value="4" ${compDays===4?'selected':''}>4 dias seguidos (bloco 4x4)</option></select></div><div><label for="sw-cshift">Horário na compensação</label><select id="sw-cshift" class="full"><option value="orig" ${compShift==='orig'?'selected':''}>Conforme escala original</option><option value="split_ab" ${compShift==='split_ab'?'selected':''}>A: 07h–19h · B: 19h–07h</option><option value="split_ba" ${compShift==='split_ba'?'selected':''}>A: 19h–07h · B: 07h–19h</option></select></div></div>`
+   :mode==='block'
+   ?`<label for="sw-btype">Modelo no período (4x4 / bloco)</label><select id="sw-btype" class="full"><option value="split_ab" ${blockType==='split_ab'?'selected':''}>4x4 Fixo · A em 07h–19h e B em 19h–07h</option><option value="split_ba" ${blockType==='split_ba'?'selected':''}>4x4 Fixo · A em 19h–07h e B em 07h–19h</option><option value="mirror" ${blockType==='mirror'?'selected':''}>Inverter turnos dia a dia entre A e B</option></select>`
+   :'';
+  const audits=swapAuditRecords();
+  o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${ic('repeat')}Permuta / troca de turno</h2><p class="muted">Troca permitida somente entre colaboradores da <b>mesma função</b> (${esc(p1?.role||'—')}). Interjornada mín. <b>${Math.max(11,rules.minRestHours)}h</b> · máx. <b>${rules.maxConsecDays} dias</b> / <b>${rules.maxConsecNights} noites</b> seguidas.</p>
+  <div class="seg" style="margin:8px 0 10px;grid-template-columns:repeat(3,minmax(0,1fr))"><button type="button" data-swmode="same" class="${mode==='same'?'on':''}">Mesmo dia</button><button type="button" data-swmode="comp" class="${mode==='comp'?'on':''}">Compensação</button><button type="button" data-swmode="block" class="${mode==='block'?'on':''}">Período / 4x4</button></div>
+  <div class="swap-grid">
+   <div><label for="sw-p1">Colaborador A (Solicitante)</label><select id="sw-p1" class="full">${p1Opts}</select>${s1?`<div class="sub" style="margin-top:3px">Em ${short(d1)}: <b>${esc(s1.code)}</b>${s1.time?' · '+esc(s1.time):''}</div>`:''}</div>
+   <div><label for="sw-p2">Colaborador B (Quem aceita · mesma função)</label><select id="sw-p2" class="full" ${!peers.length?'disabled':''}>${p2Opts}</select>${s2?`<div class="sub" style="margin-top:3px">Em ${short(d1)}: <b>${esc(s2.code)}</b>${s2.time?' · '+esc(s2.time):''}</div>`:''}</div>
+  </div>
+  <div class="swap-grid" style="margin-top:6px">${dateInputs}</div>
+  ${extraOpts}
+  ${mode!=='same'?`<p style="margin:8px 0 0"><button type="button" id="sw-flip" class="full" ${!p2?'disabled':''}>Inverter Solicitante A ↔ Aceite B</button></p>`:''}
+  <label for="sw-note">Motivo / observação (opcional)</label><input id="sw-note" class="full" value="${esc(noteVal)}" placeholder="Ex.: acordo entre operadores, 4x4 turno fixo">
+  <div class="swap-box ${tagCls}"><div class="swap-head"><strong>Simulação e análise CLT</strong><span class="heprev-tag ${ev.level==='ok'?'ok':ev.level==='warn'?'warn':''}">${tagTxt}</span></div>
+   ${ev.summary.map(line=>`<div class="swap-line">• ${esc(line)}</div>`).join('')}
+   <div class="cov-chips">${ev.blocks.map(m=>`<span class="cov-chip block">${esc(m)}</span>`).join('')}${ev.warns.map(m=>`<span class="cov-chip warn">${esc(m)}</span>`).join('')}${ev.notes.map(m=>`<span class="cov-chip ok">${esc(m)}</span>`).join('')}</div>
+  </div>
+  ${ev.nightAlert?`<div class="night-alert-box" role="alert"><strong>Esta troca altera o adicional noturno. Exigir ciência dos colaboradores.</strong><span>${esc(ev.nightImpact.summary)}</span><label class="cov-check"><input type="checkbox" id="sw-nightack" ${nightAck?'checked':''}>Confirmo que os colaboradores estão cientes da alteração no adicional noturno (22h–05h).</label></div>`:''}
+  ${ev.streakConfirmNeeded?`<div class="night-alert-box" role="alert"><strong>Limite de dias/noites seguidas excedido.</strong><span>Regra configurada para exigir confirmação do supervisor.</span><label class="cov-check"><input type="checkbox" id="sw-streakack" ${streakAck?'checked':''}>Confirmo a ciência e autorização para exceder o limite configurado.</label></div>`:''}
+  <div class="row"><button type="button" id="sw-cancel">Cancelar</button><button type="button" id="sw-save" class="primary" ${canSave?'':'disabled'}>Confirmar permuta</button></div>
+  <details class="cov-rules" style="margin-top:10px"><summary>Auditoria de permutas e histórico original (${audits.length})</summary>${swapAuditHTML()}</details></div>`;
+  o.querySelector('#sw-p1').onchange=e=>{pid1=e.target.value;nightAck=false;streakAck=false;paint()};
+  const p2el=o.querySelector('#sw-p2');if(p2el)p2el.onchange=e=>{pid2=e.target.value;nightAck=false;streakAck=false;paint()};
+  o.querySelector('#sw-d1').onchange=e=>{if(e.target.value){d1=e.target.value;if(mode==='block'&&d2<d1)d2=addDays(d1,3);nightAck=false;streakAck=false;paint()}};
+  const d2el=o.querySelector('#sw-d2');if(d2el)d2el.onchange=e=>{if(e.target.value){d2=e.target.value;nightAck=false;streakAck=false;paint()}};
+  const cdEl=o.querySelector('#sw-cdays');if(cdEl)cdEl.onchange=e=>{compDays=Number(e.target.value)||1;nightAck=false;streakAck=false;paint()};
+  const csEl=o.querySelector('#sw-cshift');if(csEl)csEl.onchange=e=>{compShift=e.target.value;nightAck=false;streakAck=false;paint()};
+  const btEl=o.querySelector('#sw-btype');if(btEl)btEl.onchange=e=>{blockType=e.target.value;nightAck=false;streakAck=false;paint()};
+  const naEl=o.querySelector('#sw-nightack');if(naEl)naEl.onchange=e=>{nightAck=e.target.checked;paint()};
+  const saEl=o.querySelector('#sw-streakack');if(saEl)saEl.onchange=e=>{streakAck=e.target.checked;paint()};
+  o.querySelector('#sw-note').oninput=e=>{noteVal=e.target.value};
+ }
+ document.body.append(o);paint();
+ o.onclick=async e=>{
+  const t=e.target;
+  if(t===o||t.id==='sw-cancel'){o.remove();return}
+  if(t.closest?.('#sw-audit-csv')){download(`auditoria-permutas-${iso(new Date())}.csv`,swapAuditCSV(),'text/csv;charset=utf-8');notify('Auditoria de permutas exportada em CSV.');return}
+  if(t.dataset?.swmode){
+   const nextMode=t.dataset.swmode;
+   if(nextMode==='block'&&mode!=='block')d2=addDays(d1,3);
+   if(nextMode==='comp'&&mode!=='comp'&&d2<=d1)d2=addDays(d1,1);
+   mode=nextMode;nightAck=false;streakAck=false;paint();return;
+  }
+  if(t.id==='sw-flip'){if(!find(pid2))return;const tmp=pid1;pid1=pid2;pid2=tmp;nightAck=false;streakAck=false;paint();return}
+  if(t.id==='sw-save'){
+   if(guardReadOnly())return;
+   const p1=find(pid1),p2=find(pid2),rules=getCovRules(),ev=evaluateSwap(p1,p2,mode,d1,d2,rules,{compDays,compShift,blockType});
+   if(ev.level==='block')return notify(ev.blocks[0]||'Permuta impedida pelas regras CLT.');
+   if(ev.nightAlert&&!nightAck)return notify('Confirme a ciência dos colaboradores sobre o adicional noturno.');
+   if(ev.streakConfirmNeeded&&!streakAck)return notify('Confirme a autorização para exceder o limite de dias/noites seguidas.');
+   const note=($('sw-note')?.value||'').trim();
+   const confirmMsg=`Confirmar permuta?\n\nSolicitante: ${p1.name}\nQuem aceitou: ${p2.name}\n\n${ev.summary.join('\n')}${ev.warns.length?'\n\nAlertas: '+ev.warns.join(' · '):''}`;
+   if(!await ask(confirmMsg))return;
+   const swapId='sw_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+   const nowIso=new Date().toISOString();
+   const auditItems=ev.changes.map(c=>{
+    const per=find(c.pid);
+    return {pid:c.pid,name:per?.name||c.pid,date:c.date,origCode:c.origCode,origTime:c.origTime,newCode:c.code,newTime:c.time,swapDate:c.swapDate||''};
+   });
+   for(const c of ev.changes){
+    const entry={
+     code:c.code,
+     time:c.time,
+     swapWith:c.partner,
+     swapId,
+     requestedBy:p1.id,
+     acceptedBy:p2.id,
+     origCode:c.origCode,
+     origTime:c.origTime,
+     origLabel:c.origLabel
+    };
+    if(c.swapDate)entry.swapDate=c.swapDate;
+    if(note)entry.swapNote=note;
+    if(ev.nightAlert)entry.nightAck=true;
+    db.changes[c.pid+'|'+c.date]=entry;
+   }
+   const origSnippet=auditItems.slice(0,4).map(it=>`${short(it.date)} ${it.name.split(' ')[0]}: ${it.origCode}${it.origTime?'('+it.origTime+')':''}→${it.newCode}${it.newTime?'('+it.newTime+')':''}`).join(' · ');
+   const desc=`Solicitante: ${p1.name} (${p1.id}) · Aceite: ${p2.name} (${p2.id}) · ${ev.summary.join(' | ')} · Orig→Novo: ${origSnippet}${ev.nightAlert?' · Ciência adic. noturno OK':''}${note?' · '+note:''}`;
+   db.history.push({
+    at:nowIso,
+    id:p1.id,
+    name:p1.name,
+    date:d1,
+    code:'PERMUTA',
+    note:desc,
+    audit:{
+     id:swapId,
+     at:nowIso,
+     mode,
+     d1,
+     d2,
+     note,
+     requester:{id:p1.id,name:p1.name,role:p1.role,team:p1.team,scale:p1.scale},
+     accepter:{id:p2.id,name:p2.name,role:p2.role,team:p2.team,scale:p2.scale},
+     nightAlert:ev.nightAlert,
+     nightAck:Boolean(ev.nightAlert&&nightAck),
+     nightSummary:ev.nightImpact.summary,
+     streakAck:Boolean(ev.streakConfirmNeeded&&streakAck),
+     items:auditItems
+    }
+   });
+   db.history.push({at:nowIso,id:p2.id,name:p2.name,date:mode==='comp'?d2:d1,code:'PERMUTA',note:desc,swapRef:swapId});
+   o.remove();commit();notify('Permuta registrada com auditoria e escala original preservada.');
+  }
+ };
+}
+
 function dialog(id){
  const p=find(id);if(!p)return;const s=shift(p,date),k=p.id+'|'+date;let choice=s.code;
+ const swEntry=db.changes[k]?.swapWith?db.changes[k]:null,swPartner=swEntry?find(swEntry.swapWith):null;
+ const swReq=swEntry?.requestedBy?find(swEntry.requestedBy):null,swAcc=swEntry?.acceptedBy?find(swEntry.acceptedBy):null;
  const periods=db.periods.map((r,i)=>r.pid===p.id?`<div class="line"><div class="sub">${LABEL[r.code]}: ${fmt(r.start)} a ${fmt(r.end)}${r.time?' · '+esc(r.time):''}${r.note?' · '+esc(r.note):''}</div><button data-del="${i}">Excluir</button></div>`:'').join('');
  const o=document.createElement('div');o.className='overlay';
- o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${esc(p.name)}</h2><p class="muted">Mat. ${esc(p.id)} · ${esc(p.team)} · ${esc(p.role)} · ${fmt(date)}</p><div class="choices">${CODES.map(c=>`<button data-c="${c}" class="${c} ${c===choice?'selected':''}"><b>${c}</b><span>${LABEL[c]}</span></button>`).join('')}</div><div id="timewrap"><label>Horário</label><select id="dtime" class="full">${options(['',...TIMES],s.time,t=>t||'Selecione')}</select></div><div id="until"><label>Até (opcional: mude a data para lançar um período)</label><input type="date" id="dend" class="full" value="${date}" min="${date}"></div><label>Observação / motivo (ex.: afastamento, treinamento — sem dados médicos)</label><input id="dnote" class="full">${db.changes[k]?'<p><button id="revert" class="full">Voltar à escala prevista</button></p>':''}<p><button id="openhe" class="full">＋ Lançar / consultar HE (${duration(heMinutes(heDay(p.id,date)))})</button></p><p><button id="opencov" class="full">⇄ Sugerir cobertura (base CLT)</button></p><div class="row"><button id="cancel">Fechar</button><button class="primary" id="ok">Salvar</button></div>${periods?'<h3>Períodos</h3>'+periods:''}<details><summary>Histórico do colaborador</summary>${histHTML(db.history.filter(h=>h.id?h.id===p.id:h.name===p.name))}</details></div>`;
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${esc(p.name)}</h2><p class="muted">Mat. ${esc(p.id)} · ${esc(p.team)} · ${esc(p.role)} · ${fmt(date)}</p>${swEntry?`<div class="swap-box"><div class="swap-line"><b>⇄ Permuta ativa:</b> com ${esc(swPartner?.name||swEntry.swapWith)}${swEntry.swapDate?' · compensação em '+fmt(swEntry.swapDate):''}</div>${swReq||swAcc?`<div class="swap-line">Solicitou: <b>${esc(swReq?.name||swEntry.requestedBy)}</b> · Aceitou: <b>${esc(swAcc?.name||swEntry.acceptedBy)}</b></div>`:''}${swEntry.origCode?`<div class="swap-line">Escala original preservada: <b>${esc(swEntry.origCode)}${swEntry.origTime?' ('+esc(swEntry.origTime)+')':''}</b>${swEntry.nightAck?' · Ciência adic. noturno OK':''}</div>`:''}${swEntry.swapNote?`<div class="swap-line">Motivo: ${esc(swEntry.swapNote)}</div>`:''}</div>`:''}<div class="choices">${CODES.map(c=>`<button data-c="${c}" class="${c} ${c===choice?'selected':''}"><b>${c}</b><span>${LABEL[c]}</span></button>`).join('')}</div><div id="timewrap"><label>Horário</label><select id="dtime" class="full">${options(['',...TIMES],s.time,t=>t||'Selecione')}</select></div><div id="until"><label>Até (opcional: mude a data para lançar um período)</label><input type="date" id="dend" class="full" value="${date}" min="${date}"></div><label>Observação / motivo (ex.: afastamento, treinamento — sem dados médicos)</label><input id="dnote" class="full">${db.changes[k]?'<p><button id="revert" class="full">Voltar à escala prevista</button></p>':''}<p><button id="openhe" class="full">＋ Lançar / consultar HE (${duration(heMinutes(heDay(p.id,date)))})</button></p><p><button id="openswap" class="full">⇄ Permuta / troca de turno</button></p><p><button id="opencov" class="full">⇄ Sugerir cobertura (base CLT)</button></p><div class="row"><button id="cancel">Fechar</button><button class="primary" id="ok">Salvar</button></div>${periods?'<h3>Períodos</h3>'+periods:''}<details><summary>Histórico do colaborador</summary>${histHTML(db.history.filter(h=>h.id?h.id===p.id:h.name===p.name))}</details></div>`;
  document.body.append(o);const close=()=>o.remove();
  const toggle=()=>{o.querySelector('#until').hidden=!PERIOD_CODES.includes(choice);o.querySelector('#timewrap').hidden=['FER','FLG','FLT'].includes(choice)};toggle();
  o.onclick=async e=>{const t=e.target,c=t.dataset.c;
   if(t.id==='openhe'){close();heDialog(id);return}
+  if(t.id==='openswap'){close();swapDialog(id);return}
   if(t.id==='opencov'){close();coverageDialog(id,date);return}
   if(c){choice=c;o.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('selected',b===t));toggle()}
   if(t===o||t.id==='cancel')close();
-  if(t.dataset.del){const r=db.periods[+t.dataset.del];if(await ask('Excluir este período?')){db.periods.splice(+t.dataset.del,1);log(p,r.start,'CANCELADO',LABEL[r.code]+' até '+fmt(r.end));close();commit();dialog(id)}}
-  if(t.id==='revert'){delete db.changes[k];log(p,date,'PREVISTO','Lançamento desfeito');close();commit()}
-  if(t.id==='ok'){const time=$('dtime').value,end=$('dend').value,note=$('dnote').value.trim();
+  if(t.dataset.del){if(guardReadOnly())return;const r=db.periods[+t.dataset.del];if(await ask('Excluir este período?')){db.periods.splice(+t.dataset.del,1);log(p,r.start,'CANCELADO',LABEL[r.code]+' até '+fmt(r.end));close();commit();dialog(id)}}
+  if(t.id==='revert'){if(guardReadOnly())return;delete db.changes[k];log(p,date,'PREVISTO','Lançamento desfeito');close();commit()}
+  if(t.id==='ok'){if(guardReadOnly())return;const time=$('dtime').value,end=$('dend').value,note=$('dnote').value.trim();
    if(!CODES.includes(choice))return notify('Selecione um status.');
    const canPeriod=PERIOD_CODES.includes(choice);
    if(canPeriod&&(!end||end<date))return notify('Informe uma data final válida.');
@@ -1720,7 +2460,7 @@ function dialog(id){
    else{db.changes[k]={code:choice,time:choice==='PRS'?time:''};log(p,date,choice,note)}
    close();commit()}};
 }
-async function deletePerson(id){const p=find(id);if(!p)return;if(!await ask('Excluir definitivamente o cadastro de '+p.name+' e todos os seus lançamentos e histórico neste aparelho? Esta ação não pode ser desfeita.'))return;
+async function deletePerson(id){if(guardReadOnly())return;const p=find(id);if(!p)return;if(!await ask('Excluir definitivamente o cadastro de '+p.name+' e todos os seus lançamentos e histórico neste aparelho? Esta ação não pode ser desfeita.'))return;
  db.people=db.people.filter(x=>x.id!==id);db.periods=db.periods.filter(x=>x.pid!==id);db.he=db.he.filter(x=>x.pid!==id);for(const k of Object.keys(db.changes))if(k.startsWith(id+'|'))delete db.changes[k];for(const k of Object.keys(db.hePrev||{}))if(k.startsWith(id+'|'))delete db.hePrev[k];db.history=db.history.filter(h=>h.id?h.id!==id:h.name!==p.name);if(selected===id)selected='';commit()}
 function recordsDialog(id){const p=find(id);if(!p)return;const o=document.createElement('div');o.className='overlay';
  const changes=Object.entries(db.changes).filter(([k])=>k.startsWith(id+'|')).map(([k,v])=>({kind:'change',key:k,label:fmt(k.slice(id.length+1))+' · '+(LABEL[v.code]||v.code)}));
@@ -1729,7 +2469,7 @@ function recordsDialog(id){const p=find(id);if(!p)return;const o=document.create
  const prevs=Object.entries(db.hePrev||{}).filter(([k])=>k.startsWith(id+'|')).map(([k,v])=>({kind:'heprev',key:k,label:fmt(k.slice(id.length+1))+' · HE prevista '+(v.status==='confirmed'?'confirmada':v.status==='converted'?'convertida':'descartada')+' · '+duration(v.minutes||0)}));
  const hist=db.history.filter(h=>h.id?h.id===id:h.name===p.name).map(h=>({kind:'history',key:db.history.indexOf(h),label:fmt(h.date)+' · Histórico · '+h.code}));
  const entries=[...changes,...periods,...hes,...prevs,...hist];o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>Lançamentos · ${esc(p.name)}</h2><p class="muted">Exclusão definitiva. A escala prevista volta a valer quando um lançamento é removido.</p>${entries.map((r,i)=>`<div class="line"><div>${esc(r.label)}</div><button data-remove="${i}">Excluir</button></div>`).join('')||'<p>Nenhum lançamento.</p>'}<button id="recclose" class="full">Fechar</button></div>`;document.body.append(o);
- o.onclick=async e=>{const t=e.target;if(t===o||t.id==='recclose'){o.remove();return}if(t.dataset.remove===undefined)return;const r=entries[+t.dataset.remove];if(!await ask('Excluir definitivamente este registro?'))return;
+ o.onclick=async e=>{const t=e.target;if(t===o||t.id==='recclose'){o.remove();return}if(t.dataset.remove===undefined)return;if(guardReadOnly())return;const r=entries[+t.dataset.remove];if(!await ask('Excluir definitivamente este registro?'))return;
  if(r.kind==='change'){delete db.changes[r.key];const d=r.key.slice(id.length+1);db.history=db.history.filter(h=>!(h.id===id&&h.date===d))}
  if(r.kind==='period'){const a=db.periods[r.key];db.periods.splice(r.key,1);db.history=db.history.filter(h=>!(h.id===id&&h.date===a.start&&h.code===a.code))}
  if(r.kind==='he'){const he=db.he.find(x=>x.id===r.key);db.he=db.he.filter(h=>h.id!==r.key);db.history=db.history.filter(h=>!(h.id===id&&h.date===he.date&&h.code==='HE'&&h.note===`${he.type} · ${duration(he.minutes)} · ${he.note}`))}
@@ -1737,9 +2477,11 @@ function recordsDialog(id){const p=find(id);if(!p)return;const o=document.create
  if(r.kind==='history')db.history.splice(r.key,1);o.remove();commit();recordsDialog(id)};
 }
 function editForm(p){
- $('edit').innerHTML=`<div class="overlay"><div class="dialog" role="dialog" aria-modal="true"><h2>${p?'Editar':'Incluir'} colaborador</h2><label>Matrícula</label><input id="eid" class="full" value="${esc(p?.id)}" ${p?'disabled':''}><label>Nome</label><input id="ename" class="full" value="${esc(p?.name)}"><label>Função</label><input id="erole" class="full" value="${esc(p?.role)}"><label>Letra</label><select id="eteam">${options(TEAMS,p?.team)}</select><label>Escala</label><select id="escale">${options(SCALES,p?.scale)}</select><div class="row"><button id="eclose">Fechar</button><button id="esave" class="primary">Salvar colaborador</button></div></div></div>`;
+ if(guardReadOnly())return;
+ const sectors=allSectors();
+ $('edit').innerHTML=`<div class="overlay"><div class="dialog" role="dialog" aria-modal="true"><h2>${p?'Editar':'Incluir'} colaborador</h2><label>Matrícula</label><input id="eid" class="full" value="${esc(p?.id)}" ${p?'disabled':''}><label>Nome</label><input id="ename" class="full" value="${esc(p?.name)}"><label>Função</label><input id="erole" class="full" value="${esc(p?.role)}"><label for="esector">Setor / equipe (opcional)</label><input id="esector" list="dl-edit-sectors" class="full" maxlength="60" value="${esc(p?.sector||'')}" placeholder="Ex.: Empilhadeira, Armazém 1"><datalist id="dl-edit-sectors">${sectors.map(s=>`<option value="${esc(s)}">`).join('')}</datalist><label>Letra</label><select id="eteam">${options(TEAMS,p?.team)}</select><label>Escala</label><select id="escale">${options(SCALES,p?.scale)}</select><div class="row"><button id="eclose">Fechar</button><button id="esave" class="primary">Salvar colaborador</button></div></div></div>`;
  $('eclose').onclick=()=>$('edit').innerHTML='';
- $('esave').onclick=()=>{const v={id:$('eid').value.trim(),name:$('ename').value.trim(),role:$('erole').value.trim(),team:$('eteam').value,scale:$('escale').value};
+ $('esave').onclick=()=>{if(guardReadOnly())return;const sec=$('esector').value.trim().slice(0,60);const v={id:$('eid').value.trim(),name:$('ename').value.trim(),role:$('erole').value.trim(),team:$('eteam').value,scale:$('escale').value};if(sec)v.sector=sec;else if(p)delete p.sector;
   if(!v.id||!v.name||!v.role)return notify('Preencha matrícula, nome e função.');if(!p&&find(v.id))return notify('Matrícula já cadastrada.');
   p?Object.assign(p,v):db.people.push(v);commit()};
 }
@@ -1758,15 +2500,17 @@ function prepareImport(rows){
  const head=rawHead.map(norm),labels=['Matrícula','Nome','Letra','Escala','Função'];
  const keys=[['matricula','id'],['nome'],['letra','equipe'],['escala'],['funcao']];
  const cols=keys.map(a=>head.findIndex(h=>a.includes(h)));
+ const sectorCol=head.findIndex(h=>['setor','subdivisao','area','celula'].includes(h));
  const missing=labels.filter((_,idx)=>cols[idx]===-1);
  if(missing.length){
   const found=rawHead.filter(Boolean).join(', ')||'(nenhum cabeçalho encontrado)';
-  return showImportError('preview','Planilha fora do padrão de colunas',[`Colunas faltando: ${missing.join(', ')}`,`Colunas encontradas: ${found}`,'Colunas esperadas: Matrícula, Nome, Letra, Escala, Função'], 'people');
+  return showImportError('preview','Planilha fora do padrão de colunas',[`Colunas faltando: ${missing.join(', ')}`,`Colunas encontradas: ${found}`,'Colunas esperadas: Matrícula, Nome, Letra, Escala, Função (e opcionalmente Setor)'], 'people');
  }
  const seen=new Set(),issues=[],items=[];
  rows.forEach((r,i)=>{
   const line=i+2;
   const [id,name,rawTeam,rawScale,role]=cols.map(j=>String(r[j]??'').trim());
+  const sector=sectorCol>=0?String(r[sectorCol]??'').trim().slice(0,60):'';
   const team=TEAMS.find(t=>norm(t)===(norm(rawTeam)==='x'?'adm':norm(rawTeam)));
   const scale=SCALES.find(t=>norm(t)===norm(rawScale));
   let ok=true;
@@ -1777,13 +2521,13 @@ function prepareImport(rows){
   if(!role){issues.push(`Linha ${line}: Função vazia.`);ok=false}
   if(!team){issues.push(`Linha ${line}: Letra inválida ("${rawTeam||'vazio'}"). Aceitas: ${TEAMS.join(', ')}.`);ok=false}
   if(!scale){issues.push(`Linha ${line}: Escala inválida ("${rawScale||'vazio'}"). Aceitas: ${SCALES.join(', ')}.`);ok=false}
-  if(ok)items.push({id,name,team,scale,role});
+  if(ok){const item={id,name,team,scale,role};if(sector)item.sector=sector;items.push(item)}
  });
  if(issues.length)return showImportError('preview',`Foram encontrados ${issues.length} erro(s) na planilha`,issues,'people');
  if(!items.length)return showImportError('preview','Planilha sem colaboradores',['Nenhuma linha preenchida abaixo do cabeçalho.'],'people');
  const up=items.filter(p=>find(p.id)).length,examples=items.filter(p=>/\(exemplo\)/i.test(p.name)).length;
  $('preview').innerHTML=(examples?`<p class="warn"><b>Atenção:</b> foram encontradas ${examples} linha(s) com "(EXEMPLO)" no nome. Apague-as na planilha se não quiser importá-las.</p>`:'')+`<p><strong>Prévia:</strong> ${items.length} registros · ${up} existentes · ${items.length-up} novos.</p><button class="primary" id="apply">Confirmar importação</button>`;
- $('apply').onclick=async()=>{if(!await ask('Aplicar atualização do cadastro?'))return;const map=new Map(db.people.map(p=>[p.id,p]));items.forEach(p=>map.set(p.id,{...map.get(p.id),...p}));db.people=[...map.values()];commit();notify('Cadastro importado. Confira as escalas.')};
+ $('apply').onclick=async()=>{if(guardReadOnly())return;if(!await ask('Aplicar atualização do cadastro?'))return;const map=new Map(db.people.map(p=>[p.id,p]));items.forEach(p=>map.set(p.id,{...map.get(p.id),...p}));db.people=[...map.values()];commit();notify('Cadastro importado. Confira as escalas.')};
 }
 function setMobileMenu(open){
  mobileMenuOpen=Boolean(open);
@@ -1847,8 +2591,10 @@ function render(){
   else if(pending)act=`<button type="button" class="primary" data-backupgo="1">${ic('save')}Fazer backup</button>`;
   ta.innerHTML=act;
  }
- const banner=pending&&tab!=='Backup'&&dismissedBackupAt!==(db.updatedAt||'init')?`<div class="backup-bar" role="status"><span>Há alterações ainda não salvas em backup.</span><div class="backup-bar-actions"><button type="button" class="primary" data-backupgo="1">Fazer backup</button><button type="button" class="backup-dismiss" data-backupdismiss="1" aria-label="Fechar aviso">Agora não</button></div></div>`:'';
- const html=(persistent?'':'<p class="warn">Armazenamento local indisponível. Exporte o backup.</p>')+banner+views[tab]();
+ const ro=isCloudReadOnly();
+ const roBanner=ro?`<div class="readonly-bar" role="status"><span>Modo somente leitura (${esc(window.syncState?.activeWorkspace?.name||db.unit||'Unidade')}) · Gerência / Coordenação</span><button type="button" data-openctrl="1">Trocar unidade</button></div>`:'';
+ const banner=!ro&&pending&&tab!=='Backup'&&dismissedBackupAt!==(db.updatedAt||'init')?`<div class="backup-bar" role="status"><span>Há alterações ainda não salvas em backup.</span><div class="backup-bar-actions"><button type="button" class="primary" data-backupgo="1">Fazer backup</button><button type="button" class="backup-dismiss" data-backupdismiss="1" aria-label="Fechar aviso">Agora não</button></div></div>`:'';
+ const html=(persistent?'':'<p class="warn">Armazenamento local indisponível. Exporte o backup.</p>')+roBanner+banner+views[tab]();
  destroyDashCharts();
  $('content').innerHTML=`<div class="view-enter">${html}</div>`;
  if(tab==='Dashboard')requestAnimationFrame(()=>renderDashCharts());
@@ -1859,24 +2605,36 @@ document.addEventListener('click',async e=>{
  if(b.id==='m-brand-btn'){if(db.prefs?.navMode!=='bottom')setMobileMenu(!mobileMenuOpen);return}
  if(d.tab){setMobileMenu(false);tab=d.tab;filter='';teamFilter='';scaleFilter='';render();scrollTo(0,0)}
  else if(d.openctrl){setMobileMenu(false);tab='Painel';filter='';render();scrollTo(0,0)}
- else if(b.id==='cp-opendash'){setMobileMenu(false);tab='Dashboard';filter='';render();scrollTo(0,0)}
+ else if(b.id==='cp-opendash'||b.id==='dash-overview-go'){if(b.id==='dash-overview-go'){tab='Painel';render();scrollTo(0,0);window.escalaSync?.loadOverview?.()}else{setMobileMenu(false);tab='Dashboard';filter='';render();scrollTo(0,0)}}
  else if(b.id==='cp-reset'){
+  if(guardReadOnly())return;
   if($('cp-rest'))$('cp-rest').value=CLT_RULES_DEFAULT.minRestHours;
   if($('cp-days'))$('cp-days').value=CLT_RULES_DEFAULT.maxConsecDays;
+  if($('cp-nights'))$('cp-nights').value=CLT_RULES_DEFAULT.maxConsecNights;
+  if($('cp-streakmode'))$('cp-streakmode').value=CLT_RULES_DEFAULT.streakMode;
   if($('cp-he'))$('cp-he').value=CLT_RULES_DEFAULT.maxMonthlyHeHours;
   if($('cp-role'))$('cp-role').checked=CLT_RULES_DEFAULT.sameRoleOnly;
   if($('cp-scale'))$('cp-scale').checked=CLT_RULES_DEFAULT.allowCrossScale;
   notify('Campos restaurados para o padrão CLT. Clique em Salvar configurações para aplicar.');
  }
  else if(b.id==='cp-save'){
-  const rest=Number($('cp-rest').value),days=Number($('cp-days').value),he=Number($('cp-he').value);
-  if(!Number.isFinite(rest)||rest<0||rest>48)return notify('Descanso mínimo deve ficar entre 0 e 48h.');
+  const nextNavMode=isCompactNavViewport()?($('cp-navmode')?.value==='bottom'?'bottom':'drawer'):(db.prefs?.navMode==='bottom'?'bottom':'drawer');
+  const nextDefSector=($('cp-defsector')?.value||'').trim().slice(0,60);
+  const nextPrefs={...(db.prefs||{}),showDashboard:$('cp-dash').checked,theme:$('cp-theme')?.checked?'dark':'light',navMode:nextNavMode,defaultSector:nextDefSector};
+  if(isCloudReadOnly()){
+   db.prefs=nextPrefs;sectorFilter=nextDefSector;save({skipCloud:true});render();
+   notify('Preferências locais salvas (modo somente leitura para regras da unidade).');
+   return;
+  }
+  const rest=Number($('cp-rest').value),days=Number($('cp-days').value),nights=Number($('cp-nights')?.value||CLT_RULES_DEFAULT.maxConsecNights),he=Number($('cp-he').value);
+  if(!Number.isFinite(rest)||rest<11||rest>48)return notify('Descanso mínimo CLT deve ficar entre 11 e 48h.');
   if(!Number.isFinite(days)||days<1||days>14)return notify('Máximo de dias seguidos deve ficar entre 1 e 14.');
+  if(!Number.isFinite(nights)||nights<1||nights>14)return notify('Máximo de noites seguidas deve ficar entre 1 e 14.');
   if(!Number.isFinite(he)||he<0||he>200)return notify('Alerta de HE deve ficar entre 0 e 200h (0 desativa).');
   db.unit=$('cp-unit').value.trim();
-  const nextNavMode=isCompactNavViewport()?($('cp-navmode')?.value==='bottom'?'bottom':'drawer'):(db.prefs?.navMode==='bottom'?'bottom':'drawer');
-  db.prefs={...(db.prefs||{}),showDashboard:$('cp-dash').checked,theme:$('cp-theme')?.checked?'dark':'light',navMode:nextNavMode};
-  db.rules={minRestHours:rest,maxConsecDays:days,maxMonthlyHeHours:he,sameRoleOnly:$('cp-role').checked,allowCrossScale:$('cp-scale').checked};
+  db.prefs=nextPrefs;
+  sectorFilter=nextDefSector;
+  db.rules={minRestHours:rest,maxConsecDays:days,maxConsecNights:nights,streakMode:$('cp-streakmode')?.value==='confirm'?'confirm':'block',maxMonthlyHeHours:he,sameRoleOnly:$('cp-role').checked,allowCrossScale:$('cp-scale').checked};
   commit();notify('Configurações salvas.');
  }
  else if(d.go){setMobileMenu(false);tab=d.go;filter='';render();scrollTo(0,0)}
@@ -1889,7 +2647,7 @@ document.addEventListener('click',async e=>{
  else if(b.id==='tb-xls'){await exportMeasurementXlsx(monthKey(date),false)}
  else if(d.backupgo){tab='Backup';filter='';teamFilter='';scaleFilter='';render();scrollTo(0,0)}
  else if(d.backupdismiss){dismissedBackupAt=db.updatedAt||'init';render()}
- else if(d.clearfilters){filter='';teamFilter='';scaleFilter='';render()}
+ else if(d.clearfilters){filter='';teamFilter='';scaleFilter='';sectorFilter='';render()}
  else if(d.filter){filter=filter===d.filter?'':d.filter;render()}
  else if(d.hekind)heListDialog(d.hekind);
  else if(d.cal){calMode=d.cal;render()}
@@ -1898,8 +2656,8 @@ document.addEventListener('click',async e=>{
  else if(d.menu)menuDialog(d.menu);
  else if(d.move){date=d.move==='0'?iso(new Date()):addDays(date,+d.move);render()}
  else if(d.person)dialog(d.person);
- else if(b.id==='hsave'){const h={date:$('hdate').value,type:$('htype').value,name:$('hname').value.trim()};try{validateHoliday(h);if(holiday(h.date)&&!await ask('Atualizar esta data?'))return;upsertHolidays([h]);commit()}catch(err){notify(err.message)}}
- else if(d.hdel){if(await ask('Excluir esta data e sua previsão automática?')){db.holidays=db.holidays.filter(h=>h.date!==d.hdel);commit()}}
+ else if(b.id==='hsave'){if(guardReadOnly())return;const h={date:$('hdate').value,type:$('htype').value,name:$('hname').value.trim()};try{validateHoliday(h);if(holiday(h.date)&&!await ask('Atualizar esta data?'))return;upsertHolidays([h]);commit()}catch(err){notify(err.message)}}
+ else if(d.hdel){if(guardReadOnly())return;if(await ask('Excluir esta data e sua previsão automática?')){db.holidays=db.holidays.filter(h=>h.date!==d.hdel);commit()}}
  else if(b.id==='add')editForm();
  else if(d.edit)editForm(find(d.edit));
  else if(d.monthday){date=d.monthday;dialog(selected)}
@@ -1907,7 +2665,7 @@ document.addEventListener('click',async e=>{
  else if(d.records)recordsDialog(d.records);
  else if(d.delete)deletePerson(d.delete);
  else if(d.toggle){const p=find(d.toggle);inactivityDialog(p.id,inactiveList(p).some(r=>!r.end))}
- else if(b.id==='unitsave'){db.unit=$('unit').value.trim();commit();notify('Identificação salva.')}
+ else if(b.id==='unitsave'){if(guardReadOnly())return;db.unit=$('unit').value.trim();commit();notify('Identificação salva.')}
  else if(b.id==='xlsexport'||b.id==='xlsshare'){const mk=$('xlsmonth')?.value||monthKey(date);if(!/^\d{4}-\d{2}$/.test(mk))return notify('Selecione um mês válido para a medição.');await exportMeasurementXlsx(mk,b.id==='xlsshare')}
  else if(b.id==='csvpeople'||b.id==='sharecsvpeople'){if(!db.people.length)return notify('Não há colaboradores para exportar.');const fn=`cadastro-escala360-${iso(new Date())}.csv`;if(b.id==='sharecsvpeople'){if(await shareFile(fn,peopleCSV(),'text/csv;charset=utf-8','Cadastro Escala360')==='shared')notify('Cadastro compartilhado.')}else download(fn,peopleCSV(),'text/csv;charset=utf-8')}
  else if(b.id==='csvhol'||b.id==='sharecsvhol'){if(!db.holidays.length)return notify('Não há datas para exportar.');const fn=`feriados-escala360-${iso(new Date())}.csv`;if(b.id==='sharecsvhol'){if(await shareFile(fn,holidaysCSV(),'text/csv;charset=utf-8','Feriados Escala360')==='shared')notify('Feriados compartilhados.')}else download(fn,holidaysCSV(),'text/csv;charset=utf-8')}
@@ -1915,11 +2673,45 @@ document.addEventListener('click',async e=>{
  else if(b.id==='tplhol'||d.tplDl==='tplhol'){download('modelo-feriados-escala360.csv',holidaysTemplateCSV(),'text/csv;charset=utf-8');notify('Modelo de feriados baixado. Apague as linhas de exemplo antes de importar.')}
  else if(b.id==='export'){download(`backup-escala360-${iso(new Date())}.json`,buildBackupPayload(),'application/json');markBackupSynced('JSON local');notify('Backup JSON exportado.')}
  else if(b.id==='sharejson'){const fn=`backup-escala360-${iso(new Date())}.json`,res=await shareFile(fn,buildBackupPayload(),'application/json','Backup Escala360');if(res!=='cancelled'){markBackupSynced('JSON local');if(res==='shared')notify('Backup JSON compartilhado.')}}
+ else if(b.id==='restore-pre'){
+  if(guardReadOnly())return;
+  try{
+   const raw=localStorage.getItem(PRE_RESTORE_KEY),snap=raw?JSON.parse(raw):null;
+   if(!snap?.data)return notify('Ponto de restauração não encontrado.');
+   const o=validateBackup(snap.data);
+   if(await ask(`Restaurar os dados de antes da última importação?\n\n${backupSummary(o)}`)){applyBackup(o,'Ponto anterior',{skipPreSnapshot:true});notify('Dados anteriores restaurados.')}
+  }catch(err){notify('Não foi possível restaurar o ponto anterior.')}
+ }
+ else if(b.id==='escala-swap'){if(!guardReadOnly())swapDialog()}
+ else if(b.id==='sw-audit-csv'){download(`auditoria-permutas-${iso(new Date())}.csv`,swapAuditCSV(),'text/csv;charset=utf-8');notify('Auditoria de permutas exportada em CSV.')}
+ else if(b.id==='pwa-install'){await triggerGuidedInstall()}
+ else if(b.id==='pwa-guide'){showInstallGuideDialog()}
+ else if(b.id==='sync-signin'){window.escalaSync?.signIn()}
+ else if(d.syncmode){if(window.syncState){window.syncState.authMode=d.syncmode;window.syncState.emailInput=$('sync-email')?.value||'';window.syncState.nameInput=$('sync-name')?.value||'';window.syncState.error='';window.syncState.notice='';render()}}
+ else if(b.id==='sync-email-signin'){window.escalaSync?.signInEmail($('sync-email')?.value||'',$('sync-pass')?.value||'')}
+ else if(b.id==='sync-email-signup'){window.escalaSync?.signUpEmail($('sync-name')?.value||'',$('sync-email')?.value||'',$('sync-pass')?.value||'')}
+ else if(b.id==='sync-email-reset'){window.escalaSync?.resetPassword($('sync-email')?.value||'')}
+ else if(b.id==='sync-verify-check'){window.escalaSync?.checkVerification()}
+ else if(b.id==='sync-verify-resend'){window.escalaSync?.resendVerification()}
+ else if(b.id==='sync-signout'){window.escalaSync?.signOut()}
+ else if(b.id==='sync-create'){window.escalaSync?.createWorkspace($('sync-newname')?.value||'')}
+ else if(b.id==='sync-join'){window.escalaSync?.joinByCode($('sync-joincode')?.value||'')}
+ else if(b.id==='sync-push'){window.escalaSync?.pushStateNow(true)}
+ else if(b.id==='sync-disconnect'){window.escalaSync?.disconnectLocal()}
+ else if(b.id==='sync-genviewer'){window.escalaSync?.createViewerCode()}
+ else if(b.id==='sync-overview'){window.escalaSync?.loadOverview()}
+ else if(d.syncCopy){
+  const code=d.syncCopy;
+  if(code){try{await navigator.clipboard.writeText(code);notify(`Código ${code} copiado!`)}catch(err){notify('Código da equipe: '+code)}}
+ }
+ else if(d.syncConnect){window.escalaSync?.connectWorkspace(d.syncConnect,true)}
+ else if(d.syncRole){const [uid,role]=d.syncRole.split('|');window.escalaSync?.toggleMemberRole(uid,role)}
+ else if(d.syncRemove){window.escalaSync?.removeMember(d.syncRemove)}
  else if(b.id==='drive-signin')window.escalaDrive?.signIn();
  else if(b.id==='drive-signout')window.escalaDrive?.signOut();
  else if(b.id==='drive-upload')window.escalaDrive?.uploadNew();
  else if(b.id==='drive-refresh')window.escalaDrive?.listFiles();
- else if(d.driveRestore)window.escalaDrive?.restore(d.driveRestore);
+ else if(d.driveRestore){if(!guardReadOnly())window.escalaDrive?.restore(d.driveRestore)}
  else if(d.driveUpdate)window.escalaDrive?.overwrite(d.driveUpdate);
  else if(d.driveDelete)window.escalaDrive?.remove(d.driveDelete);
 });
@@ -1933,6 +2725,7 @@ document.addEventListener('change',async e=>{
  if(el.id==='date'&&el.value){date=el.value;render()}
  if(el.id==='monthfilter'&&el.value){date=measureStart(el.value);render()}
  if(el.id==='xlsmonth'&&el.value){const r=$('xlsrange');if(r)r.textContent=`Período: ${fmt(measureStart(el.value))} a ${fmt(measureEnd(el.value))}`}
+ if(el.id==='f-sector'){sectorFilter=el.value;render()}
  if(el.id==='f-team'){teamFilter=el.value;render()}
  if(el.id==='f-scale'){scaleFilter=el.value;render()}
  if(el.id==='who'){selected=el.value;if(tab==='Mensal')render()}
@@ -1954,6 +2747,8 @@ document.addEventListener('change',async e=>{
   return;
  }
  const f=el.files?.[0];if(!f)return;
+ if((el.id==='import'||el.id==='hsheet'||el.id==='sheet')&&guardReadOnly()){el.value='';return}
+ if(f.size>10*1024*1024){el.value='';return notify('Arquivo muito grande (máx. 10 MB).')}
  try{
   if(el.id==='import'){const o=validateBackup(JSON.parse(await f.text()));if(await ask(`Substituir os dados atuais pelo backup?\n\n${backupSummary(o)}`))applyBackup(o,'JSON local')}
   if(el.id==='hsheet'){$('hpreview').innerHTML='';prepareHolidays(/\.csv$/i.test(f.name)?parseCSV(await f.text()):await readWorkbook(f,'feriados'))}
@@ -1997,7 +2792,7 @@ function prepareHolidays(rows){
  if(!items.length)return showImportError('hpreview','Planilha sem datas',['Nenhuma linha preenchida abaixo do cabeçalho.'],'hol');
  const examples=items.filter(h=>/\(exemplo\)/i.test(h.name)).length;
  $('hpreview').innerHTML=(examples?`<p class="warn"><b>Atenção:</b> foram encontradas ${examples} linha(s) com "(EXEMPLO)" na descrição. Apague-as se não quiser importá-las.</p>`:'')+`<p>${items.length} datas válidas; ${items.filter(h=>holiday(h.date)).length} serão atualizadas.</p><button id="happly" class="primary">Confirmar importação</button>`;
- $('happly').onclick=async()=>{if(await ask('Aplicar feriados e pontes?')){upsertHolidays(items);commit()}};
+ $('happly').onclick=async()=>{if(guardReadOnly())return;if(await ask('Aplicar feriados e pontes?')){upsertHolidays(items);commit()}};
 }
 function parseCSV(text){
  text=text.replace(/^\uFEFF/,'');let first=text.split(/\r?\n/)[0],sep=first.includes(';')?';':',';let rows=[],row=[],cell='',quoted=false;
@@ -2024,10 +2819,38 @@ const sp=document.getElementById('splash'),hide=()=>sp.remove();try{if(sessionSt
 </script><script type="module">
 const DRIVE_SCOPES=['https://www.googleapis.com/auth/drive.file'];
 const st=window.driveState||(window.driveState={status:'loading',user:null,files:[],busy:false,loadingFiles:false,error:'',notice:''});
-let auth=null,provider=null,fbAuth=null,isSigningIn=false,cachedAccessToken=null;
+const syncSt=window.syncState||(window.syncState={status:'loading',user:null,workspaces:[],activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],busy:false,syncing:false,online:navigator.onLine,pendingPush:false,error:'',notice:'',lastSyncAt:'',authMode:'signin',emailInput:'',nameInput:'',overview:{loading:false,loadedAt:'',units:[],totals:null,error:''}});
+
+const OperationType={CREATE:'create',UPDATE:'update',DELETE:'delete',LIST:'list',GET:'get',WRITE:'write'};
+let auth=null,driveProvider=null,syncProvider=null,fbAuth=null,fbFs=null,fsDb=null;
+let isSigningIn=false,cachedAccessToken=null,currentUser=null;
+let unsubState=null,unsubMembers=null,pushTimer=null,lastRemoteUpdatedMs=0,lastCloudDigest='';
+
 const rerenderBackup=()=>{if(typeof tab!=='undefined'&&tab==='Backup'&&typeof render==='function')render()};
+const rerenderPainel=()=>{if(typeof tab!=='undefined'&&tab==='Painel'&&typeof render==='function')render()};
 const setState=patch=>{Object.assign(st,patch);rerenderBackup()};
+const setSyncState=patch=>{Object.assign(syncSt,patch);rerenderPainel()};
 const findFile=id=>st.files.find(f=>f.id===id);
+const getUserDisplayName=(user,custom='')=>String(custom||user?.displayName||(user?.email?user.email.split('@')[0]:'')||'Supervisor').trim().slice(0,100)||'Supervisor';
+
+function handleFirestoreError(error,operationType,path){
+ const u=auth?.currentUser;
+ const errInfo={
+  error:error instanceof Error?error.message:String(error),
+  authInfo:{
+   userId:u?.uid,
+   email:u?.email,
+   emailVerified:u?.emailVerified,
+   isAnonymous:u?.isAnonymous,
+   tenantId:u?.tenantId,
+   providerInfo:(u?.providerData||[]).map(p=>({providerId:p.providerId,displayName:p.displayName,email:p.email,photoUrl:p.photoURL}))
+  },
+  operationType,
+  path
+ };
+ console.error('Firestore Error: ',JSON.stringify(errInfo));
+ throw new Error(JSON.stringify(errInfo));
+}
 
 function clearToken(message=''){
  cachedAccessToken=null;
@@ -2059,76 +2882,599 @@ async function listFiles(){
  }
 }
 
-async function initDriveAuth(){
+function detachWorkspaceListeners(){
+ if(typeof unsubState==='function'){unsubState();unsubState=null}
+ if(typeof unsubMembers==='function'){unsubMembers();unsubMembers=null}
+}
+
+function genInviteCode(){
+ const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+ let out='';
+ const arr=new Uint8Array(8);
+ crypto.getRandomValues(arr);
+ for(let i=0;i<8;i++)out+=chars[arr[i]%chars.length];
+ return out;
+}
+
+function genWorkspaceId(){
+ const raw=crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):(Date.now().toString(36)+Math.random().toString(36).slice(2,12));
+ return ('u_'+raw).slice(0,24);
+}
+
+async function testConnection(){
+ if(!fsDb||!fbFs)return;
  try{
-  const cfgRes=await fetch('./firebase-applet-config.json',{cache:'no-cache'});
-  if(!cfgRes.ok)throw Error('Configuração do Google Drive indisponível.');
-  const firebaseConfig=await cfgRes.json();
-  if(!firebaseConfig?.apiKey||!firebaseConfig?.authDomain||!firebaseConfig?.projectId)throw Error('Configuração do Google Drive incompleta.');
-  const [{initializeApp},authMod]=await Promise.all([
-   import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
-   import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js')
-  ]);
-  fbAuth=authMod;
-  const app=initializeApp(firebaseConfig);
-  auth=fbAuth.getAuth(app);
-  provider=new fbAuth.GoogleAuthProvider();
-  for(const s of DRIVE_SCOPES)provider.addScope(s);
-  provider.setCustomParameters({prompt:'select_account'});
-  fbAuth.onAuthStateChanged(auth,user=>{
-   if(user){
-    if(cachedAccessToken){
-     setState({status:'signed_in',user:{name:user.displayName||'',email:user.email||''},notice:''});
-    }else if(!isSigningIn){
-     cachedAccessToken=null;
-     setState({status:'signed_out',user:null,files:[],error:'',notice:'Para sua segurança, clique em "Entrar com Google" para reconectar ao Google Drive nesta sessão.'});
-    }
-   }else{
-    cachedAccessToken=null;
-    setState({status:'signed_out',user:null,files:[],error:'',notice:''});
-   }
-  });
- }catch(err){
-  setState({status:'unavailable',error:'',notice:'Backup online indisponível offline ou sem configuração. O backup local continua funcionando normalmente.'});
+  await fbFs.getDocFromServer(fbFs.doc(fsDb,'test','connection'));
+ }catch(error){
+  if(error instanceof Error&&error.message.includes('the client is offline')){
+   console.error('Please check your Firebase configuration.');
+  }
  }
 }
 
-async function signIn(){
- if(!auth||!provider||!fbAuth)return;
+async function upsertUserProfile(user){
+ if(!fsDb||!fbFs||!user)return;
+ const path=`users/${user.uid}`;
+ const displayName=getUserDisplayName(user);
+ try{
+  const ref=fbFs.doc(fsDb,'users',user.uid);
+  await fbFs.setDoc(ref,{uid:user.uid,displayName,updatedAt:fbFs.serverTimestamp()},{merge:true});
+ }catch(err){
+  handleFirestoreError(err,OperationType.WRITE,path);
+ }
+}
+
+async function listUserWorkspaces(user){
+ if(!fsDb||!fbFs||!user)return [];
+ const path=`users/${user.uid}/workspaces`;
+ try{
+  const q=fbFs.query(fbFs.collection(fsDb,'users',user.uid,'workspaces'),fbFs.limit(50));
+  const snap=await fbFs.getDocs(q);
+  return snap.docs.map(d=>({workspaceId:d.id,...d.data()})).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'pt-BR'));
+ }catch(err){
+  handleFirestoreError(err,OperationType.LIST,path);
+ }
+}
+
+async function connectWorkspace(workspaceId,interactive=false){
+ if(!fsDb||!fbFs||!currentUser||!workspaceId)return;
+ setSyncState({busy:true,error:'',notice:''});
+ const wsPath=`workspaces/${workspaceId}`;
+ try{
+  const [wsSnap,memSnap,initialSnap]=await Promise.all([
+   fbFs.getDoc(fbFs.doc(fsDb,'workspaces',workspaceId)),
+   fbFs.getDoc(fbFs.doc(fsDb,'workspaces',workspaceId,'members',currentUser.uid)),
+   fbFs.getDoc(fbFs.doc(fsDb,'workspaces',workspaceId,'state','current'))
+  ]);
+  if(!wsSnap.exists()||!memSnap.exists()){
+   try{await fbFs.deleteDoc(fbFs.doc(fsDb,'users',currentUser.uid,'workspaces',workspaceId))}catch(e){}
+   const workspaces=await listUserWorkspaces(currentUser);
+   db.prefs={...(db.prefs||{}),cloudWorkspaceId:''};
+   save({skipCloud:true});
+   setSyncState({busy:false,workspaces,activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],error:'Unidade compartilhada não encontrada ou acesso removido.'});
+   return;
+  }
+  const wsData={workspaceId,...wsSnap.data()};
+  const myRole=memSnap.data()?.role||'supervisor';
+  const rem=initialSnap.exists()?initialSnap.data():null;
+  const remDate=rem?.updatedAt?.toDate?.();
+  const remMs=remDate?remDate.getTime():0;
+  const localMs=db.updatedAt?new Date(db.updatedAt).getTime():0;
+  const remHas=Boolean(rem&&((rem.people||[]).length>0||Object.keys(rem.changes||{}).length>0));
+  let shouldApplyRem=false;
+  if(remHas){
+   if(interactive&&hasAnyData()){
+    const okLoad=await ask(`Carregar os dados da unidade "${wsData.name}" neste aparelho? Os dados locais atuais serão substituídos pela escala da equipe.`);
+    if(!okLoad){setSyncState({busy:false});return}
+    shouldApplyRem=true;
+   }else if(!hasAnyData()||(!interactive&&remMs>localMs)){
+    shouldApplyRem=true;
+   }
+  }
+  detachWorkspaceListeners();
+  if(db.prefs?.cloudWorkspaceId!==workspaceId){
+   db.prefs={...(db.prefs||{}),cloudWorkspaceId:workspaceId};
+   save({skipCloud:true});
+  }
+  syncSt.myRole=myRole;
+  const statePath=`workspaces/${workspaceId}/state/current`;
+  const stateRef=fbFs.doc(fsDb,'workspaces',workspaceId,'state','current');
+  if(shouldApplyRem&&rem){
+   rem.updatedAtISO=remDate?remDate.toISOString():new Date().toISOString();
+   lastRemoteUpdatedMs=remMs;
+   applyCloudState(rem);
+  }
+  unsubState=fbFs.onSnapshot(stateRef,snap=>{
+   if(!snap.exists())return;
+   const rem=snap.data();
+   const remDate=rem.updatedAt?.toDate?.();
+   const remMs=remDate?remDate.getTime():0;
+   const digest=JSON.stringify([rem.unit,rem.people?.length,Object.keys(rem.changes||{}).length,rem.periods?.length,rem.he?.length,rem.holidays?.length,rem.history?.length,rem.updatedByUid,remMs]);
+   if(snap.metadata?.hasPendingWrites){
+    setSyncState({pendingPush:syncSt.myRole!=='viewer',syncing:false});
+    return;
+   }
+   setSyncState({pendingPush:false,syncing:false,lastSyncAt:remDate?remDate.toISOString():new Date().toISOString()});
+   if(digest===lastCloudDigest)return;
+   lastCloudDigest=digest;
+   if(rem.updatedByUid!==currentUser?.uid||remMs>lastRemoteUpdatedMs){
+    lastRemoteUpdatedMs=remMs;
+    rem.updatedAtISO=remDate?remDate.toISOString():new Date().toISOString();
+    applyCloudState(rem);
+    if(rem.updatedByUid!==currentUser?.uid)notify(`Escala atualizada por ${rem.updatedByName||'outro supervisor'}.`,'info');
+   }
+  },err=>{
+   try{handleFirestoreError(err,OperationType.GET,statePath)}catch(e){setSyncState({error:'Falha na sincronização em tempo real.'})}
+  });
+  const memPath=`workspaces/${workspaceId}/members`;
+  const memQ=fbFs.query(fbFs.collection(fsDb,'workspaces',workspaceId,'members'),fbFs.limit(50));
+  unsubMembers=fbFs.onSnapshot(memQ,snap=>{
+   const members=snap.docs.map(d=>({uid:d.id,...d.data()}));
+   const me=members.find(m=>m.uid===currentUser?.uid);
+   if(!me){
+    detachWorkspaceListeners();
+    clearTimeout(pushTimer);
+    db.prefs={...(db.prefs||{}),cloudWorkspaceId:''};
+    save({skipCloud:true});
+    setSyncState({activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],pendingPush:false,syncing:false,error:'Seu acesso a esta unidade foi removido pelo criador.'});
+    if(typeof render==='function')render();
+    return;
+   }
+   const nextRole=me.role||'supervisor';
+   const roleChanged=nextRole!==syncSt.myRole;
+   setSyncState({members,myRole:nextRole});
+   if(roleChanged){
+    notify(nextRole==='viewer'?'Seu acesso foi alterado para somente leitura.':'Seu acesso foi liberado para edição nesta unidade.','info');
+    if(typeof render==='function')render();
+   }
+  },err=>{
+   try{handleFirestoreError(err,OperationType.LIST,memPath)}catch(e){}
+  });
+  setSyncState({busy:false,activeWorkspaceId:workspaceId,activeWorkspace:wsData,myRole,error:'',notice:'',lastSyncAt:new Date().toISOString()});
+  if(typeof render==='function')render();
+  if(interactive)notify(`Conectado à unidade "${wsData.name}"${myRole==='viewer'?' (somente leitura)':''}.`);
+ }catch(err){
+  const perm=String(err?.code||'').includes('permission-denied');
+  if(perm){
+   try{await fbFs.deleteDoc(fbFs.doc(fsDb,'users',currentUser.uid,'workspaces',workspaceId))}catch(e){}
+   const workspaces=await listUserWorkspaces(currentUser).catch(()=>syncSt.workspaces);
+   db.prefs={...(db.prefs||{}),cloudWorkspaceId:''};
+   save({skipCloud:true});
+   setSyncState({busy:false,workspaces,activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],error:'Seu acesso a esta unidade não está mais ativo.'});
+   return;
+  }
+  setSyncState({busy:false,error:'Não foi possível conectar à unidade: '+(err?.message||'erro desconhecido')});
+ }
+}
+
+async function createWorkspace(rawName){
+ if(!fsDb||!fbFs||!currentUser)return;
+ if(!navigator.onLine)return notify('Conecte-se à internet para criar uma unidade na nuvem.');
+ const name=String(rawName||db.unit||'Unidade Escala360').trim().slice(0,60);
+ if(!name)return notify('Informe o nome da unidade.');
+ setSyncState({busy:true,error:'',notice:''});
+ const workspaceId=genWorkspaceId();
+ const inviteCode=genInviteCode();
+ let viewerCode=genInviteCode();
+ while(viewerCode===inviteCode)viewerCode=genInviteCode();
+ const displayName=getUserDisplayName(currentUser);
+ const payload=buildCloudStatePayload({uid:currentUser.uid,name:displayName});
+ payload.unit=name;
+ db.unit=name;
+ save({skipCloud:true});
+ try{
+  const batch=fbFs.writeBatch(fsDb);
+  batch.set(fbFs.doc(fsDb,'workspaces',workspaceId),{name,ownerId:currentUser.uid,inviteCode,viewerCode,createdAt:fbFs.serverTimestamp(),updatedAt:fbFs.serverTimestamp()});
+  batch.set(fbFs.doc(fsDb,'workspaces',workspaceId,'members',currentUser.uid),{uid:currentUser.uid,displayName,role:'owner',inviteCode,joinedAt:fbFs.serverTimestamp()});
+  batch.set(fbFs.doc(fsDb,'invites',inviteCode),{workspaceId,workspaceName:name,ownerId:currentUser.uid,accessRole:'supervisor',createdAt:fbFs.serverTimestamp()});
+  batch.set(fbFs.doc(fsDb,'invites',viewerCode),{workspaceId,workspaceName:name,ownerId:currentUser.uid,accessRole:'viewer',createdAt:fbFs.serverTimestamp()});
+  batch.set(fbFs.doc(fsDb,'users',currentUser.uid,'workspaces',workspaceId),{workspaceId,name,role:'owner',inviteCode,joinedAt:fbFs.serverTimestamp()});
+  batch.set(fbFs.doc(fsDb,'workspaces',workspaceId,'state','current'),{...payload,updatedAt:fbFs.serverTimestamp()});
+  await batch.commit();
+  const workspaces=await listUserWorkspaces(currentUser);
+  setSyncState({workspaces,busy:false});
+  await connectWorkspace(workspaceId,false);
+  notify(`Unidade "${name}" criada! Código Supervisão: ${inviteCode}`);
+ }catch(err){
+  try{handleFirestoreError(err,OperationType.WRITE,`workspaces/${workspaceId}`)}catch(e){}
+  setSyncState({busy:false,error:'Não foi possível criar a unidade na nuvem.'});
+ }
+}
+
+async function createViewerCode(){
+ const ws=syncSt.activeWorkspace,wsId=syncSt.activeWorkspaceId;
+ if(!fsDb||!fbFs||!currentUser||!wsId||!ws||ws.ownerId!==currentUser.uid)return;
+ if(ws.viewerCode)return;
+ if(!navigator.onLine)return notify('Conecte-se à internet para gerar o código de leitura.');
+ setSyncState({busy:true,error:'',notice:''});
+ let viewerCode=genInviteCode();
+ while(viewerCode===ws.inviteCode)viewerCode=genInviteCode();
+ try{
+  const batch=fbFs.writeBatch(fsDb);
+  batch.set(fbFs.doc(fsDb,'invites',viewerCode),{workspaceId:wsId,workspaceName:ws.name||db.unit||'Unidade',ownerId:currentUser.uid,accessRole:'viewer',createdAt:fbFs.serverTimestamp()});
+  batch.update(fbFs.doc(fsDb,'workspaces',wsId),{viewerCode,updatedAt:fbFs.serverTimestamp()});
+  await batch.commit();
+  setSyncState({busy:false,activeWorkspace:{...ws,viewerCode}});
+  notify(`Código de Gerência (somente leitura) gerado: ${viewerCode}`);
+ }catch(err){
+  try{handleFirestoreError(err,OperationType.WRITE,`workspaces/${wsId}`)}catch(e){}
+  setSyncState({busy:false,error:'Não foi possível gerar o código somente leitura.'});
+ }
+}
+
+async function joinByCode(rawCode){
+ if(!fsDb||!fbFs||!currentUser)return;
+ if(!navigator.onLine)return notify('Conecte-se à internet para entrar em uma equipe.');
+ const code=String(rawCode||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(!/^[A-Z0-9]{6,12}$/.test(code))return notify('Informe um código válido (6 a 12 letras/números).');
+ setSyncState({busy:true,error:'',notice:''});
+ const invPath=`invites/${code}`;
+ try{
+  const invSnap=await fbFs.getDoc(fbFs.doc(fsDb,'invites',code));
+  if(!invSnap.exists()){setSyncState({busy:false,error:'Código de equipe não encontrado.'});return}
+  const inv=invSnap.data(),workspaceId=inv.workspaceId;
+  const role=inv.accessRole==='viewer'?'viewer':'supervisor';
+  const displayName=getUserDisplayName(currentUser);
+  const memRef=fbFs.doc(fsDb,'workspaces',workspaceId,'members',currentUser.uid);
+  const memSnap=await fbFs.getDoc(memRef);
+  const finalRole=memSnap.exists()?(memSnap.data().role||role):role;
+  const batch=fbFs.writeBatch(fsDb);
+  if(!memSnap.exists()){
+   batch.set(memRef,{uid:currentUser.uid,displayName,role,inviteCode:code,joinedAt:fbFs.serverTimestamp()});
+  }
+  const linkRef=fbFs.doc(fsDb,'users',currentUser.uid,'workspaces',workspaceId);
+  const linkSnap=await fbFs.getDoc(linkRef);
+  if(!linkSnap.exists()){
+   batch.set(linkRef,{workspaceId,name:inv.workspaceName||'Unidade compartilhada',role:finalRole,inviteCode:code,joinedAt:fbFs.serverTimestamp()});
+  }
+  await batch.commit();
+  const workspaces=await listUserWorkspaces(currentUser);
+  setSyncState({workspaces,busy:false});
+  await connectWorkspace(workspaceId,true);
+ }catch(err){
+  try{handleFirestoreError(err,OperationType.WRITE,invPath)}catch(e){}
+  setSyncState({busy:false,error:'Não foi possível entrar com este código.'});
+ }
+}
+
+async function toggleMemberRole(memberUid,nextRole){
+ const wsId=syncSt.activeWorkspaceId,ws=syncSt.activeWorkspace;
+ if(!fsDb||!fbFs||!currentUser||!wsId||!ws||ws.ownerId!==currentUser.uid||memberUid===currentUser.uid)return;
+ if(nextRole!=='supervisor'&&nextRole!=='viewer')return;
+ const msg=nextRole==='viewer'
+  ?'Alterar este usuário para "Somente leitura"? Ele poderá consultar escalas e exportar relatórios, sem alterar dados.'
+  :'Permitir que este usuário edite escalas, lançamentos e cadastros nesta unidade?';
+ if(!await ask(msg))return;
+ setSyncState({busy:true,error:''});
+ const path=`workspaces/${wsId}/members/${memberUid}`;
+ try{
+  await fbFs.updateDoc(fbFs.doc(fsDb,'workspaces',wsId,'members',memberUid),{role:nextRole});
+  setSyncState({busy:false});
+  notify(nextRole==='viewer'?'Acesso alterado para somente leitura.':'Edição liberada para este usuário.');
+ }catch(err){
+  try{handleFirestoreError(err,OperationType.UPDATE,path)}catch(e){}
+  setSyncState({busy:false,error:'Não foi possível alterar a permissão deste usuário.'});
+ }
+}
+
+async function loadOverview(){
+ if(!fsDb||!fbFs||!currentUser)return;
+ if(!navigator.onLine){
+  const msg='Conecte-se à internet para consolidar todas as unidades.';
+  setSyncState({overview:{...(syncSt.overview||{}),loading:false,error:msg}});
+  return notify(msg);
+ }
+ const wsList=(syncSt.workspaces||[]).slice(0,20);
+ if(!wsList.length)return;
+ setSyncState({overview:{...(syncSt.overview||{}),loading:true,error:''}});
+ try{
+  const units=(await Promise.all(wsList.map(async ws=>{
+   try{
+    const [stateSnap,memSnap]=await Promise.all([
+     fbFs.getDoc(fbFs.doc(fsDb,'workspaces',ws.workspaceId,'state','current')),
+     fbFs.getDoc(fbFs.doc(fsDb,'workspaces',ws.workspaceId,'members',currentUser.uid))
+    ]);
+    if(!memSnap.exists())return null;
+    const liveRole=memSnap.data()?.role||ws.role||'supervisor';
+    const rem=stateSnap.exists()?stateSnap.data():{};
+    return window.summarizeRemoteUnit({...ws,role:liveRole},rem);
+   }catch(e){
+    return null;
+   }
+  }))).filter(Boolean);
+  const totals=units.reduce((acc,u)=>({
+   activeToday:acc.activeToday+(u.activeToday||0),
+   PRS:acc.PRS+(u.PRS||0),
+   FLG:acc.FLG+(u.FLG||0),
+   FLT:acc.FLT+(u.FLT||0),
+   FER:acc.FER+(u.FER||0),
+   heMin:acc.heMin+(u.heMin||0)
+  }),{activeToday:0,PRS:0,FLG:0,FLT:0,FER:0,heMin:0});
+  setSyncState({overview:{loading:false,loadedAt:new Date().toISOString(),units,totals,error:units.length?'':'Nenhuma unidade disponível para consolidar.'}});
+ }catch(err){
+  setSyncState({overview:{...(syncSt.overview||{}),loading:false,error:'Não foi possível consolidar os dados das unidades.'}});
+ }
+}
+
+async function pushStateNow(manual=false){
+ const wsId=syncSt.activeWorkspaceId;
+ if(!fsDb||!fbFs||!currentUser||!wsId)return;
+ if(syncSt.myRole==='viewer'){
+  setSyncState({pendingPush:false,syncing:false});
+  if(manual)notify('Conta em modo somente leitura: alterações não são enviadas para a nuvem.');
+  return;
+ }
+ if(!navigator.onLine){
+  setSyncState({online:false,pendingPush:true});
+  if(manual)notify('Sem conexão. As alterações estão salvas neste aparelho e serão enviadas quando voltar o sinal.','info');
+  return;
+ }
+ setSyncState({syncing:true,error:''});
+ const path=`workspaces/${wsId}/state/current`;
+ try{
+  const payload=buildCloudStatePayload({uid:currentUser.uid,name:getUserDisplayName(currentUser)});
+  await fbFs.updateDoc(fbFs.doc(fsDb,'workspaces',wsId,'state','current'),{...payload,updatedAt:fbFs.serverTimestamp()});
+  setSyncState({syncing:false,pendingPush:false,lastSyncAt:new Date().toISOString(),error:''});
+  if(manual)notify('Unidade sincronizada na nuvem.');
+ }catch(err){
+  try{handleFirestoreError(err,OperationType.UPDATE,path)}catch(e){}
+  setSyncState({syncing:false,pendingPush:true,error:'Falha ao enviar para a nuvem; alterações mantidas localmente.'});
+ }
+}
+
+function schedulePush(){
+ if(!syncSt.activeWorkspaceId||!currentUser||syncSt.myRole==='viewer')return;
+ setSyncState({pendingPush:true});
+ clearTimeout(pushTimer);
+ if(!navigator.onLine)return;
+ pushTimer=setTimeout(()=>{pushStateNow(false)},700);
+}
+
+async function disconnectLocal(){
+ if(!await ask('Desconectar este aparelho da sincronização em equipe? Os dados já salvos continuam disponíveis offline neste navegador.'))return;
+ detachWorkspaceListeners();
+ clearTimeout(pushTimer);
+ db.prefs={...(db.prefs||{}),cloudWorkspaceId:''};
+ save({skipCloud:true});
+ setSyncState({activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],pendingPush:false,syncing:false,error:'',notice:''});
+ render();
+ notify('Aparelho em modo local.');
+}
+
+async function removeMember(memberUid){
+ const wsId=syncSt.activeWorkspaceId;
+ if(!fsDb||!fbFs||!currentUser||!wsId||memberUid===currentUser.uid)return;
+ if(!await ask('Remover o acesso deste usuário à unidade compartilhada?'))return;
+ setSyncState({busy:true,error:''});
+ const path=`workspaces/${wsId}/members/${memberUid}`;
+ try{
+  await fbFs.deleteDoc(fbFs.doc(fsDb,'workspaces',wsId,'members',memberUid));
+  setSyncState({busy:false});
+  notify('Acesso removido da unidade.');
+ }catch(err){
+  try{handleFirestoreError(err,OperationType.DELETE,path)}catch(e){}
+  setSyncState({busy:false,error:'Não foi possível remover este usuário.'});
+ }
+}
+
+async function completeVerifiedSignIn(user){
+ const hasGoogle=(user.providerData||[]).some(p=>p.providerId==='google.com');
+ const dispName=getUserDisplayName(user);
+ if(cachedAccessToken){
+  setState({status:'signed_in',user:{name:dispName,email:user.email||''},notice:''});
+ }else if(!isSigningIn){
+  cachedAccessToken=null;
+  setState({status:'signed_out',user:null,files:[],error:'',notice:hasGoogle?'Para sua segurança, clique em "Entrar com Google" para reconectar ao Google Drive nesta sessão.':'O backup direto no Google Drive requer entrar com uma conta Google nesta seção.'});
+ }
+ try{
+  await upsertUserProfile(user);
+  const workspaces=await listUserWorkspaces(user);
+  setSyncState({status:'signed_in',user:{uid:user.uid,name:dispName,email:user.email||''},workspaces,busy:false,error:'',notice:''});
+  const savedWs=db.prefs?.cloudWorkspaceId;
+  if(savedWs&&workspaces.some(w=>w.workspaceId===savedWs)){
+   await connectWorkspace(savedWs,false);
+  }
+ }catch(err){
+  setSyncState({status:'signed_in',user:{uid:user.uid,name:dispName,email:user.email||''},busy:false,error:'Erro ao carregar unidades na nuvem.'});
+ }
+}
+
+async function initFirebaseApp(){
+ try{
+  const cfgRes=await fetch('./firebase-applet-config.json',{cache:'no-cache'});
+  if(!cfgRes.ok)throw Error('Configuração indisponível.');
+  const firebaseConfig=await cfgRes.json();
+  if(!firebaseConfig?.apiKey||!firebaseConfig?.authDomain||!firebaseConfig?.projectId)throw Error('Configuração incompleta.');
+  const [fbApp,authMod,fsMod]=await Promise.all([
+   import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
+   import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),
+   import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js')
+  ]);
+  fbAuth=authMod;fbFs=fsMod;
+  const app=fbApp.getApps().length?fbApp.getApp():fbApp.initializeApp(firebaseConfig);
+  auth=fbAuth.getAuth(app);
+  try{
+   fsDb=fbFs.initializeFirestore(app,{localCache:fbFs.persistentLocalCache({tabManager:fbFs.persistentMultipleTabManager()})},firebaseConfig.firestoreDatabaseId||undefined);
+  }catch(e){
+   fsDb=fbFs.getFirestore(app,firebaseConfig.firestoreDatabaseId||undefined);
+  }
+  await testConnection();
+  driveProvider=new fbAuth.GoogleAuthProvider();
+  for(const s of DRIVE_SCOPES)driveProvider.addScope(s);
+  driveProvider.setCustomParameters({prompt:'select_account'});
+  syncProvider=new fbAuth.GoogleAuthProvider();
+  syncProvider.setCustomParameters({prompt:'select_account'});
+
+  fbAuth.onAuthStateChanged(auth,async user=>{
+   currentUser=user||null;
+   if(!user){
+    cachedAccessToken=null;
+    detachWorkspaceListeners();
+    setState({status:'signed_out',user:null,files:[],error:'',notice:''});
+    setSyncState({status:'signed_out',user:null,workspaces:[],activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],busy:false,syncing:false,error:'',notice:'',overview:{loading:false,loadedAt:'',units:[],totals:null,error:''}});
+    return;
+   }
+   if(!user.emailVerified){
+    cachedAccessToken=null;
+    detachWorkspaceListeners();
+    setState({status:'signed_out',user:null,files:[],error:'',notice:''});
+    setSyncState({status:'unverified',user:{uid:user.uid,name:getUserDisplayName(user),email:user.email||''},workspaces:[],activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],busy:false,syncing:false,error:'',notice:'',overview:{loading:false,loadedAt:'',units:[],totals:null,error:''}});
+    return;
+   }
+   await completeVerifiedSignIn(user);
+  });
+ }catch(err){
+  setState({status:'unavailable',error:'',notice:'Backup online indisponível offline ou sem configuração. O backup local continua funcionando normalmente.'});
+  setSyncState({status:'unavailable',error:'',notice:''});
+ }
+}
+
+function authErrorMsg(err,kind='google'){
+ const code=err?.code||'';
+ return code==='auth/popup-closed-by-user'?'Login cancelado.'
+  :code==='auth/cancelled-popup-request'?'Outra janela de login foi aberta. Tente novamente.'
+  :code==='auth/popup-blocked'?'Popup bloqueado pelo navegador. Permita popups para entrar com o Google.'
+  :code==='auth/unauthorized-domain'?`O domínio "${location.hostname}" não está autorizado no Firebase (Authentication → Settings → Authorized domains).`
+  :code==='auth/operation-not-allowed'?(kind==='email'?'O login com E-mail e senha não está ativado no Firebase Console (Authentication → Sign-in method → E-mail/senha).':'O login com Google não está ativado no Firebase Authentication.')
+  :code==='auth/invalid-email'?'E-mail inválido. Verifique o endereço digitado.'
+  :code==='auth/invalid-credential'||code==='auth/wrong-password'||code==='auth/user-not-found'?'E-mail ou senha incorretos.'
+  :code==='auth/email-already-in-use'?'Este e-mail já está cadastrado. Use "Entrar" ou "Esqueci a senha".'
+  :code==='auth/weak-password'?'Senha muito fraca. Utilize pelo menos 6 caracteres.'
+  :code==='auth/too-many-requests'?'Muitas tentativas seguidas. Aguarde alguns minutos e tente novamente.'
+  :code==='auth/user-disabled'?'Esta conta foi desativada.'
+  :code==='auth/network-request-failed'?'Falha de conexão. Verifique sua internet e tente novamente.'
+  :code==='auth/web-storage-unsupported'?'Este navegador bloqueou cookies/armazenamento necessários para o login.'
+  :`Não foi possível concluir o acesso (${code||err?.message||'erro desconhecido'}).`;
+}
+
+async function signInDrive(){
+ if(!auth||!driveProvider||!fbAuth)return;
  isSigningIn=true;
  try{
-  const popupPromise=fbAuth.signInWithPopup(auth,provider);
+  const popupPromise=fbAuth.signInWithPopup(auth,driveProvider);
   setState({busy:true,error:'',notice:''});
   const result=await popupPromise;
   const credential=fbAuth.GoogleAuthProvider.credentialFromResult(result);
   if(!credential?.accessToken)throw Error('Não foi possível obter acesso ao Google Drive.');
   cachedAccessToken=credential.accessToken;
-  setState({status:'signed_in',user:{name:result.user.displayName||'',email:result.user.email||''},busy:false,error:'',notice:''});
+  setState({status:'signed_in',user:{name:getUserDisplayName(result.user),email:result.user.email||''},busy:false,error:'',notice:''});
   await listFiles();
  }catch(err){
   console.error('Google Sign-In error:',err);
   cachedAccessToken=null;
-  const code=err?.code||'';
-  const msg=code==='auth/popup-closed-by-user'?'Login cancelado.'
-   :code==='auth/cancelled-popup-request'?'Outra janela de login foi aberta. Tente novamente.'
-   :code==='auth/popup-blocked'?'Popup bloqueado pelo navegador. Permita popups para entrar com o Google.'
-   :code==='auth/unauthorized-domain'?`O domínio "${location.hostname}" não está autorizado para login Google. Adicione-o no Firebase (Authentication → Settings → Authorized domains).`
-   :code==='auth/operation-not-allowed'?'O login com Google não está ativado no Firebase Authentication.'
-   :code==='auth/network-request-failed'?'Falha de conexão com o Google. Verifique sua internet e tente novamente.'
-   :code==='auth/web-storage-unsupported'?'Este navegador bloqueou cookies/armazenamento necessários para o login Google.'
-   :`Não foi possível entrar com o Google (${code||err?.message||'erro desconhecido'}).`;
-  setState({status:'signed_out',user:null,files:[],busy:false,error:msg});
+  setState({status:'signed_out',user:null,files:[],busy:false,error:authErrorMsg(err,'google')});
  }finally{
   isSigningIn=false;
+ }
+}
+
+async function signInSync(){
+ if(!auth||!syncProvider||!fbAuth)return;
+ try{
+  setSyncState({busy:true,error:'',notice:''});
+  await fbAuth.signInWithPopup(auth,syncProvider);
+  setSyncState({busy:false,error:''});
+  notify('Conectado com conta Google.');
+ }catch(err){
+  console.error('Team Sync Sign-In error:',err);
+  setSyncState({busy:false,error:authErrorMsg(err,'google')});
+ }
+}
+
+async function signInEmail(rawEmail,rawPass){
+ if(!auth||!fbAuth)return;
+ const email=String(rawEmail||'').trim(),pass=String(rawPass||'');
+ if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return setSyncState({emailInput:email,error:'Informe um e-mail válido.'});
+ if(!pass)return setSyncState({emailInput:email,error:'Informe sua senha.'});
+ setSyncState({busy:true,error:'',notice:'',emailInput:email});
+ try{
+  const cred=await fbAuth.signInWithEmailAndPassword(auth,email,pass);
+  await cred.user.reload();
+  if(!cred.user.emailVerified){
+   setSyncState({status:'unverified',user:{uid:cred.user.uid,name:getUserDisplayName(cred.user),email:cred.user.email||email},busy:false,error:'',notice:'Seu e-mail ainda não foi verificado. Confira sua caixa de entrada ou reenvie o link.'});
+   notify('Confirme seu e-mail para liberar a sincronização na nuvem.');
+  }else{
+   setSyncState({busy:false,error:''});
+   notify('Conectado com e-mail e senha.');
+  }
+ }catch(err){
+  console.error('Email Sign-In error:',err);
+  setSyncState({busy:false,error:authErrorMsg(err,'email')});
+ }
+}
+
+async function signUpEmail(rawName,rawEmail,rawPass){
+ if(!auth||!fbAuth)return;
+ const name=String(rawName||'').trim().slice(0,80),email=String(rawEmail||'').trim(),pass=String(rawPass||'');
+ if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return setSyncState({nameInput:name,emailInput:email,error:'Informe um e-mail válido.'});
+ if(pass.length<6)return setSyncState({nameInput:name,emailInput:email,error:'A senha precisa ter no mínimo 6 caracteres.'});
+ setSyncState({busy:true,error:'',notice:'',nameInput:name,emailInput:email});
+ try{
+  const cred=await fbAuth.createUserWithEmailAndPassword(auth,email,pass);
+  if(name){try{await fbAuth.updateProfile(cred.user,{displayName:name})}catch(e){}}
+  try{await fbAuth.sendEmailVerification(cred.user)}catch(e){}
+  setSyncState({status:'unverified',user:{uid:cred.user.uid,name:getUserDisplayName(cred.user,name),email:cred.user.email||email},busy:false,error:'',notice:'Conta criada! Abra seu e-mail (confira também o spam) e clique no link de confirmação.'});
+  notify('Conta criada! Enviamos o link de verificação para o seu e-mail.');
+ }catch(err){
+  console.error('Email Sign-Up error:',err);
+  setSyncState({busy:false,error:authErrorMsg(err,'email')});
+ }
+}
+
+async function checkVerification(){
+ if(!auth?.currentUser)return;
+ setSyncState({busy:true,error:'',notice:''});
+ try{
+  await auth.currentUser.reload();
+  const u=auth.currentUser;
+  currentUser=u;
+  if(u.emailVerified){
+   await completeVerifiedSignIn(u);
+   notify('E-mail confirmado! Sincronização em nuvem liberada.');
+  }else{
+   setSyncState({busy:false,notice:'Seu e-mail ainda consta como não verificado. Clique no link enviado para o seu e-mail e tente novamente.'});
+   notify('E-mail ainda não confirmado.');
+  }
+ }catch(err){
+  setSyncState({busy:false,error:'Não foi possível verificar o status do e-mail agora.'});
+ }
+}
+
+async function resendVerification(){
+ if(!auth?.currentUser)return;
+ setSyncState({busy:true,error:'',notice:''});
+ try{
+  await fbAuth.sendEmailVerification(auth.currentUser);
+  setSyncState({busy:false,notice:`Novo link de confirmação enviado para ${auth.currentUser.email||'seu e-mail'}.`});
+  notify('Link de verificação reenviado!');
+ }catch(err){
+  setSyncState({busy:false,error:authErrorMsg(err,'email')});
+ }
+}
+
+async function resetPassword(rawEmail){
+ if(!auth||!fbAuth)return;
+ const email=String(rawEmail||syncSt.emailInput||'').trim();
+ if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return setSyncState({emailInput:email,error:'Digite seu e-mail acima para receber o link de redefinição de senha.'});
+ setSyncState({busy:true,error:'',notice:'',emailInput:email});
+ try{
+  await fbAuth.sendPasswordResetEmail(auth,email);
+  setSyncState({busy:false,notice:`Enviamos um link para redefinir a senha para ${email}. Confira também a pasta de spam.`});
+  notify('Link de redefinição de senha enviado!');
+ }catch(err){
+  setSyncState({busy:false,error:authErrorMsg(err,'email')});
  }
 }
 
 async function doSignOut(){
  if(!auth||!fbAuth)return;
  setState({busy:true,error:''});
+ setSyncState({busy:true,error:''});
+ detachWorkspaceListeners();
  try{await fbAuth.signOut(auth)}catch(e){}
  clearToken('');
- notify('Desconectado do Google Drive.');
+ setSyncState({status:'signed_out',user:null,workspaces:[],activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],busy:false,syncing:false,error:'',notice:'',overview:{loading:false,loadedAt:'',units:[],totals:null,error:''}});
+ notify('Desconectado da conta.');
 }
 
 async function uploadNew(){
@@ -2200,8 +3546,17 @@ async function remove(fileId){
  }
 }
 
-window.escalaDrive={signIn,signOut:doSignOut,listFiles,uploadNew,overwrite,restore,remove};
-initDriveAuth();
+window.addEventListener('online',()=>{
+ setSyncState({online:true});
+ if(syncSt.activeWorkspaceId&&syncSt.pendingPush&&syncSt.myRole!=='viewer')pushStateNow(false);
+});
+window.addEventListener('offline',()=>{
+ setSyncState({online:false});
+});
+
+window.escalaDrive={signIn:signInDrive,signOut:doSignOut,listFiles,uploadNew,overwrite,restore,remove};
+window.escalaSync={signIn:signInSync,signInEmail,signUpEmail,checkVerification,resendVerification,resetPassword,signOut:doSignOut,createWorkspace,createViewerCode,joinByCode,connectWorkspace,toggleMemberRole,loadOverview,pushStateNow,schedulePush,disconnectLocal,removeMember};
+initFirebaseApp();
 </script><script>
 (()=>{
  if(!('serviceWorker' in navigator)||location.protocol==='file:')return;

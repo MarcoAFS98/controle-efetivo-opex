@@ -1,0 +1,325 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidInviteCode(code) {
+      return code is string && code.size() >= 6 && code.size() <= 12 && code.matches('^[A-Z0-9]+$');
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    function isMember(workspaceId) {
+      return isVerifiedUser() && exists(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid));
+    }
+
+    function isEditor(workspaceId) {
+      return isVerifiedUser()
+        && exists(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid))
+        && get(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid)).data.role in ['owner', 'supervisor'];
+    }
+
+    function isWorkspaceOwner(workspaceId) {
+      return isVerifiedUser() && get(/databases/$(database)/documents/workspaces/$(workspaceId)).data.ownerId == request.auth.uid;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserWorkspaceLink(data) {
+      return data.keys().hasAll(['workspaceId', 'name', 'role', 'joinedAt'])
+        && data.keys().hasOnly(['workspaceId', 'name', 'role', 'inviteCode', 'joinedAt'])
+        && isValidId(data.workspaceId)
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 60
+        && data.role in ['owner', 'supervisor', 'viewer']
+        && (!('inviteCode' in data) || isValidInviteCode(data.inviteCode))
+        && data.joinedAt is timestamp;
+    }
+
+    function isValidWorkspace(data) {
+      return data.keys().hasAll(['name', 'ownerId', 'inviteCode', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'ownerId', 'inviteCode', 'viewerCode', 'createdAt', 'updatedAt'])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 60
+        && isValidId(data.ownerId)
+        && isValidInviteCode(data.inviteCode)
+        && (!('viewerCode' in data) || (isValidInviteCode(data.viewerCode) && data.viewerCode != data.inviteCode))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMember(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'joinedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'role', 'inviteCode', 'joinedAt'])
+        && isValidId(data.uid)
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && data.role in ['owner', 'supervisor', 'viewer']
+        && (!('inviteCode' in data) || isValidInviteCode(data.inviteCode))
+        && data.joinedAt is timestamp;
+    }
+
+    function isValidInvite(data) {
+      return data.keys().hasAll(['workspaceId', 'workspaceName', 'ownerId', 'createdAt'])
+        && data.keys().hasOnly(['workspaceId', 'workspaceName', 'ownerId', 'accessRole', 'createdAt'])
+        && isValidId(data.workspaceId)
+        && data.workspaceName is string
+        && data.workspaceName.size() >= 1
+        && data.workspaceName.size() <= 60
+        && isValidId(data.ownerId)
+        && (!('accessRole' in data) || data.accessRole in ['supervisor', 'viewer'])
+        && data.createdAt is timestamp;
+    }
+
+    function isValidWorkspaceState(data) {
+      return data.keys().hasAll([
+          'unit', 'people', 'changes', 'periods', 'he', 'holidays',
+          'hePrev', 'rules', 'history', 'schemaVersion', 'updatedAt',
+          'updatedByUid', 'updatedByName'
+        ])
+        && data.keys().hasOnly([
+          'unit', 'people', 'changes', 'periods', 'he', 'holidays',
+          'hePrev', 'rules', 'history', 'schemaVersion', 'updatedAt',
+          'updatedByUid', 'updatedByName'
+        ])
+        && data.unit is string
+        && data.unit.size() <= 60
+        && data.people is list
+        && data.people.size() <= 500
+        && (data.people.size() == 0 || data.people[0] is map)
+        && data.changes is map
+        && data.periods is list
+        && data.periods.size() <= 1000
+        && (data.periods.size() == 0 || data.periods[0] is map)
+        && data.he is list
+        && data.he.size() <= 2000
+        && (data.he.size() == 0 || data.he[0] is map)
+        && data.holidays is list
+        && data.holidays.size() <= 500
+        && (data.holidays.size() == 0 || data.holidays[0] is map)
+        && data.hePrev is map
+        && data.rules is map
+        && data.history is list
+        && data.history.size() <= 500
+        && (data.history.size() == 0 || data.history[0] is map)
+        && data.schemaVersion is number
+        && data.schemaVersion >= 1
+        && data.schemaVersion <= 10
+        && data.updatedAt is timestamp
+        && isValidId(data.updatedByUid)
+        && data.updatedByUid == request.auth.uid
+        && data.updatedByName is string
+        && data.updatedByName.size() >= 1
+        && data.updatedByName.size() <= 100;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']);
+      allow delete: if false;
+
+      match /workspaces/{workspaceId} {
+        allow get: if isOwner(userId) && isValidId(workspaceId);
+        allow list: if isVerifiedUser()
+          && request.auth.uid == userId
+          && resource.data.workspaceId is string;
+        allow create: if isOwner(userId)
+          && isValidId(workspaceId)
+          && isValidUserWorkspaceLink(incoming())
+          && incoming().workspaceId == workspaceId
+          && incoming().joinedAt == request.time
+          && existsAfter(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid));
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(workspaceId);
+      }
+    }
+
+    match /invites/{inviteCode} {
+      allow get: if isVerifiedUser() && isValidInviteCode(inviteCode);
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidInviteCode(inviteCode)
+        && isValidInvite(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && getAfter(/databases/$(database)/documents/workspaces/$(incoming().workspaceId)).data.ownerId == request.auth.uid
+        && (
+          (
+            (!('accessRole' in incoming()) || incoming().accessRole == 'supervisor')
+            && getAfter(/databases/$(database)/documents/workspaces/$(incoming().workspaceId)).data.inviteCode == inviteCode
+          )
+          ||
+          (
+            'accessRole' in incoming()
+            && incoming().accessRole == 'viewer'
+            && getAfter(/databases/$(database)/documents/workspaces/$(incoming().workspaceId)).data.viewerCode == inviteCode
+          )
+        );
+      allow update: if false;
+      allow delete: if isVerifiedUser()
+        && isValidInviteCode(inviteCode)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    match /workspaces/{workspaceId} {
+      allow get: if isValidId(workspaceId) && isMember(workspaceId);
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidId(workspaceId)
+        && isValidWorkspace(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/invites/$(incoming().inviteCode))
+        && (!('viewerCode' in incoming()) || existsAfter(/databases/$(database)/documents/invites/$(incoming().viewerCode)));
+      allow update: if isVerifiedUser()
+        && isValidId(workspaceId)
+        && isValidWorkspace(incoming())
+        && isWorkspaceOwner(workspaceId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'updatedAt'])
+            && (!('viewerCode' in incoming()) || incoming().viewerCode == existing().viewerCode)
+          )
+          ||
+          (
+            !('viewerCode' in existing())
+            && 'viewerCode' in incoming()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['viewerCode', 'updatedAt'])
+            && existsAfter(/databases/$(database)/documents/invites/$(incoming().viewerCode))
+          )
+        );
+      allow delete: if false;
+
+      match /members/{memberId} {
+        allow get: if isValidId(workspaceId) && isValidId(memberId) && isMember(workspaceId);
+        allow list: if isValidId(workspaceId)
+          && isMember(workspaceId)
+          && resource.data.uid is string;
+        allow create: if isVerifiedUser()
+          && isValidId(workspaceId)
+          && isValidId(memberId)
+          && memberId == request.auth.uid
+          && isValidMember(incoming())
+          && incoming().uid == request.auth.uid
+          && incoming().joinedAt == request.time
+          && (
+            (
+              incoming().role == 'owner'
+              && getAfter(/databases/$(database)/documents/workspaces/$(workspaceId)).data.ownerId == request.auth.uid
+            )
+            ||
+            (
+              incoming().role in ['supervisor', 'viewer']
+              && 'inviteCode' in incoming()
+              && exists(/databases/$(database)/documents/invites/$(incoming().inviteCode))
+              && get(/databases/$(database)/documents/invites/$(incoming().inviteCode)).data.workspaceId == workspaceId
+              && (
+                (
+                  'accessRole' in get(/databases/$(database)/documents/invites/$(incoming().inviteCode)).data
+                  && incoming().role == get(/databases/$(database)/documents/invites/$(incoming().inviteCode)).data.accessRole
+                )
+                ||
+                (
+                  !('accessRole' in get(/databases/$(database)/documents/invites/$(incoming().inviteCode)).data)
+                  && incoming().role == 'supervisor'
+                )
+              )
+            )
+          );
+        allow update: if isVerifiedUser()
+          && isValidId(workspaceId)
+          && isValidId(memberId)
+          && isWorkspaceOwner(workspaceId)
+          && memberId != request.auth.uid
+          && isValidMember(incoming())
+          && incoming().uid == existing().uid
+          && incoming().displayName == existing().displayName
+          && incoming().joinedAt == existing().joinedAt
+          && incoming().role in ['supervisor', 'viewer']
+          && incoming().diff(existing()).affectedKeys().hasOnly(['role']);
+        allow delete: if isVerifiedUser()
+          && isValidId(workspaceId)
+          && isValidId(memberId)
+          && (memberId == request.auth.uid || (isWorkspaceOwner(workspaceId) && memberId != request.auth.uid));
+      }
+
+      match /state/{stateId} {
+        allow get: if isValidId(workspaceId)
+          && stateId == 'current'
+          && isMember(workspaceId);
+        allow list: if false;
+        allow create: if isVerifiedUser()
+          && isValidId(workspaceId)
+          && stateId == 'current'
+          && isValidWorkspaceState(incoming())
+          && incoming().updatedByUid == request.auth.uid
+          && incoming().updatedAt == request.time
+          && existsAfter(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid))
+          && getAfter(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid)).data.role == 'owner';
+        allow update: if isVerifiedUser()
+          && isValidId(workspaceId)
+          && stateId == 'current'
+          && isValidWorkspaceState(incoming())
+          && incoming().updatedByUid == request.auth.uid
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'unit', 'people', 'changes', 'periods', 'he', 'holidays',
+            'hePrev', 'rules', 'history', 'schemaVersion', 'updatedAt',
+            'updatedByUid', 'updatedByName'
+          ])
+          && isEditor(workspaceId);
+        allow delete: if false;
+      }
+    }
+  }
+}
