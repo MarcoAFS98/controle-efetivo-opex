@@ -1027,15 +1027,50 @@ details.vac-return-strip[open] .vac-chev{transform:rotate(180deg)}
 .vac-presets button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
 
 /* sistema visual unificado — Escala, Mensal, Cadastro, Feriados e Dashboard */
-.esc-date-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.esc-date-stepper{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px}
-.esc-date-stepper>button{min-height:34px;padding:4px 9px;border:0;border-radius:7px;background:transparent;font-size:12.5px;font-weight:600;color:var(--ink2)}
-.esc-date-stepper>button:hover:not(:disabled){background:var(--surface);color:var(--navy)}
-[data-theme="dark"] .esc-date-stepper>button:hover:not(:disabled){color:var(--ink)}
-.esc-date-stepper>button.today-btn{background:var(--accent);color:#fff;padding:4px 11px}
-.esc-date-stepper>button.today-btn:hover:not(:disabled){background:var(--accent-hover);color:#fff}
-.esc-date-stepper .pick{min-height:34px;border:0;background:var(--surface);border-radius:7px;padding:4px 10px;font-size:13px;box-shadow:0 1px 2px rgba(15,23,42,.06)}
-.esc-cycle-pick{min-height:38px!important;margin:0!important;padding:4px 11px!important;border-radius:10px!important;font-size:12.2px!important}
+.esc-date-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%}
+.esc-date-main{display:flex;align-items:stretch;gap:8px;flex:1 1 250px;min-width:0}
+.esc-date-stepper{display:inline-flex;align-items:stretch;flex:1 1 auto;min-width:0;height:40px;background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:border-color .15s ease,box-shadow .15s ease}
+.esc-date-stepper:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.esc-date-stepper>button{width:38px;min-height:0;height:100%;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink2);display:grid;place-items:center;flex:none;transition:background-color .15s ease,color .15s ease}
+.esc-date-stepper>button:first-child{border-right:1px solid var(--line)}
+.esc-date-stepper>button:last-child{border-left:1px solid var(--line)}
+.esc-date-stepper>button .i{width:16px;height:16px}
+.esc-date-stepper>button:hover:not(:disabled){background:var(--soft);color:var(--navy);border-color:var(--line)}
+[data-theme="dark"] .esc-date-stepper>button:hover:not(:disabled){background:var(--soft);color:var(--ink);border-color:var(--line)}
+.esc-date-stepper>button:active:not(:disabled){background:var(--accent-soft);color:var(--accent)}
+.esc-date-stepper .pick{flex:1 1 auto;min-width:0;min-height:0;height:100%;border:0;border-radius:0;background:transparent;padding:0 12px;gap:6px;font-size:13.2px;font-weight:700;color:var(--navy);white-space:nowrap;box-shadow:none}
+[data-theme="dark"] .esc-date-stepper .pick{color:var(--ink)}
+.esc-date-stepper .pick:hover{background:var(--soft);border-color:transparent}
+[data-theme="dark"] .esc-date-stepper .pick:hover{background:var(--soft);border-color:transparent}
+.esc-date-stepper .pick:focus-within{outline:none}
+.dt-ico{display:inline-flex;align-items:center;color:var(--accent);opacity:.9;flex:none}
+.dt-ico .i{width:15px;height:15px}
+.dt-val{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.dt-wk{font-weight:500;color:var(--muted);font-size:12.2px}
+.dt-chev{display:inline-flex;align-items:center;color:var(--muted);opacity:.72;flex:none;margin-left:1px}
+.dt-chev .i{width:14px;height:14px}
+.today-chip{min-height:40px;height:40px;padding:0 13px;border-radius:10px;font-size:12.8px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease}
+.today-chip.is-today{background:var(--accent-soft);border:1px solid var(--accent-border);color:var(--accent)}
+.today-chip.is-today:hover:not(:disabled){background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.today-chip.is-today::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.today-chip.go-today{background:var(--accent);border:1px solid var(--accent);color:#fff;box-shadow:0 1px 2px rgba(29,78,216,.2)}
+.today-chip.go-today:hover:not(:disabled){background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}
+.esc-cycle-pick{min-height:40px;height:40px;margin:0;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink2);font-size:12.4px;font-weight:600;gap:6px;flex:1 1 100%;justify-content:space-between;white-space:nowrap;transition:border-color .15s ease,background-color .15s ease}
+.esc-cycle-pick:hover{background:var(--surface);border-color:var(--accent-border)}
+[data-theme="dark"] .esc-cycle-pick:hover{background:var(--surface);border-color:var(--accent-border)}
+.esc-cycle-pick .cyc-lbl{display:inline-flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.esc-cycle-pick .cyc-tag{font-size:10.8px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.esc-cycle-pick .cyc-name{color:var(--navy);font-weight:700}
+[data-theme="dark"] .esc-cycle-pick .cyc-name{color:var(--ink)}
+.esc-cycle-pick .cyc-rng{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.esc-xls-btn{min-height:40px;height:40px;padding:0 14px;border-radius:10px;font-size:12.8px;flex:none}
+@media(min-width:640px){
+  .esc-date-row{width:auto;justify-content:flex-end}
+  .esc-date-main{flex:0 0 auto}
+  .esc-date-stepper{flex:0 0 auto}
+  .esc-date-stepper .pick{padding:0 14px}
+  .esc-cycle-pick{flex:0 0 auto;justify-content:center}
+}
 .esc-divider{height:1px;background:var(--line);margin:13px 0}
 .esc-toolbar-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
 @media(min-width:860px){.esc-toolbar-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end}}
@@ -2660,6 +2695,8 @@ Escala(){
  const kpiLabel=(teamFilter||scaleFilter||showSectorInBar)?`Filtrados (de ${baseAll.length})`:'Efetivo ativo';
  const vacReturns=upcomingVacationReturns(date,all);
  const vacStrip=vacReturnAlertHTML(vacReturns,date);
+ const isToday=date===iso(new Date());
+ const wkShort=weekday(date).slice(0,3);
  const hero=`<div class="hub-hero">
   <div class="hub-hero-top">
    <div class="hub-hero-lead">
@@ -2670,13 +2707,15 @@ Escala(){
     </div>
    </div>
    <div class="esc-date-row">
-    <div class="esc-date-stepper">
-     <button type="button" data-move="-1" aria-label="Dia anterior">${ic('left')}</button>
-     <label class="pick" title="Escolher data"><span>${short(date)}</span><input type="date" id="date" value="${date}" aria-label="Data de consulta"></label>
-     <button type="button" data-move="0" class="today-btn">Hoje</button>
-     <button type="button" data-move="1" aria-label="Próximo dia">${ic('right')}</button>
+    <div class="esc-date-main">
+     <div class="esc-date-stepper">
+      <button type="button" data-move="-1" aria-label="Dia anterior">${ic('left')}</button>
+      <label class="pick" title="Escolher data (${fmt(date)})"><span class="dt-ico">${ic('calendar')}</span><span class="dt-val">${short(date)}</span><span class="dt-wk">· ${wkShort}</span><span class="dt-chev">${ic('down')}</span><input type="date" id="date" value="${date}" aria-label="Data de consulta"></label>
+      <button type="button" data-move="1" aria-label="Próximo dia">${ic('right')}</button>
+     </div>
+     <button type="button" data-move="0" class="today-chip ${isToday?'is-today':'go-today'}"${isToday?' aria-current="date" title="Você está visualizando a data de hoje"':' title="Voltar para a data de hoje"'}>Hoje</button>
     </div>
-    <label class="pick month esc-cycle-pick" title="Escolher mês de medição"><span>${monthName(k)}</span><span>· ${short(measureStart(k))}–${short(measureEnd(k))} ▾</span><input type="month" id="monthfilter" value="${k}" aria-label="Mês da medição"></label>
+    <label class="pick esc-cycle-pick" title="Escolher mês de medição"><span class="cyc-lbl"><span class="cyc-tag">Ciclo</span><span class="cyc-name">${monthName(k)}</span><span class="cyc-rng">${short(measureStart(k))}–${short(measureEnd(k))}</span></span><span class="dt-chev">${ic('down')}</span><input type="month" id="monthfilter" value="${k}" aria-label="Mês da medição"></label>
    </div>
   </div>
   <div style="margin-top:13px">${stats(all)}</div>
@@ -2716,12 +2755,14 @@ Mensal(){
     </div>
    </div>
    <div class="esc-date-row">
-    <div class="esc-date-stepper">
-     <button type="button" data-mstep="-1" aria-label="Mês anterior">${ic('left')}</button>
-     <label class="pick" title="Escolher mês"><span>${monthName(k)} ▾</span><input type="month" id="monthfilter" value="${k}" aria-label="Mês da medição"></label>
-     <button type="button" data-mstep="1" aria-label="Próximo mês">${ic('right')}</button>
+    <div class="esc-date-main">
+     <div class="esc-date-stepper">
+      <button type="button" data-mstep="-1" aria-label="Mês anterior">${ic('left')}</button>
+      <label class="pick" title="Escolher mês de medição"><span class="dt-ico">${ic('calendar')}</span><span class="dt-val">${monthName(k)}</span><span class="dt-chev">${ic('down')}</span><input type="month" id="monthfilter" value="${k}" aria-label="Mês da medição"></label>
+      <button type="button" data-mstep="1" aria-label="Próximo mês">${ic('right')}</button>
+     </div>
+     ${db.people.length?`<button type="button" id="mensal-xls" class="primary esc-xls-btn">${ic('xls')}Excel</button>`:''}
     </div>
-    ${db.people.length?`<button type="button" id="mensal-xls" class="primary" style="min-height:38px;padding:6px 12px;font-size:12.8px">${ic('xls')}Excel</button>`:''}
    </div>
   </div>
   <div class="hub-tabs" role="tablist" aria-label="Modo de visualização mensal">
@@ -2956,12 +2997,14 @@ Dashboard(){
     </div>
    </div>
    <div class="esc-date-row">
-    <div class="esc-date-stepper">
-     <button type="button" data-mstep="-1" aria-label="Mês anterior">${ic('left')}</button>
-     <label class="pick" title="Escolher mês"><span>${monthName(k)} ▾</span><input type="month" id="monthfilter" value="${k}" aria-label="Mês da medição"></label>
-     <button type="button" data-mstep="1" aria-label="Próximo mês">${ic('right')}</button>
+    <div class="esc-date-main">
+     <div class="esc-date-stepper">
+      <button type="button" data-mstep="-1" aria-label="Mês anterior">${ic('left')}</button>
+      <label class="pick" title="Escolher mês de medição"><span class="dt-ico">${ic('calendar')}</span><span class="dt-val">${monthName(k)}</span><span class="dt-chev">${ic('down')}</span><input type="month" id="monthfilter" value="${k}" aria-label="Mês da medição"></label>
+      <button type="button" data-mstep="1" aria-label="Próximo mês">${ic('right')}</button>
+     </div>
+     ${db.people.length?`<button type="button" id="dash-xls" class="primary esc-xls-btn">${ic('xls')}Excel</button>`:''}
     </div>
-    ${db.people.length?`<button type="button" id="dash-xls" class="primary" style="min-height:38px;padding:6px 12px;font-size:12.8px">${ic('xls')}Excel</button>`:''}
    </div>
   </div>
   <div class="dash-hero-filters">${secSel}<div><label for="f-team">Letra</label><select id="f-team" class="full">${options(['',...TEAMS],teamFilter,t=>t||'Todas as letras')}</select></div><div><label for="f-scale">Escala</label><select id="f-scale" class="full">${options(['',...SCALES],scaleFilter,sc=>sc||'Todas as escalas')}</select></div></div>
