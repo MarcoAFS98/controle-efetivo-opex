@@ -1900,6 +1900,29 @@ function driveSectionHTML(groupAttr=''){
 let deferredInstallPrompt=null;
 const isStandaloneApp=()=>Boolean(window.matchMedia?.('(display-mode: standalone)')?.matches||window.navigator?.standalone===true);
 const isIOSDevice=()=>/iphone|ipad|ipod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAndroidDevice=()=>/android/i.test(navigator.userAgent||'');
+function getAndroidApkUrl(){
+ const host=(location.hostname||'').toLowerCase();
+ if(host.endsWith('.github.io')){
+  const owner=host.slice(0,-'.github.io'.length);
+  const seg=(location.pathname||'').split('/').filter(Boolean)[0]||'';
+  const repo=seg||`${owner}.github.io`;
+  return `https://github.com/${owner}/${repo}/releases/download/android-apk/Escala360.apk`;
+ }
+ return '';
+}
+function triggerAndroidApkDownload(){
+ const url=getAndroidApkUrl();
+ if(!url)return notify('O download direto do APK fica disponível ao acessar o Escala360 pelo link do GitHub Pages.','info');
+ const a=document.createElement('a');
+ a.href=url;
+ a.setAttribute('download','Escala360.apk');
+ a.rel='noopener noreferrer';
+ document.body.append(a);
+ a.click();
+ a.remove();
+ notify('Download do Escala360.apk iniciado. Ao concluir, toque no arquivo para instalar no Android.','info');
+}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;if(tab==='Painel')render()});
 window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;notify('Escala360 instalado como aplicativo!');if(tab==='Painel')render()});
 function showInstallGuideDialog(){
@@ -1907,12 +1930,13 @@ function showInstallGuideDialog(){
  const ios=isIOSDevice();
  const steps=ios
   ?'<ol class="pwa-steps"><li>Abra o Escala360 no navegador <b>Safari</b>.</li><li>Toque no ícone <b>Compartilhar</b> (quadrado com seta para cima).</li><li>Role a lista e escolha <b>Adicionar à Tela de Início</b>.</li><li>Confirme em <b>Adicionar</b> para usar como aplicativo.</li></ol>'
-  :'<ol class="pwa-steps"><li>Abra o menu do navegador (<b>⋮</b> no celular ou ícone de instalação na barra de endereços no PC).</li><li>Selecione <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme para criar o atalho e abrir o Escala360 em tela cheia, inclusive offline.</li></ol>';
- o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>Instalar Escala360 como App</h2><p class="muted">Tenha acesso rápido na tela inicial do celular ou computador, com consulta e lançamentos funcionando offline.</p>${steps}<p class="sub" style="margin-top:10px">Dica: no Android (Chrome/Edge) e computador (Chrome/Edge), o botão de instalação direta aparece automaticamente quando o navegador libera o atalho.</p><div class="row" style="margin-top:14px">${deferredInstallPrompt?'<button type="button" id="guide-install-now" class="primary">Instalar agora</button>':''}<button type="button" id="guide-close" class="${deferredInstallPrompt?'':'primary full'}">Fechar</button></div></div>`;
+  :'<ol class="pwa-steps"><li>Abra o menu do navegador (<b>⋮</b> no celular ou ícone de instalação na barra de endereços no PC).</li><li>Selecione <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>.</li><li>Se o Chrome no Android demorar ou não concluir a instalação automática, toque em <b>Baixar APK (Android)</b> abaixo e abra o arquivo baixado para instalar manualmente.</li></ol>';
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>Instalar Escala360 como App</h2><p class="muted">Tenha acesso rápido na tela inicial do celular ou computador, com consulta e lançamentos funcionando offline.</p>${steps}<p class="sub" style="margin-top:10px">Dica: ao instalar via APK no Android, permita a instalação pelo navegador/gerenciador de arquivos quando o aparelho solicitar.</p><div class="row" style="margin-top:14px">${deferredInstallPrompt?'<button type="button" id="guide-install-now" class="primary">Instalar agora</button>':''}${!ios?`<button type="button" id="guide-apk-dl" class="${deferredInstallPrompt?'':'primary'}">${ic('save')}Baixar APK (Android)</button>`:''}<button type="button" id="guide-close" class="${deferredInstallPrompt||!ios?'':'primary full'}">Fechar</button></div></div>`;
  document.body.append(o);
  o.onclick=async e=>{
   if(e.target===o||e.target.id==='guide-close'){o.remove();return}
   if(e.target.id==='guide-install-now'){o.remove();await triggerGuidedInstall()}
+  if(e.target.id==='guide-apk-dl'){o.remove();triggerAndroidApkDownload()}
  };
 }
 async function triggerGuidedInstall(){
@@ -1929,16 +1953,20 @@ async function triggerGuidedInstall(){
 function pwaInstallSectionHTML(groupAttr=''){
  const installed=isStandaloneApp();
  const ready=Boolean(deferredInstallPrompt);
+ const ios=isIOSDevice(),android=isAndroidDevice();
  const statusTxt=installed?'<span class="hub-status-txt ok">Instalado</span>':ready?'<span class="hub-status-txt ok">Pronto para instalar</span>':'<span class="hub-status-txt">Via navegador</span>';
  const msg=installed
   ?'Você está usando o Escala360 instalado neste aparelho, com abertura em tela cheia e funcionamento offline.'
   :ready?'Instale na tela inicial do celular ou no computador para abrir como app dedicado e consultar escalas sem internet.'
-  :'Adicione o atalho do Escala360 à tela inicial do celular ou computador para abrir mais rápido e usar offline.';
+  :'Adicione o atalho do Escala360 à tela inicial do celular ou baixe o instalador direto para Android.';
+ const apkBtn=!ios?`<button type="button" id="pwa-apk-dl" class="${!installed&&!ready&&android?'primary':''}">${ic('save')}Baixar APK (Android)</button>`:'';
  const actions=installed
-  ?`<button type="button" id="pwa-guide">${ic('help')}Dicas de uso offline</button>`
-  :ready?`<button type="button" id="pwa-install" class="primary">${ic('save')}Instalar App</button><button type="button" id="pwa-guide">${ic('help')}Passo a passo</button>`
-  :`<button type="button" id="pwa-guide" class="primary">${ic('save')}Como instalar</button>`;
- return `<section class="hub-card" ${groupAttr}><div class="hub-card-head"><div class="hub-card-title"><span class="card-ico green">${ic('plus')}</span><div><h2>Aplicativo neste aparelho</h2><div class="hub-card-sub">Atalho dedicado e consulta offline</div></div></div>${statusTxt}</div><div class="hub-card-body"><div class="hub-pwa-bar"><p class="muted">${msg}</p><div class="hub-pwa-acts">${actions}</div></div></div></section>`;
+  ?`<button type="button" id="pwa-guide">${ic('help')}Dicas de uso offline</button>${apkBtn}`
+  :ready?`<button type="button" id="pwa-install" class="primary">${ic('save')}Instalar App</button>${apkBtn}<button type="button" id="pwa-guide">${ic('help')}Passo a passo</button>`
+  :android?`${apkBtn}<button type="button" id="pwa-guide">${ic('help')}Como instalar</button>`
+  :`<button type="button" id="pwa-guide" class="primary">${ic('save')}Como instalar</button>${apkBtn}`;
+ const apkHint=!ios?'<p class="sub" style="margin:8px 0 0">No Android, se o navegador não concluir a instalação automática, use <b>Baixar APK (Android)</b> para baixar o instalador direto do GitHub.</p>':'';
+ return `<section class="hub-card" ${groupAttr}><div class="hub-card-head"><div class="hub-card-title"><span class="card-ico green">${ic('plus')}</span><div><h2>Aplicativo neste aparelho</h2><div class="hub-card-sub">Atalho dedicado e consulta offline</div></div></div>${statusTxt}</div><div class="hub-card-body"><div class="hub-pwa-bar"><p class="muted">${msg}</p><div class="hub-pwa-acts">${actions}</div></div>${apkHint}</div></section>`;
 }
 function appShareSectionHTML(groupAttr=''){
  return `<section class="hub-card" ${groupAttr}><div class="hub-card-head"><div class="hub-card-title"><span class="card-ico blue">${ic('share')}</span><div><h2>Compartilhar aplicativo</h2><div class="hub-card-sub">Envie o link do Escala360 para sua equipe</div></div></div></div><div class="hub-card-body"><div class="hub-pwa-bar"><p class="muted">Compartilhe o acesso direto ao Escala360 por WhatsApp, e-mail ou copie o endereço para abrir em outro celular ou computador.</p><div class="hub-pwa-acts"><button type="button" id="app-share-link" class="primary">${ic('share')}Compartilhar link</button><button type="button" id="app-copy-link">${ic('save')}Copiar link</button></div></div></div></section>`;
@@ -4366,6 +4394,7 @@ document.addEventListener('click',async e=>{
  else if(b.id==='sw-audit-csv'){if(!swapAuditRecords().length)return notify('Não há trocas registradas para exportar.','info');download(`trocas-de-turno-${iso(new Date())}.csv`,swapAuditCSV(),'text/csv;charset=utf-8');notify('Histórico de trocas exportado em CSV.')}
  else if(b.id==='pwa-install'){await triggerGuidedInstall()}
  else if(b.id==='pwa-guide'){showInstallGuideDialog()}
+ else if(b.id==='pwa-apk-dl'){triggerAndroidApkDownload()}
  else if(b.id==='app-share-link'){
   const appUrl=location.origin+location.pathname;
   const title='Escala360';
