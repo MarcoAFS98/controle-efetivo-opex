@@ -13,6 +13,7 @@ const PUBLIC_FILES = new Map([
   ['/', { file: 'index.html', type: 'text/html; charset=utf-8' }],
   ['/index.html', { file: 'index.html', type: 'text/html; charset=utf-8' }],
   ['/manifest.webmanifest', { file: 'manifest.webmanifest', type: 'application/manifest+json; charset=utf-8' }],
+  ['/version.json', { file: 'version.json', type: 'application/json; charset=utf-8' }],
   ['/sw.js', { file: 'sw.js', type: 'application/javascript; charset=utf-8' }],
   ['/icon-192.png', { file: 'icon-192.png', type: 'image/png' }],
   ['/icon-512.png', { file: 'icon-512.png', type: 'image/png' }],
@@ -35,7 +36,9 @@ app.use((req, res, next) => {
   const entry = PUBLIC_FILES.get(req.path);
   if (entry) {
     res.type(entry.type);
-    if (req.path === '/sw.js' || req.path === '/index.html' || req.path === '/' || req.path === '/firebase-applet-config.json' || req.path === '/privacidade.html' || req.path === '/termos.html' || req.path === '/manifest.webmanifest' || req.path.startsWith('/icon-')) {
+    if (req.path === '/version.json' || req.path === '/sw.js') {
+      res.set('Cache-Control', 'no-store');
+    } else if (req.path === '/index.html' || req.path === '/' || req.path === '/firebase-applet-config.json' || req.path === '/privacidade.html' || req.path === '/termos.html' || req.path === '/manifest.webmanifest' || req.path.startsWith('/icon-')) {
       res.set('Cache-Control', 'no-cache');
     }
     return res.sendFile(path.join(__dirname, entry.file));
