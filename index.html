@@ -80,6 +80,7 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37
 .danger{color:var(--flt-ink);border-color:var(--flt-bd);background:#fff}
 .danger:hover:not(:disabled){background:var(--flt-bg);border-color:var(--flt)}
 .full{width:100%}
+button.full{max-width:100%;white-space:normal;text-align:center;line-height:1.3}
 [hidden]{display:none!important}
 .num{font-variant-numeric:tabular-nums}
 
@@ -1034,6 +1035,11 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
 .hub-dropzone strong{font-size:13.2px;font-weight:700;color:var(--navy);line-height:1.25}
 [data-theme="dark"] .hub-dropzone strong{color:var(--ink)}
 .hub-dropzone span{font-size:11.8px;color:var(--muted);line-height:1.3}
+.restore-pre-wrap{margin-top:10px}
+.restore-pre-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 14px;min-height:48px;height:auto;white-space:normal;text-align:center;line-height:1.3}
+.restore-pre-title{font-size:13.2px;font-weight:700;color:var(--navy)}
+[data-theme="dark"] .restore-pre-title{color:var(--ink)}
+.restore-pre-meta{font-size:11.6px;font-weight:500;color:var(--muted);word-break:break-word}
 
 /* seletor de mês com setas para Excel */
 .xls-month-bar{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:6px;align-items:center;margin-top:6px}
@@ -3035,7 +3041,7 @@ Backup(){
    ${backupReminderSelectHTML('bk-backup-days')}
    <div class="share-row"><button id="export" class="primary">${ic('save')}Exportar JSON</button><button id="sharejson" class="share-btn" aria-label="Compartilhar backup JSON">${ic('share')}Compartilhar</button></div>
    <label class="hub-dropzone${ro?' disabled':''}" for="import"><span class="hub-dropzone-ico">${ic('upload')}</span><strong>Restaurar backup JSON</strong><span>Clique ou arraste um arquivo .json aqui · cria ponto de retorno automático</span><input type="file" id="import" accept=".json,.txt,application/json,text/plain" ${ro?'disabled':''}></label>
-   ${!ro&&pre?`<p style="margin:10px 0 0"><button type="button" id="restore-pre" class="full">Desfazer última restauração (${new Date(pre.at).toLocaleString('pt-BR')} · ${pre.count} colab.)</button></p>`:''}
+   ${!ro&&pre?`<div class="restore-pre-wrap"><button type="button" id="restore-pre" class="full restore-pre-btn"><span class="restore-pre-title">Desfazer última restauração</span><span class="restore-pre-meta">${new Date(pre.at).toLocaleString('pt-BR')} · ${pre.count} colab.</span></button></div>`:''}
   </div>
  </section>`;
  const driveCard=driveSectionHTML(`data-hub-group="seguranca"${vis('seguranca')}`);
