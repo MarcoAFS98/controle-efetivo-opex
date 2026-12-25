@@ -413,7 +413,11 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
 .choices .FER.selected{background:var(--fer);border-color:var(--fer)}
 .choices button.selected{color:#fff}
 .sheet-actions{display:grid;gap:7px}
-.sheet-actions button{justify-content:flex-start;min-height:46px}
+.sheet-actions button,.sheet-actions a.share-opt-link{justify-content:flex-start;min-height:46px}
+.sheet-actions a.share-opt-link{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13.5px;font-weight:600;text-decoration:none;cursor:pointer;transition:background .12s ease,border-color .12s ease}
+.sheet-actions a.share-opt-link:hover{background:var(--soft);border-color:var(--accent-border)}
+.sheet-actions a.share-opt-link.wa{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+[data-theme="dark"] .sheet-actions a.share-opt-link.wa{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.35);color:#6ee7b7}
 .sheet-actions .sep{margin-top:8px}
 .ask{z-index:50;align-items:center;padding:20px}
 .ask .dialog{border-radius:16px;max-width:400px}
@@ -789,6 +793,15 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
 .ov-unit-nums{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .ov-unit-nums b{color:var(--ink);font-weight:700}
 .ov-unit-meta{margin-top:5px;font-size:11.6px;color:var(--muted);line-height:1.35}
+.dash-module-card{margin-top:12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--soft);overflow:hidden}
+.dash-module-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px}
+.dash-module-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.dash-module-txt{min-width:0}
+.dash-module-txt strong{display:block;font-size:13.8px;color:var(--navy);line-height:1.25}
+[data-theme="dark"] .dash-module-txt strong{color:var(--ink)}
+.dash-module-txt span{display:block;font-size:12px;color:var(--muted);margin-top:1px;line-height:1.3}
+.dash-module-head button{flex:none;min-height:34px;padding:5px 13px;font-size:12.5px}
+.dash-module-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin:0;border-top:1px solid var(--line);background:var(--surface);font-size:12.8px;font-weight:600;color:var(--ink2);cursor:pointer}
 .painel-legal{margin:18px 0 4px;text-align:center;font-size:12px;color:var(--muted);line-height:1.5}
 .painel-legal a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 .painel-legal a:hover{color:var(--accent)}
@@ -1170,21 +1183,65 @@ const csvSafe=v=>{let s=String(v??'');if(/^[\t\r ]*[=+\-@]/.test(s))s="'"+s;retu
 const csvText=rows=>'\uFEFF'+rows.map(r=>r.map(v=>{v=csvSafe(v);return /[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\r\n')+'\r\n';
 function downloadBlob(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 function download(name,text,type){downloadBlob(name,new Blob([text],{type}))}
+function shareOptionsDialog({name='',blob=null,title='Escala360',textPayload='',isFile=false,subtitle=''}){
+ const unitLbl=db.unit?` · ${db.unit}`:'';
+ const msg=isFile
+  ?`${title}${unitLbl}\nArquivo: ${name}\n(Anexe o arquivo baixado no seu aparelho ao enviar.)`
+  :textPayload;
+ const waUrl=`https://wa.me/?text=${encodeURIComponent(msg)}`;
+ const mailUrl=`mailto:?subject=${encodeURIComponent(title+unitLbl)}&body=${encodeURIComponent(msg)}`;
+ const sub=subtitle||(isFile
+  ?`O arquivo "${name}" foi salvo no seu aparelho. Este navegador não permite anexar esse formato automaticamente — escolha abaixo por onde enviar e anexe o arquivo baixado.`
+  :'Escolha abaixo por onde enviar a mensagem.');
+ const o=document.createElement('div');o.className='overlay';
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true">
+  <div class="ws-dialog-head"><div><h2>${ic('share')}Compartilhar</h2><p class="ws-dialog-sub">${esc(title)}${name?' · '+esc(name):''}</p></div><button type="button" id="sh-x" class="ws-close-x" aria-label="Fechar">×</button></div>
+  <p class="muted" style="margin:0 0 12px">${esc(sub)}</p>
+  <div class="sheet-actions">
+   <a class="share-opt-link wa" href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" id="sh-wa">${ic('share')}Abrir WhatsApp</a>
+   <a class="share-opt-link" href="${esc(mailUrl)}" id="sh-mail">${ic('share')}Enviar por E-mail</a>
+   ${textPayload?`<button type="button" id="sh-copy">${ic('save')}${isFile?'Copiar conteúdo do arquivo':'Copiar mensagem'}</button>`:''}
+   ${isFile&&blob?`<button type="button" id="sh-dl">${ic('save')}Baixar arquivo novamente</button>`:''}
+   <button type="button" id="sh-close">Fechar</button>
+  </div>
+ </div>`;
+ document.body.append(o);
+ o.onclick=async e=>{
+  const t=e.target.closest('button,a')||e.target;
+  if(e.target===o||t.id==='sh-close'||t.id==='sh-x'){o.remove();return}
+  if(t.id==='sh-dl'&&blob){downloadBlob(name,blob);notify(`Arquivo ${name} baixado.`);return}
+  if(t.id==='sh-copy'&&textPayload){
+   try{await navigator.clipboard.writeText(textPayload);notify(isFile?'Conteúdo copiado para a área de transferência!':'Mensagem copiada! Cole no WhatsApp ou e-mail.')}
+   catch(err){notify('Não foi possível copiar automaticamente neste navegador.')}
+   o.remove();return;
+  }
+  if(t.id==='sh-wa'||t.id==='sh-mail'){setTimeout(()=>o.remove(),150)}
+ };
+}
 async function shareFile(name,data,type,title='Escala360'){
- const blob=data instanceof Blob?data:new Blob([data],{type});
+ const cleanType=String(type||(data instanceof Blob?data.type:'')||'application/octet-stream').split(';')[0].trim().toLowerCase();
+ const blob=data instanceof Blob?data:new Blob([data],{type:type||cleanType});
+ const textPayload=typeof data==='string'?data:'';
  try{
   if(typeof File!=='undefined'&&navigator.share&&navigator.canShare){
-   const file=new File([blob],name,{type:type||blob.type});
-   if(navigator.canShare({files:[file]})){
-    await navigator.share({title,text:name,files:[file]});
-    return 'shared';
+   const candidates=[new File([blob],name,{type:cleanType})];
+   if(cleanType==='application/json'||/\.json$/i.test(name)){
+    candidates.push(new File([blob],name.replace(/\.json$/i,'.json.txt'),{type:'text/plain'}));
+   }else if(cleanType==='text/csv'||/\.csv$/i.test(name)){
+    candidates.push(new File([blob],name.replace(/\.csv$/i,'.csv.txt'),{type:'text/plain'}));
+   }
+   for(const file of candidates){
+    if(navigator.canShare({files:[file]})){
+     await navigator.share({title,text:`${title} · ${file.name}`,files:[file]});
+     return 'shared';
+    }
    }
   }
  }catch(err){
   if(err?.name==='AbortError')return 'cancelled';
  }
  downloadBlob(name,blob);
- notify('Envio direto não disponível neste navegador; o arquivo foi baixado.');
+ shareOptionsDialog({name,blob,title,textPayload,isFile:true});
  return 'downloaded';
 }
 const peopleCSV=()=>csvText([['Matrícula','Nome','Letra','Escala','Função','Setor'],...db.people.map(p=>[p.id,p.name,p.team,p.scale,p.role,sectorName(p)])]);
@@ -1203,11 +1260,49 @@ const holidaysTemplateCSV=()=>csvText([
  ['31/12/2026','Ponte','Ponte de Ano Novo (EXEMPLO)']
 ]);
 const PRE_RESTORE_KEY='efetivo19-pre-restore-v1';
+const BACKUP_SNOOZE_KEY='escala360_backup_snooze_v1';
+const BACKUP_FIRST_DATA_KEY='escala360_backup_first_v1';
+const BACKUP_REMINDER_OPTIONS=[
+ {v:1,l:'Diário · a cada 24h (padrão)'},
+ {v:3,l:'A cada 3 dias'},
+ {v:7,l:'A cada 7 dias'},
+ {v:15,l:'A cada 15 dias'},
+ {v:30,l:'A cada 30 dias'}
+];
+const BACKUP_VALID_DAYS=[1,3,7,15,30];
+function getBackupReminderDays(){
+ const raw=Number(db.prefs?.backupReminderDays);
+ return BACKUP_VALID_DAYS.includes(raw)?raw:1;
+}
+function getBackupSnoozeUntil(){try{return Number(localStorage.getItem(BACKUP_SNOOZE_KEY)||0)||0}catch(e){return 0}}
+function snoozeBackupReminder(){
+ const days=Math.max(1,getBackupReminderDays());
+ try{localStorage.setItem(BACKUP_SNOOZE_KEY,String(Date.now()+days*864e5))}catch(e){}
+ dismissedBackupAt=db.updatedAt||'init';
+ render();
+ notify(`Lembrete de backup adiado por ${days} ${days===1?'dia':'dias'}.`,'info');
+}
+function getFirstDataMs(){
+ try{
+  const saved=Number(localStorage.getItem(BACKUP_FIRST_DATA_KEY)||0);
+  if(saved>0)return saved;
+  const now=Date.now();
+  localStorage.setItem(BACKUP_FIRST_DATA_KEY,String(now));
+  return now;
+ }catch(e){return Date.now()}
+}
+function backupReminderSelectHTML(id='bk-backup-days'){
+ const cur=getBackupReminderDays();
+ return `<label for="${id}">Frequência do lembrete de backup</label><select id="${id}" class="full" data-backupdays="1">${BACKUP_REMINDER_OPTIONS.map(o=>`<option value="${o.v}" ${cur===o.v?'selected':''}>${o.l}</option>`).join('')}</select>`;
+}
 function getPreRestoreMeta(){try{const raw=localStorage.getItem(PRE_RESTORE_KEY);if(!raw)return null;const p=JSON.parse(raw);return p&&p.data?{at:p.at||'',count:(p.data.people||[]).length}:null}catch(e){return null}}
 function buildBackupPayload(){return JSON.stringify({unit:String(db.unit||''),people:db.people||[],changes:db.changes||{},periods:db.periods||[],he:db.he||[],holidays:db.holidays||[],hePrev:db.hePrev||{},rules:getCovRules(),history:db.history||[],prefs:{...(db.prefs||{})},updatedAt:db.updatedAt||'',app:'Escala360',schemaVersion:1,exportedAt:new Date().toISOString()},null,2)}
 function getBackupMeta(){try{const raw=localStorage.getItem(BACKUP_META_KEY);return raw?JSON.parse(raw):null}catch(e){return null}}
 function markBackupSynced(target='JSON local'){
- try{localStorage.setItem(BACKUP_META_KEY,JSON.stringify({at:new Date().toISOString(),target,dbUpdatedAt:db.updatedAt||''}))}catch(e){}
+ try{
+  localStorage.setItem(BACKUP_META_KEY,JSON.stringify({at:new Date().toISOString(),target,dbUpdatedAt:db.updatedAt||''}));
+  localStorage.removeItem(BACKUP_SNOOZE_KEY);
+ }catch(e){}
  dismissedBackupAt='';
  render();
 }
@@ -1220,17 +1315,32 @@ function isBackupPending(){
  if(!db.updatedAt)return false;
  return db.updatedAt!==m.dbUpdatedAt&&new Date(db.updatedAt).getTime()>new Date(m.at).getTime();
 }
-function backupStatusHTML(){
- const m=getBackupMeta(),pending=isBackupPending(),st=window.syncState||{};
- const cloudLine=st.status==='signed_in'&&st.activeWorkspaceId?`<div class="sub" style="margin-top:3px">Nuvem ativa (${esc(st.activeWorkspace?.name||'Unidade')})${st.lastSyncAt?' · sincronizado em '+new Date(st.lastSyncAt).toLocaleString('pt-BR'):''}.</div>`:'';
- if(!hasAnyData())return `<div class="backup-status"><div>Ainda não há dados para fazer backup.${cloudLine}</div></div>`;
- const ageDays=m?.at?Math.floor((Date.now()-new Date(m.at).getTime())/864e5):999;
- if(pending||ageDays>=7){
-  const last=m?.at?`Último arquivo de backup em ${new Date(m.at).toLocaleString('pt-BR')} (${esc(m.target||'local')}).`:'Nenhum backup em arquivo realizado ainda neste aparelho.';
-  const title=pending?'Backup em arquivo pendente':'Recomendado renovar cópia de segurança (7+ dias)';
-  return `<div class="backup-status dirty"><div><b>${title}</b><div class="sub">${last} Exporte JSON local ou envie para o Google Drive.</div>${cloudLine}</div></div>`;
+function isBackupBannerDue(){
+ if(!hasAnyData()||isCloudReadOnly())return false;
+ const days=getBackupReminderDays();
+ if(Date.now()<getBackupSnoozeUntil())return false;
+ const thresholdMs=days*864e5;
+ const m=getBackupMeta();
+ if(!m||!m.at){
+  const firstMs=getFirstDataMs();
+  return (Date.now()-firstMs)>=thresholdMs;
  }
- return `<div class="backup-status ok"><div><b>Backup em dia</b><div class="sub">Último backup em ${new Date(m.at).toLocaleString('pt-BR')} (${esc(m.target||'local')}).</div>${cloudLine}</div></div>`;
+ if(!isBackupPending())return false;
+ const lastMs=new Date(m.at).getTime();
+ return Number.isFinite(lastMs)&&(Date.now()-lastMs)>=thresholdMs;
+}
+function backupStatusHTML(){
+ const m=getBackupMeta(),pending=isBackupPending(),days=getBackupReminderDays(),st=window.syncState||{};
+ const cloudLine=st.status==='signed_in'&&st.activeWorkspaceId?`<div class="sub" style="margin-top:3px">Nuvem ativa (${esc(st.activeWorkspace?.name||'Unidade')})${st.lastSyncAt?' · sincronizado em '+new Date(st.lastSyncAt).toLocaleString('pt-BR'):''}.</div>`:'';
+ const cadLine=`<div class="sub" style="margin-top:2px">Lembrete de backup: a cada ${days} ${days===1?'dia':'dias'}.</div>`;
+ if(!hasAnyData())return `<div class="backup-status"><div>Ainda não há dados para fazer backup.${cloudLine}${cadLine}</div></div>`;
+ const ageDays=m?.at?Math.floor((Date.now()-new Date(m.at).getTime())/864e5):999;
+ if(pending||ageDays>=days){
+  const last=m?.at?`Último arquivo de backup em ${new Date(m.at).toLocaleString('pt-BR')} (${esc(m.target||'local')}).`:'Nenhum backup em arquivo realizado ainda neste aparelho.';
+  const title=pending?'Não esqueça de fazer um backup antes de sair':`Recomendado renovar cópia de segurança (${days}+ dias)`;
+  return `<div class="backup-status dirty"><div><b>${ic('alert')} ${title}</b><div class="sub" style="margin-top:3px">${last} Exporte em JSON abaixo ou envie para o Google Drive para manter seus dados seguros.</div>${cloudLine}${cadLine}</div></div>`;
+ }
+ return `<div class="backup-status ok"><div><b>Backup em dia</b><div class="sub">Último backup em ${new Date(m.at).toLocaleString('pt-BR')} (${esc(m.target||'local')}).</div>${cloudLine}${cadLine}</div></div>`;
 }
 const isPlainObj=v=>Boolean(v)&&typeof v==='object'&&!Array.isArray(v);
 function validateBackup(o){
@@ -1249,7 +1359,8 @@ function validateBackup(o){
   navMode:o.prefs.navMode==='bottom'?'bottom':'drawer',
   showDashboard:Boolean(o.prefs.showDashboard),
   defaultSector:typeof o.prefs.defaultSector==='string'?o.prefs.defaultSector.trim().slice(0,60):'',
-  consultOtherTeams:Boolean(o.prefs.consultOtherTeams)
+  consultOtherTeams:Boolean(o.prefs.consultOtherTeams),
+  backupReminderDays:BACKUP_VALID_DAYS.includes(Number(o.prefs.backupReminderDays))?Number(o.prefs.backupReminderDays):1
  }:{};
  return {
   unit:String(o.unit||'').trim().slice(0,60),
@@ -2223,7 +2334,7 @@ Cadastro(){
  return `<div class="tools"><input id="search" type="search" placeholder="Buscar nome, matrícula, função ou equipe" aria-label="Buscar colaborador" value="${esc(query)}"><button class="primary" id="add" ${ro?'disabled':''}>${ic('plus')}Incluir</button></div><div class="escala-quick-bar" style="margin:0 0 12px">${actBtns}</div>${secFilterHTML}<div id="edit"></div><section class="list"><h2>${ic('users')}Colaboradores${titleSub}</h2><div id="cadlist">${cadRows()}</div></section>`;
 },
 Feriados(){return `<div class="two-col"><section><h2>${ic('flag')}Feriados e pontes</h2><label>Data</label><input type="date" id="hdate" class="full" value="${date}"><label>Tipo</label><select id="htype" class="full"><option>Feriado</option><option>Ponte</option></select><label>Descrição</label><input id="hname" class="full" placeholder="Ex.: Natal"><p><button id="hsave" class="primary full">Salvar data</button></p><details><summary class="sub">Como a regra é aplicada</summary><p class="muted">ADM: folga prevista no feriado/ponte. Turnos: HE 100% prevista quando houver jornada. Trabalho lançado como presença em dia de folga: HE 100% prevista. Extensão normal: HE 50%. Confira os horários e as regras do acordo antes de fechar a medição.</p></details></section>${block('Datas cadastradas',db.holidays.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(h=>`<div class="line"><div><b>${fmt(h.date)}</b> · ${esc(h.type)}<div class="sub">${esc(h.name)}</div></div><button class="danger" data-hdel="${esc(h.date)}">Excluir</button></div>`).join(''))}</div>`},
-Backup(){const mk=monthKey(date),ro=isCloudReadOnly(),pre=getPreRestoreMeta();return `<div class="backup-grid"><section><h2>${ic('settings')}Identificação da operação</h2><label for="unit">Empresa ou unidade (opcional)</label><input id="unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central" ${ro?'disabled':''}><p><button id="unitsave" class="primary full" ${ro?'disabled':''}>Salvar identificação</button></p></section><section><h2>${ic('drive')}Backup local</h2>${backupStatusHTML()}<p class="muted">Exporte antes de atualizar o app, restaurar arquivos ou trocar de aparelho. No celular, use <b>Compartilhar</b> para enviar direto por WhatsApp ou e-mail. Restaurar cria um ponto de retorno automático neste aparelho.</p><div class="share-row"><button id="export" class="primary">${ic('save')}Exportar JSON</button><button id="sharejson" class="share-btn" aria-label="Compartilhar backup JSON">${ic('share')}Compartilhar</button></div><label>Restaurar backup JSON</label><input type="file" id="import" class="full" accept=".json" ${ro?'disabled':''}>${!ro&&pre?`<p style="margin:10px 0 0"><button type="button" id="restore-pre" class="full">Desfazer última restauração (${new Date(pre.at).toLocaleString('pt-BR')} · ${pre.count} colab.)</button></p>`:''}</section>${driveSectionHTML()}<section><h2>${ic('xls')}Fechamento da medição (Excel)</h2><p class="muted">Gera arquivo <b>.xlsx</b> pronto para copiar/colar na sua planilha (aba <b>Medição</b> de <b>-16</b> a <b>-15</b> com as cores PRS/FLG/FLT/FER), além das abas <b>Resumo HE</b> e <b>Lançamentos HE</b>.</p><label for="xlsmonth">Mês da medição</label><input type="month" id="xlsmonth" class="full" value="${mk}"><p class="sub" id="xlsrange">Período: ${fmt(measureStart(mk))} a ${fmt(measureEnd(mk))}</p><div class="share-row"><button id="xlsexport" class="primary">${ic('save')}Baixar Excel (.xlsx)</button><button id="xlsshare" class="share-btn" aria-label="Compartilhar medição em Excel">${ic('share')}Compartilhar</button></div></section><section><h2>${ic('save')}Exportar em CSV</h2><p class="muted">Mesmo formato aceito pela importação. O CSV não leva lançamentos, HE, férias nem inativações: para isso use o backup JSON. O arquivo do cadastro contém dados pessoais; não publique.</p><div class="share-row" style="margin-bottom:8px"><button id="csvpeople">${ic('save')}Exportar cadastro (CSV)</button><button id="sharecsvpeople" class="share-btn" aria-label="Compartilhar cadastro CSV">${ic('share')}Compartilhar</button></div><div class="share-row"><button id="csvhol">${ic('save')}Exportar feriados (CSV)</button><button id="sharecsvhol" class="share-btn" aria-label="Compartilhar feriados CSV">${ic('share')}Compartilhar</button></div></section><section><h2>${ic('upload')}Importar feriados e pontes</h2><p class="muted">CSV ou Excel (.xlsx), colunas Data, Tipo e Descrição. Use Feriado ou Ponte. No Excel, aba Feriados. Datas em AAAA-MM-DD ou DD/MM/AAAA. Atualiza as datas informadas, sem apagar as demais.</p><p><button id="tplhol" class="full">${ic('save')}Baixar planilha modelo (CSV)</button></p><input type="file" id="hsheet" class="full" accept=".csv,.xlsx" ${ro?'disabled':''}><div id="hpreview"></div></section><section><h2>${ic('upload')}Importar cadastro</h2><p class="muted">Use a planilha modelo para evitar erros de formato. Aceita Excel (.xlsx, aba Cadastro) ou CSV UTF-8. Apague as linhas de exemplo antes de enviar. Ausentes na planilha não são excluídos.</p><p><button id="tplpeople" class="full">${ic('save')}Baixar planilha modelo (CSV)</button></p><details style="margin:6px 0 10px"><summary class="sub">Ver colunas e valores aceitos</summary><p class="muted"><b>Colunas obrigatórias:</b> Matrícula, Nome, Letra, Escala e Função.<br><b>Coluna opcional:</b> Setor (para subdividir equipes).<br><b>Letra:</b> ${TEAMS.join(', ')}<br><b>Escala:</b> ${SCALES.join(', ')}<br><b>Dica Excel:</b> se salvar em .xlsx, mantenha os dados na aba chamada <b>Cadastro</b>.</p></details><input type="file" id="sheet" class="full" accept=".xlsx,.csv" ${ro?'disabled':''}><div id="preview"></div></section></div>`},
+Backup(){const mk=monthKey(date),ro=isCloudReadOnly(),pre=getPreRestoreMeta(),pending=isBackupPending();const exitHint=!ro&&pending?`<div class="backup-bar" role="status" style="margin:0 0 12px"><span>${ic('alert')} <b>Não esqueça de fazer um backup antes de sair</b> — há alterações ainda não salvas em arquivo ou no Google Drive.</span></div>`:'';return `${exitHint}<div class="backup-grid"><section><h2>${ic('settings')}Identificação da operação</h2><label for="unit">Empresa ou unidade (opcional)</label><input id="unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central" ${ro?'disabled':''}><p><button id="unitsave" class="primary full" ${ro?'disabled':''}>Salvar identificação</button></p></section><section><h2>${ic('drive')}Backup local</h2>${backupStatusHTML()}${backupReminderSelectHTML('bk-backup-days')}<p class="muted" style="margin-top:8px">Exporte antes de atualizar o app, restaurar arquivos ou trocar de aparelho. No celular, use <b>Compartilhar</b> para enviar direto por WhatsApp ou e-mail. Restaurar cria um ponto de retorno automático neste aparelho.</p><div class="share-row"><button id="export" class="primary">${ic('save')}Exportar JSON</button><button id="sharejson" class="share-btn" aria-label="Compartilhar backup JSON">${ic('share')}Compartilhar</button></div><label>Restaurar backup JSON</label><input type="file" id="import" class="full" accept=".json,.txt,application/json,text/plain" ${ro?'disabled':''}>${!ro&&pre?`<p style="margin:10px 0 0"><button type="button" id="restore-pre" class="full">Desfazer última restauração (${new Date(pre.at).toLocaleString('pt-BR')} · ${pre.count} colab.)</button></p>`:''}</section>${driveSectionHTML()}<section><h2>${ic('xls')}Fechamento da medição (Excel)</h2><p class="muted">Gera arquivo <b>.xlsx</b> pronto para copiar/colar na sua planilha (aba <b>Medição</b> de <b>-16</b> a <b>-15</b> com as cores PRS/FLG/FLT/FER), além das abas <b>Resumo HE</b> e <b>Lançamentos HE</b>.</p><label for="xlsmonth">Mês da medição</label><input type="month" id="xlsmonth" class="full" value="${mk}"><p class="sub" id="xlsrange">Período: ${fmt(measureStart(mk))} a ${fmt(measureEnd(mk))}</p><div class="share-row"><button id="xlsexport" class="primary">${ic('save')}Baixar Excel (.xlsx)</button><button id="xlsshare" class="share-btn" aria-label="Compartilhar medição em Excel">${ic('share')}Compartilhar</button></div></section><section><h2>${ic('save')}Exportar em CSV</h2><p class="muted">Mesmo formato aceito pela importação. O CSV não leva lançamentos, HE, férias nem inativações: para isso use o backup JSON. O arquivo do cadastro contém dados pessoais; não publique.</p><div class="share-row" style="margin-bottom:8px"><button id="csvpeople">${ic('save')}Exportar cadastro (CSV)</button><button id="sharecsvpeople" class="share-btn" aria-label="Compartilhar cadastro CSV">${ic('share')}Compartilhar</button></div><div class="share-row"><button id="csvhol">${ic('save')}Exportar feriados (CSV)</button><button id="sharecsvhol" class="share-btn" aria-label="Compartilhar feriados CSV">${ic('share')}Compartilhar</button></div></section><section><h2>${ic('upload')}Importar feriados e pontes</h2><p class="muted">CSV ou Excel (.xlsx), colunas Data, Tipo e Descrição. Use Feriado ou Ponte. No Excel, aba Feriados. Datas em AAAA-MM-DD ou DD/MM/AAAA. Atualiza as datas informadas, sem apagar as demais.</p><p><button id="tplhol" class="full">${ic('save')}Baixar planilha modelo (CSV)</button></p><input type="file" id="hsheet" class="full" accept=".csv,.xlsx" ${ro?'disabled':''}><div id="hpreview"></div></section><section><h2>${ic('upload')}Importar cadastro</h2><p class="muted">Use a planilha modelo para evitar erros de formato. Aceita Excel (.xlsx, aba Cadastro) ou CSV UTF-8. Apague as linhas de exemplo antes de enviar. Ausentes na planilha não são excluídos.</p><p><button id="tplpeople" class="full">${ic('save')}Baixar planilha modelo (CSV)</button></p><details style="margin:6px 0 10px"><summary class="sub">Ver colunas e valores aceitos</summary><p class="muted"><b>Colunas obrigatórias:</b> Matrícula, Nome, Letra, Escala e Função.<br><b>Coluna opcional:</b> Setor (para subdividir equipes).<br><b>Letra:</b> ${TEAMS.join(', ')}<br><b>Escala:</b> ${SCALES.join(', ')}<br><b>Dica Excel:</b> se salvar em .xlsx, mantenha os dados na aba chamada <b>Cadastro</b>.</p></details><input type="file" id="sheet" class="full" accept=".xlsx,.csv" ${ro?'disabled':''}><div id="preview"></div></section></div>`},
 Dashboard(){
  const k=monthKey(date),sectors=allSectors(),d=computeDashData(k,teamFilter,scaleFilter,sectorFilter);
  const syncSt=window.syncState||{};
@@ -2267,12 +2378,13 @@ Dashboard(){
  return toolbar+multiBar+kpis+charts+lower;
 },
 Painel(){
- const rules=getCovRules(),showDash=Boolean(db.prefs?.showDashboard),dark=db.prefs?.theme==='dark',consultOn=isConsultEnabled(),navMode=db.prefs?.navMode==='bottom'?'bottom':'drawer',canSwitchNav=isCompactNavViewport(),defSec=String(db.prefs?.defaultSector||'').trim(),sectors=allSectors(),ro=isCloudReadOnly();
+ const rules=getCovRules(),showDash=Boolean(db.prefs?.showDashboard),dark=db.prefs?.theme==='dark',consultOn=isConsultEnabled(),navMode=db.prefs?.navMode==='bottom'?'bottom':'drawer',canSwitchNav=isCompactNavViewport(),defSec=String(db.prefs?.defaultSector||'').trim(),sectors=allSectors(),ro=isCloudReadOnly(),signedIn=window.syncState?.status==='signed_in'||window.driveState?.status==='signed_in';
  return `<div class="backup-grid">
   ${pwaInstallSectionHTML()}
   ${teamSyncSectionHTML()}
-  <section><h2>${ic('settings')}Identificação, filtro e módulos</h2><p class="muted">Configurações gerais da operação, setor padrão neste aparelho, modo de visualização e recursos no menu.</p><label for="cp-unit">Empresa ou unidade (opcional)</label><input id="cp-unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central" ${ro?'disabled':''}><label for="cp-defsector">Setor / equipe padrão neste dispositivo (opcional)</label><input id="cp-defsector" list="dl-sectors" class="full" maxlength="60" value="${esc(defSec)}" placeholder="Todas as equipes"><datalist id="dl-sectors">${sectors.map(s=>`<option value="${esc(s)}">`).join('')}</datalist><p class="sub" style="margin:4px 0 0">No modo Supervisão, o app foca nesta equipe no dia a dia.</p><label class="theme-switch-row" for="cp-consult"><span class="theme-switch-info"><span class="card-ico blue">${ic('users')}</span><div><strong>Consulta de outras equipes (Modo Gestão)</strong><span class="sub">Desligado: visão focada na sua equipe (Supervisão). Ligado: visão geral de todos os setores e atalho rápido na Escala e Medição (Gerência/Coordenação).</span></div></span><input type="checkbox" id="cp-consult" class="switch-pill" role="switch" ${consultOn?'checked':''}></label><label class="theme-switch-row" for="cp-theme"><span class="theme-switch-info"><span class="card-ico purple">${ic('moon')}</span><div><strong>Tema noturno</strong><span class="sub">Reduz o brilho da tela em ambientes escuros</span></div></span><input type="checkbox" id="cp-theme" class="switch-pill" role="switch" ${dark?'checked':''}></label><div id="cp-navmode-wrap" class="cp-navmode-wrap"><label for="cp-navmode">Navegação mobile e tablet</label><select id="cp-navmode" class="full" ${canSwitchNav?'':'disabled'}><option value="drawer" ${navMode!=='bottom'?'selected':''}>Menu superior (padrão)</option><option value="bottom" ${navMode==='bottom'?'selected':''}>Barra inferior fixa</option></select><p class="sub" style="margin:4px 0 0">Na barra inferior, o Painel fica no topo.</p></div><div class="cov-rules" style="margin-top:12px"><div class="sec-head" style="margin-bottom:6px"><div><b style="color:var(--navy);font-size:13.8px">Dashboard executivo</b><div class="sub">Indicadores, gráficos e alertas operacionais</div></div><span class="card-ico blue">${ic('dashboard')}</span></div><label class="cov-check" style="margin-top:4px"><input type="checkbox" id="cp-dash" ${showDash?'checked':''}>Exibir aba Dashboard no menu principal (por último)</label><p style="margin:10px 0 0"><button type="button" id="cp-opendash" class="full">${ic('dashboard')}Abrir Dashboard executivo</button></p></div></section>
+  <section><h2>${ic('settings')}Identificação, filtro e módulos</h2><p class="muted">Configurações gerais da operação, setor padrão neste aparelho, modo de visualização e recursos no menu.</p><label for="cp-unit">Empresa ou unidade (opcional)</label><input id="cp-unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central" ${ro?'disabled':''}><label for="cp-defsector">Setor / equipe padrão neste dispositivo (opcional)</label><input id="cp-defsector" list="dl-sectors" class="full" maxlength="60" value="${esc(defSec)}" placeholder="Todas as equipes"><datalist id="dl-sectors">${sectors.map(s=>`<option value="${esc(s)}">`).join('')}</datalist><p class="sub" style="margin:4px 0 0">No modo Supervisão, o app foca nesta equipe no dia a dia.</p><label class="theme-switch-row" for="cp-consult"><span class="theme-switch-info"><span class="card-ico blue">${ic('users')}</span><div><strong>Consulta de outras equipes (Modo Gestão)</strong><span class="sub">Desligado: visão focada na sua equipe (Supervisão). Ligado: visão geral de todos os setores e atalho rápido na Escala e Medição (Gerência/Coordenação).</span></div></span><input type="checkbox" id="cp-consult" class="switch-pill" role="switch" ${consultOn?'checked':''}></label><label class="theme-switch-row" for="cp-theme"><span class="theme-switch-info"><span class="card-ico purple">${ic('moon')}</span><div><strong>Tema noturno</strong><span class="sub">Reduz o brilho da tela em ambientes escuros</span></div></span><input type="checkbox" id="cp-theme" class="switch-pill" role="switch" ${dark?'checked':''}></label><div id="cp-navmode-wrap" class="cp-navmode-wrap"><label for="cp-navmode">Navegação mobile e tablet</label><select id="cp-navmode" class="full" ${canSwitchNav?'':'disabled'}><option value="drawer" ${navMode!=='bottom'?'selected':''}>Menu superior (padrão)</option><option value="bottom" ${navMode==='bottom'?'selected':''}>Barra inferior fixa</option></select><p class="sub" style="margin:4px 0 0">Na barra inferior, o Painel fica no topo.</p></div><div class="dash-module-card"><div class="dash-module-head"><div class="dash-module-info"><span class="card-ico blue">${ic('dashboard')}</span><div class="dash-module-txt"><strong>Dashboard executivo</strong><span>Indicadores, gráficos e alertas operacionais</span></div></div><button type="button" id="cp-opendash" class="primary">Abrir</button></div><label class="dash-module-toggle" for="cp-dash"><span>Exibir aba no menu principal</span><input type="checkbox" id="cp-dash" class="switch-pill" role="switch" ${showDash?'checked':''}></label></div></section>
   <section><h2>${ic('flag')}Regras de descanso e troca de turno</h2><p class="muted">Limites usados para validar trocas de turno, sugerir coberturas e alertar sobre horas extras.</p><div class="cov-rule-grid"><div><label for="cp-rest">Descanso mín. entre turnos (h)</label><input id="cp-rest" type="number" min="11" max="48" step="1" value="${Math.max(11,rules.minRestHours)}"></div><div><label for="cp-he">Alerta HE/mês (h)</label><input id="cp-he" type="number" min="0" max="200" step="1" value="${rules.maxMonthlyHeHours}"></div><div><label for="cp-days">Máx. dias seguidos (6x3)</label><input id="cp-days" type="number" min="1" max="14" step="1" value="${rules.maxConsecDays}"></div><div><label for="cp-nights">Máx. noites seguidas (4x4)</label><input id="cp-nights" type="number" min="1" max="14" step="1" value="${rules.maxConsecNights}"></div></div><label for="cp-streakmode">Ao exceder dias ou noites seguidas</label><select id="cp-streakmode" class="full"><option value="block" ${rules.streakMode!=='confirm'?'selected':''}>Bloquear operação automaticamente</option><option value="confirm" ${rules.streakMode==='confirm'?'selected':''}>Alertar e exigir confirmação</option></select><label class="cov-check"><input type="checkbox" id="cp-role" ${rules.sameRoleOnly?'checked':''}>Bloquear função diferente na cobertura (na troca de turno é obrigatório)</label><label class="cov-check"><input type="checkbox" id="cp-scale" ${rules.allowCrossScale?'checked':''}>Permitir cruzar escalas (como Atenção)</label><div class="cp-actions"><button type="button" id="cp-reset">Padrão CLT</button><button type="button" id="cp-save" class="primary">${ic('check')}Salvar configurações</button></div></section>
+  <section><h2>${ic('userX')}Trocar de usuário ou recomeçar</h2><p class="muted">Ideal para liberar este aparelho para outra pessoa ou iniciar uma nova escala do zero. Remove apenas os dados salvos localmente — o que estiver na nuvem ou no Google Drive permanece intacto.</p><button type="button" id="cp-wipe-device" class="danger full">${signedIn?'Encerrar sessão e limpar aparelho':'Limpar dados deste aparelho'}</button></section>
  </div><p class="painel-legal">Escala360 · <a href="./privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> · <a href="./termos.html" target="_blank" rel="noopener noreferrer">Termos de Serviço</a></p>`;
 }
 };
@@ -3100,7 +3212,11 @@ function render(){
  const sbU=$('sb-unit'),sbUpd=$('sb-updated');
  if(sbU)sbU.textContent=db.unit||'Gestão operacional de escalas';
  if(sbUpd)sbUpd.textContent=updTxt;
+ const ro=isCloudReadOnly();
  const pending=isBackupPending();
+ const showBackupDot=pending&&!ro;
+ const dueBackup=isBackupBannerDue();
+ const remDays=getBackupReminderDays();
  const BASE_TABS=['Escala','Mensal','Cadastro','Feriados','Backup'];
  const menuTabs=db.prefs?.showDashboard?[...BASE_TABS,'Dashboard']:BASE_TABS;
  const NAV={Escala:'grid',Mensal:'calendar',Cadastro:'users',Feriados:'flag',Backup:'save',Dashboard:'dashboard'};
@@ -3111,24 +3227,24 @@ function render(){
   Mensal:`Período de 16 a 15 · ${monthName(monthKey(date))}`,
   Cadastro:`${db.people.filter(p=>active(p,iso(new Date()))).length} colaborador(es) ativos de ${db.people.length}`,
   Feriados:`${db.holidays.length} data(s) especial(is) cadastrada(s)`,
-  Backup:pending?'Há alterações pendentes de backup':'Cópia local, Google Drive, Excel e CSV',
+  Backup:pending?'Há alterações desde o último arquivo de backup':'Cópia local, Google Drive, Excel e CSV',
   Dashboard:`${monthName(monthKey(date))} · ${short(measureStart(monthKey(date)))} a ${short(measureEnd(monthKey(date)))}`,
   Painel:'Configurações gerais, regras de cobertura CLT e módulos'
  };
  const sbNav=$('sb-nav');
  if(sbNav){
-  sbNav.innerHTML=menuTabs.map(t=>`<button class="${t===tab?'active':''}" data-tab="${t}"${t==='Backup'&&pending?' aria-label="Backup (alterações pendentes)" title="Há alterações sem backup"':''}>${ic(NAV[t])}<span>${t}</span>${t==='Backup'&&pending?'<span class="nav-dot" aria-hidden="true"></span>':''}</button>`).join('');
+  sbNav.innerHTML=menuTabs.map(t=>`<button class="${t===tab?'active':''}" data-tab="${t}"${t==='Backup'&&showBackupDot?' aria-label="Backup (alterações ainda não salvas)" title="Faça um backup antes de sair"':''}>${ic(NAV[t])}<span>${t}</span>${t==='Backup'&&showBackupDot?'<span class="nav-dot" aria-hidden="true"></span>':''}</button>`).join('');
  }
  const mDot=$('m-pending-dot');
- if(mDot)mDot.hidden=!pending;
+ if(mDot)mDot.hidden=!showBackupDot;
  const ctrlActive=tab==='Painel'||(tab==='Dashboard'&&!db.prefs?.showDashboard);
  const mDrawer=$('m-drawer');
  if(mDrawer){
-  mDrawer.innerHTML=`<div class="m-drawer-head"><span>Navegação</span><span>${esc(db.unit||'Escala360')}</span></div><div class="m-drawer-list">${menuTabs.map(t=>`<button type="button" class="${t===tab?'active':''}" data-tab="${t}">${ic(NAV[t])}<span>${t}</span>${t==='Backup'&&pending?'<span class="nav-dot" aria-hidden="true"></span>':`<span class="m-sub">${HINT_LBL[t]||''}</span>`}</button>`).join('')}</div><div class="m-drawer-foot m-drawer-list"><button type="button" class="${ctrlActive?'active':''}" data-openctrl="1">${ic('settings')}<span>Painel de Controle</span><span class="m-sub">Configurações</span></button></div>`;
+  mDrawer.innerHTML=`<div class="m-drawer-head"><span>Navegação</span><span>${esc(db.unit||'Escala360')}</span></div><div class="m-drawer-list">${menuTabs.map(t=>`<button type="button" class="${t===tab?'active':''}" data-tab="${t}">${ic(NAV[t])}<span>${t}</span>${t==='Backup'&&showBackupDot?'<span class="nav-dot" aria-hidden="true"></span>':`<span class="m-sub">${HINT_LBL[t]||''}</span>`}</button>`).join('')}</div><div class="m-drawer-foot m-drawer-list"><button type="button" class="${ctrlActive?'active':''}" data-openctrl="1">${ic('settings')}<span>Painel de Controle</span><span class="m-sub">Configurações</span></button></div>`;
  }
  const navEl=$('nav');
  navEl.className='bottom-nav'+(menuTabs.length===6?' cols-6':'');
- navEl.innerHTML=menuTabs.map(t=>`<button class="${t===tab?'active':''}" data-tab="${t}"${t==='Backup'&&pending?' aria-label="Backup (alterações pendentes)" title="Há alterações sem backup"':''}>${ic(NAV[t])}<span>${SHORT_LBL[t]||t}</span>${t==='Backup'&&pending?'<span class="nav-dot" aria-hidden="true"></span>':''}</button>`).join('');
+ navEl.innerHTML=menuTabs.map(t=>`<button class="${t===tab?'active':''}" data-tab="${t}"${t==='Backup'&&showBackupDot?' aria-label="Backup (alterações ainda não salvas)" title="Faça um backup antes de sair"':''}>${ic(NAV[t])}<span>${SHORT_LBL[t]||t}</span>${t==='Backup'&&showBackupDot?'<span class="nav-dot" aria-hidden="true"></span>':''}</button>`).join('');
  const sbCtrl=$('sb-ctrl'),mCtrlTop=$('m-ctrl-top');
  if(sbCtrl)sbCtrl.classList.toggle('active',ctrlActive);
  if(mCtrlTop)mCtrlTop.classList.toggle('active',ctrlActive);
@@ -3140,18 +3256,52 @@ function render(){
   if(tab==='Dashboard'||tab==='Painel')act=`<button type="button" data-go="Escala">${ic('grid')}Escala do dia</button>`+(tab==='Dashboard'?`<button type="button" class="primary" id="tb-xls">${ic('xls')}Exportar Excel</button>`:'');
   else if(tab==='Cadastro')act=`<button type="button" class="primary" data-tbadd="1">${ic('plus')}Novo colaborador</button>`;
   else if(tab==='Mensal')act=`<button type="button" class="primary" id="tb-xls">${ic('xls')}Exportar Excel</button>`;
-  else if(pending)act=`<button type="button" class="primary" data-backupgo="1">${ic('save')}Fazer backup</button>`;
+  else if(dueBackup)act=`<button type="button" class="primary" data-backupgo="1">${ic('save')}Fazer backup</button>`;
   ta.innerHTML=act;
  }
- const ro=isCloudReadOnly();
  const roWsId=window.syncState?.activeWorkspaceId||'';
  const roBanner=ro?`<div class="readonly-bar" role="status"><span>Modo somente leitura (${esc(window.syncState?.activeWorkspace?.name||db.unit||'Unidade')}) · Outra Supervisão</span><div class="readonly-bar-acts"><button type="button" data-openctrl="1">Trocar unidade</button>${roWsId?`<button type="button" class="danger" data-sync-delete="${esc(roWsId)}">Sair da equipe</button>`:''}</div></div>`:'';
  const remoteBar=remoteAlertBarHTML();
- const banner=!ro&&pending&&tab!=='Backup'&&dismissedBackupAt!==(db.updatedAt||'init')?`<div class="backup-bar" role="status"><span>Há alterações ainda não salvas em backup.</span><div class="backup-bar-actions"><button type="button" class="primary" data-backupgo="1">Fazer backup</button><button type="button" class="backup-dismiss" data-backupdismiss="1" aria-label="Fechar aviso">Agora não</button></div></div>`:'';
+ const banner=dueBackup&&tab!=='Backup'?`<div class="backup-bar" role="status"><span>Lembrete de backup (a cada ${remDays} ${remDays===1?'dia':'dias'}): salve uma cópia atualizada.</span><div class="backup-bar-actions"><button type="button" class="primary" data-backupgo="1">Fazer backup</button><button type="button" class="backup-dismiss" data-backupdismiss="1" aria-label="Adiar lembrete de backup">Adiar (${remDays}d)</button></div></div>`:'';
  const html=(persistent?'':'<p class="warn">Armazenamento local indisponível. Exporte o backup.</p>')+roBanner+remoteBar+banner+views[tab]();
  destroyDashCharts();
  $('content').innerHTML=`<div class="view-enter">${html}</div>`;
  if(tab==='Dashboard')requestAnimationFrame(()=>renderDashCharts());
+}
+async function logoutAndResetDevice(){
+ const signedIn=window.syncState?.status==='signed_in'||window.driveState?.status==='signed_in';
+ const msg=signedIn
+  ?'Desconectar sua conta (Nuvem e Google Drive) e apagar todos os dados salvos localmente neste aparelho para começar do zero?\n\nOs dados já salvos na nuvem ou em arquivos no Google Drive NÃO serão excluídos e poderão ser recuperados ao entrar novamente.'
+  :'Apagar todos os dados salvos localmente neste aparelho (colaboradores, escalas, lançamentos, HE, feriados e preferências) para começar do zero?\n\nSeus backups exportados ou salvos no Google Drive NÃO serão excluídos.';
+ if(!await ask(msg))return;
+ try{
+  if(window.escalaSync?.signOut)await window.escalaSync.signOut({silent:true});
+ }catch(e){}
+ try{
+  for(const k of [KEY,BACKUP_META_KEY,BACKUP_SNOOZE_KEY,BACKUP_FIRST_DATA_KEY,PRE_RESTORE_KEY,CLOUD_SEEN_KEY,CLOUD_ALERT_KEY,CLOUD_MEMBERS_SEEN_KEY]){
+   localStorage.removeItem(k);
+  }
+ }catch(e){}
+ if(window.syncState)window.syncState.remoteAlert=null;
+ db={unit:'',people:[],changes:{},history:[],periods:[],he:[],holidays:[],hePrev:{},rules:{...CLT_RULES_DEFAULT},prefs:{},updatedAt:''};
+ tab='Escala';selected='';filter='';teamFilter='';scaleFilter='';sectorFilter='';query='';tempSectorConsult=false;dismissedBackupAt='';closed.clear();
+ applyTheme();applyNavMode();render();scrollTo(0,0);
+ notify(signedIn?'Sessão encerrada e aparelho zerado. Pronto para começar do zero!':'Dados locais limpos. App pronto para começar do zero!');
+}
+function signOutOptionsDialog(){
+ if(!hasAnyData()){window.escalaSync?.signOut();return}
+ const pend=isBackupPending();
+ const pendWarn=pend?`<div class="backup-status dirty" style="margin:0 0 12px"><div><b>${ic('alert')} Não esqueça de fazer um backup antes de sair</b><div class="sub" style="margin-top:2px">Há alterações ainda não salvas em arquivo ou no Google Drive.</div></div></div>`:'';
+ const o=document.createElement('div');o.className='overlay';
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><div class="ws-dialog-head"><div><h2>${ic('userX')}Sair da conta</h2><p class="ws-dialog-sub">Escolha o que fazer com os dados salvos neste aparelho.</p></div><button type="button" id="so-x" class="ws-close-x" aria-label="Fechar">×</button></div>${pendWarn}<p class="muted" style="margin:0 0 12px">Seus dados salvos na nuvem ou no Google Drive permanecem seguros nas duas opções.</p><div class="sheet-actions">${pend?'<button type="button" id="so-backup" class="primary">Ir para Backup primeiro</button>':''}<button type="button" id="so-keep" ${pend?'':'class="primary"'}>Sair e manter dados neste aparelho</button><button type="button" id="so-wipe" class="danger">Sair e zerar este aparelho (começar do zero)</button><button type="button" id="so-cancel">Cancelar</button></div></div>`;
+ document.body.append(o);
+ o.onclick=e=>{
+  const t=e.target.closest('button')||e.target;
+  if(e.target===o||t.id==='so-cancel'||t.id==='so-x'){o.remove();return}
+  if(t.id==='so-backup'){o.remove();tab='Backup';filter='';render();scrollTo(0,0);return}
+  if(t.id==='so-keep'){o.remove();window.escalaSync?.signOut();return}
+  if(t.id==='so-wipe'){o.remove();logoutAndResetDevice()}
+ };
 }
 document.addEventListener('click',async e=>{
  if(e.target?.id==='m-backdrop'){setMobileMenu(false);return}
@@ -3175,7 +3325,7 @@ document.addEventListener('click',async e=>{
   const nextNavMode=isCompactNavViewport()?($('cp-navmode')?.value==='bottom'?'bottom':'drawer'):(db.prefs?.navMode==='bottom'?'bottom':'drawer');
   const nextDefSector=($('cp-defsector')?.value||'').trim().slice(0,60);
   const nextConsult=Boolean($('cp-consult')?.checked);
-  const nextPrefs={...(db.prefs||{}),showDashboard:$('cp-dash').checked,theme:$('cp-theme')?.checked?'dark':'light',navMode:nextNavMode,defaultSector:nextDefSector,consultOtherTeams:nextConsult};
+  const nextPrefs={...(db.prefs||{}),showDashboard:Boolean($('cp-dash')?.checked),theme:$('cp-theme')?.checked?'dark':'light',navMode:nextNavMode,defaultSector:nextDefSector,consultOtherTeams:nextConsult};
   if(isCloudReadOnly()){
    db.prefs=nextPrefs;sectorFilter=nextConsult?'':nextDefSector;tempSectorConsult=false;save({skipCloud:true});render();
    notify('Preferências locais salvas (modo somente leitura para regras da unidade).');
@@ -3202,7 +3352,8 @@ document.addEventListener('click',async e=>{
  else if(d.tbadd){editForm()}
  else if(b.id==='tb-xls'){await exportMeasurementXlsx(monthKey(date),false)}
  else if(d.backupgo){tab='Backup';filter='';teamFilter='';scaleFilter='';render();scrollTo(0,0)}
- else if(d.backupdismiss){dismissedBackupAt=db.updatedAt||'init';render()}
+ else if(d.backupdismiss){snoozeBackupReminder()}
+ else if(b.id==='cp-wipe-device'){await logoutAndResetDevice()}
  else if(b.id==='remote-alert-view'){remoteChangesDialog()}
  else if(b.id==='remote-alert-members'){tab='Painel';filter='';render();scrollTo(0,0);setTimeout(()=>{const det=$('sync-members-det');if(det){det.open=true;det.scrollIntoView({behavior:'smooth',block:'center'})}},60)}
  else if(b.id==='remote-alert-ok'){dismissRemoteAlert()}
@@ -3257,7 +3408,7 @@ document.addEventListener('click',async e=>{
  else if(b.id==='sync-email-reset'){window.escalaSync?.resetPassword($('sync-email')?.value||'')}
  else if(b.id==='sync-verify-check'){window.escalaSync?.checkVerification()}
  else if(b.id==='sync-verify-resend'){window.escalaSync?.resendVerification()}
- else if(b.id==='sync-signout'){window.escalaSync?.signOut()}
+ else if(b.id==='sync-signout'){signOutOptionsDialog()}
  else if(b.id==='sync-create'){window.escalaSync?.createWorkspace($('sync-newname')?.value||'')}
  else if(b.id==='sync-join'){window.escalaSync?.joinByCode($('sync-joincode')?.value||'')}
  else if(b.id==='sync-push'){window.escalaSync?.pushStateNow(true)}
@@ -3275,13 +3426,15 @@ document.addEventListener('click',async e=>{
    const wsName=window.syncState?.activeWorkspace?.name||db.unit||'Equipe Escala360';
    const roleTxt=kind==='leitura'?'Outra Supervisão (somente visualiza)':'Gestão — Gerente/Coordenador (visualiza e edita)';
    const url=location.origin+location.pathname;
+   const title=`Código Escala360 · ${wsName}`;
    const text=`Escala360 · Equipe "${wsName}"\nPerfil: ${roleTxt}\nCódigo: ${code}\n\nPara entrar:\n1. Abra ${url}\n2. Entre na sua conta em Painel de Controle → Sincronização em equipe\n3. Informe o código: ${code}`;
+   let shared=false;
    try{
-    if(navigator.share){await navigator.share({title:`Código Escala360 · ${wsName}`,text});notify('Convite enviado!')}
-    else{await navigator.clipboard.writeText(text);notify('Mensagem de convite copiada! Cole no WhatsApp ou e-mail.')}
+    if(navigator.share){await navigator.share({title,text});notify('Convite enviado!');shared=true}
    }catch(err){
-    if(err?.name!=='AbortError'){try{await navigator.clipboard.writeText(text);notify('Mensagem de convite copiada!')}catch(e){notify('Código da equipe: '+code)}}
+    if(err?.name==='AbortError')shared=true;
    }
+   if(!shared)shareOptionsDialog({title,textPayload:text,isFile:false,subtitle:'Escolha por onde enviar o código de convite da sua equipe:'});
   }
  }
  else if(d.syncConnect){window.escalaSync?.connectWorkspace(d.syncConnect,true)}
@@ -3326,6 +3479,22 @@ document.addEventListener('change',async e=>{
   if($('updated'))$('updated').textContent=updTxt;
   if($('sb-updated'))$('sb-updated').textContent=updTxt;
   notify(el.checked?'Tema noturno ativado.':'Tema claro ativado.');
+  return;
+ }
+ if(el.id==='cp-dash'){
+  const on=Boolean(el.checked);
+  db.prefs={...(db.prefs||{}),showDashboard:on};
+  save({skipCloud:true});render();
+  notify(on?'Aba Dashboard exibida no menu principal.':'Aba Dashboard ocultada do menu (continua acessível por aqui).','info');
+  return;
+ }
+ if(el.dataset?.backupdays){
+  const v=Number(el.value);
+  const days=BACKUP_VALID_DAYS.includes(v)?v:1;
+  db.prefs={...(db.prefs||{}),backupReminderDays:days};
+  try{localStorage.removeItem(BACKUP_SNOOZE_KEY)}catch(err){}
+  save({skipCloud:true});render();
+  notify(`Lembrete de backup ajustado para cada ${days} ${days===1?'dia':'dias'}.`,'info');
   return;
  }
  if(el.id==='cp-navmode'){
@@ -4207,15 +4376,16 @@ async function resetPassword(rawEmail){
  }
 }
 
-async function doSignOut(){
+async function doSignOut(opts={}){
  if(!auth||!fbAuth)return;
  setState({busy:true,error:''});
  setSyncState({busy:true,error:''});
  detachWorkspaceListeners();
+ clearTimeout(pushTimer);
  try{await fbAuth.signOut(auth)}catch(e){}
  clearToken('');
- setSyncState({status:'signed_out',user:null,workspaces:[],activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],busy:false,syncing:false,error:'',notice:'',overview:{loading:false,loadedAt:'',units:[],totals:null,error:''}});
- notify('Desconectado da conta.');
+ setSyncState({status:'signed_out',user:null,workspaces:[],activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],pendingPush:false,busy:false,syncing:false,error:'',notice:'',overview:{loading:false,loadedAt:'',units:[],totals:null,error:''}});
+ if(!opts?.silent)notify('Desconectado da conta.');
 }
 
 async function uploadNew(){
