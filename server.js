@@ -22,7 +22,6 @@ const PUBLIC_FILES = new Map([
   ['/firebase-applet-config.json', { file: 'firebase-applet-config.json', type: 'application/json; charset=utf-8' }],
   ['/privacidade.html', { file: 'privacidade.html', type: 'text/html; charset=utf-8' }],
   ['/termos.html', { file: 'termos.html', type: 'text/html; charset=utf-8' }],
-  ['/novidades.html', { file: 'novidades.html', type: 'text/html; charset=utf-8' }],
   ['/apresentacao.html', { file: 'apresentacao.html', type: 'text/html; charset=utf-8' }],
   ['/assets/apresentacao/hero.jpg', { file: 'assets/apresentacao/hero.jpg', type: 'image/jpeg' }],
   ['/assets/apresentacao/equipe.jpg', { file: 'assets/apresentacao/equipe.jpg', type: 'image/jpeg' }],
@@ -44,7 +43,7 @@ app.use((req, res, next) => {
     res.type(entry.type);
     if (req.path === '/version.json' || req.path === '/sw.js') {
       res.set('Cache-Control', 'no-store');
-    } else if (req.path === '/index.html' || req.path === '/' || req.path === '/firebase-applet-config.json' || req.path === '/privacidade.html' || req.path === '/termos.html' || req.path === '/novidades.html' || req.path === '/apresentacao.html' || req.path === '/manifest.webmanifest' || req.path.startsWith('/icon-')) {
+    } else if (req.path === '/index.html' || req.path === '/' || req.path === '/firebase-applet-config.json' || req.path === '/privacidade.html' || req.path === '/termos.html' || req.path === '/apresentacao.html' || req.path === '/manifest.webmanifest' || req.path.startsWith('/icon-')) {
       res.set('Cache-Control', 'no-cache');
     }
     return res.sendFile(path.join(__dirname, entry.file));
