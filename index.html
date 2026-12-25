@@ -686,6 +686,21 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
 .team-pick-row:last-child{border-bottom:0}
 .team-pick-row input{width:17px;height:17px;min-height:17px;margin:0;flex:none}
 .team-pick-meta{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.discreet-consult{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+.discreet-consult b{color:var(--ink2)}
+.discreet-consult-acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.discreet-link{background:transparent;border:0;padding:2px 2px;min-height:26px;font-size:12px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.discreet-link:hover:not(:disabled){background:transparent;color:var(--navy)}
+.discreet-sector-box{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.remote-alert-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;margin:0 0 12px;border-radius:var(--radius-sm);border:1px solid var(--warn-bd);background:var(--warn-bg);color:var(--warn);font-size:12.8px;flex-wrap:wrap}
+.remote-alert-info{min-width:0;flex:1 1 200px}
+.remote-alert-info strong{display:block;font-size:13.2px;margin-bottom:2px}
+.remote-alert-info span{display:block;font-size:12.2px;opacity:.92;overflow-wrap:anywhere}
+.remote-alert-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.remote-alert-acts button{min-height:32px;padding:4px 10px;font-size:12px}
+.remote-diff-list{margin:10px 0;padding:0;list-style:none;max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--soft)}
+.remote-diff-list li{padding:8px 11px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink);line-height:1.4}
+.remote-diff-list li:last-child{border-bottom:0}
 .sync-or{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .sync-or::before,.sync-or::after{content:'';flex:1;height:1px;background:var(--line)}
 .sync-auth-box{border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px;background:var(--soft);margin-top:8px}
@@ -843,9 +858,11 @@ function returnInfo(p,d){
 const isCloudReadOnly=()=>{const st=window.syncState;return Boolean(st?.status==='signed_in'&&st?.activeWorkspaceId&&st?.myRole==='viewer')};
 const guardReadOnly=()=>{if(!isCloudReadOnly())return false;notify('Modo somente leitura: apenas consulta e exportação liberadas para seu perfil.');return true};
 const sectorName=p=>String(p?.sector||'').trim();
+const isConsultEnabled=()=>Boolean(db.prefs?.consultOtherTeams);
+const defaultSectorPref=()=>String(db.prefs?.defaultSector||'').trim();
 function allSectors(){const set=new Set();for(const p of db.people||[]){const s=sectorName(p);if(s)set.add(s)}const def=String(db.prefs?.defaultSector||'').trim();if(def)set.add(def);return [...set].sort((a,b)=>a.localeCompare(b,'pt-BR'))}
 function save(opts={}){db.updatedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(db));persistent=true}catch(e){persistent=false;notify('Não foi possível salvar. Exporte um backup antes de fechar.')}if(!opts?.skipCloud&&!isCloudReadOnly())window.escalaSync?.schedulePush?.()}
-const log=(p,d,code,note)=>db.history.push({at:new Date().toISOString(),id:p.id,name:p.name,date:d,code,note:note||''});
+const log=(p,d,code,note)=>{const by=window.syncState?.status==='signed_in'?(window.syncState?.user?.name||''):'';db.history.push({at:new Date().toISOString(),id:p.id,name:p.name,date:d,code,note:note||'',...(by?{by}:{})})};
 const commit=()=>{save();render()};
 const options=(list,sel,text=x=>x)=>list.map(v=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(text(v))}</option>`).join('');
 const peopleOptions=list=>options(list.map(p=>p.id),selected,id=>find(id).name);
@@ -981,7 +998,7 @@ const PATHS={
  settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'
 };
 const ic=n=>`<svg class="i ${n==='down'?'chev':''}" viewBox="0 0 24 24" aria-hidden="true">${PATHS[n]||PATHS.help}</svg>`;
-let filter='',teamFilter='',scaleFilter='',sectorFilter=String(db.prefs?.defaultSector||'').trim(),calMode='cal',mensalMode='individual',query='',dismissedBackupAt='';const closed=new Set();
+let filter='',teamFilter='',scaleFilter='',sectorFilter=db.prefs?.consultOtherTeams?'':String(db.prefs?.defaultSector||'').trim(),tempSectorConsult=false,calMode='cal',mensalMode='individual',query='',dismissedBackupAt='';const closed=new Set();
 const tone=c=>c==='?'?'t-unk':'t-'+c;
 const ava=t=>`<span class="ava tm-${esc(t)}" title="Letra ${esc(t)}">${esc(t==='Férias'?'Fé':t)}</span>`;
 const badge=c=>`<span class="tag ${c==='?'?'':esc(c)}">${esc(c)}</span>`;
@@ -1164,7 +1181,8 @@ function validateBackup(o){
   theme:o.prefs.theme==='dark'?'dark':'light',
   navMode:o.prefs.navMode==='bottom'?'bottom':'drawer',
   showDashboard:Boolean(o.prefs.showDashboard),
-  defaultSector:typeof o.prefs.defaultSector==='string'?o.prefs.defaultSector.trim().slice(0,60):''
+  defaultSector:typeof o.prefs.defaultSector==='string'?o.prefs.defaultSector.trim().slice(0,60):'',
+  consultOtherTeams:Boolean(o.prefs.consultOtherTeams)
  }:{};
  return {
   unit:String(o.unit||'').trim().slice(0,60),
@@ -1301,6 +1319,147 @@ function applyCloudState(remote,opts={}){
  if(!opts.silent)render();
  return true;
 }
+const CLOUD_SEEN_KEY='escala360_cloud_seen_v1';
+const CLOUD_ALERT_KEY='escala360_cloud_alert_v1';
+function getCloudSeenMap(){try{const o=JSON.parse(localStorage.getItem(CLOUD_SEEN_KEY)||'{}');return isPlainObj(o)?o:{}}catch(e){return {}}}
+function markCloudSeen(wsId,ms){if(!wsId)return;try{const m=getCloudSeenMap();const cur=Number(m[wsId]||0);if(Number(ms||0)>cur){m[wsId]=Number(ms);localStorage.setItem(CLOUD_SEEN_KEY,JSON.stringify(m))}}catch(e){}}
+function loadRemoteAlert(){try{const o=JSON.parse(localStorage.getItem(CLOUD_ALERT_KEY)||'null');return isPlainObj(o)&&o.workspaceId&&Array.isArray(o.items)&&o.items.length?o:null}catch(e){return null}}
+function saveRemoteAlert(a){
+ try{if(a)localStorage.setItem(CLOUD_ALERT_KEY,JSON.stringify(a));else localStorage.removeItem(CLOUD_ALERT_KEY)}catch(e){}
+ if(window.syncState)window.syncState.remoteAlert=a||null;
+}
+function dismissRemoteAlert(){
+ const cur=window.syncState?.remoteAlert||loadRemoteAlert();
+ if(cur?.workspaceId&&cur?.atMs)markCloudSeen(cur.workspaceId,cur.atMs);
+ saveRemoteAlert(null);
+ render();
+}
+function diffCloudStates(prev,next,sinceMs=0){
+ const items=[];
+ const push=s=>{const t=String(s||'').trim();if(t&&!items.includes(t))items.push(t)};
+ const pMap=new Map((prev?.people||[]).map(p=>[p.id,p]));
+ const nMap=new Map((next?.people||[]).map(p=>[p.id,p]));
+ const who=id=>(nMap.get(id)||pMap.get(id))?.name||('Mat. '+id);
+ if(prev&&typeof prev==='object'){
+  const pCh=prev.changes||{},nCh=next.changes||{};
+  const chKeys=new Set([...Object.keys(pCh),...Object.keys(nCh)]);
+  for(const k of chKeys){
+   const a=pCh[k],b=nCh[k];
+   if(JSON.stringify(a||null)===JSON.stringify(b||null))continue;
+   const idx=k.lastIndexOf('|');
+   const pid=idx>0?k.slice(0,idx):k,d=idx>0?k.slice(idx+1):'';
+   const dt=d?fmt(d):'';
+   if(!b){
+    push(`Escala de ${who(pid)} (${dt}): lançamento desfeito (voltou ao previsto)`);
+   }else if(b.swapWith){
+    push(`Troca de turno: ${who(pid)} em ${dt} → ${LABEL[b.code]||b.code}${b.time?' ('+b.time+')':''}`);
+   }else{
+    push(`Escala de ${who(pid)} (${dt}): alterado para ${LABEL[b.code]||b.code}${b.time?' ('+b.time+')':''}${b.note?' · '+b.note:''}`);
+   }
+  }
+  const perKey=r=>`${r.pid}|${r.code}|${r.start}|${r.end}|${r.time||''}|${r.note||''}`;
+  const pPer=new Map((prev.periods||[]).map(r=>[perKey(r),r]));
+  const nPer=new Map((next.periods||[]).map(r=>[perKey(r),r]));
+  for(const [k,r] of nPer)if(!pPer.has(k))push(`Período incluído para ${who(r.pid)}: ${LABEL[r.code]||r.code} (${fmt(r.start)} a ${fmt(r.end)})`);
+  for(const [k,r] of pPer)if(!nPer.has(k))push(`Período removido de ${who(r.pid)}: ${LABEL[r.code]||r.code} (${fmt(r.start)} a ${fmt(r.end)})`);
+  const heKey=h=>h.id||`${h.pid}|${h.date}|${h.type||''}|${h.minutes||0}|${h.percent||50}|${h.note||''}`;
+  const pHe=new Map((prev.he||[]).map(h=>[heKey(h),h]));
+  const nHe=new Map((next.he||[]).map(h=>[heKey(h),h]));
+  for(const [k,h] of nHe)if(!pHe.has(k))push(`HE ${h.percent||50}% lançada para ${who(h.pid)} em ${fmt(h.date)} (${duration(Number(h.minutes||0))})`);
+  for(const [k,h] of pHe)if(!nHe.has(k))push(`HE removida de ${who(h.pid)} em ${fmt(h.date)} (${duration(Number(h.minutes||0))})`);
+  const pHp=prev.hePrev||{},nHp=next.hePrev||{};
+  const hpSt={confirmed:'confirmada',converted:'convertida em HE 100%',discarded:'descartada',pending:'pendente'};
+  for(const k of new Set([...Object.keys(pHp),...Object.keys(nHp)])){
+   if(JSON.stringify(pHp[k]||null)===JSON.stringify(nHp[k]||null))continue;
+   const idx=k.lastIndexOf('|');
+   const pid=idx>0?k.slice(0,idx):k,d=idx>0?k.slice(idx+1):'';
+   const st=nHp[k]?.status||'pending';
+   push(`HE 100% prevista de ${who(pid)} (${fmt(d)}): ${hpSt[st]||st}`);
+  }
+  for(const [id,p] of nMap){
+   const old=pMap.get(id);
+   if(!old){push(`Colaborador incluído: ${p.name} (Letra ${p.team}${p.sector?' · '+p.sector:''})`);continue}
+   const diffs=[];
+   if(old.name!==p.name)diffs.push(`nome: ${p.name}`);
+   if(old.role!==p.role)diffs.push(`função: ${p.role}`);
+   if(old.team!==p.team)diffs.push(`Letra ${old.team} → ${p.team}`);
+   if(old.scale!==p.scale)diffs.push(`escala: ${p.scale}`);
+   if((old.sector||'')!==(p.sector||''))diffs.push(`equipe: ${p.sector||'sem equipe'}`);
+   if((old.inactiveFrom||'')!==(p.inactiveFrom||''))diffs.push(p.inactiveFrom?`inativado em ${fmt(p.inactiveFrom)}`:'reativado');
+   if(diffs.length)push(`Cadastro de ${p.name} alterado (${diffs.join(', ')})`);
+  }
+  for(const [id,old] of pMap)if(!nMap.has(id))push(`Colaborador removido: ${old.name}`);
+  const pHol=new Map((prev.holidays||[]).map(h=>[h.date,h]));
+  const nHol=new Map((next.holidays||[]).map(h=>[h.date,h]));
+  for(const [d,h] of nHol){
+   const old=pHol.get(d);
+   if(!old)push(`${h.type||'Feriado'} incluído: ${fmt(d)} (${h.name})`);
+   else if(old.type!==h.type||old.name!==h.name)push(`${h.type||'Feriado'} atualizado: ${fmt(d)} (${h.name})`);
+  }
+  for(const [d,old] of pHol)if(!nHol.has(d))push(`${old.type||'Feriado'} removido: ${fmt(d)} (${old.name})`);
+  if((prev.unit||'')!==(next.unit||''))push(`Identificação alterada para "${next.unit||'sem nome'}"`);
+  if(JSON.stringify(prev.rules||{})!==JSON.stringify(next.rules||{}))push('Regras de descanso / troca de turno atualizadas');
+ }
+ if(!items.length&&Array.isArray(next?.history)&&next.history.length){
+  const recent=next.history.filter(h=>{
+   const ms=h?.at?new Date(h.at).getTime():0;
+   return sinceMs>0?ms>sinceMs:true;
+  }).slice(-5).reverse();
+  for(const h of recent){
+   push(`${h.date?fmt(h.date)+' · ':''}${h.name||'Equipe'}: ${h.code}${h.note?' ('+h.note+')':''}`);
+  }
+ }
+ if(!items.length)push('Dados da unidade atualizados na nuvem.');
+ if(items.length>25){
+  const extra=items.length-25;
+  return [...items.slice(0,25),`...e mais ${extra} alteração(ões).`];
+ }
+ return items;
+}
+function recordRemoteChangeAlert({workspaceId,workspaceName,byName,atISO,atMs,prevState,nextState,fallbackSinceMs=0,live=false}){
+ if(!workspaceId)return;
+ const items=diffCloudStates(prevState,nextState,fallbackSinceMs);
+ const prevAlert=window.syncState?.remoteAlert||loadRemoteAlert();
+ const mergedItems=(prevAlert&&prevAlert.workspaceId===workspaceId)?[...items,...prevAlert.items.filter(x=>!items.includes(x))].slice(0,30):items;
+ const alertObj={
+  workspaceId,
+  workspaceName:workspaceName||nextState?.unit||'Unidade',
+  byName:byName||'Outro usuário',
+  atISO:atISO||new Date().toISOString(),
+  atMs:atMs||Date.now(),
+  items:mergedItems
+ };
+ saveRemoteAlert(alertObj);
+ markCloudSeen(workspaceId,alertObj.atMs);
+ if(live)notify(`Alteração por ${alertObj.byName}: ${items[0]}`,'info');
+}
+function remoteAlertBarHTML(){
+ const st=window.syncState||{};
+ const a=st.remoteAlert||loadRemoteAlert();
+ if(!a||!st.activeWorkspaceId||a.workspaceId!==st.activeWorkspaceId)return '';
+ const when=a.atISO?new Date(a.atISO).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+ const more=a.items.length>1?` (+${a.items.length-1} alteração${a.items.length-1>1?'ões':''})`:'';
+ return `<div class="remote-alert-bar" role="status"><div class="remote-alert-info"><strong>${ic('alert')}Alteração na sua equipe por ${esc(a.byName)}${when?' · '+esc(when):''}</strong><span>${esc(a.items[0]||'')}${more}</span></div><div class="remote-alert-acts"><button type="button" id="remote-alert-view" class="primary">Ver detalhes</button><button type="button" id="remote-alert-ok">Ciente</button></div></div>`;
+}
+function remoteChangesDialog(){
+ const st=window.syncState||{};
+ const a=st.remoteAlert||loadRemoteAlert();
+ if(!a)return;
+ const when=a.atISO?new Date(a.atISO).toLocaleString('pt-BR'):'';
+ const o=document.createElement('div');o.className='overlay';
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${ic('alert')}Alterações feitas por ${esc(a.byName)}</h2><p class="muted">Unidade <b>${esc(a.workspaceName)}</b>${when?' · atualizado em '+esc(when):''}.</p><ul class="remote-diff-list">${a.items.map(it=>`<li>${esc(it)}</li>`).join('')}</ul><div class="row" style="margin-top:12px"><button type="button" id="rd-close">Fechar</button><button type="button" id="rd-ok" class="primary">Marcar como lido</button></div></div>`;
+ document.body.append(o);
+ o.onclick=e=>{
+  const t=e.target.closest('button')||e.target;
+  if(e.target===o||t.id==='rd-close'){o.remove();return}
+  if(t.id==='rd-ok'){o.remove();dismissRemoteAlert()}
+ };
+}
+window.getCloudSeenMap=getCloudSeenMap;
+window.markCloudSeen=markCloudSeen;
+window.loadRemoteAlert=loadRemoteAlert;
+window.recordRemoteChangeAlert=recordRemoteChangeAlert;
+window.dismissRemoteAlert=dismissRemoteAlert;
 function summarizeRemoteUnit(wsMeta,remote){
  const people=Array.isArray(remote?.people)?remote.people:[];
  const tempDb={
@@ -1808,6 +1967,21 @@ function renderDashCharts(){
   }
  }
 }
+function discreetConsultHTML(sectors,syncSt){
+ if(isConsultEnabled())return '';
+ const hasCloud=syncSt?.status==='signed_in';
+ if(!sectors.length&&!hasCloud)return '';
+ const defSec=defaultSectorPref();
+ const isDef=Boolean(defSec&&sectorFilter===defSec);
+ const statusTxt=isDef?`Equipe padrão: <b>${esc(sectorFilter)}</b>`:sectorFilter?`Consultando: <b>${esc(sectorFilter)}</b>`:defSec?'Consultando: <b>Todos os setores</b>':'Visualização: <b>Equipe atual</b>';
+ const links=[
+  defSec&&sectorFilter!==defSec?`<button type="button" class="discreet-link" id="back-def-sector">Voltar para minha equipe</button>`:'',
+  sectors.length?`<button type="button" class="discreet-link" id="toggle-temp-sector">${tempSectorConsult?'Ocultar setores':'Consultar outro setor'}</button>`:'',
+  hasCloud?`<button type="button" class="discreet-link" id="escala-switch-unit">Outras equipes</button>`:''
+ ].filter(Boolean).join('');
+ const picker=tempSectorConsult&&sectors.length?`<div class="discreet-sector-box"><label for="f-sector" style="margin-top:0">Consultar setor / equipe</label><select id="f-sector" class="full">${options(['',...sectors],sectorFilter,s=>s||'Todos os setores')}</select></div>`:'';
+ return `<div class="discreet-consult"><span>${statusTxt}</span><div class="discreet-consult-acts">${links}</div></div>${picker}`;
+}
 const views={
 Escala(){const baseAll=staff().sort(sortPeople),sectors=allSectors(),all=baseAll.filter(p=>(!teamFilter||p.team===teamFilter)&&(!scaleFilter||p.scale===scaleFilter)&&(!sectorFilter||sectorName(p)===sectorFilter));
  const work=all.filter(p=>shift(p,date).code!=='FLG'),off=all.filter(p=>shift(p,date).code==='FLG'),allowedIds=new Set(all.map(p=>p.id)),today=db.he.filter(h=>h.date===date&&allowedIds.has(h.pid)),h=holiday(date);
@@ -1816,8 +1990,10 @@ Escala(){const baseAll=staff().sort(sortPeople),sectors=allSectors(),all=baseAll
  const prevPeople=all.filter(p=>holidayMinutes(p,date)>0);
  const prevMin=prevPeople.reduce((n,p)=>n+holidayMinutes(p,date),0);
  const shownCount=all.filter(matchesEscalaFilter).length;
- const activeFilters=[sectorFilter?`Setor ${sectorFilter}`:'',teamFilter?`Letra ${teamFilter}`:'',scaleFilter?scaleFilter:'',filter?STAT[filter]:''].filter(Boolean);
- const secSel=sectors.length?`<div><label for="f-sector">Setor</label><select id="f-sector" class="full">${options(['',...sectors],sectorFilter,s=>s||'Todos os setores')}</select></div>`:'';
+ const consultOn=isConsultEnabled(),defSec=defaultSectorPref();
+ const showSectorInBar=Boolean(sectorFilter&&(consultOn||sectorFilter!==defSec));
+ const activeFilters=[showSectorInBar?`Setor ${sectorFilter}`:'',teamFilter?`Letra ${teamFilter}`:'',scaleFilter?scaleFilter:'',filter?STAT[filter]:''].filter(Boolean);
+ const secSel=consultOn&&sectors.length?`<div><label for="f-sector">Setor</label><select id="f-sector" class="full">${options(['',...sectors],sectorFilter,s=>s||'Todos os setores')}</select></div>`:'';
  const filterSelects=`<div class="escala-filters">${secSel}<div><label for="f-team">Letra</label><select id="f-team" class="full">${options(['',...TEAMS],teamFilter,t=>t||'Todas as letras')}</select></div><div><label for="f-scale">Escala</label><select id="f-scale" class="full">${options(['',...SCALES],scaleFilter,sc=>sc||'Todas as escalas')}</select></div></div>`;
  const syncSt=window.syncState||{};
  const wsList=syncSt.status==='signed_in'?(syncSt.workspaces||[]):[];
@@ -1825,25 +2001,28 @@ Escala(){const baseAll=staff().sort(sortPeople),sectors=allSectors(),all=baseAll
  const isSharedActive=Boolean(activeWs&&syncSt.user&&activeWs.ownerId!==syncSt.user.uid);
  const quickBtns=[
   baseAll.length>=2&&!isCloudReadOnly()?`<button type="button" id="escala-swap">${ic('repeat')}Troca de turno</button>`:'',
-  syncSt.status==='signed_in'?`<button type="button" id="escala-switch-unit">${ic('users')}${wsList.length?`Outras equipes (${wsList.length})`:'Outras equipes'}</button>`:'',
+  consultOn&&syncSt.status==='signed_in'?`<button type="button" id="escala-switch-unit">${ic('users')}${wsList.length?`Outras equipes (${wsList.length})`:'Outras equipes'}</button>`:'',
   isSharedActive?`<button type="button" class="danger" data-sync-delete="${esc(syncSt.activeWorkspaceId)}" ${syncSt.busy||syncSt.online===false?'disabled':''}>Sair desta equipe</button>`:''
  ].filter(Boolean).join('');
- return datebar()+(db.people.length?'':'<p class="warn"><b>Nenhum colaborador cadastrado.</b> Abra a aba Backup e importe o cadastro (CSV) ou restaure um backup (JSON).</p>')+(h?`<p class="warn"><b>${esc(h.type)}:</b> ${esc(h.name)}</p>`:'')+`<section>${stats(all)}${filterSelects}<div class="kpi"><span><b>${all.length}</b>${teamFilter||scaleFilter||sectorFilter?`Filtrados (de ${baseAll.length})`:'Efetivo ativo'}</span><button type="button" class="kpi-btn ${filter==='HE_MAN'?'on':''}" data-filter="HE_MAN" aria-pressed="${filter==='HE_MAN'}" title="Filtrar colaboradores com HE manual nesta data"><b>${duration(heMinutes(today))}</b>HE manual · ${heManCount} colab.</button><button type="button" class="kpi-btn ${filter==='HE_PREV'?'on':''}" data-filter="HE_PREV" aria-pressed="${filter==='HE_PREV'}" title="Filtrar colaboradores com HE 100% prevista nesta data"><b>${duration(prevMin)}</b>HE 100% prevista · ${prevPeople.length} colab.</button></div>${quickBtns?`<div class="escala-quick-bar" style="display:flex;flex-wrap:wrap;gap:8px">${quickBtns}</div>`:''}</section>`
+ const discreetBar=discreetConsultHTML(sectors,syncSt);
+ const kpiLabel=(teamFilter||scaleFilter||showSectorInBar)?`Filtrados (de ${baseAll.length})`:'Efetivo ativo';
+ return datebar()+(db.people.length?'':'<p class="warn"><b>Nenhum colaborador cadastrado.</b> Abra a aba Backup e importe o cadastro (CSV) ou restaure um backup (JSON).</p>')+(h?`<p class="warn"><b>${esc(h.type)}:</b> ${esc(h.name)}</p>`:'')+`<section>${stats(all)}${filterSelects}<div class="kpi"><span><b>${all.length}</b>${kpiLabel}</span><button type="button" class="kpi-btn ${filter==='HE_MAN'?'on':''}" data-filter="HE_MAN" aria-pressed="${filter==='HE_MAN'}" title="Filtrar colaboradores com HE manual nesta data"><b>${duration(heMinutes(today))}</b>HE manual · ${heManCount} colab.</button><button type="button" class="kpi-btn ${filter==='HE_PREV'?'on':''}" data-filter="HE_PREV" aria-pressed="${filter==='HE_PREV'}" title="Filtrar colaboradores com HE 100% prevista nesta data"><b>${duration(prevMin)}</b>HE 100% prevista · ${prevPeople.length} colab.</button></div>${quickBtns?`<div class="escala-quick-bar" style="display:flex;flex-wrap:wrap;gap:8px">${quickBtns}</div>`:''}${discreetBar}</section>`
  +(activeFilters.length?`<div class="filterbar"><span>Filtro ativo: <b>${esc(activeFilters.join(' · '))}</b> (${shownCount} colab.)</span><button data-clearfilters="1">Limpar filtros</button></div>`:'')
  +(shownCount?'':(baseAll.length?'<p class="muted" style="text-align:center">Nenhum colaborador corresponde aos filtros selecionados.</p>':''))
  +TIMES.map(t=>{const l=work.filter(p=>shift(p,date).time===t),[c,i,n]=TURN[t];return group(t,c,i,t.replace(' · ADM',''),n,l,`${l.filter(p=>shift(p,date).code==='PRS').length} de ${l.length} presentes`)}).join('')
  +group('Folgas','g-folga','rest','Folgas','',off,off.length)+group('Sem','','help','Sem horário','',rest,rest.length)
  +'<p class="warn">Lance feriados e pontes do ADM como FLG.</p><section class="history"><details><summary>Histórico geral</summary>'+histHTML(db.history)+`</details>${swapAuditRecords().length?`<details style="margin-top:10px"><summary>Histórico de trocas de turno (${swapAuditRecords().length})</summary>${swapAuditHTML()}</details>`:''}</section>`},
-Mensal(){const k=monthKey(date),start=measureStart(k),end=measureEnd(k),sectors=allSectors();
+Mensal(){const k=monthKey(date),start=measureStart(k),end=measureEnd(k),sectors=allSectors(),consultOn=isConsultEnabled(),syncSt=window.syncState||{};
  const modeSwitch=`<div class="seg" style="margin:0 0 12px"><button data-mensal="individual" class="${mensalMode==='individual'?'on':''}">Individual</button><button data-mensal="team" class="${mensalMode==='team'?'on':''}">Equipe inteira</button></div>`;
- const secSel=sectors.length?`<div><label for="f-sector">Setor</label><select id="f-sector" class="full">${options(['',...sectors],sectorFilter,s=>s||'Todos os setores')}</select></div>`:'';
+ const secSel=consultOn&&sectors.length?`<div><label for="f-sector">Setor</label><select id="f-sector" class="full">${options(['',...sectors],sectorFilter,s=>s||'Todos os setores')}</select></div>`:'';
  const tFilters=`<div class="escala-filters" style="margin:0 0 10px">${secSel}<div><label for="f-team">Letra</label><select id="f-team" class="full">${options(['',...TEAMS],teamFilter,t=>t||'Todas as letras')}</select></div><div><label for="f-scale">Escala</label><select id="f-scale" class="full">${options(['',...SCALES],scaleFilter,sc=>sc||'Todas as escalas')}</select></div></div>`;
+ const discreetBar=discreetConsultHTML(sectors,syncSt);
  if(!db.people.length)return monthbar()+block('Mensal','<p class="muted">Nenhum colaborador cadastrado.</p>');
- if(mensalMode==='team')return monthbar()+`<section>${modeSwitch}<div class="sec-head"><div><h2>Grade da equipe</h2><div class="sub">Fechamento ${fmt(start)} a ${fmt(end)}</div></div></div>${tFilters}${teamGrid(start,end)}</section>`;
+ if(mensalMode==='team')return monthbar()+`<section>${modeSwitch}<div class="sec-head"><div><h2>Grade da equipe</h2><div class="sub">Fechamento ${fmt(start)} a ${fmt(end)}</div></div></div>${tFilters}${discreetBar?`<div style="margin-bottom:10px">${discreetBar}</div>`:''}${teamGrid(start,end)}</section>`;
  const list=sectorFilter?db.people.filter(p=>sectorName(p)===sectorFilter):db.people;
  const baseList=list.length?list:db.people;
  const p=baseList.find(x=>x.id===selected)||baseList[0];selected=p.id;
- return monthbar()+`<section>${modeSwitch}${sectors.length?`<label for="f-sector" style="margin-top:0">Setor</label><select id="f-sector" class="full">${options(['',...sectors],sectorFilter,s=>s||'Todos os setores')}</select>`:''}<label for="who" style="${sectors.length?'':'margin-top:0'}">Colaborador</label><select id="who" class="full">${peopleOptions(baseList)}</select><p class="muted">${esc(p.role)}${sectorName(p)?' · '+esc(sectorName(p)):''} · Letra ${esc(p.team)} · ${esc(p.scale)}</p>${summary(p,start,end)}</section><section><div class="sec-head"><div><h2>Calendário de medição</h2><div class="sub">${fmt(start)} a ${fmt(end)}</div></div><div class="seg" style="width:auto;margin:0"><button data-cal="cal" class="${calMode==='cal'?'on':''}">Calendário</button><button data-cal="list" class="${calMode==='list'?'on':''}">Lista</button></div></div>${calMode==='cal'?calendar(p,start,end):monthList(p,start,end)}</section>`},
+ return monthbar()+`<section>${modeSwitch}${consultOn&&sectors.length?`<label for="f-sector" style="margin-top:0">Setor</label><select id="f-sector" class="full">${options(['',...sectors],sectorFilter,s=>s||'Todos os setores')}</select>`:''}<label for="who" style="${consultOn&&sectors.length?'':'margin-top:0'}">Colaborador</label><select id="who" class="full">${peopleOptions(baseList)}</select><p class="muted">${esc(p.role)}${sectorName(p)?' · '+esc(sectorName(p)):''} · Letra ${esc(p.team)} · ${esc(p.scale)}</p>${summary(p,start,end)}${discreetBar}</section><section><div class="sec-head"><div><h2>Calendário de medição</h2><div class="sub">${fmt(start)} a ${fmt(end)}</div></div><div class="seg" style="width:auto;margin:0"><button data-cal="cal" class="${calMode==='cal'?'on':''}">Calendário</button><button data-cal="list" class="${calMode==='list'?'on':''}">Lista</button></div></div>${calMode==='cal'?calendar(p,start,end):monthList(p,start,end)}</section>`},
 Cadastro(){
  const sectors=allSectors(),ro=isCloudReadOnly(),syncSt=window.syncState||{};
  const wsList=syncSt.status==='signed_in'?(syncSt.workspaces||[]):[];
@@ -1904,16 +2083,16 @@ Dashboard(){
  return toolbar+multiBar+kpis+charts+lower;
 },
 Painel(){
- const rules=getCovRules(),showDash=Boolean(db.prefs?.showDashboard),dark=db.prefs?.theme==='dark',navMode=db.prefs?.navMode==='bottom'?'bottom':'drawer',canSwitchNav=isCompactNavViewport(),defSec=String(db.prefs?.defaultSector||'').trim(),sectors=allSectors(),ro=isCloudReadOnly();
+ const rules=getCovRules(),showDash=Boolean(db.prefs?.showDashboard),dark=db.prefs?.theme==='dark',consultOn=isConsultEnabled(),navMode=db.prefs?.navMode==='bottom'?'bottom':'drawer',canSwitchNav=isCompactNavViewport(),defSec=String(db.prefs?.defaultSector||'').trim(),sectors=allSectors(),ro=isCloudReadOnly();
  return `<div class="backup-grid">
   ${pwaInstallSectionHTML()}
   ${teamSyncSectionHTML()}
-  <section><h2>${ic('settings')}Identificação, filtro e módulos</h2><p class="muted">Configurações gerais da operação, setor padrão neste aparelho, tema visual e recursos no menu.</p><label for="cp-unit">Empresa ou unidade (opcional)</label><input id="cp-unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central" ${ro?'disabled':''}><label for="cp-defsector">Setor padrão neste dispositivo (opcional)</label><input id="cp-defsector" list="dl-sectors" class="full" maxlength="60" value="${esc(defSec)}" placeholder="Todos os setores"><datalist id="dl-sectors">${sectors.map(s=>`<option value="${esc(s)}">`).join('')}</datalist><p class="sub" style="margin:4px 0 0">Se preenchido, o app já abre filtrado no seu setor (sem impedir ver outros setores quando quiser).</p><label class="theme-switch-row" for="cp-theme"><span class="theme-switch-info"><span class="card-ico purple">${ic('moon')}</span><div><strong>Tema noturno</strong><span class="sub">Reduz o brilho da tela em ambientes escuros</span></div></span><input type="checkbox" id="cp-theme" class="switch-pill" role="switch" ${dark?'checked':''}></label><div id="cp-navmode-wrap" class="cp-navmode-wrap"><label for="cp-navmode">Navegação mobile e tablet</label><select id="cp-navmode" class="full" ${canSwitchNav?'':'disabled'}><option value="drawer" ${navMode!=='bottom'?'selected':''}>Menu superior (padrão)</option><option value="bottom" ${navMode==='bottom'?'selected':''}>Barra inferior fixa</option></select><p class="sub" style="margin:4px 0 0">Na barra inferior, o Painel fica no topo.</p></div><div class="cov-rules" style="margin-top:12px"><div class="sec-head" style="margin-bottom:6px"><div><b style="color:var(--navy);font-size:13.8px">Dashboard executivo</b><div class="sub">Indicadores, gráficos e alertas operacionais</div></div><span class="card-ico blue">${ic('dashboard')}</span></div><label class="cov-check" style="margin-top:4px"><input type="checkbox" id="cp-dash" ${showDash?'checked':''}>Exibir aba Dashboard no menu principal (por último)</label><p style="margin:10px 0 0"><button type="button" id="cp-opendash" class="full">${ic('dashboard')}Abrir Dashboard executivo</button></p></div></section>
+  <section><h2>${ic('settings')}Identificação, filtro e módulos</h2><p class="muted">Configurações gerais da operação, setor padrão neste aparelho, modo de visualização e recursos no menu.</p><label for="cp-unit">Empresa ou unidade (opcional)</label><input id="cp-unit" class="full" maxlength="40" value="${esc(db.unit)}" placeholder="Ex.: Almoxarifado central" ${ro?'disabled':''}><label for="cp-defsector">Setor / equipe padrão neste dispositivo (opcional)</label><input id="cp-defsector" list="dl-sectors" class="full" maxlength="60" value="${esc(defSec)}" placeholder="Todas as equipes"><datalist id="dl-sectors">${sectors.map(s=>`<option value="${esc(s)}">`).join('')}</datalist><p class="sub" style="margin:4px 0 0">No modo Supervisão, o app foca nesta equipe no dia a dia.</p><label class="theme-switch-row" for="cp-consult"><span class="theme-switch-info"><span class="card-ico blue">${ic('users')}</span><div><strong>Consulta de outras equipes (Modo Gestão)</strong><span class="sub">Desligado: visão focada na sua equipe (Supervisão). Ligado: visão geral de todos os setores e atalho rápido na Escala e Medição (Gerência/Coordenação).</span></div></span><input type="checkbox" id="cp-consult" class="switch-pill" role="switch" ${consultOn?'checked':''}></label><label class="theme-switch-row" for="cp-theme"><span class="theme-switch-info"><span class="card-ico purple">${ic('moon')}</span><div><strong>Tema noturno</strong><span class="sub">Reduz o brilho da tela em ambientes escuros</span></div></span><input type="checkbox" id="cp-theme" class="switch-pill" role="switch" ${dark?'checked':''}></label><div id="cp-navmode-wrap" class="cp-navmode-wrap"><label for="cp-navmode">Navegação mobile e tablet</label><select id="cp-navmode" class="full" ${canSwitchNav?'':'disabled'}><option value="drawer" ${navMode!=='bottom'?'selected':''}>Menu superior (padrão)</option><option value="bottom" ${navMode==='bottom'?'selected':''}>Barra inferior fixa</option></select><p class="sub" style="margin:4px 0 0">Na barra inferior, o Painel fica no topo.</p></div><div class="cov-rules" style="margin-top:12px"><div class="sec-head" style="margin-bottom:6px"><div><b style="color:var(--navy);font-size:13.8px">Dashboard executivo</b><div class="sub">Indicadores, gráficos e alertas operacionais</div></div><span class="card-ico blue">${ic('dashboard')}</span></div><label class="cov-check" style="margin-top:4px"><input type="checkbox" id="cp-dash" ${showDash?'checked':''}>Exibir aba Dashboard no menu principal (por último)</label><p style="margin:10px 0 0"><button type="button" id="cp-opendash" class="full">${ic('dashboard')}Abrir Dashboard executivo</button></p></div></section>
   <section><h2>${ic('flag')}Regras de descanso e troca de turno</h2><p class="muted">Limites usados para validar trocas de turno, sugerir coberturas e alertar sobre horas extras.</p><div class="cov-rule-grid"><div><label for="cp-rest">Descanso mín. entre turnos (h)</label><input id="cp-rest" type="number" min="11" max="48" step="1" value="${Math.max(11,rules.minRestHours)}"></div><div><label for="cp-he">Alerta HE/mês (h)</label><input id="cp-he" type="number" min="0" max="200" step="1" value="${rules.maxMonthlyHeHours}"></div><div><label for="cp-days">Máx. dias seguidos (6x3)</label><input id="cp-days" type="number" min="1" max="14" step="1" value="${rules.maxConsecDays}"></div><div><label for="cp-nights">Máx. noites seguidas (4x4)</label><input id="cp-nights" type="number" min="1" max="14" step="1" value="${rules.maxConsecNights}"></div></div><label for="cp-streakmode">Ao exceder dias ou noites seguidas</label><select id="cp-streakmode" class="full"><option value="block" ${rules.streakMode!=='confirm'?'selected':''}>Bloquear operação automaticamente</option><option value="confirm" ${rules.streakMode==='confirm'?'selected':''}>Alertar e exigir confirmação</option></select><label class="cov-check"><input type="checkbox" id="cp-role" ${rules.sameRoleOnly?'checked':''}>Bloquear função diferente na cobertura (na troca de turno é obrigatório)</label><label class="cov-check"><input type="checkbox" id="cp-scale" ${rules.allowCrossScale?'checked':''}>Permitir cruzar escalas (como Atenção)</label><div class="cp-actions"><button type="button" id="cp-reset">Padrão CLT</button><button type="button" id="cp-save" class="primary">${ic('check')}Salvar configurações</button></div></section>
  </div><p class="painel-legal">Escala360 · <a href="./privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> · <a href="./termos.html" target="_blank" rel="noopener noreferrer">Termos de Serviço</a></p>`;
 }
 };
-const histHTML=list=>list.slice().reverse().map(h=>`<div class="line"><div>${fmt(h.date)} · ${esc(h.name)}<div class="sub">${esc(h.code)}${h.id?' · Mat. '+esc(h.id):''}${h.note?' · '+esc(h.note):''}${h.at?' · registrado '+new Date(h.at).toLocaleString('pt-BR'):''}</div></div></div>`).join('')||'<p class="muted">Nenhum lançamento.</p>';
+const histHTML=list=>list.slice().reverse().map(h=>`<div class="line"><div>${fmt(h.date)} · ${esc(h.name)}<div class="sub">${esc(h.code)}${h.id?' · Mat. '+esc(h.id):''}${h.note?' · '+esc(h.note):''}${h.by?' · por '+esc(h.by):''}${h.at?' · registrado '+new Date(h.at).toLocaleString('pt-BR'):''}</div></div></div>`).join('')||'<p class="muted">Nenhum lançamento.</p>';
 // Notificações e confirmações (SweetAlert2 com fallback nativo offline)
 function bindToastDismiss(el,closeFn){
  if(!el||typeof closeFn!=='function')return;
@@ -2748,8 +2927,9 @@ function render(){
  const ro=isCloudReadOnly();
  const roWsId=window.syncState?.activeWorkspaceId||'';
  const roBanner=ro?`<div class="readonly-bar" role="status"><span>Modo somente leitura (${esc(window.syncState?.activeWorkspace?.name||db.unit||'Unidade')}) · Outra Supervisão</span><div class="readonly-bar-acts"><button type="button" data-openctrl="1">Trocar unidade</button>${roWsId?`<button type="button" class="danger" data-sync-delete="${esc(roWsId)}">Sair da equipe</button>`:''}</div></div>`:'';
+ const remoteBar=remoteAlertBarHTML();
  const banner=!ro&&pending&&tab!=='Backup'&&dismissedBackupAt!==(db.updatedAt||'init')?`<div class="backup-bar" role="status"><span>Há alterações ainda não salvas em backup.</span><div class="backup-bar-actions"><button type="button" class="primary" data-backupgo="1">Fazer backup</button><button type="button" class="backup-dismiss" data-backupdismiss="1" aria-label="Fechar aviso">Agora não</button></div></div>`:'';
- const html=(persistent?'':'<p class="warn">Armazenamento local indisponível. Exporte o backup.</p>')+roBanner+banner+views[tab]();
+ const html=(persistent?'':'<p class="warn">Armazenamento local indisponível. Exporte o backup.</p>')+roBanner+remoteBar+banner+views[tab]();
  destroyDashCharts();
  $('content').innerHTML=`<div class="view-enter">${html}</div>`;
  if(tab==='Dashboard')requestAnimationFrame(()=>renderDashCharts());
@@ -2775,9 +2955,10 @@ document.addEventListener('click',async e=>{
  else if(b.id==='cp-save'){
   const nextNavMode=isCompactNavViewport()?($('cp-navmode')?.value==='bottom'?'bottom':'drawer'):(db.prefs?.navMode==='bottom'?'bottom':'drawer');
   const nextDefSector=($('cp-defsector')?.value||'').trim().slice(0,60);
-  const nextPrefs={...(db.prefs||{}),showDashboard:$('cp-dash').checked,theme:$('cp-theme')?.checked?'dark':'light',navMode:nextNavMode,defaultSector:nextDefSector};
+  const nextConsult=Boolean($('cp-consult')?.checked);
+  const nextPrefs={...(db.prefs||{}),showDashboard:$('cp-dash').checked,theme:$('cp-theme')?.checked?'dark':'light',navMode:nextNavMode,defaultSector:nextDefSector,consultOtherTeams:nextConsult};
   if(isCloudReadOnly()){
-   db.prefs=nextPrefs;sectorFilter=nextDefSector;save({skipCloud:true});render();
+   db.prefs=nextPrefs;sectorFilter=nextConsult?'':nextDefSector;tempSectorConsult=false;save({skipCloud:true});render();
    notify('Preferências locais salvas (modo somente leitura para regras da unidade).');
    return;
   }
@@ -2788,7 +2969,8 @@ document.addEventListener('click',async e=>{
   if(!Number.isFinite(he)||he<0||he>200)return notify('Alerta de HE deve ficar entre 0 e 200h (0 desativa).');
   db.unit=$('cp-unit').value.trim();
   db.prefs=nextPrefs;
-  sectorFilter=nextDefSector;
+  sectorFilter=nextConsult?'':nextDefSector;
+  tempSectorConsult=false;
   db.rules={minRestHours:rest,maxConsecDays:days,maxConsecNights:nights,streakMode:$('cp-streakmode')?.value==='confirm'?'confirm':'block',maxMonthlyHeHours:he,sameRoleOnly:$('cp-role').checked,allowCrossScale:$('cp-scale').checked};
   commit();notify('Configurações salvas.');
  }
@@ -2802,7 +2984,11 @@ document.addEventListener('click',async e=>{
  else if(b.id==='tb-xls'){await exportMeasurementXlsx(monthKey(date),false)}
  else if(d.backupgo){tab='Backup';filter='';teamFilter='';scaleFilter='';render();scrollTo(0,0)}
  else if(d.backupdismiss){dismissedBackupAt=db.updatedAt||'init';render()}
- else if(d.clearfilters){filter='';teamFilter='';scaleFilter='';sectorFilter='';render()}
+ else if(b.id==='remote-alert-view'){remoteChangesDialog()}
+ else if(b.id==='remote-alert-ok'){dismissRemoteAlert()}
+ else if(b.id==='toggle-temp-sector'){tempSectorConsult=!tempSectorConsult;render()}
+ else if(b.id==='back-def-sector'){sectorFilter=defaultSectorPref();tempSectorConsult=false;render()}
+ else if(d.clearfilters){filter='';teamFilter='';scaleFilter='';sectorFilter=isConsultEnabled()?'':defaultSectorPref();tempSectorConsult=false;render()}
  else if(d.filter){filter=filter===d.filter?'':d.filter;render()}
  else if(d.hekind)heListDialog(d.hekind);
  else if(d.cal){calMode=d.cal;render()}
@@ -2888,6 +3074,15 @@ document.addEventListener('change',async e=>{
  if(el.id==='f-team'){teamFilter=el.value;render()}
  if(el.id==='f-scale'){scaleFilter=el.value;render()}
  if(el.id==='who'){selected=el.value;if(tab==='Mensal')render()}
+ if(el.id==='cp-consult'){
+  const on=Boolean(el.checked);
+  db.prefs={...(db.prefs||{}),consultOtherTeams:on};
+  sectorFilter=on?'':defaultSectorPref();
+  tempSectorConsult=false;
+  save({skipCloud:true});render();
+  notify(on?'Modo Gestão ativado: visão geral de todos os setores e equipes liberada.':'Modo Supervisão ativado: foco na sua equipe padrão.');
+  return;
+ }
  if(el.id==='cp-theme'){
   db.prefs={...(db.prefs||{}),theme:el.checked?'dark':'light'};
   applyTheme();save();
@@ -2978,7 +3173,7 @@ const sp=document.getElementById('splash'),hide=()=>sp.remove();try{if(sessionSt
 </script><script type="module">
 const DRIVE_SCOPES=['https://www.googleapis.com/auth/drive.file'];
 const st=window.driveState||(window.driveState={status:'loading',user:null,files:[],busy:false,loadingFiles:false,error:'',notice:''});
-const syncSt=window.syncState||(window.syncState={status:'loading',user:null,workspaces:[],activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],busy:false,syncing:false,online:navigator.onLine,pendingPush:false,error:'',notice:'',lastSyncAt:'',authMode:'signin',emailInput:'',nameInput:'',overview:{loading:false,loadedAt:'',units:[],totals:null,error:''}});
+const syncSt=window.syncState||(window.syncState={status:'loading',user:null,workspaces:[],activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],busy:false,syncing:false,online:navigator.onLine,pendingPush:false,error:'',notice:'',lastSyncAt:'',authMode:'signin',emailInput:'',nameInput:'',remoteAlert:window.loadRemoteAlert?.()||null,overview:{loading:false,loadedAt:'',units:[],totals:null,error:''}});
 
 const OperationType={CREATE:'create',UPDATE:'update',DELETE:'delete',LIST:'list',GET:'get',WRITE:'write'};
 let auth=null,driveProvider=null,syncProvider=null,fbAuth=null,fbFs=null,fsDb=null;
@@ -3140,6 +3335,9 @@ async function connectWorkspace(workspaceId,interactive=false){
    clearTimeout(pushTimer);
    await pushStateNow(false);
   }
+  const prevCloudWsId=db.prefs?.cloudWorkspaceId||'';
+  const prevLocalSnapshot=prevCloudWsId===workspaceId?JSON.parse(JSON.stringify(db)):null;
+  const prevSeenMs=window.getCloudSeenMap?.()[workspaceId]||0;
   detachWorkspaceListeners();
   if(db.prefs?.cloudWorkspaceId!==workspaceId){
    db.prefs={...(db.prefs||{}),cloudWorkspaceId:workspaceId};
@@ -3151,7 +3349,14 @@ async function connectWorkspace(workspaceId,interactive=false){
   if(shouldApplyRem&&rem){
    rem.updatedAtISO=remDate?remDate.toISOString():new Date().toISOString();
    lastRemoteUpdatedMs=remMs;
+   if(rem.updatedByUid&&rem.updatedByUid!==currentUser?.uid&&remMs>prevSeenMs&&(prevSeenMs>0||prevLocalSnapshot)){
+    window.recordRemoteChangeAlert?.({workspaceId,workspaceName:wsData.name||rem.unit||'Unidade',byName:rem.updatedByName||'Outro usuário',atISO:rem.updatedAtISO,atMs:remMs,prevState:prevLocalSnapshot,nextState:rem,fallbackSinceMs:prevSeenMs,live:false});
+   }else if(remMs>prevSeenMs){
+    window.markCloudSeen?.(workspaceId,remMs);
+   }
    applyCloudState(rem);
+  }else if(remMs>prevSeenMs){
+   window.markCloudSeen?.(workspaceId,remMs);
   }
   unsubState=fbFs.onSnapshot(stateRef,snap=>{
    if(!snap.exists())return;
@@ -3167,10 +3372,16 @@ async function connectWorkspace(workspaceId,interactive=false){
    if(digest===lastCloudDigest)return;
    lastCloudDigest=digest;
    if(rem.updatedByUid!==currentUser?.uid||remMs>lastRemoteUpdatedMs){
+    const prevSnapshot=JSON.parse(JSON.stringify(db));
+    const seenBefore=window.getCloudSeenMap?.()[workspaceId]||0;
     lastRemoteUpdatedMs=remMs;
     rem.updatedAtISO=remDate?remDate.toISOString():new Date().toISOString();
+    if(rem.updatedByUid&&rem.updatedByUid!==currentUser?.uid&&remMs>seenBefore){
+     window.recordRemoteChangeAlert?.({workspaceId,workspaceName:wsData.name||rem.unit||'Unidade',byName:rem.updatedByName||'Outro usuário',atISO:rem.updatedAtISO,atMs:remMs,prevState:prevSnapshot,nextState:rem,fallbackSinceMs:seenBefore,live:true});
+    }else if(remMs>seenBefore){
+     window.markCloudSeen?.(workspaceId,remMs);
+    }
     applyCloudState(rem);
-    if(rem.updatedByUid!==currentUser?.uid)notify(`Escala atualizada por ${rem.updatedByName||'outro supervisor'}.`,'info');
    }
   },err=>{
    try{handleFirestoreError(err,OperationType.GET,statePath)}catch(e){setSyncState({error:'Falha na sincronização em tempo real.'})}
@@ -3240,6 +3451,7 @@ async function createWorkspace(rawName){
   batch.set(fbFs.doc(fsDb,'users',currentUser.uid,'workspaces',workspaceId),{workspaceId,name,role:'owner',inviteCode,joinedAt:fbFs.serverTimestamp()});
   batch.set(fbFs.doc(fsDb,'workspaces',workspaceId,'state','current'),{...payload,updatedAt:fbFs.serverTimestamp()});
   await batch.commit();
+  window.markCloudSeen?.(workspaceId,Date.now());
   const workspaces=await listUserWorkspaces(currentUser);
   setSyncState({workspaces,busy:false});
   await connectWorkspace(workspaceId,false);
@@ -3383,6 +3595,7 @@ async function pushStateNow(manual=false){
  try{
   const payload=buildCloudStatePayload({uid:currentUser.uid,name:getUserDisplayName(currentUser)});
   await fbFs.updateDoc(fbFs.doc(fsDb,'workspaces',wsId,'state','current'),{...payload,updatedAt:fbFs.serverTimestamp()});
+  window.markCloudSeen?.(wsId,Date.now());
   setSyncState({syncing:false,pendingPush:false,lastSyncAt:new Date().toISOString(),error:''});
   if(manual)notify('Unidade sincronizada na nuvem.');
  }catch(err){
