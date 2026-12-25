@@ -64,9 +64,12 @@ jobs:
             *) APP_URL="${APP_URL}/" ;;
           esac
           HOST_NAME="$(echo "$APP_URL" | sed -E 's|^https?://([^/]+).*|\1|')"
+          APP_BUILD="$(sed -nE "s/.*escala360-pwa-([0-9]+\.[0-9]+).*/\1/p" sw.js | head -n1)"
+          APP_BUILD="${APP_BUILD:-6.42}"
           echo "app_url=${APP_URL}" >> "$GITHUB_OUTPUT"
           echo "host_name=${HOST_NAME}" >> "$GITHUB_OUTPUT"
-          echo "URL configurada: ${APP_URL}"
+          echo "app_build=${APP_BUILD}" >> "$GITHUB_OUTPUT"
+          echo "URL configurada: ${APP_URL} · Build ${APP_BUILD}"
 
       - name: Preparar ícones Android a partir dos arquivos do projeto
         run: |
@@ -85,6 +88,7 @@ jobs:
         env:
           APP_URL: ${{ steps.meta.outputs.app_url }}
           HOST_NAME: ${{ steps.meta.outputs.host_name }}
+          APP_BUILD: ${{ steps.meta.outputs.app_build }}
           VERSION_CODE: ${{ github.run_number }}
         run: |
           cat <<'EOF' > android-twa/settings.gradle
@@ -132,7 +136,7 @@ jobs:
                   minSdk 23
                   targetSdk 34
                   versionCode ${VERSION_CODE}
-                  versionName "6.40.${VERSION_CODE}"
+                  versionName "${APP_BUILD}.${VERSION_CODE}"
               }
 
               signingConfigs {
@@ -332,11 +336,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           APP_URL: ${{ steps.meta.outputs.app_url }}
+          APP_BUILD: ${{ steps.meta.outputs.app_build }}
           SHA256: ${{ steps.sign.outputs.sha256 }}
           RUN_NUM: ${{ github.run_number }}
         run: |
           NOTES=$(cat <<EOF
-          Download manual do aplicativo **Escala360** para Android (versão 6.40.${RUN_NUM}).
+          Download manual do aplicativo **Escala360** para Android (Build ${APP_BUILD} · APK #${RUN_NUM}).
 
           - **URL vinculada:** ${APP_URL}
           - **Como instalar no celular:** baixe o arquivo **Escala360.apk** abaixo, toque nele e permita a instalação de aplicativos pelo navegador/gerenciador de arquivos.
