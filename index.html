@@ -1173,11 +1173,14 @@ function backupSummary(o){
  const c=Object.keys(o.changes||{}).length,per=(o.periods||[]).length,he=(o.he||[]).length,hol=(o.holidays||[]).length;
  return `${o.people.length} colaborador(es) · ${c} alteração(ões) · ${per} período(s) · ${he} HE · ${hol} feriado(s)`;
 }
+function savePreRestoreSnapshot(){
+ if(!hasAnyData())return;
+ try{localStorage.setItem(PRE_RESTORE_KEY,JSON.stringify({at:new Date().toISOString(),data:JSON.parse(buildBackupPayload())}))}catch(e){}
+}
+window.savePreRestoreSnapshot=savePreRestoreSnapshot;
 function applyBackup(o,source='JSON local',opts={}){
  if(isCloudReadOnly()){guardReadOnly();return false}
- if(!opts.skipPreSnapshot&&hasAnyData()){
-  try{localStorage.setItem(PRE_RESTORE_KEY,JSON.stringify({at:new Date().toISOString(),data:JSON.parse(buildBackupPayload())}))}catch(e){}
- }
+ if(!opts.skipPreSnapshot)savePreRestoreSnapshot();
  const keepCloudWs=db.prefs?.cloudWorkspaceId||'';
  db=validateBackup(o);
  if(keepCloudWs)db.prefs={...(db.prefs||{}),cloudWorkspaceId:keepCloudWs};
@@ -1331,7 +1334,7 @@ function summarizeRemoteUnit(wsMeta,remote){
 window.buildCloudStatePayload=buildCloudStatePayload;
 window.applyCloudState=applyCloudState;
 window.summarizeRemoteUnit=summarizeRemoteUnit;
-const roleLabel=r=>r==='owner'?'Criador':r==='viewer'?'Somente leitura':'Supervisor';
+const roleLabel=r=>r==='owner'?'Criador':r==='viewer'?'Supervisão (leitura)':'Gestão (edita)';
 function consolidatedOverviewHTML(st){
  const wsList=st.workspaces||[];
  if(st.status!=='signed_in'||wsList.length<2)return '';
@@ -1339,7 +1342,8 @@ function consolidatedOverviewHTML(st){
  const t=ov.totals;
  const quickList=`<div class="drive-list" style="margin-bottom:10px">${wsList.map(w=>{
   const isAct=w.workspaceId===st.activeWorkspaceId;
-  return `<div class="sync-member"><div><b>${esc(w.name)}</b> <span class="sync-role ${esc(w.role||'supervisor')}">${esc(roleLabel(w.role||'supervisor'))}</span></div><button type="button" class="${isAct?'':'primary'}" data-sync-connect="${esc(w.workspaceId)}" ${st.busy||isAct?'disabled':''}>${isAct?'Aberta agora':'Abrir equipe'}</button></div>`;
+  const delLbl=w.role==='owner'?'Excluir':'Sair';
+  return `<div class="sync-member"><div><b>${esc(w.name)}</b> <span class="sync-role ${esc(w.role||'supervisor')}">${esc(roleLabel(w.role||'supervisor'))}</span></div><div class="sync-member-acts"><button type="button" class="${isAct?'':'primary'}" data-sync-connect="${esc(w.workspaceId)}" ${st.busy||isAct?'disabled':''}>${isAct?'Aberta agora':'Abrir equipe'}</button><button type="button" class="danger" data-sync-delete="${esc(w.workspaceId)}" ${st.busy||st.online===false?'disabled':''}>${delLbl}</button></div></div>`;
  }).join('')}</div>`;
  const summaryHTML=t?`<div class="mgr-kpis">
   <div class="mgr-kpi"><b>${ov.units.length}</b>Unidades</div>
@@ -1388,7 +1392,7 @@ function teamSyncSectionHTML(){
   body=`<div class="sync-auth-box"><strong>Confirme seu e-mail para ativar a nuvem</strong><p class="muted" style="margin:6px 0">Enviamos um link de verificação para <b>${esc(st.user.email)}</b>. Abra seu e-mail (confira também o spam), clique no link e volte aqui.</p><div class="sync-auth-actions"><button type="button" id="sync-verify-check" class="primary" ${st.busy||!online?'disabled':''}>Já confirmei meu e-mail</button><button type="button" id="sync-verify-resend" ${st.busy||!online?'disabled':''}>Reenviar link</button><button type="button" id="sync-signout" ${st.busy?'disabled':''}>Trocar conta</button></div></div>`;
  }else if(st.status!=='signed_in'||!st.user){
   const mode=st.authMode==='signup'?'signup':'signin';
-  body=`<p class="muted">Entre com qualquer conta Google ou com seu <b>e-mail corporativo e senha</b> para isolar sua unidade na nuvem, convidar supervisores ou dar acesso somente leitura à gerência.</p>
+  body=`<p class="muted">Entre com qualquer conta Google ou com seu <b>e-mail corporativo e senha</b> para isolar sua unidade na nuvem, liberar consulta para outra supervisão ou dar acesso de edição para a gestão (gerente/coordenador).</p>
   <button id="sync-signin" class="gsi-material-button" ${st.busy||!online?'disabled':''}>${googleIconSVG}<span>${st.busy?'Conectando...':online?'Entrar com Google':'Sem conexão para login'}</span></button>
   <div class="sync-or">ou com e-mail e senha</div>
   <div class="sync-auth-box">
@@ -1408,14 +1412,14 @@ function teamSyncSectionHTML(){
   const syncCls=isViewer?'ok':!online||st.pendingPush?'warn':'ok';
   const membersHTML=(st.members||[]).map(m=>{
    const mRole=m.role||'supervisor';
-   const toggleRoleBtn=isOwner&&m.uid!==st.user.uid?`<button type="button" data-sync-role="${esc(m.uid)}|${mRole==='viewer'?'supervisor':'viewer'}" ${st.busy?'disabled':''}>${mRole==='viewer'?'Permitir editar':'Tornar leitura'}</button>`:'';
+   const toggleRoleBtn=isOwner&&m.uid!==st.user.uid?`<button type="button" data-sync-role="${esc(m.uid)}|${mRole==='viewer'?'supervisor':'viewer'}" ${st.busy?'disabled':''}>${mRole==='viewer'?'Mudar para Gestão (edita)':'Restringir (só visualiza)'}</button>`:'';
    const rmBtn=isOwner&&m.uid!==st.user.uid?`<button type="button" class="danger" data-sync-remove="${esc(m.uid)}" ${st.busy?'disabled':''}>Remover</button>`:'';
-   return `<div class="sync-member"><div><b>${esc(m.displayName||'Supervisor')}</b> <span class="sync-role ${esc(mRole)}">${esc(roleLabel(mRole))}</span>${m.uid===st.user.uid?' <span class="sub">(você)</span>':''}</div><div class="sync-member-acts">${toggleRoleBtn}${rmBtn}</div></div>`;
+   return `<div class="sync-member"><div><b>${esc(m.displayName||'Usuário')}</b> <span class="sync-role ${esc(mRole)}">${esc(roleLabel(mRole))}</span>${m.uid===st.user.uid?' <span class="sub">(você)</span>':''}</div><div class="sync-member-acts">${toggleRoleBtn}${rmBtn}</div></div>`;
   }).join('')||'<p class="sub">Carregando equipe...</p>';
   body=`<div class="drive-account"><div><strong>${esc(ws.name||db.unit||'Unidade compartilhada')}</strong><span class="sub">${esc(st.user.name||st.user.email||'Usuário')} · <span class="sync-role ${esc(myRole)}">${esc(roleLabel(myRole))}</span></span></div><span class="sync-pill ${syncCls}">${syncLabel}</span></div>
-  ${isViewer?'<p class="warn" style="margin:8px 0"><b>Acesso Gerência / Coordenação (somente leitura):</b> você pode consultar todas as escalas, filtrar por setor e exportar relatórios, sem alterar os dados da unidade.</p>':''}
-  ${!isViewer&&ws.inviteCode?`<div class="sync-code-box"><div><span class="sub" style="display:block">Código de <b>Supervisão (pode editar)</b></span><code>${esc(ws.inviteCode)}</code></div><button type="button" data-sync-copy="${esc(ws.inviteCode)}">Copiar</button></div>`:''}
-  ${ws.viewerCode?`<div class="sync-code-box"><div><span class="sub" style="display:block">Código de <b>Gerência (somente leitura)</b></span><code>${esc(ws.viewerCode)}</code></div><button type="button" data-sync-copy="${esc(ws.viewerCode)}">Copiar</button></div>`:(isOwner?`<p style="margin:8px 0"><button type="button" id="sync-genviewer" class="full" ${st.busy||!online?'disabled':''}>Gerar código somente leitura (Gerência / Coordenação)</button></p>`:'')}
+  ${isViewer?'<p class="warn" style="margin:8px 0"><b>Acesso Outra Supervisão (somente visualiza):</b> você pode consultar todas as escalas, filtrar por setor e exportar relatórios, sem alterar os dados da unidade.</p>':''}
+  ${!isViewer&&ws.inviteCode?`<div class="sync-code-box"><div><span class="sub" style="display:block">Código de <b>Gestão — Gerente / Coordenador (visualiza e edita)</b></span><code>${esc(ws.inviteCode)}</code></div><button type="button" data-sync-copy="${esc(ws.inviteCode)}">Copiar</button></div>`:''}
+  ${ws.viewerCode?`<div class="sync-code-box"><div><span class="sub" style="display:block">Código de <b>Outra Supervisão (somente visualiza)</b></span><code>${esc(ws.viewerCode)}</code></div><button type="button" data-sync-copy="${esc(ws.viewerCode)}">Copiar</button></div>`:(isOwner?`<p style="margin:8px 0"><button type="button" id="sync-genviewer" class="full" ${st.busy||!online?'disabled':''}>Gerar código somente leitura (Outra Supervisão)</button></p>`:'')}
   <p class="sub">${st.lastSyncAt?'Última sincronização: '+new Date(st.lastSyncAt).toLocaleString('pt-BR'):'Dados disponíveis também para consulta offline neste aparelho.'}</p>
   <div class="drive-actions" style="margin-top:8px">${isViewer?'':`<button type="button" id="sync-push" class="primary" ${st.busy||!online?'disabled':''}>${ic('cloud')}Sincronizar agora</button>`}<button type="button" id="sync-disconnect" ${st.busy?'disabled':''}>${wsCount>=2?'Trocar de unidade / modo local':'Usar só neste aparelho'}</button></div>
   <details style="margin-top:8px"><summary class="sub"><b>Acessos na unidade (${(st.members||[]).length})</b></summary><div class="sync-members">${membersHTML}</div></details>
@@ -1429,16 +1433,16 @@ function teamSyncSectionHTML(){
   </details>
   ${consolidatedOverviewHTML(st)}
   ${whereOtherTeamsHintHTML(wsCount)}
-  <div style="margin-top:10px;text-align:right"><button type="button" id="sync-signout" ${st.busy?'disabled':''}>Sair da conta</button></div>`;
+  <div style="margin-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><button type="button" class="danger" data-sync-delete="${esc(ws.workspaceId)}" ${st.busy||!online?'disabled':''}>${isOwner?'Excluir unidade':'Sair desta equipe'}</button><button type="button" id="sync-signout" ${st.busy?'disabled':''}>Sair da conta</button></div>`;
  }else{
   const wsList=st.workspaces||[];
   const listHTML=wsList.length
-   ?`<h3>Suas unidades compartilhadas</h3><div class="drive-list">${wsList.map(w=>`<div class="sync-member"><div><b>${esc(w.name)}</b> <span class="sync-role ${esc(w.role||'supervisor')}">${esc(roleLabel(w.role||'supervisor'))}</span>${w.inviteCode?`<span class="sub" style="display:block">Código ${esc(w.inviteCode)}</span>`:''}</div><button type="button" class="primary" data-sync-connect="${esc(w.workspaceId)}" ${st.busy?'disabled':''}>Entrar</button></div>`).join('')}</div>`
+   ?`<h3>Suas unidades compartilhadas</h3><div class="drive-list">${wsList.map(w=>`<div class="sync-member"><div><b>${esc(w.name)}</b> <span class="sync-role ${esc(w.role||'supervisor')}">${esc(roleLabel(w.role||'supervisor'))}</span>${w.inviteCode?`<span class="sub" style="display:block">Código ${esc(w.inviteCode)}</span>`:''}</div><div class="sync-member-acts"><button type="button" class="primary" data-sync-connect="${esc(w.workspaceId)}" ${st.busy?'disabled':''}>Entrar</button><button type="button" class="danger" data-sync-delete="${esc(w.workspaceId)}" ${st.busy||!online?'disabled':''}>${w.role==='owner'?'Excluir':'Sair'}</button></div></div>`).join('')}</div>`
    :'';
   body=`<div class="drive-account"><div><strong>${esc(st.user.name||st.user.email||'Conectado')}</strong><span class="sub">${esc(st.user.email||'')} · crie sua unidade ou entre com um código</span></div><button type="button" id="sync-signout" ${st.busy?'disabled':''}>Sair</button></div>
   <label for="sync-newname">Criar minha unidade isolada na nuvem</label>
   <div class="sync-row"><input id="sync-newname" maxlength="60" value="${esc(db.unit||'')}" placeholder="Ex.: Turno Operação Sul"><button type="button" id="sync-create" class="primary" ${st.busy||!online?'disabled':''}>Criar unidade</button></div>
-  <label for="sync-joincode">Ou entrar com código de supervisão ou gerência</label>
+  <label for="sync-joincode">Ou entrar com código (Outra Supervisão ou Gestão)</label>
   <div class="sync-row"><input id="sync-joincode" maxlength="12" style="text-transform:uppercase" placeholder="Ex.: A7K9M2P4"><button type="button" id="sync-join" ${st.busy||!online?'disabled':''}>Entrar</button></div>
   ${listHTML}
   ${consolidatedOverviewHTML(st)}
@@ -2642,7 +2646,7 @@ function render(){
   ta.innerHTML=act;
  }
  const ro=isCloudReadOnly();
- const roBanner=ro?`<div class="readonly-bar" role="status"><span>Modo somente leitura (${esc(window.syncState?.activeWorkspace?.name||db.unit||'Unidade')}) · Gerência / Coordenação</span><button type="button" data-openctrl="1">Trocar unidade</button></div>`:'';
+ const roBanner=ro?`<div class="readonly-bar" role="status"><span>Modo somente leitura (${esc(window.syncState?.activeWorkspace?.name||db.unit||'Unidade')}) · Outra Supervisão</span><button type="button" data-openctrl="1">Trocar unidade</button></div>`:'';
  const banner=!ro&&pending&&tab!=='Backup'&&dismissedBackupAt!==(db.updatedAt||'init')?`<div class="backup-bar" role="status"><span>Há alterações ainda não salvas em backup.</span><div class="backup-bar-actions"><button type="button" class="primary" data-backupgo="1">Fazer backup</button><button type="button" class="backup-dismiss" data-backupdismiss="1" aria-label="Fechar aviso">Agora não</button></div></div>`:'';
  const html=(persistent?'':'<p class="warn">Armazenamento local indisponível. Exporte o backup.</p>')+roBanner+banner+views[tab]();
  destroyDashCharts();
@@ -2757,6 +2761,7 @@ document.addEventListener('click',async e=>{
   if(code){try{await navigator.clipboard.writeText(code);notify(`Código ${code} copiado!`)}catch(err){notify('Código da equipe: '+code)}}
  }
  else if(d.syncConnect){window.escalaSync?.connectWorkspace(d.syncConnect,true)}
+ else if(d.syncDelete){window.escalaSync?.deleteOrLeaveWorkspace?.(d.syncDelete)}
  else if(d.syncRole){const [uid,role]=d.syncRole.split('|');window.escalaSync?.toggleMemberRole(uid,role)}
  else if(d.syncRemove){window.escalaSync?.removeMember(d.syncRemove)}
  else if(b.id==='drive-signin')window.escalaDrive?.signIn();
@@ -3013,15 +3018,25 @@ async function connectWorkspace(workspaceId,interactive=false){
   const remMs=remDate?remDate.getTime():0;
   const localMs=db.updatedAt?new Date(db.updatedAt).getTime():0;
   const remHas=Boolean(rem&&((rem.people||[]).length>0||Object.keys(rem.changes||{}).length>0));
+  const switchingFromAnotherCloud=Boolean(syncSt.activeWorkspaceId&&syncSt.activeWorkspaceId!==workspaceId);
+  const switchingFromLocalOnly=Boolean(!syncSt.activeWorkspaceId&&hasAnyData());
   let shouldApplyRem=false;
-  if(remHas){
+  if(rem&&(remHas||switchingFromAnotherCloud)){
    if(interactive&&hasAnyData()){
-    const okLoad=await ask(`Carregar os dados da unidade "${wsData.name}" neste aparelho? Os dados locais atuais serão substituídos pela escala da equipe.`);
+    const msg=switchingFromAnotherCloud
+     ?`Abrir a equipe "${wsData.name}" neste aparelho? Sua equipe atual já está salva na nuvem e você pode voltar para ela quando quiser.`
+     :`Atenção: sua escala atual está salva apenas neste aparelho (ainda não está na nuvem). Ao abrir "${wsData.name}", a tela vai mostrar essa equipe — salvaremos um ponto de retorno automático na aba Backup, mas recomendamos criar sua própria unidade na nuvem antes. Deseja continuar?`;
+    const okLoad=await ask(msg);
     if(!okLoad){setSyncState({busy:false});return}
+    if(switchingFromLocalOnly)window.savePreRestoreSnapshot?.();
     shouldApplyRem=true;
-   }else if(!hasAnyData()||(!interactive&&remMs>localMs)){
+   }else if(!hasAnyData()||(!interactive&&remMs>localMs)||switchingFromAnotherCloud){
     shouldApplyRem=true;
    }
+  }
+  if(switchingFromAnotherCloud&&syncSt.pendingPush&&syncSt.myRole!=='viewer'&&navigator.onLine){
+   clearTimeout(pushTimer);
+   await pushStateNow(false);
   }
   detachWorkspaceListeners();
   if(db.prefs?.cloudWorkspaceId!==workspaceId){
@@ -3126,7 +3141,7 @@ async function createWorkspace(rawName){
   const workspaces=await listUserWorkspaces(currentUser);
   setSyncState({workspaces,busy:false});
   await connectWorkspace(workspaceId,false);
-  notify(`Unidade "${name}" criada! Código Supervisão: ${inviteCode}`);
+  notify(`Unidade "${name}" criada! Código Gestão (edita): ${inviteCode} · Outra Supervisão (leitura): ${viewerCode}`);
  }catch(err){
   try{handleFirestoreError(err,OperationType.WRITE,`workspaces/${workspaceId}`)}catch(e){}
   setSyncState({busy:false,error:'Não foi possível criar a unidade na nuvem.'});
@@ -3147,7 +3162,7 @@ async function createViewerCode(){
   batch.update(fbFs.doc(fsDb,'workspaces',wsId),{viewerCode,updatedAt:fbFs.serverTimestamp()});
   await batch.commit();
   setSyncState({busy:false,activeWorkspace:{...ws,viewerCode}});
-  notify(`Código de Gerência (somente leitura) gerado: ${viewerCode}`);
+  notify(`Código de Outra Supervisão (somente visualiza) gerado: ${viewerCode}`);
  }catch(err){
   try{handleFirestoreError(err,OperationType.WRITE,`workspaces/${wsId}`)}catch(e){}
   setSyncState({busy:false,error:'Não foi possível gerar o código somente leitura.'});
@@ -3194,15 +3209,15 @@ async function toggleMemberRole(memberUid,nextRole){
  if(!fsDb||!fbFs||!currentUser||!wsId||!ws||ws.ownerId!==currentUser.uid||memberUid===currentUser.uid)return;
  if(nextRole!=='supervisor'&&nextRole!=='viewer')return;
  const msg=nextRole==='viewer'
-  ?'Alterar este usuário para "Somente leitura"? Ele poderá consultar escalas e exportar relatórios, sem alterar dados.'
-  :'Permitir que este usuário edite escalas, lançamentos e cadastros nesta unidade?';
+  ?'Alterar este usuário para "Supervisão (leitura)"? Ele poderá apenas consultar escalas e exportar relatórios, sem alterar dados.'
+  :'Alterar este usuário para "Gestão (edita)"? Ele poderá visualizar e editar escalas, lançamentos e cadastros nesta unidade.';
  if(!await ask(msg))return;
  setSyncState({busy:true,error:''});
  const path=`workspaces/${wsId}/members/${memberUid}`;
  try{
   await fbFs.updateDoc(fbFs.doc(fsDb,'workspaces',wsId,'members',memberUid),{role:nextRole});
   setSyncState({busy:false});
-  notify(nextRole==='viewer'?'Acesso alterado para somente leitura.':'Edição liberada para este usuário.');
+  notify(nextRole==='viewer'?'Acesso alterado para Supervisão (somente visualiza).':'Acesso alterado para Gestão (visualiza e edita).');
  }catch(err){
   try{handleFirestoreError(err,OperationType.UPDATE,path)}catch(e){}
   setSyncState({busy:false,error:'Não foi possível alterar a permissão deste usuário.'});
@@ -3306,6 +3321,83 @@ async function removeMember(memberUid){
  }catch(err){
   try{handleFirestoreError(err,OperationType.DELETE,path)}catch(e){}
   setSyncState({busy:false,error:'Não foi possível remover este usuário.'});
+ }
+}
+
+async function deleteOrLeaveWorkspace(workspaceId){
+ if(!fsDb||!fbFs||!currentUser||!workspaceId)return;
+ if(!navigator.onLine)return notify('Conecte-se à internet para excluir ou sair de uma unidade na nuvem.');
+ const listed=(syncSt.workspaces||[]).find(w=>w.workspaceId===workspaceId);
+ const fallbackName=listed?.name||(syncSt.activeWorkspaceId===workspaceId?syncSt.activeWorkspace?.name:'')||'esta unidade';
+ setSyncState({busy:true,error:'',notice:''});
+ let wsData=null;
+ try{
+  const snap=await fbFs.getDoc(fbFs.doc(fsDb,'workspaces',workspaceId));
+  if(snap.exists())wsData=snap.data();
+ }catch(e){}
+ if(!wsData){
+  try{await fbFs.deleteDoc(fbFs.doc(fsDb,'users',currentUser.uid,'workspaces',workspaceId))}catch(e){}
+  if(syncSt.activeWorkspaceId===workspaceId){
+   detachWorkspaceListeners();
+   clearTimeout(pushTimer);
+   db.prefs={...(db.prefs||{}),cloudWorkspaceId:''};
+   save({skipCloud:true});
+  }
+  const workspaces=await listUserWorkspaces(currentUser).catch(()=>[]);
+  setSyncState({
+   busy:false,workspaces,
+   ...(syncSt.activeWorkspaceId===workspaceId?{activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],pendingPush:false,syncing:false}:{}),
+   overview:{loading:false,loadedAt:'',units:[],totals:null,error:''}
+  });
+  notify('Unidade removida da sua lista.');
+  return;
+ }
+ const wsName=wsData.name||fallbackName;
+ const isOwner=wsData.ownerId===currentUser.uid;
+ const confirmText=isOwner
+  ?`Excluir definitivamente a unidade "${wsName}" da nuvem?\n\nTodos os códigos de convite serão encerrados e os demais usuários perderão o acesso compartilhado. A cópia aberta neste aparelho continua salva localmente (offline).`
+  :`Sair da equipe "${wsName}"?\n\nEla será removida da sua lista. Você poderá entrar novamente depois usando o código de convite.`;
+ setSyncState({busy:false});
+ if(!await ask(confirmText))return;
+ setSyncState({busy:true,error:'',notice:''});
+ const wasActive=syncSt.activeWorkspaceId===workspaceId;
+ if(wasActive){
+  detachWorkspaceListeners();
+  clearTimeout(pushTimer);
+ }
+ try{
+  if(isOwner){
+   try{await fbFs.deleteDoc(fbFs.doc(fsDb,'workspaces',workspaceId,'state','current'))}catch(e){}
+   if(wsData.inviteCode){try{await fbFs.deleteDoc(fbFs.doc(fsDb,'invites',wsData.inviteCode))}catch(e){}}
+   if(wsData.viewerCode){try{await fbFs.deleteDoc(fbFs.doc(fsDb,'invites',wsData.viewerCode))}catch(e){}}
+   try{
+    const mSnap=await fbFs.getDocs(fbFs.query(fbFs.collection(fsDb,'workspaces',workspaceId,'members'),fbFs.limit(50)));
+    for(const d of mSnap.docs){
+     if(d.id!==currentUser.uid){try{await fbFs.deleteDoc(d.ref)}catch(e){}}
+    }
+   }catch(e){}
+   try{await fbFs.deleteDoc(fbFs.doc(fsDb,'workspaces',workspaceId,'members',currentUser.uid))}catch(e){}
+   await fbFs.deleteDoc(fbFs.doc(fsDb,'workspaces',workspaceId));
+   await fbFs.deleteDoc(fbFs.doc(fsDb,'users',currentUser.uid,'workspaces',workspaceId));
+  }else{
+   try{await fbFs.deleteDoc(fbFs.doc(fsDb,'workspaces',workspaceId,'members',currentUser.uid))}catch(e){}
+   await fbFs.deleteDoc(fbFs.doc(fsDb,'users',currentUser.uid,'workspaces',workspaceId));
+  }
+  if(wasActive){
+   db.prefs={...(db.prefs||{}),cloudWorkspaceId:''};
+   save({skipCloud:true});
+  }
+  const workspaces=await listUserWorkspaces(currentUser).catch(()=>[]);
+  setSyncState({
+   busy:false,workspaces,error:'',
+   ...(wasActive?{activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],pendingPush:false,syncing:false}:{}),
+   overview:{loading:false,loadedAt:'',units:[],totals:null,error:''}
+  });
+  if(typeof render==='function')render();
+  notify(isOwner?`Unidade "${wsName}" excluída da nuvem.`:`Você saiu da equipe "${wsName}".`);
+ }catch(err){
+  try{handleFirestoreError(err,OperationType.DELETE,`workspaces/${workspaceId}`)}catch(e){}
+  setSyncState({busy:false,error:isOwner?'Não foi possível excluir a unidade na nuvem.':'Não foi possível sair desta equipe.'});
  }
 }
 
@@ -3615,7 +3707,7 @@ window.addEventListener('offline',()=>{
 });
 
 window.escalaDrive={signIn:signInDrive,signOut:doSignOut,listFiles,uploadNew,overwrite,restore,remove};
-window.escalaSync={signIn:signInSync,signInEmail,signUpEmail,checkVerification,resendVerification,resetPassword,signOut:doSignOut,createWorkspace,createViewerCode,joinByCode,connectWorkspace,toggleMemberRole,loadOverview,pushStateNow,schedulePush,disconnectLocal,removeMember,reloadWorkspaces:()=>currentUser&&completeVerifiedSignIn(currentUser)};
+window.escalaSync={signIn:signInSync,signInEmail,signUpEmail,checkVerification,resendVerification,resetPassword,signOut:doSignOut,createWorkspace,createViewerCode,joinByCode,connectWorkspace,toggleMemberRole,loadOverview,pushStateNow,schedulePush,disconnectLocal,removeMember,deleteOrLeaveWorkspace,reloadWorkspaces:()=>currentUser&&completeVerifiedSignIn(currentUser)};
 initFirebaseApp();
 </script><script>
 (()=>{

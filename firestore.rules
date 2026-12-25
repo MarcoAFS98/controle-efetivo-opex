@@ -237,7 +237,9 @@ service cloud.firestore {
             && existsAfter(/databases/$(database)/documents/invites/$(incoming().viewerCode))
           )
         );
-      allow delete: if false;
+      allow delete: if isVerifiedUser()
+        && isValidId(workspaceId)
+        && existing().ownerId == request.auth.uid;
 
       match /members/{memberId} {
         allow get: if isValidId(workspaceId) && isValidId(memberId) && isMember(workspaceId);
@@ -316,7 +318,10 @@ service cloud.firestore {
             'updatedByUid', 'updatedByName'
           ])
           && isEditor(workspaceId);
-        allow delete: if false;
+        allow delete: if isVerifiedUser()
+          && isValidId(workspaceId)
+          && stateId == 'current'
+          && isWorkspaceOwner(workspaceId);
       }
     }
   }
