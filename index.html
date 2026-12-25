@@ -134,6 +134,9 @@ main{flex:1;padding-block:12px calc(22px + env(safe-area-inset-bottom,0px))}
 .app-footer{margin:18px 0 4px;padding-top:12px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:12px;line-height:1.45}
 .app-footer-upd{font-size:12px;color:var(--ink2);margin-bottom:4px;font-variant-numeric:tabular-nums}
 .app-footer p{margin:0}
+.app-footer a,.sb-foot a{color:var(--accent);text-decoration:none;font-weight:700}
+.sb-foot a{color:#7dd3fc}
+.app-footer a:hover,.sb-foot a:hover{text-decoration:underline}
 
 /* barra inferior fixa como padrão no mobile e tablet; menu superior opcional no Painel de Controle */
 .bottom-nav{display:none}
@@ -1083,6 +1086,35 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
 .hub-pwa-bar p{margin:0;flex:1 1 220px}
 .hub-pwa-acts{display:flex;gap:8px;flex-wrap:wrap;flex:none}
 .hub-pwa-acts button{min-height:38px}
+.admin-users-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.admin-users-toolbar input{flex:1 1 200px;min-width:0;min-height:38px}
+.admin-users-toolbar button{flex:none;min-height:38px}
+.admin-users-list{border:1px solid var(--line);border-radius:11px;background:var(--surface);overflow:hidden}
+.admin-user-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line)}
+.admin-user-row:last-child{border-bottom:0}
+.admin-user-main{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 220px}
+.admin-user-meta{min-width:0;flex:1}
+.admin-user-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.4px;font-weight:700;color:var(--navy)}
+[data-theme="dark"] .admin-user-name{color:var(--ink)}
+.admin-user-email{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin-top:1px}
+.admin-user-dates{font-size:11.6px;color:var(--muted);text-align:right;line-height:1.4;font-variant-numeric:tabular-nums;flex:none}
+.admin-self-tag{font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:1px 7px}
+@media(max-width:600px){.admin-user-dates{width:100%;text-align:left;padding-left:44px}}
+.hub-notes-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-size:13.2px;font-weight:700;cursor:pointer}
+.hub-notes-link:hover{background:var(--soft)}
+.csnap-create{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.csnap-create input{flex:1 1 180px;min-width:0;min-height:38px}
+.csnap-create button{flex:none;min-height:38px}
+.csnap-list{display:flex;flex-direction:column;gap:8px}
+.csnap-row{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft)}
+.csnap-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.csnap-meta{min-width:0;flex:1 1 180px}
+.csnap-meta strong{display:block;font-size:13.4px;color:var(--navy);overflow-wrap:anywhere}
+[data-theme="dark"] .csnap-meta strong{color:var(--ink)}
+.csnap-meta .sub{display:block;font-size:11.8px;margin-top:2px;font-variant-numeric:tabular-nums}
+.csnap-slot-tag{font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 8px;flex:none}
+.csnap-acts{display:flex;gap:6px;flex-wrap:wrap}
+.csnap-acts button{min-height:32px;padding:4px 10px;font-size:12.2px}
 
 /* alerta sutil de retorno de férias (aba Escala) */
 .vac-return-strip{background:var(--fer-bg);border:1px solid var(--fer-bd);border-radius:11px;color:var(--fer-ink);overflow:hidden;font-size:12.6px;line-height:1.35}
@@ -1231,14 +1263,14 @@ details.vac-return-strip[open] .vac-chev{transform:rotate(180deg)}
     <nav id="sb-nav" class="sb-nav" aria-label="Seções"></nav>
     <div class="sb-div"></div>
     <button type="button" id="sb-ctrl" class="sb-ctrl-btn" data-openctrl="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Painel de Controle</span></button>
-    <div class="sb-foot">Base atualizada<strong id="sb-updated">—</strong><div style="margin-top:6px">Versão 6.48 · Offline-first</div></div>
+    <div class="sb-foot">Base atualizada<strong id="sb-updated">—</strong><div style="margin-top:6px">Versão 6.50 · <a href="./novidades.html">Novidades</a></div></div>
   </aside>
   <div class="workspace">
     <header class="mobile-header"><div class="mbar"><button type="button" id="m-brand-btn" class="m-brand-btn" aria-expanded="false" aria-controls="m-drawer" aria-label="Abrir menu principal"><img class="logo" src="./icon-192.png" alt=""><div class="m-brand-txt"><div class="m-brand-top"><h1 class="brand-word">Escala<em>360</em></h1><svg class="m-brand-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div><p id="unitname"></p></div><span id="m-pending-dot" class="nav-dot" hidden aria-hidden="true"></span></button><button type="button" id="m-ctrl-top" class="m-ctrl-top" data-openctrl="1" aria-label="Abrir Painel de Controle" title="Painel de Controle" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div></header>
     <div id="m-backdrop" class="m-backdrop" aria-hidden="true"></div>
     <nav id="m-drawer" class="m-drawer" aria-label="Menu de seções" aria-hidden="true"></nav>
     <div class="topbar"><div class="topbar-left"><div class="topbar-title" id="topbar-title">Escala operacional</div><div class="topbar-sub" id="topbar-sub">Posição do dia</div></div><div class="topbar-actions" id="topbar-actions"></div></div>
-    <main class="inner"><div id="content"></div><div class="app-footer"><div class="app-footer-upd">Base atualizada: <strong id="updated">—</strong></div><p>Escala360 · Versão 6.48 · Funciona offline. Dados locais neste navegador. Faça backup regularmente. Escala projetada: confirme os turnos antes de utilizar.</p></div></main>
+    <main class="inner"><div id="content"></div><div class="app-footer"><div class="app-footer-upd">Base atualizada: <strong id="updated">—</strong></div><p>Escala360 · Versão 6.50 · <a href="./novidades.html">Novidades</a> · Funciona offline. Dados locais neste navegador. Faça backup regularmente. Escala projetada: confirme os turnos antes de utilizar.</p></div></main>
   </div>
 </div>
 <nav id="nav" class="bottom-nav" aria-label="Seções no celular"></nav>
@@ -1900,7 +1932,7 @@ window.driveState={status:'loading',user:null,files:[],busy:false,loadingFiles:f
 const googleIconSVG=`<svg class="gsi-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
 const DRIVE_ALLOWED_EMAILS=new Set(['marcoafstrab98@gmail.com']);
 const isDriveAllowedUser=email=>Boolean(email&&DRIVE_ALLOWED_EMAILS.has(String(email).trim().toLowerCase()));
-function driveSectionHTML(groupAttr=''){
+function driveSectionHTML(groupAttr='',extraCls=''){
  const st=window.driveState||{status:'loading',user:null,files:[],busy:false,loadingFiles:false,error:'',notice:''};
  const syncEmail=window.syncState?.status==='signed_in'?(window.syncState?.user?.email||''):'';
  const activeEmail=syncEmail||st.user?.email||'';
@@ -1929,9 +1961,100 @@ function driveSectionHTML(groupAttr=''){
   const label=st.status==='loading'?'Carregando conexão Google...':st.busy?'Conectando...':'Conectar Google Drive';
   body=`<p class="muted">Conecte sua conta Google autorizada para enviar e restaurar backups no Drive.</p>${err}${note}<button id="drive-signin" class="gsi-material-button" ${disabled?'disabled':''}>${googleIconSVG}<span>${label}</span></button>`;
  }
- return `<section class="hub-card" ${groupAttr}>${head}<div class="hub-card-body">${body}</div></section>`;
+ return `<section class="hub-card${extraCls?' '+extraCls:''}" ${groupAttr}>${head}<div class="hub-card-body">${body}</div></section>`;
 }
-const APP_VERSION='6.48';
+function drivePanelCardHTML(groupAttr=''){
+ const st=window.driveState||{status:'loading',user:null,files:[],busy:false,loadingFiles:false,error:'',notice:''};
+ const syncSt=window.syncState||{status:'loading',user:null,online:true};
+ const syncEmail=syncSt.status==='signed_in'?(syncSt.user?.email||''):'';
+ const activeEmail=syncEmail||st.user?.email||'';
+ if(!isDriveAllowedUser(activeEmail))return '';
+ const online=syncSt.online!==false;
+ const err=st.error?`<p class="drive-error" role="alert">${esc(st.error)}</p>`:'';
+ const note=st.notice?`<p class="warn drive-note">${esc(st.notice)}</p>`:'';
+ const connected=st.status==='signed_in'&&Boolean(st.user);
+ const statusTxt=connected?'<span class="hub-status-txt ok">Conectado</span>'
+  :st.status==='needs_token'?'<span class="hub-status-txt warn">Renovar acesso</span>'
+  :st.status==='email_only'?'<span class="hub-status-txt">Não vinculado</span>'
+  :st.status==='loading'?'<span class="hub-status-txt">Verificando...</span>'
+  :'<span class="hub-status-txt">Desconectado</span>';
+ let body='';
+ if(connected){
+  const fCount=Array.isArray(st.files)?st.files.length:0;
+  body=`<div class="hub-account"><div class="hub-account-left"><span class="ws-ava" aria-hidden="true">${esc(wsInitials(st.user.name||'G'))}</span><div class="hub-account-info"><strong>${esc(st.user.name||'Conta Google')}</strong><span class="sub">${esc(st.user.email||'')} · ${st.loadingFiles?'Atualizando lista...':fCount+' backup(s) no Drive'}</span></div></div><button type="button" id="drive-signout" ${st.busy?'disabled':''}>Sair</button></div>${err}${note}<div class="drive-actions"><button type="button" id="drive-upload" class="primary" ${st.busy||!online?'disabled':''}>${ic('save')}Enviar novo backup</button><button type="button" id="drive-refresh" ${st.busy||st.loadingFiles||!online?'disabled':''}>Atualizar lista</button><button type="button" data-go="Backup">${ic('drive')}Gerenciar na aba Backup</button></div>`;
+ }else if(st.status==='needs_token'&&st.user){
+  body=`<p class="muted" style="margin:0 0 10px">Sua conta Google <b>${esc(st.user.email||activeEmail)}</b> já está vinculada, mas a permissão temporária do Drive expirou. Renove abaixo para enviar ou restaurar backups.</p>${err}${note}<button type="button" id="drive-signin" class="gsi-material-button" ${st.busy||!online?'disabled':''}>${googleIconSVG}<span>${st.busy?'Reconectando...':'Reconectar Google Drive'}</span></button>`;
+ }else{
+  const disabled=st.status==='loading'||st.status==='unavailable'||st.busy||!online;
+  const label=st.status==='loading'?'Carregando conexão Google...':st.busy?'Conectando...':'Conectar Google Drive';
+  body=`<p class="muted" style="margin:0 0 10px">Sua conta <b>${esc(activeEmail)}</b> está liberada para vincular o Google Drive e salvar backups na nuvem.</p>${err}${note}<button type="button" id="drive-signin" class="gsi-material-button" ${disabled?'disabled':''}>${googleIconSVG}<span>${label}</span></button>`;
+ }
+ return `<section class="hub-card hub-span2" ${groupAttr}><div class="hub-card-head"><div class="hub-card-title"><span class="card-ico sky">${ic('cloud')}</span><div><h2>Conexão com Google Drive</h2><div class="hub-card-sub">Bloco exclusivo para vincular sua conta e enviar backups na nuvem</div></div></div>${statusTxt}</div><div class="hub-card-body">${body}</div></section>`;
+}
+window.adminUsersState={loading:false,loaded:false,loadedAt:'',users:[],error:'',query:''};
+function adminUsersRowsHTML(){
+ const ast=window.adminUsersState||{users:[],query:'',loading:false};
+ const q=String(ast.query||'').trim().toLowerCase();
+ const list=(ast.users||[]).filter(u=>{
+  if(!q)return true;
+  return String(u.displayName||'').toLowerCase().includes(q)||String(u.email||'').toLowerCase().includes(q)||String(u.uid||'').toLowerCase().includes(q);
+ });
+ if(ast.loading&&!(ast.users||[]).length)return '<p class="muted" style="margin:6px 0 0">Carregando perfis cadastrados...</p>';
+ if(!list.length)return `<p class="muted" style="margin:6px 0 0">${q?'Nenhuma conta encontrada para este filtro.':'Nenhum perfil encontrado ainda.'}</p>`;
+ const fmtWhen=v=>{if(!v)return '—';const dt=typeof v==='number'?new Date(v):new Date(v);return Number.isNaN(dt.getTime())?'—':dt.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};
+ return `<div class="admin-users-list">${list.map(u=>{
+  const isSelf=isDriveAllowedUser(u.email||'');
+  const mailTxt=u.email?esc(u.email):'E-mail atualiza no próximo acesso';
+  const createdTxt=u.createdAtMs?fmtWhen(u.createdAtMs):'—';
+  const lastTxt=u.updatedAtMs?fmtWhen(u.updatedAtMs):'—';
+  return `<div class="admin-user-row"><div class="admin-user-main"><span class="ws-ava" aria-hidden="true">${esc(wsInitials(u.displayName||u.email||'U'))}</span><div class="admin-user-meta"><div class="admin-user-name"><span>${esc(u.displayName||'Sem nome')}</span>${isSelf?'<span class="admin-self-tag">Admin</span>':''}</div><span class="admin-user-email">${mailTxt}</span></div></div><div class="admin-user-dates">${u.createdAtMs?`<div>Criada: ${createdTxt}</div>`:''}<div>Último acesso: ${lastTxt}</div></div></div>`;
+ }).join('')}</div>`;
+}
+function adminUsersSectionHTML(groupAttr=''){
+ const syncSt=window.syncState||{status:'loading',user:null,online:true};
+ if(syncSt.status!=='signed_in'||!isDriveAllowedUser(syncSt.user?.email||''))return '';
+ const ast=window.adminUsersState||{loading:false,loaded:false,loadedAt:'',users:[],error:'',query:''};
+ const online=syncSt.online!==false;
+ const countTxt=ast.loading&&!ast.users.length?'<span class="hub-status-txt">Carregando...</span>':`<span class="hub-status-txt ok">${ast.users.length} conta(s)</span>`;
+ const err=ast.error?`<p class="drive-error" role="alert">${esc(ast.error)}</p>`:'';
+ const updNote=ast.loadedAt?` · atualizado às ${new Date(ast.loadedAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`:'';
+ return `<section class="hub-card hub-span2" ${groupAttr}><div class="hub-card-head"><div class="hub-card-title"><span class="card-ico purple">${ic('users')}</span><div><h2>Contas cadastradas no app</h2><div class="hub-card-sub">Todos os perfis registrados no Escala360${updNote}</div></div></div>${countTxt}</div><div class="hub-card-body">${err}<div class="admin-users-toolbar"><input id="admin-users-search" type="search" placeholder="Buscar por nome ou e-mail..." value="${esc(ast.query||'')}"><button type="button" id="admin-users-refresh" ${ast.loading||!online?'disabled':''}>${ast.loading?'Atualizando...':'Atualizar lista'}</button></div><div id="admin-users-list-wrap">${adminUsersRowsHTML()}</div><p class="sub" style="margin:8px 0 0">Exibição restrita ao administrador. Mostra até 200 perfis ordenados pelo acesso mais recente.</p></div></section>`;
+}
+window.cloudSnapsState={workspaceId:'',loading:false,busy:false,loaded:false,loadedAt:'',items:[],error:''};
+function cloudSnapshotsSectionHTML(groupAttr=''){
+ const syncSt=window.syncState||{status:'loading',online:true};
+ const online=syncSt.online!==false;
+ const wsId=syncSt.status==='signed_in'?syncSt.activeWorkspaceId:'';
+ const isViewer=syncSt.myRole==='viewer';
+ const cst=window.cloudSnapsState||{workspaceId:'',loading:false,busy:false,loaded:false,items:[],error:''};
+ const items=cst.workspaceId===wsId?(cst.items||[]):[];
+ const statusTxt=!wsId?'<span class="hub-status-txt">Requer unidade</span>'
+  :cst.loading&&!items.length?'<span class="hub-status-txt">Carregando...</span>'
+  :`<span class="hub-status-txt ${items.length?'ok':''}">${items.length} de 3 cópias</span>`;
+ const head=`<div class="hub-card-head"><div class="hub-card-title"><span class="card-ico blue">${ic('cloud')}</span><div><h2>Cópias na nuvem (até 3)</h2><div class="hub-card-sub">Pontos de restauração salvos na sua conta, sem Google Drive</div></div></div>${statusTxt}</div>`;
+ if(!wsId){
+  const msg=syncSt.status==='signed_in'
+   ?'Crie ou abra uma unidade em <b>Painel de Controle → Sincronização em equipe</b> para guardar até 3 pontos de restauração na nuvem.'
+   :'Entre com seu <b>e-mail e senha</b> e crie sua unidade no Painel de Controle para salvar até 3 cópias na nuvem — sem precisar de Google Drive.';
+  return `<section class="hub-card" ${groupAttr}>${head}<div class="hub-card-body"><p class="muted" style="margin:0 0 12px">${msg}</p><button type="button" id="csnap-go-painel" class="primary">${ic('cloud')}Ir para Conta e nuvem</button></div></section>`;
+ }
+ const err=cst.error?`<p class="drive-error" role="alert">${esc(cst.error)}</p>`:'';
+ const full=items.length>=3;
+ const controls=isViewer
+  ?'<p class="sub" style="margin:0 0 10px">Perfil somente leitura: você pode consultar os pontos salvos nesta unidade.</p>'
+  :`<div class="csnap-create"><input id="csnap-label" maxlength="80" placeholder="Nome da cópia (ex.: Fechamento Dezembro)" ${cst.busy||!online?'disabled':''}><button type="button" id="csnap-save" class="primary" ${cst.busy||!online?'disabled':''}>${ic('save')}${cst.busy?'Salvando...':full?'Substituir mais antiga':'Salvar cópia'}</button></div><div class="drive-actions" style="margin:0 0 10px"><button type="button" id="csnap-refresh" ${cst.loading||cst.busy||!online?'disabled':''}>Atualizar lista</button></div>`;
+ const listHTML=cst.loading&&!items.length
+  ?'<p class="muted" style="margin:0">Carregando cópias salvas na nuvem...</p>'
+  :items.length?`<div class="csnap-list">${items.map((it,idx)=>{
+   const dtTxt=it.createdAtMs?new Date(it.createdAtMs).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Data indisponível';
+   const slotNum=String(it.slotId||'').replace('slot_','')||String(idx+1);
+   const acts=isViewer?'':`<div class="csnap-acts"><button type="button" class="primary" data-csnap-restore="${esc(it.slotId)}" ${cst.busy||!online?'disabled':''}>Restaurar</button><button type="button" data-csnap-overwrite="${esc(it.slotId)}" ${cst.busy||!online?'disabled':''}>Sobrescrever</button><button type="button" class="danger" data-csnap-delete="${esc(it.slotId)}" ${cst.busy||!online?'disabled':''}>Excluir</button></div>`;
+   return `<div class="csnap-row"><div class="csnap-head"><div class="csnap-meta"><strong>${esc(it.label||'Cópia na nuvem')}</strong><span class="sub">${dtTxt} · ${it.peopleCnt} colab. · ${it.heCnt} HE${it.createdByName?' · por '+esc(it.createdByName):''}</span></div><span class="csnap-slot-tag">Slot ${esc(slotNum)}/3</span></div>${acts}</div>`;
+  }).join('')}</div>`
+  :'<p class="muted" style="margin:0">Nenhuma cópia salva nesta unidade ainda. Clique em <b>Salvar cópia</b> para criar seu primeiro ponto de restauração.</p>';
+ return `<section class="hub-card" ${groupAttr}>${head}<div class="hub-card-body">${err}${controls}${listHTML}<p class="sub" style="margin:10px 0 0">Limite de até <b>3 cópias por unidade</b>. Funciona para qualquer conta verificada, sem depender do Google Drive.</p></div></section>`;
+}
+const APP_VERSION='6.50';
 window.APP_VERSION=APP_VERSION;
 let pwaUpdateChecking=false;
 let deferredInstallPrompt=null;
@@ -1990,10 +2113,11 @@ function pwaInstallSectionHTML(groupAttr=''){
   :ready?'Instale na tela inicial do celular ou no computador para abrir como app dedicado e consultar escalas sem internet.'
   :'Adicione o atalho do Escala360 à tela inicial do celular ou computador para usar como aplicativo offline.';
  const updateBtn=`<button type="button" id="pwa-check-update" ${pwaUpdateChecking?'disabled':''}>${ic('repeat')}${pwaUpdateChecking?'Verificando...':'Buscar atualização'}</button>`;
+ const notesLink=`<a class="hub-notes-link" href="./novidades.html">${ic('flag')}Novidades</a>`;
  const actions=installed
-  ?`${updateBtn}<button type="button" id="pwa-guide">${ic('help')}Dicas de uso offline</button>`
-  :ready?`<button type="button" id="pwa-install" class="primary">${ic('save')}Instalar App</button>${updateBtn}<button type="button" id="pwa-guide">${ic('help')}Passo a passo</button>`
-  :`<button type="button" id="pwa-guide" class="primary">${ic('save')}Como instalar</button>${updateBtn}`;
+  ?`${updateBtn}${notesLink}<button type="button" id="pwa-guide">${ic('help')}Dicas de uso offline</button>`
+  :ready?`<button type="button" id="pwa-install" class="primary">${ic('save')}Instalar App</button>${updateBtn}${notesLink}<button type="button" id="pwa-guide">${ic('help')}Passo a passo</button>`
+  :`<button type="button" id="pwa-guide" class="primary">${ic('save')}Como instalar</button>${updateBtn}${notesLink}`;
  return `<section class="hub-card" ${groupAttr}><div class="hub-card-head"><div class="hub-card-title"><span class="card-ico green">${ic('plus')}</span><div><h2>Aplicativo neste aparelho</h2><div class="hub-card-sub">Versão ${esc(APP_VERSION)} · Atalho dedicado e consulta offline</div></div></div>${statusTxt}</div><div class="hub-card-body"><div class="hub-pwa-bar"><p class="muted">${msg}</p><div class="hub-pwa-acts">${actions}</div></div></div></section>`;
 }
 function appShareSectionHTML(groupAttr=''){
@@ -2450,8 +2574,7 @@ function teamSyncSectionHTML(groupAttr=''){
    const rmBtn=isOwner&&m.uid!==st.user.uid?`<button type="button" class="danger" data-sync-remove="${esc(m.uid)}" ${st.busy?'disabled':''}>Remover</button>`:'';
    return `<div class="sync-member"><div><b>${esc(m.displayName||'Usuário')}</b> · <span class="ws-role-txt ${esc(mRole)}">${esc(roleLabel(mRole))}</span>${m.uid===st.user.uid?' <span class="sub">(você)</span>':''}</div><div class="sync-member-acts">${toggleRoleBtn}${rmBtn}</div></div>`;
   }).join('')||'<p class="sub">Carregando equipe...</p>';
-  const canDrive=isDriveAllowedUser(st.user.email);
-  const linkMethodsHTML=`${st.hasGoogle&&!st.hasPassword?`<details class="hub-fold"><summary>Ativar login por e-mail e senha nesta conta</summary><div class="hub-fold-body"><p class="sub" style="margin:0 0 6px">Crie uma senha para entrar também com <b>${esc(st.user.email||'')}</b> sem criar outra conta. Seu Google Drive continuará vinculado.</p><label for="sync-link-pass" style="margin-top:4px">Nova senha (mín. 6 caracteres)</label><div class="sync-row"><input id="sync-link-pass" type="password" autocomplete="new-password" placeholder="••••••"><button type="button" id="sync-link-pass-btn" class="primary" ${st.busy||!online?'disabled':''}>Salvar senha</button></div></div></details>`:''}${canDrive&&!st.hasGoogle?`<details class="hub-fold"><summary>Conectar Google Drive nesta conta</summary><div class="hub-fold-body"><p class="sub" style="margin:0 0 8px">Sua conta está liberada para vincular o Google Drive e salvar backups na nuvem.</p><button type="button" id="drive-signin" class="gsi-material-button" ${st.busy||!online?'disabled':''}>${googleIconSVG}<span>${st.busy?'Conectando...':'Conectar Google Drive'}</span></button></div></details>`:''}`;
+  const linkMethodsHTML=`${st.hasGoogle&&!st.hasPassword?`<details class="hub-fold"><summary>Ativar login por e-mail e senha nesta conta</summary><div class="hub-fold-body"><p class="sub" style="margin:0 0 6px">Crie uma senha para entrar também com <b>${esc(st.user.email||'')}</b> sem criar outra conta. Seu Google Drive continuará vinculado.</p><label for="sync-link-pass" style="margin-top:4px">Nova senha (mín. 6 caracteres)</label><div class="sync-row"><input id="sync-link-pass" type="password" autocomplete="new-password" placeholder="••••••"><button type="button" id="sync-link-pass-btn" class="primary" ${st.busy||!online?'disabled':''}>Salvar senha</button></div></div></details>`:''}`;
   body=`<div class="hub-account"><div class="hub-account-left"><span class="ws-ava" aria-hidden="true">${esc(wsInitials(ws.name||db.unit||'U'))}</span><div class="hub-account-info"><strong>${esc(ws.name||db.unit||'Unidade compartilhada')}</strong><span class="sub">${esc(st.user.name||st.user.email||'Usuário')} · <span class="ws-role-txt ${esc(myRole)}">${esc(roleLabel(myRole))}</span> · <span class="hub-status-txt ${syncCls}">${syncLabel}</span></span></div></div><button type="button" id="sync-signout" ${st.busy?'disabled':''}>Sair</button></div>
   ${isViewer?'<p class="warn" style="margin:8px 0"><b>Acesso Outra Supervisão (somente visualiza):</b> você pode consultar todas as escalas, filtrar por setor e exportar relatórios, sem alterar os dados da unidade.</p>':''}
   ${!isViewer&&ws.inviteCode?`<div class="sync-code-box"><div><span class="sub" style="display:block">Código de <b>Gestão — Gerente / Coordenador (visualiza e edita)</b></span><code>${esc(ws.inviteCode)}</code></div><div class="sync-member-acts"><button type="button" data-sync-copy="${esc(ws.inviteCode)}">Copiar</button><button type="button" data-sync-share="gestao|${esc(ws.inviteCode)}">${ic('share')}Enviar</button></div></div>`:''}
@@ -2470,8 +2593,7 @@ function teamSyncSectionHTML(groupAttr=''){
   const listHTML=wsList.length
    ?`<h3 style="margin:14px 0 6px">Suas unidades na nuvem (${wsList.length})</h3><div class="ws-list inline">${wsList.map(w=>wsRowHTML(w,st)).join('')}</div>`
    :'';
-  const canDrive=isDriveAllowedUser(st.user.email);
-  const linkMethodsHTML=`${st.hasGoogle&&!st.hasPassword?`<details class="hub-fold"><summary>Ativar login por e-mail e senha nesta conta</summary><div class="hub-fold-body"><p class="sub" style="margin:0 0 6px">Crie uma senha para entrar também com <b>${esc(st.user.email||'')}</b> sem criar outra conta. Seu Google Drive continuará vinculado.</p><label for="sync-link-pass" style="margin-top:4px">Nova senha (mín. 6 caracteres)</label><div class="sync-row"><input id="sync-link-pass" type="password" autocomplete="new-password" placeholder="••••••"><button type="button" id="sync-link-pass-btn" class="primary" ${st.busy||!online?'disabled':''}>Salvar senha</button></div></div></details>`:''}${canDrive&&!st.hasGoogle?`<details class="hub-fold"><summary>Conectar Google Drive nesta conta</summary><div class="hub-fold-body"><p class="sub" style="margin:0 0 8px">Sua conta está liberada para vincular o Google Drive e salvar backups na nuvem.</p><button type="button" id="drive-signin" class="gsi-material-button" ${st.busy||!online?'disabled':''}>${googleIconSVG}<span>${st.busy?'Conectando...':'Conectar Google Drive'}</span></button></div></details>`:''}`;
+  const linkMethodsHTML=`${st.hasGoogle&&!st.hasPassword?`<details class="hub-fold"><summary>Ativar login por e-mail e senha nesta conta</summary><div class="hub-fold-body"><p class="sub" style="margin:0 0 6px">Crie uma senha para entrar também com <b>${esc(st.user.email||'')}</b> sem criar outra conta. Seu Google Drive continuará vinculado.</p><label for="sync-link-pass" style="margin-top:4px">Nova senha (mín. 6 caracteres)</label><div class="sync-row"><input id="sync-link-pass" type="password" autocomplete="new-password" placeholder="••••••"><button type="button" id="sync-link-pass-btn" class="primary" ${st.busy||!online?'disabled':''}>Salvar senha</button></div></div></details>`:''}`;
   body=`<div class="hub-account"><div class="hub-account-left"><span class="ws-ava" aria-hidden="true">${esc(wsInitials(st.user.name||st.user.email||'U'))}</span><div class="hub-account-info"><strong>${esc(st.user.name||st.user.email||'Conectado')}</strong><span class="sub">${esc(st.user.email||'')} · crie uma unidade ou entre com código</span></div></div><button type="button" id="sync-signout" ${st.busy?'disabled':''}>Sair</button></div>
   <label for="sync-newname">Criar minha unidade isolada na nuvem</label>
   <div class="sync-row"><input id="sync-newname" maxlength="60" value="${esc(db.unit||'')}" placeholder="Ex.: Turno Operação Sul"><button type="button" id="sync-create" class="primary" ${st.busy||!online?'disabled':''}>Criar unidade</button></div>
@@ -3127,9 +3249,14 @@ Backup(){
  const sub=backupSubTab||'all';
  const vis=g=>sub==='all'||sub===g?'':' hidden';
  const pplCnt=db.people.length,chgCnt=Object.keys(db.changes||{}).length,heCnt=db.he.length,holCnt=db.holidays.length;
- const driveCard=driveSectionHTML(`data-hub-group="seguranca"${vis('seguranca')}`);
+ const driveCard=driveSectionHTML(`data-hub-group="seguranca"${vis('seguranca')}`,'hub-span2');
  const driveAllowed=Boolean(driveCard);
  const driveOk=driveAllowed&&window.driveState?.status==='signed_in';
+ const cloudSnapCard=cloudSnapshotsSectionHTML(`data-hub-group="seguranca"${vis('seguranca')}`);
+ const activeWsId=window.syncState?.status==='signed_in'?window.syncState?.activeWorkspaceId:'';
+ if(activeWsId&&window.cloudSnapsState&&(window.cloudSnapsState.workspaceId!==activeWsId||(!window.cloudSnapsState.loaded&&!window.cloudSnapsState.loading))){
+  setTimeout(()=>window.escalaSync?.ensureCloudSnapshotsLoaded?.(),0);
+ }
  const heroStateCls=!hasData?'':pending?'warn':'ok';
  const heroStateTxt=!hasData?'Base vazia':pending?'<span class="st-warn">Backup recomendado</span>':'<span class="st-ok">Backup em dia</span>';
  const hero=`<div class="hub-hero">
@@ -3144,12 +3271,12 @@ Backup(){
   </div>
   <div class="hub-tabs" role="tablist" aria-label="Categorias de backup">
    <button type="button" role="tab" data-backuptab="all" class="${sub==='all'?'on':''}" aria-selected="${sub==='all'?'true':'false'}">Tudo</button>
-   <button type="button" role="tab" data-backuptab="seguranca" class="${sub==='seguranca'?'on':''}" aria-selected="${sub==='seguranca'?'true':'false'}">${ic('drive')}${driveAllowed?'Backup e Drive':'Backup local'}</button>
+   <button type="button" role="tab" data-backuptab="seguranca" class="${sub==='seguranca'?'on':''}" aria-selected="${sub==='seguranca'?'true':'false'}">${ic('drive')}${driveAllowed?'Backup, nuvem e Drive':'Backup e nuvem'}</button>
    <button type="button" role="tab" data-backuptab="relatorios" class="${sub==='relatorios'?'on':''}" aria-selected="${sub==='relatorios'?'true':'false'}">${ic('xls')}Excel e CSV</button>
    <button type="button" role="tab" data-backuptab="importar" class="${sub==='importar'?'on':''}" aria-selected="${sub==='importar'?'true':'false'}">${ic('upload')}Importar</button>
   </div>
  </div>`;
- const localCard=`<section class="hub-card${driveAllowed?'':' hub-span2'}" data-hub-group="seguranca"${vis('seguranca')}>
+ const localCard=`<section class="hub-card" data-hub-group="seguranca"${vis('seguranca')}>
   <div class="hub-card-head"><div class="hub-card-title"><span class="card-ico ${pending?'amber':'green'}">${ic('drive')}</span><div><h2>Backup local (JSON)</h2><div class="hub-card-sub">Cópia completa de equipes, escalas, HE e regras</div></div></div></div>
   <div class="hub-card-body">
    ${backupStatusHTML()}
@@ -3207,7 +3334,7 @@ Backup(){
    <div id="hpreview"></div>
   </div>
  </section>`;
- return `<div class="hub-shell">${hero}<div class="hub-grid" id="backup-hub-grid">${localCard}${driveCard}${xlsCard}${csvCard}${impPeopleCard}${impHolCard}</div></div>`;
+ return `<div class="hub-shell">${hero}<div class="hub-grid" id="backup-hub-grid">${localCard}${cloudSnapCard}${driveCard}${xlsCard}${csvCard}${impPeopleCard}${impHolCard}</div></div>`;
 },
 Dashboard(){
  const k=monthKey(date),sectors=allSectors(),d=computeDashData(k,teamFilter,scaleFilter,sectorFilter);
@@ -3391,7 +3518,11 @@ Painel(){
    </div>
   </div>
  </section>`;
- return `<div class="hub-shell">${hero}<div class="hub-grid${singleCls}" id="painel-hub-grid">${teamSyncSectionHTML(`data-hub-group="conta"${vis('conta')}`)}${idCard}${operCard}${rulesCard}${pwaInstallSectionHTML(`data-hub-group="operacao"${vis('operacao')}`)}${appShareSectionHTML(`data-hub-group="operacao"${vis('operacao')}`)}${logoutCard}</div></div>`;
+ const isAdminView=syncSt.status==='signed_in'&&isDriveAllowedUser(syncSt.user?.email||'');
+ if(isAdminView&&window.adminUsersState&&!window.adminUsersState.loaded&&!window.adminUsersState.loading){
+  setTimeout(()=>window.escalaSync?.ensureAdminUsersLoaded?.(),0);
+ }
+ return `<div class="hub-shell">${hero}<div class="hub-grid${singleCls}" id="painel-hub-grid">${teamSyncSectionHTML(`data-hub-group="conta"${vis('conta')}`)}${drivePanelCardHTML(`data-hub-group="conta"${vis('conta')}`)}${adminUsersSectionHTML(`data-hub-group="conta"${vis('conta')}`)}${idCard}${operCard}${rulesCard}${pwaInstallSectionHTML(`data-hub-group="operacao"${vis('operacao')}`)}${appShareSectionHTML(`data-hub-group="operacao"${vis('operacao')}`)}${logoutCard}</div></div>`;
 }
 };
 const histHTML=list=>list.slice().reverse().map(h=>`<div class="line"><div>${fmt(h.date)} · ${esc(h.name)}<div class="sub">${esc(h.code)}${h.id?' · Mat. '+esc(h.id):''}${h.note?' · '+esc(h.note):''}${h.by?' · por '+esc(h.by):''}${h.at?' · registrado '+new Date(h.at).toLocaleString('pt-BR'):''}</div></div></div>`).join('')||'<p class="muted">Nenhum lançamento.</p>';
@@ -4556,6 +4687,13 @@ document.addEventListener('click',async e=>{
  else if(d.driveRestore){if(!guardReadOnly())window.escalaDrive?.restore(d.driveRestore)}
  else if(d.driveUpdate)window.escalaDrive?.overwrite(d.driveUpdate);
  else if(d.driveDelete)window.escalaDrive?.remove(d.driveDelete);
+ else if(b.id==='admin-users-refresh')window.escalaSync?.loadAdminUsers?.(true);
+ else if(b.id==='csnap-go-painel'){tab='Painel';painelSubTab='conta';render();scrollTo(0,0)}
+ else if(b.id==='csnap-save')window.escalaSync?.saveCloudSnapshot?.($('csnap-label')?.value||'');
+ else if(b.id==='csnap-refresh')window.escalaSync?.loadCloudSnapshots?.(true);
+ else if(d.csnapRestore){if(!guardReadOnly())window.escalaSync?.restoreCloudSnapshot?.(d.csnapRestore)}
+ else if(d.csnapOverwrite)window.escalaSync?.saveCloudSnapshot?.($('csnap-label')?.value||'',d.csnapOverwrite);
+ else if(d.csnapDelete)window.escalaSync?.deleteCloudSnapshot?.(d.csnapDelete);
 });
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.group;if(k)e.target.open?closed.delete(k):closed.add(k)},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileMenuOpen)setMobileMenu(false)});
@@ -4570,7 +4708,7 @@ document.addEventListener('drop',e=>{
  if(!f||!inp||inp.disabled)return;
  try{const dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;inp.dispatchEvent(new Event('change',{bubbles:true}))}catch(err){}
 });
-document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;$('cadlist').innerHTML=cadRows();if($('cad-count'))$('cad-count').textContent=`${cadFilteredPeople().length} exibido(s)`}if(e.target.id==='cp-vacdays'){const v=Number(e.target.value);document.querySelectorAll('[data-vacpreset]').forEach(btn=>btn.classList.toggle('on',Number(btn.dataset.vacpreset)===v))}});
+document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;$('cadlist').innerHTML=cadRows();if($('cad-count'))$('cad-count').textContent=`${cadFilteredPeople().length} exibido(s)`}if(e.target.id==='cp-vacdays'){const v=Number(e.target.value);document.querySelectorAll('[data-vacpreset]').forEach(btn=>btn.classList.toggle('on',Number(btn.dataset.vacpreset)===v))}if(e.target.id==='admin-users-search'&&window.adminUsersState){window.adminUsersState.query=e.target.value;const w=$('admin-users-list-wrap');if(w)w.innerHTML=adminUsersRowsHTML()}});
 document.addEventListener('click',e=>{if(e.target.matches?.('.pick input'))try{e.target.showPicker()}catch(x){}});
 document.addEventListener('change',async e=>{
  const el=e.target;
@@ -4906,11 +5044,67 @@ async function upsertUserProfile(user){
  if(!fsDb||!fbFs||!user)return;
  const path=`users/${user.uid}`;
  const displayName=getUserDisplayName(user);
+ const email=user.email?String(user.email).trim().slice(0,254):'';
  try{
   const ref=fbFs.doc(fsDb,'users',user.uid);
-  await fbFs.setDoc(ref,{uid:user.uid,displayName,updatedAt:fbFs.serverTimestamp()},{merge:true});
+  const snap=await fbFs.getDoc(ref);
+  const payload={uid:user.uid,displayName,updatedAt:fbFs.serverTimestamp()};
+  if(email)payload.email=email;
+  if(!snap.exists()||!snap.data()?.createdAt)payload.createdAt=fbFs.serverTimestamp();
+  await fbFs.setDoc(ref,payload,{merge:true});
  }catch(err){
   handleFirestoreError(err,OperationType.WRITE,path);
+ }
+}
+
+function isVerifiedAdminUser(user){
+ return Boolean(user&&user.emailVerified&&isDriveAllowedUser(user.email||''));
+}
+
+async function loadAdminUsers(force=false){
+ if(!fsDb||!fbFs||!currentUser||!isVerifiedAdminUser(currentUser))return;
+ const ast=window.adminUsersState||(window.adminUsersState={loading:false,loaded:false,loadedAt:'',users:[],error:'',query:''});
+ if(ast.loading)return;
+ if(!force&&ast.loaded)return;
+ ast.loading=true;ast.error='';
+ rerenderAuthTabs();
+ const path='users';
+ try{
+  const q=fbFs.query(fbFs.collection(fsDb,'users'),fbFs.limit(200));
+  const snap=await fbFs.getDocs(q);
+  const toMs=t=>t&&typeof t.toMillis==='function'?t.toMillis():(t?.seconds?t.seconds*1000:0);
+  const users=snap.docs.map(d=>{
+   const data=d.data()||{};
+   return {
+    uid:String(data.uid||d.id),
+    displayName:String(data.displayName||'Sem nome'),
+    email:String(data.email||''),
+    createdAtMs:toMs(data.createdAt),
+    updatedAtMs:toMs(data.updatedAt)
+   };
+  }).sort((a,b)=>(b.updatedAtMs||0)-(a.updatedAtMs||0)||String(a.displayName).localeCompare(String(b.displayName),'pt-BR'));
+  ast.users=users;
+  ast.loaded=true;
+  ast.loadedAt=new Date().toISOString();
+  ast.loading=false;
+  ast.error='';
+  rerenderAuthTabs();
+ }catch(err){
+  const raw=String(err?.message||err||'');
+  ast.loading=false;
+  ast.loaded=true;
+  if(/quota exceeded/i.test(raw))ast.error='Limite diário gratuito do banco atingido. Tente novamente amanhã.';
+  else if(/permission|insufficient/i.test(raw))ast.error='Sem permissão para listar contas cadastradas. Verifique se as regras foram publicadas.';
+  else if(/offline|network|unavailable/i.test(raw))ast.error='Sem conexão no momento para carregar a lista de contas.';
+  else ast.error='Não foi possível carregar as contas cadastradas.';
+  try{handleFirestoreError(err,OperationType.LIST,path)}catch(e){}
+  rerenderAuthTabs();
+ }
+}
+
+function ensureAdminUsersLoaded(){
+ if(currentUser&&isVerifiedAdminUser(currentUser)&&window.adminUsersState&&!window.adminUsersState.loaded&&!window.adminUsersState.loading){
+  loadAdminUsers(false);
  }
 }
 
@@ -5300,6 +5494,7 @@ async function disconnectLocal(){
  clearTimeout(pushTimer);
  db.prefs={...(db.prefs||{}),cloudWorkspaceId:''};
  save({skipCloud:true});
+ resetCloudSnapsState();
  setSyncState({activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],pendingPush:false,syncing:false,error:'',notice:''});
  render();
  notify('Aparelho em modo local.');
@@ -5368,6 +5563,7 @@ async function deleteOrLeaveWorkspace(workspaceId){
  }
  try{
   if(isOwner){
+   for(const slotId of CLOUD_SNAP_SLOTS){try{await fbFs.deleteDoc(fbFs.doc(fsDb,'workspaces',workspaceId,'snapshots',slotId))}catch(e){}}
    try{await fbFs.deleteDoc(fbFs.doc(fsDb,'workspaces',workspaceId,'state','current'))}catch(e){}
    if(wsData.inviteCode){try{await fbFs.deleteDoc(fbFs.doc(fsDb,'invites',wsData.inviteCode))}catch(e){}}
    if(wsData.viewerCode){try{await fbFs.deleteDoc(fbFs.doc(fsDb,'invites',wsData.viewerCode))}catch(e){}}
@@ -5725,6 +5921,8 @@ async function doSignOut(opts={}){
  try{await fbAuth.signOut(auth)}catch(e){}
  currentUser=null;
  clearToken('',true);
+ window.adminUsersState={loading:false,loaded:false,loadedAt:'',users:[],error:'',query:''};
+ resetCloudSnapsState();
  setSyncState({status:'signed_out',user:null,hasGoogle:false,hasPassword:false,workspaces:[],activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],pendingPush:false,busy:false,syncing:false,error:'',notice:'',overview:{loading:false,loadedAt:'',units:[],totals:null,error:''}});
  if(!opts?.silent)notify('Desconectado da conta.');
 }
@@ -5808,8 +6006,184 @@ window.addEventListener('offline',()=>{
  setSyncState({online:false});
 });
 
+const CLOUD_SNAP_SLOTS=['slot_1','slot_2','slot_3'];
+function resetCloudSnapsState(wsId=''){
+ window.cloudSnapsState={workspaceId:wsId||'',loading:false,busy:false,loaded:false,loadedAt:'',items:[],error:''};
+}
+async function loadCloudSnapshots(force=false){
+ const wsId=syncSt.activeWorkspaceId;
+ if(!fsDb||!fbFs||!currentUser||!wsId){resetCloudSnapsState('');return}
+ const cst=window.cloudSnapsState||(window.cloudSnapsState={workspaceId:'',loading:false,busy:false,loaded:false,loadedAt:'',items:[],error:''});
+ if(cst.workspaceId!==wsId){resetCloudSnapsState(wsId)}
+ const cur=window.cloudSnapsState;
+ if(cur.loading)return;
+ if(!force&&cur.loaded&&cur.workspaceId===wsId)return;
+ cur.loading=true;cur.error='';
+ rerenderAuthTabs();
+ const path=`workspaces/${wsId}/snapshots`;
+ try{
+  const q=fbFs.query(fbFs.collection(fsDb,'workspaces',wsId,'snapshots'),fbFs.limit(3));
+  const snap=await fbFs.getDocs(q);
+  if(syncSt.activeWorkspaceId!==wsId)return;
+  const toMs=t=>t&&typeof t.toMillis==='function'?t.toMillis():(t?.seconds?t.seconds*1000:0);
+  const items=snap.docs.map(d=>{
+   const data=d.data()||{};
+   return {
+    slotId:d.id,
+    label:String(data.label||'Cópia na nuvem'),
+    unit:String(data.unit||''),
+    peopleCnt:Number(data.counts?.people??(Array.isArray(data.people)?data.people.length:0)),
+    periodsCnt:Number(data.counts?.periods??(Array.isArray(data.periods)?data.periods.length:0)),
+    heCnt:Number(data.counts?.he??(Array.isArray(data.he)?data.he.length:0)),
+    createdAtMs:toMs(data.createdAt),
+    createdByName:String(data.createdByName||'')
+   };
+  }).sort((a,b)=>(b.createdAtMs||0)-(a.createdAtMs||0));
+  cur.items=items;cur.loaded=true;cur.loadedAt=new Date().toISOString();cur.loading=false;cur.error='';
+  rerenderAuthTabs();
+ }catch(err){
+  if(syncSt.activeWorkspaceId!==wsId)return;
+  const raw=String(err?.message||err||'');
+  cur.loading=false;cur.loaded=true;
+  if(/quota exceeded/i.test(raw))cur.error='Limite diário gratuito atingido. Tente novamente amanhã.';
+  else if(/permission|insufficient/i.test(raw))cur.error='Sem permissão para listar cópias desta unidade.';
+  else if(/offline|network|unavailable/i.test(raw))cur.error='Sem conexão no momento para consultar as cópias na nuvem.';
+  else cur.error='Não foi possível carregar as cópias na nuvem.';
+  try{handleFirestoreError(err,OperationType.LIST,path)}catch(e){}
+  rerenderAuthTabs();
+ }
+}
+function ensureCloudSnapshotsLoaded(){
+ const wsId=syncSt.activeWorkspaceId;
+ if(!wsId||!currentUser)return;
+ const cst=window.cloudSnapsState;
+ if(!cst||cst.workspaceId!==wsId||(!cst.loaded&&!cst.loading)){
+  loadCloudSnapshots(false);
+ }
+}
+async function saveCloudSnapshot(rawLabel='',explicitSlotId=''){
+ const wsId=syncSt.activeWorkspaceId;
+ if(!fsDb||!fbFs||!currentUser||!wsId)return;
+ if(syncSt.myRole==='viewer')return notify('Perfil somente leitura: não é possível criar ou alterar cópias na nuvem.','info');
+ if(!navigator.onLine)return notify('Conecte-se à internet para salvar uma cópia na nuvem.','info');
+ if(!hasAnyData())return notify('Não há dados cadastrados para salvar na nuvem.','info');
+ const cst=window.cloudSnapsState||(window.cloudSnapsState={workspaceId:wsId,loading:false,busy:false,loaded:false,loadedAt:'',items:[],error:''});
+ if(cst.busy)return;
+ if(cst.workspaceId!==wsId||!cst.loaded){await loadCloudSnapshots(true)}
+ const items=window.cloudSnapsState.items||[];
+ const usedIds=new Set(items.map(i=>i.slotId));
+ let targetSlot=explicitSlotId&&CLOUD_SNAP_SLOTS.includes(explicitSlotId)?explicitSlotId:'';
+ if(targetSlot){
+  const curIt=items.find(i=>i.slotId===targetSlot);
+  if(curIt&&!await ask(`Sobrescrever a cópia "${curIt.label}" com os dados atuais da unidade?`))return;
+ }else{
+  targetSlot=CLOUD_SNAP_SLOTS.find(s=>!usedIds.has(s))||'';
+  if(!targetSlot){
+   const oldest=items.slice().sort((a,b)=>(a.createdAtMs||0)-(b.createdAtMs||0))[0];
+   targetSlot=oldest?.slotId||'slot_3';
+   const dtOld=oldest?.createdAtMs?new Date(oldest.createdAtMs).toLocaleString('pt-BR'):'anterior';
+   if(!await ask(`Você já atingiu o limite de 3 cópias nesta unidade.\n\nDeseja substituir a cópia mais antiga ("${oldest?.label||targetSlot}", salva em ${dtOld}) pelos dados atuais?`))return;
+  }
+ }
+ const defaultLabel=`Cópia · ${new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`;
+ const label=String(rawLabel||'').trim().slice(0,80)||defaultLabel;
+ const base=buildCloudStatePayload({uid:currentUser.uid,name:getUserDisplayName(currentUser)});
+ const docData={
+  label,
+  unit:base.unit,
+  people:base.people,
+  changes:base.changes,
+  periods:base.periods,
+  he:base.he,
+  holidays:base.holidays,
+  hePrev:base.hePrev,
+  rules:base.rules,
+  history:base.history,
+  counts:{people:base.people.length,periods:base.periods.length,he:base.he.length},
+  schemaVersion:base.schemaVersion,
+  createdByUid:currentUser.uid,
+  createdByName:base.updatedByName
+ };
+ if(JSON.stringify(docData).length>900000){
+  return notify('A base está muito grande para uma cópia na nuvem (limite ~900 KB). Use o Backup local (JSON).','info');
+ }
+ window.cloudSnapsState.busy=true;window.cloudSnapsState.error='';
+ rerenderAuthTabs();
+ const path=`workspaces/${wsId}/snapshots/${targetSlot}`;
+ try{
+  await fbFs.setDoc(fbFs.doc(fsDb,'workspaces',wsId,'snapshots',targetSlot),{...docData,createdAt:fbFs.serverTimestamp()});
+  window.markBackupSynced?.('Nuvem do app');
+  const inp=$('csnap-label');if(inp)inp.value='';
+  window.cloudSnapsState.busy=false;
+  notify(`Cópia "${label}" salva na nuvem!`);
+  await loadCloudSnapshots(true);
+ }catch(err){
+  window.cloudSnapsState.busy=false;
+  const raw=String(err?.message||err||'');
+  if(/quota exceeded/i.test(raw))window.cloudSnapsState.error='Limite diário gratuito atingido. Tente novamente amanhã.';
+  else if(/permission|insufficient/i.test(raw))window.cloudSnapsState.error='Sem permissão para salvar cópias nesta unidade.';
+  else window.cloudSnapsState.error='Não foi possível salvar a cópia na nuvem.';
+  try{handleFirestoreError(err,OperationType.WRITE,path)}catch(e){}
+  rerenderAuthTabs();
+ }
+}
+async function restoreCloudSnapshot(slotId){
+ const wsId=syncSt.activeWorkspaceId;
+ if(!fsDb||!fbFs||!currentUser||!wsId||!CLOUD_SNAP_SLOTS.includes(slotId))return;
+ if(syncSt.myRole==='viewer')return notify('Perfil somente leitura: não é possível restaurar dados nesta unidade.','info');
+ if(!navigator.onLine)return notify('Conecte-se à internet para restaurar uma cópia da nuvem.','info');
+ const cst=window.cloudSnapsState;
+ if(cst?.busy)return;
+ cst.busy=true;cst.error='';rerenderAuthTabs();
+ const path=`workspaces/${wsId}/snapshots/${slotId}`;
+ try{
+  const snap=await fbFs.getDoc(fbFs.doc(fsDb,'workspaces',wsId,'snapshots',slotId));
+  cst.busy=false;
+  if(!snap.exists()){rerenderAuthTabs();await loadCloudSnapshots(true);return notify('Esta cópia não foi encontrada na nuvem.','info')}
+  const data=snap.data()||{};
+  const dtTxt=data.createdAt?.toDate?data.createdAt.toDate().toLocaleString('pt-BR'):'data indisponível';
+  const ppl=Array.isArray(data.people)?data.people.length:0;
+  const heC=Array.isArray(data.he)?data.he.length:0;
+  if(!await ask(`Restaurar os dados atuais com a cópia "${data.label||'Cópia na nuvem'}"?\n\nSalva em: ${dtTxt}\n${ppl} colaborador(es) · ${heC} lançamento(s) de HE\n\nUm ponto de retorno local será salvo antes da substituição.`)){
+   rerenderAuthTabs();return;
+  }
+  savePreRestoreSnapshot?.();
+  applyCloudState(data,{skipPush:false});
+  window.markBackupSynced?.('Nuvem do app');
+  pushStateNow(false);
+  rerenderAuthTabs();
+  notify('Cópia da nuvem restaurada com sucesso!');
+ }catch(err){
+  cst.busy=false;
+  cst.error='Não foi possível restaurar a cópia da nuvem.';
+  try{handleFirestoreError(err,OperationType.GET,path)}catch(e){}
+  rerenderAuthTabs();
+ }
+}
+async function deleteCloudSnapshot(slotId){
+ const wsId=syncSt.activeWorkspaceId;
+ if(!fsDb||!fbFs||!currentUser||!wsId||!CLOUD_SNAP_SLOTS.includes(slotId))return;
+ if(syncSt.myRole==='viewer')return;
+ if(!navigator.onLine)return notify('Conecte-se à internet para excluir uma cópia da nuvem.','info');
+ const it=(window.cloudSnapsState?.items||[]).find(x=>x.slotId===slotId);
+ if(!await ask(`Excluir definitivamente a cópia "${it?.label||'Cópia na nuvem'}"? Esta ação não pode ser desfeita.`))return;
+ window.cloudSnapsState.busy=true;window.cloudSnapsState.error='';rerenderAuthTabs();
+ const path=`workspaces/${wsId}/snapshots/${slotId}`;
+ try{
+  await fbFs.deleteDoc(fbFs.doc(fsDb,'workspaces',wsId,'snapshots',slotId));
+  window.cloudSnapsState.busy=false;
+  notify('Cópia excluída da nuvem.');
+  await loadCloudSnapshots(true);
+ }catch(err){
+  window.cloudSnapsState.busy=false;
+  window.cloudSnapsState.error='Não foi possível excluir a cópia da nuvem.';
+  try{handleFirestoreError(err,OperationType.DELETE,path)}catch(e){}
+  rerenderAuthTabs();
+ }
+}
+
 window.escalaDrive={signIn:signInDrive,signOut:doSignOut,listFiles,uploadNew,overwrite,restore,remove};
-window.escalaSync={signIn:signInSync,signInEmail,signUpEmail,linkPassword:linkPasswordToCurrentUser,updateDisplayName,checkVerification,resendVerification,resetPassword,signOut:doSignOut,createWorkspace,createViewerCode,joinByCode,connectWorkspace,toggleMemberRole,loadOverview,pushStateNow,schedulePush,disconnectLocal,removeMember,deleteOrLeaveWorkspace,reloadWorkspaces:()=>currentUser&&completeVerifiedSignIn(currentUser)};
+window.escalaSync={signIn:signInSync,signInEmail,signUpEmail,linkPassword:linkPasswordToCurrentUser,updateDisplayName,checkVerification,resendVerification,resetPassword,signOut:doSignOut,createWorkspace,createViewerCode,joinByCode,connectWorkspace,toggleMemberRole,loadOverview,loadAdminUsers,ensureAdminUsersLoaded,loadCloudSnapshots,ensureCloudSnapshotsLoaded,saveCloudSnapshot,restoreCloudSnapshot,deleteCloudSnapshot,pushStateNow,schedulePush,disconnectLocal,removeMember,deleteOrLeaveWorkspace,reloadWorkspaces:()=>currentUser&&completeVerifiedSignIn(currentUser)};
 initFirebaseApp();
 </script><script>
 (()=>{

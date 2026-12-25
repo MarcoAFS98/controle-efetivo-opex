@@ -2,11 +2,13 @@
   "entities": {
     "UserProfile": {
       "title": "UserProfile",
-      "description": "Private supervisor profile stored per authenticated user.",
+      "description": "Supervisor profile stored per authenticated user. Readable by owner or verified admin.",
       "type": "object",
       "properties": {
         "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["uid", "displayName", "updatedAt"]
@@ -84,12 +86,35 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["workspaceId", "workspaceName", "ownerId", "createdAt"]
+    },
+    "WorkspaceSnapshot": {
+      "title": "WorkspaceSnapshot",
+      "description": "On-demand cloud restore point stored inside a unit (hard limit of 3 slots: slot_1, slot_2, slot_3).",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "unit": { "type": "string", "maxLength": 60 },
+        "people": { "type": "array" },
+        "changes": { "type": "object" },
+        "periods": { "type": "array" },
+        "he": { "type": "array" },
+        "holidays": { "type": "array" },
+        "hePrev": { "type": "object" },
+        "rules": { "type": "object" },
+        "history": { "type": "array" },
+        "counts": { "type": "object" },
+        "schemaVersion": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByName": { "type": "string", "minLength": 1, "maxLength": 100 }
+      },
+      "required": ["label", "unit", "people", "changes", "periods", "he", "holidays", "hePrev", "rules", "history", "counts", "schemaVersion", "createdAt", "createdByUid", "createdByName"]
     }
   },
   "firestore": {
     "/users/{userId}": {
       "schema": { "$ref": "#/entities/UserProfile" },
-      "description": "Private supervisor profile accessible only to the owning user."
+      "description": "Supervisor profile accessible to the owning user or verified admin."
     },
     "/users/{userId}/workspaces/{workspaceId}": {
       "schema": { "$ref": "#/entities/UserWorkspaceLink" },
@@ -106,6 +131,10 @@
     "/workspaces/{workspaceId}/state/{stateId}": {
       "schema": { "$ref": "#/entities/WorkspaceState" },
       "description": "Current shared operational schedule document (stateId = 'current')."
+    },
+    "/workspaces/{workspaceId}/snapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSnapshot" },
+      "description": "Cloud backup restore points (up to 3 slots per unit: slot_1, slot_2, slot_3)."
     },
     "/invites/{inviteCode}": {
       "schema": { "$ref": "#/entities/WorkspaceInvite" },
