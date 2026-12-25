@@ -174,7 +174,10 @@ service cloud.firestore {
           && incoming().joinedAt == request.time
           && existsAfter(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid));
         allow update: if false;
-        allow delete: if isOwner(userId) && isValidId(workspaceId);
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(workspaceId)
+          && (request.auth.uid == userId || isWorkspaceOwner(workspaceId));
       }
     }
 

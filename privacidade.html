@@ -44,7 +44,7 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600}
 <main>
   <article>
     <h1>Política de Privacidade</h1>
-    <p class="meta">Última atualização: 24 de dezembro de 2026 · Aplicativo <strong>Escala360</strong></p>
+    <p class="meta">Última atualização: 25 de dezembro de 2026 · Aplicativo <strong>Escala360</strong></p>
 
     <p>Esta Política de Privacidade explica de forma transparente como o <strong>Escala360</strong> trata os dados operacionais e de conta quando utilizado no modo local (offline) ou com os recursos opcionais de nuvem.</p>
 
@@ -66,7 +66,7 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600}
     <ul>
       <li><strong>Verificação de e-mail obrigatória:</strong> o acesso de leitura e gravação na nuvem só é liberado para contas com e-mail verificado.</li>
       <li><strong>Dados de conta tratados:</strong> identificador técnico da conta (<code>uid</code>), nome de exibição informado e vínculo com as unidades às quais você pertence. Senhas criadas com e-mail/senha são gerenciadas diretamente pelo Firebase Authentication e nunca ficam visíveis ou armazenadas no código do aplicativo.</li>
-      <li><strong>Isolamento e perfis de acesso:</strong> cada unidade na nuvem possui um espaço isolado, acessível apenas ao seu criador e aos membros convidados por código específico: <strong>Gestão — Gerência/Coordenação</strong> (visualiza e edita) ou <strong>Outra Supervisão</strong> (somente visualiza). O criador pode alterar permissões ou remover acessos a qualquer momento.</li>
+      <li><strong>Isolamento e perfis de acesso:</strong> cada unidade na nuvem possui um espaço isolado, acessível apenas ao seu criador e aos membros convidados por código específico: <strong>Gestão — Gerência/Coordenação</strong> (visualiza e edita) ou <strong>Outra Supervisão</strong> (somente visualiza). O criador pode alterar permissões ou remover acessos a qualquer momento; ao remover um membro, somente os dados da unidade do criador são retirados automaticamente do outro aparelho, sem afetar as demais equipes ou preferências dele.</li>
       <li><strong>Rastreabilidade operacional:</strong> a nuvem registra o identificador e nome do último usuário autenticado que atualizou a escala da unidade, bem como o histórico de auditoria de permutas dentro da unidade.</li>
     </ul>
 
@@ -74,7 +74,7 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600}
     <p>Se você escolher utilizar a função <strong>Backup online (Google Drive)</strong> na aba Backup, o Escala360 solicita login Google com escopo restrito:</p>
     <ul>
       <li><strong>Permissão utilizada:</strong> <code>https://www.googleapis.com/auth/drive.file</code> — permite exclusivamente criar, listar, ler, atualizar e excluir os arquivos de backup JSON criados pelo próprio Escala360. O aplicativo <strong>não</strong> acessa outros arquivos, fotos, e-mails ou pastas do seu Google Drive.</li>
-      <li><strong>Token de acesso:</strong> a credencial temporária do Google Drive é mantida apenas em memória durante a sessão aberta; ela <strong>não</strong> é gravada no <em>localStorage</em> e é descartada ao sair da conta ou fechar a página.</li>
+      <li><strong>Token de acesso:</strong> a credencial temporária do Google Drive é mantida apenas na sessão ativa do navegador (<em>sessionStorage</em>) para evitar múltiplos logins entre abas durante o uso; ela <strong>não</strong> é gravada permanentemente no <em>localStorage</em> e é descartada ao sair da conta ou fechar a aba/navegador.</li>
       <li><strong>Ações sob demanda:</strong> o envio, sobrescrita, restauração e exclusão no Drive ocorrem somente mediante ação e confirmação explícita do usuário.</li>
     </ul>
 
@@ -92,8 +92,8 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600}
     <h2>6. Seus direitos e exclusão de dados (LGPD)</h2>
     <p>Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode gerenciar e remover seus dados diretamente:</p>
     <ul>
-      <li><strong>Dados do aparelho:</strong> exclua registros/colaboradores no app ou limpe os dados do site nas configurações do navegador.</li>
-      <li><strong>Unidades na nuvem:</strong> o criador da unidade pode remover membros; qualquer usuário pode desconectar seu dispositivo do modo nuvem a qualquer momento. Para exclusão definitiva de uma unidade ou conta, utilize o contato indicado abaixo.</li>
+      <li><strong>Dados do aparelho:</strong> utilize a opção <em>Trocar de usuário ou recomeçar</em> no Painel de Controle para sair da conta e limpar todos os dados locais deste aparelho, ou limpe os dados do site nas configurações do navegador.</li>
+      <li><strong>Unidades na nuvem:</strong> o criador da unidade pode remover membros ou excluir sua própria unidade diretamente no Painel de Controle; qualquer usuário pode sair de uma equipe compartilhada ou desconectar seu dispositivo a qualquer momento.</li>
       <li><strong>Backups no Google Drive:</strong> use o botão <em>Excluir</em> na aba Backup ou apague os arquivos diretamente no Google Drive.</li>
       <li><strong>Revogar acesso ao Google:</strong> acesse <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a> e remova o acesso do Escala360 a qualquer momento.</li>
     </ul>

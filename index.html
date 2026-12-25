@@ -1932,7 +1932,10 @@ function pwaInstallSectionHTML(groupAttr=''){
   ?`<button type="button" id="pwa-guide">${ic('help')}Dicas de uso offline</button>`
   :ready?`<button type="button" id="pwa-install" class="primary">${ic('save')}Instalar App</button><button type="button" id="pwa-guide">${ic('help')}Passo a passo</button>`
   :`<button type="button" id="pwa-guide" class="primary">${ic('save')}Como instalar</button>`;
- return `<section class="hub-card hub-span2" ${groupAttr}><div class="hub-card-head"><div class="hub-card-title"><span class="card-ico green">${ic('plus')}</span><div><h2>Aplicativo neste aparelho</h2><div class="hub-card-sub">Atalho dedicado e consulta offline</div></div></div>${statusTxt}</div><div class="hub-card-body"><div class="hub-pwa-bar"><p class="muted">${msg}</p><div class="hub-pwa-acts">${actions}</div></div></div></section>`;
+ return `<section class="hub-card" ${groupAttr}><div class="hub-card-head"><div class="hub-card-title"><span class="card-ico green">${ic('plus')}</span><div><h2>Aplicativo neste aparelho</h2><div class="hub-card-sub">Atalho dedicado e consulta offline</div></div></div>${statusTxt}</div><div class="hub-card-body"><div class="hub-pwa-bar"><p class="muted">${msg}</p><div class="hub-pwa-acts">${actions}</div></div></div></section>`;
+}
+function appShareSectionHTML(groupAttr=''){
+ return `<section class="hub-card" ${groupAttr}><div class="hub-card-head"><div class="hub-card-title"><span class="card-ico blue">${ic('share')}</span><div><h2>Compartilhar aplicativo</h2><div class="hub-card-sub">Envie o link do Escala360 para sua equipe</div></div></div></div><div class="hub-card-body"><div class="hub-pwa-bar"><p class="muted">Compartilhe o acesso direto ao Escala360 por WhatsApp, e-mail ou copie o endereço para abrir em outro celular ou computador.</p><div class="hub-pwa-acts"><button type="button" id="app-share-link" class="primary">${ic('share')}Compartilhar link</button><button type="button" id="app-copy-link">${ic('save')}Copiar link</button></div></div></div></section>`;
 }
 window.syncState={status:'loading',user:null,workspaces:[],activeWorkspaceId:db.prefs?.cloudWorkspaceId||'',activeWorkspace:null,myRole:'supervisor',members:[],busy:false,syncing:false,online:typeof navigator!=='undefined'?navigator.onLine:true,pendingPush:false,error:'',notice:'',lastSyncAt:'',authMode:'signin',emailInput:'',nameInput:'',overview:{loading:false,loadedAt:'',units:[],totals:null,error:''}};
 function buildCloudStatePayload(user){
@@ -1983,6 +1986,30 @@ function getCloudSeenMap(){try{const o=JSON.parse(localStorage.getItem(CLOUD_SEE
 function markCloudSeen(wsId,ms){if(!wsId)return;try{const m=getCloudSeenMap();const cur=Number(m[wsId]||0);if(Number(ms||0)>cur){m[wsId]=Number(ms);localStorage.setItem(CLOUD_SEEN_KEY,JSON.stringify(m))}}catch(e){}}
 function getKnownMembersMap(){try{const o=JSON.parse(localStorage.getItem(CLOUD_MEMBERS_SEEN_KEY)||'{}');return isPlainObj(o)?o:{}}catch(e){return {}}}
 function setKnownMembers(wsId,uids){if(!wsId||!Array.isArray(uids))return;try{const m=getKnownMembersMap();m[wsId]=[...new Set(uids.filter(Boolean))];localStorage.setItem(CLOUD_MEMBERS_SEEN_KEY,JSON.stringify(m))}catch(e){}}
+function purgeWorkspaceLocalMeta(wsId){
+ if(!wsId)return;
+ try{const m=getCloudSeenMap();if(wsId in m){delete m[wsId];localStorage.setItem(CLOUD_SEEN_KEY,JSON.stringify(m))}}catch(e){}
+ try{const m=getKnownMembersMap();if(wsId in m){delete m[wsId];localStorage.setItem(CLOUD_MEMBERS_SEEN_KEY,JSON.stringify(m))}}catch(e){}
+ try{const cur=window.syncState?.remoteAlert||loadRemoteAlert();if(cur?.workspaceId===wsId)saveRemoteAlert(null)}catch(e){}
+}
+function clearActiveTeamDataLocal(){
+ const prevPrefs={...(db.prefs||{}),cloudWorkspaceId:''};
+ db={unit:'',people:[],changes:{},periods:[],he:[],holidays:[],hePrev:{},rules:{...CLT_RULES_DEFAULT},history:[],prefs:prevPrefs,updatedAt:new Date().toISOString()};
+ filter='';teamFilter='';scaleFilter='';selected='';
+ save({skipCloud:true});
+ render();
+}
+function showAccessRevokedNotice(wsName,switchedToName=''){
+ const nm=String(wsName||'equipe compartilhada').trim();
+ const text=switchedToName
+  ?`O criador removeu seu acesso à equipe "${nm}". Somente os dados dessa equipe foram retirados deste aparelho e sua tela voltou automaticamente para "${switchedToName}".`
+  :`O criador removeu seu acesso à equipe "${nm}". Somente os dados dessa equipe foram retirados deste aparelho; suas configurações pessoais continuam salvas.`;
+ if(window.Swal?.fire){
+  window.Swal.fire({title:'Acesso à equipe removido',text,icon:'info',confirmButtonText:'Entendi'});
+ }else{
+  notify(text,'info');
+ }
+}
 function notifStatus(){if(typeof window==='undefined'||!('Notification' in window))return 'unsupported';return Notification.permission||'default'}
 async function sendDeviceNotification(title,body,tag='escala360-alert'){
  if(notifStatus()!=='granted')return false;
@@ -2182,6 +2209,9 @@ window.getCloudSeenMap=getCloudSeenMap;
 window.markCloudSeen=markCloudSeen;
 window.getKnownMembersMap=getKnownMembersMap;
 window.setKnownMembers=setKnownMembers;
+window.purgeWorkspaceLocalMeta=purgeWorkspaceLocalMeta;
+window.clearActiveTeamDataLocal=clearActiveTeamDataLocal;
+window.showAccessRevokedNotice=showAccessRevokedNotice;
 window.loadRemoteAlert=loadRemoteAlert;
 window.recordRemoteChangeAlert=recordRemoteChangeAlert;
 window.recordRemoteMemberJoinAlert=recordRemoteMemberJoinAlert;
@@ -3243,7 +3273,7 @@ Painel(){
    </div>
   </div>
  </section>`;
- return `<div class="hub-shell">${hero}<div class="hub-grid${singleCls}" id="painel-hub-grid">${teamSyncSectionHTML(`data-hub-group="conta"${vis('conta')}`)}${operCard}${rulesCard}${pwaInstallSectionHTML(`data-hub-group="operacao"${vis('operacao')}`)}${logoutCard}</div><p class="painel-legal">Escala360 · <a href="./privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> · <a href="./termos.html" target="_blank" rel="noopener noreferrer">Termos de Serviço</a></p></div>`;
+ return `<div class="hub-shell">${hero}<div class="hub-grid${singleCls}" id="painel-hub-grid">${teamSyncSectionHTML(`data-hub-group="conta"${vis('conta')}`)}${operCard}${rulesCard}${pwaInstallSectionHTML(`data-hub-group="operacao"${vis('operacao')}`)}${appShareSectionHTML(`data-hub-group="operacao"${vis('operacao')}`)}${logoutCard}</div></div>`;
 }
 };
 const histHTML=list=>list.slice().reverse().map(h=>`<div class="line"><div>${fmt(h.date)} · ${esc(h.name)}<div class="sub">${esc(h.code)}${h.id?' · Mat. '+esc(h.id):''}${h.note?' · '+esc(h.note):''}${h.by?' · por '+esc(h.by):''}${h.at?' · registrado '+new Date(h.at).toLocaleString('pt-BR'):''}</div></div></div>`).join('')||'<p class="muted">Nenhum lançamento.</p>';
@@ -4123,7 +4153,8 @@ function render(){
  const roBanner=ro?`<div class="readonly-bar" role="status"><span>Modo somente leitura (${esc(window.syncState?.activeWorkspace?.name||db.unit||'Unidade')}) · Outra Supervisão</span><div class="readonly-bar-acts"><button type="button" data-openctrl="1">Trocar unidade</button>${roWsId?`<button type="button" class="danger" data-sync-delete="${esc(roWsId)}">Sair da equipe</button>`:''}</div></div>`:'';
  const remoteBar=remoteAlertBarHTML();
  const banner=dueBackup&&tab!=='Backup'?`<div class="backup-bar" role="status"><span>Lembrete de backup (a cada ${remDays} ${remDays===1?'dia':'dias'}): salve uma cópia atualizada.</span><div class="backup-bar-actions"><button type="button" class="primary" data-backupgo="1">Fazer backup</button><button type="button" class="backup-dismiss" data-backupdismiss="1" aria-label="Adiar lembrete de backup">Adiar (${remDays}d)</button></div></div>`:'';
- const html=(persistent?'':'<p class="warn">Armazenamento local indisponível. Exporte o backup.</p>')+roBanner+remoteBar+banner+views[tab]();
+ const legalFoot='<footer class="painel-legal">Escala360 · <a href="./privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> · <a href="./termos.html" target="_blank" rel="noopener noreferrer">Termos de Serviço</a></footer>';
+ const html=(persistent?'':'<p class="warn">Armazenamento local indisponível. Exporte o backup.</p>')+roBanner+remoteBar+banner+views[tab]()+legalFoot;
  destroyDashCharts();
  $('content').innerHTML=`<div class="view-enter">${html}</div>`;
  if(tab==='Dashboard')requestAnimationFrame(()=>renderDashCharts());
@@ -4334,6 +4365,23 @@ document.addEventListener('click',async e=>{
  else if(b.id==='sw-audit-csv'){download(`trocas-de-turno-${iso(new Date())}.csv`,swapAuditCSV(),'text/csv;charset=utf-8');notify('Histórico de trocas exportado em CSV.')}
  else if(b.id==='pwa-install'){await triggerGuidedInstall()}
  else if(b.id==='pwa-guide'){showInstallGuideDialog()}
+ else if(b.id==='app-share-link'){
+  const appUrl=location.origin+location.pathname;
+  const title='Escala360';
+  const text=`Escala360 — Gestão operacional de escalas e efetivo.\nAcesse pelo link: ${appUrl}`;
+  let shared=false;
+  try{
+   if(navigator.share){await navigator.share({title,text:'Escala360 — Gestão operacional de escalas e efetivo.',url:appUrl});notify('Link do aplicativo compartilhado!');shared=true}
+  }catch(err){
+   if(err?.name==='AbortError')shared=true;
+  }
+  if(!shared)shareOptionsDialog({title:'Escala360 · Link do aplicativo',textPayload:text,isFile:false,subtitle:'Escolha por onde deseja compartilhar o link do Escala360:'});
+ }
+ else if(b.id==='app-copy-link'){
+  const appUrl=location.origin+location.pathname;
+  try{await navigator.clipboard.writeText(appUrl);notify('Link do Escala360 copiado!')}
+  catch(err){shareOptionsDialog({title:'Escala360 · Link do aplicativo',textPayload:appUrl,isFile:false,subtitle:'Copie ou envie o endereço abaixo:'})}
+ }
  else if(b.id==='sync-signin'){window.escalaSync?.signIn()}
  else if(b.id==='sync-retry-load'){window.escalaSync?.reloadWorkspaces?.()}
  else if(d.syncmode){if(window.syncState){window.syncState.authMode=d.syncmode;window.syncState.emailInput=$('sync-email')?.value||'';window.syncState.nameInput=$('sync-name')?.value||'';window.syncState.error='';window.syncState.notice='';render()}}
@@ -4529,7 +4577,7 @@ const syncSt=window.syncState||(window.syncState={status:'loading',user:null,wor
 const OperationType={CREATE:'create',UPDATE:'update',DELETE:'delete',LIST:'list',GET:'get',WRITE:'write'};
 let auth=null,driveProvider=null,syncProvider=null,fbAuth=null,fbFs=null,fsDb=null;
 let isSigningIn=false,cachedAccessToken=null,currentUser=null;
-let unsubState=null,unsubMembers=null,pushTimer=null,lastRemoteUpdatedMs=0,lastCloudDigest='';
+let unsubState=null,unsubMembers=null,unsubUserWorkspaces=null,pushTimer=null,lastRemoteUpdatedMs=0,lastCloudDigest='',revokingWsId='',selfLeavingWsId='';
 
 const rerenderAuthTabs=()=>{if(typeof tab!=='undefined'&&(tab==='Backup'||tab==='Painel')&&typeof render==='function')render()};
 const setState=patch=>{Object.assign(st,patch);rerenderAuthTabs()};
@@ -4616,6 +4664,92 @@ function detachWorkspaceListeners(){
  if(typeof unsubMembers==='function'){unsubMembers();unsubMembers=null}
 }
 
+function detachUserWorkspacesListener(){
+ if(typeof unsubUserWorkspaces==='function'){unsubUserWorkspaces();unsubUserWorkspaces=null}
+}
+
+async function handleWorkspaceAccessRevoked(workspaceId,wsName='',knownRemaining=null){
+ if(!workspaceId||revokingWsId===workspaceId)return;
+ revokingWsId=workspaceId;
+ try{
+  const wasActive=syncSt.activeWorkspaceId===workspaceId||db.prefs?.cloudWorkspaceId===workspaceId;
+  const listed=(syncSt.workspaces||[]).find(w=>w.workspaceId===workspaceId);
+  const label=wsName||listed?.name||(syncSt.activeWorkspaceId===workspaceId?syncSt.activeWorkspace?.name:'')||(wasActive?db.unit:'')||'equipe compartilhada';
+  if(wasActive){
+   detachWorkspaceListeners();
+   clearTimeout(pushTimer);
+  }
+  window.purgeWorkspaceLocalMeta?.(workspaceId);
+  if(currentUser&&fsDb&&fbFs){
+   try{await fbFs.deleteDoc(fbFs.doc(fsDb,'users',currentUser.uid,'workspaces',workspaceId))}catch(e){}
+  }
+  let remaining=Array.isArray(knownRemaining)?knownRemaining.filter(w=>w.workspaceId!==workspaceId):null;
+  if(!remaining&&currentUser){
+   remaining=(await listUserWorkspaces(currentUser).catch(()=>syncSt.workspaces||[])).filter(w=>w.workspaceId!==workspaceId);
+  }
+  remaining=remaining||[];
+  const nextOverview=syncSt.overview?.units?.length
+   ?{...syncSt.overview,units:syncSt.overview.units.filter(u=>u.workspaceId!==workspaceId)}
+   :{loading:false,loadedAt:'',units:[],totals:null,error:''};
+  if(!wasActive){
+   setSyncState({workspaces:remaining,overview:nextOverview});
+   if(typeof render==='function')render();
+   notify(`Seu acesso à equipe "${label}" foi removido pelo criador.`,'info');
+   return;
+  }
+  const fallback=remaining.find(w=>w.role==='owner')||remaining[0]||null;
+  setSyncState({busy:false,workspaces:remaining,activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],pendingPush:false,syncing:false,error:'',notice:'',overview:nextOverview});
+  if(fallback){
+   db.prefs={...(db.prefs||{}),cloudWorkspaceId:fallback.workspaceId};
+   save({skipCloud:true});
+   await connectWorkspace(fallback.workspaceId,false,{forceApplyRemote:true});
+   window.showAccessRevokedNotice?.(label,fallback.name||'sua equipe');
+  }else{
+   window.clearActiveTeamDataLocal?.();
+   setSyncState({notice:`Acesso à equipe "${label}" removido pelo criador.`});
+   window.showAccessRevokedNotice?.(label,'');
+  }
+ }finally{
+  if(revokingWsId===workspaceId)revokingWsId='';
+ }
+}
+
+function attachUserWorkspacesListener(user){
+ detachUserWorkspacesListener();
+ if(!fsDb||!fbFs||!user)return;
+ let prevMap=null;
+ const q=fbFs.query(fbFs.collection(fsDb,'users',user.uid,'workspaces'),fbFs.limit(50));
+ unsubUserWorkspaces=fbFs.onSnapshot(q,snap=>{
+  const workspaces=snap.docs.map(d=>({workspaceId:d.id,...d.data()})).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'pt-BR'));
+  const nextMap=new Map(workspaces.map(w=>[w.workspaceId,w]));
+  const removed=[];
+  if(prevMap){
+   for(const [wsId,oldInfo] of prevMap.entries()){
+    if(!nextMap.has(wsId)&&wsId!==selfLeavingWsId){
+     removed.push({wsId,name:oldInfo.name||'equipe compartilhada',role:oldInfo.role||''});
+    }
+   }
+  }
+  prevMap=nextMap;
+  const nextOverview=syncSt.overview?.units?.length
+   ?{...syncSt.overview,units:syncSt.overview.units.filter(u=>nextMap.has(u.workspaceId))}
+   :syncSt.overview;
+  setSyncState({workspaces,overview:nextOverview});
+  if(removed.length){
+   for(const r of removed){
+    handleWorkspaceAccessRevoked(r.wsId,r.name,workspaces);
+   }
+   return;
+  }
+  const activeId=syncSt.activeWorkspaceId||db.prefs?.cloudWorkspaceId||'';
+  if(activeId&&!snap.metadata?.fromCache&&!nextMap.has(activeId)&&activeId!==selfLeavingWsId){
+   handleWorkspaceAccessRevoked(activeId,syncSt.activeWorkspace?.name||db.unit||'equipe compartilhada',workspaces);
+  }
+ },err=>{
+  console.warn('user workspaces listener warning:',err?.message||err);
+ });
+}
+
 function genInviteCode(){
  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
  let out='';
@@ -4665,7 +4799,7 @@ async function listUserWorkspaces(user){
  }
 }
 
-async function connectWorkspace(workspaceId,interactive=false){
+async function connectWorkspace(workspaceId,interactive=false,opts={}){
  if(!fsDb||!fbFs||!currentUser||!workspaceId)return;
  setSyncState({busy:true,error:'',notice:''});
  const wsPath=`workspaces/${workspaceId}`;
@@ -4676,11 +4810,7 @@ async function connectWorkspace(workspaceId,interactive=false){
    fbFs.getDoc(fbFs.doc(fsDb,'workspaces',workspaceId,'state','current'))
   ]);
   if(!wsSnap.exists()||!memSnap.exists()){
-   try{await fbFs.deleteDoc(fbFs.doc(fsDb,'users',currentUser.uid,'workspaces',workspaceId))}catch(e){}
-   const workspaces=await listUserWorkspaces(currentUser);
-   db.prefs={...(db.prefs||{}),cloudWorkspaceId:''};
-   save({skipCloud:true});
-   setSyncState({busy:false,workspaces,activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],error:'Unidade compartilhada não encontrada ou acesso removido.'});
+   await handleWorkspaceAccessRevoked(workspaceId,'');
    return;
   }
   const wsData={workspaceId,...wsSnap.data()};
@@ -4693,7 +4823,9 @@ async function connectWorkspace(workspaceId,interactive=false){
   const switchingFromAnotherCloud=Boolean(syncSt.activeWorkspaceId&&syncSt.activeWorkspaceId!==workspaceId);
   const switchingFromLocalOnly=Boolean(!syncSt.activeWorkspaceId&&hasAnyData());
   let shouldApplyRem=false;
-  if(rem&&(remHas||switchingFromAnotherCloud||(interactive&&myRole==='viewer'))){
+  if(opts.forceApplyRemote&&rem){
+   shouldApplyRem=true;
+  }else if(rem&&(remHas||switchingFromAnotherCloud||(interactive&&myRole==='viewer'))){
    if(interactive&&hasAnyData()){
     const msg=switchingFromAnotherCloud
      ?`Abrir a equipe "${wsData.name}" neste aparelho? Sua equipe atual já está salva na nuvem e você pode voltar para ela quando quiser.`
@@ -4759,6 +4891,10 @@ async function connectWorkspace(workspaceId,interactive=false){
     applyCloudState(rem);
    }
   },err=>{
+   if(String(err?.code||'').includes('permission-denied')){
+    handleWorkspaceAccessRevoked(workspaceId,wsData.name||db.unit||'equipe compartilhada');
+    return;
+   }
    try{handleFirestoreError(err,OperationType.GET,statePath)}catch(e){setSyncState({error:'Falha na sincronização em tempo real.'})}
   });
   const memPath=`workspaces/${workspaceId}/members`;
@@ -4767,12 +4903,7 @@ async function connectWorkspace(workspaceId,interactive=false){
    const members=snap.docs.map(d=>({uid:d.id,...d.data()}));
    const me=members.find(m=>m.uid===currentUser?.uid);
    if(!me){
-    detachWorkspaceListeners();
-    clearTimeout(pushTimer);
-    db.prefs={...(db.prefs||{}),cloudWorkspaceId:''};
-    save({skipCloud:true});
-    setSyncState({activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],pendingPush:false,syncing:false,error:'Seu acesso a esta unidade foi removido pelo criador.'});
-    if(typeof render==='function')render();
+    handleWorkspaceAccessRevoked(workspaceId,wsData.name||db.unit||'equipe compartilhada');
     return;
    }
    const nextRole=me.role||'supervisor';
@@ -4792,6 +4923,10 @@ async function connectWorkspace(workspaceId,interactive=false){
     if(typeof render==='function')render();
    }
   },err=>{
+   if(String(err?.code||'').includes('permission-denied')){
+    handleWorkspaceAccessRevoked(workspaceId,wsData.name||db.unit||'equipe compartilhada');
+    return;
+   }
    try{handleFirestoreError(err,OperationType.LIST,memPath)}catch(e){}
   });
   setSyncState({busy:false,activeWorkspaceId:workspaceId,activeWorkspace:wsData,myRole,error:'',notice:'',lastSyncAt:new Date().toISOString()});
@@ -4800,11 +4935,7 @@ async function connectWorkspace(workspaceId,interactive=false){
  }catch(err){
   const perm=String(err?.code||'').includes('permission-denied');
   if(perm){
-   try{await fbFs.deleteDoc(fbFs.doc(fsDb,'users',currentUser.uid,'workspaces',workspaceId))}catch(e){}
-   const workspaces=await listUserWorkspaces(currentUser).catch(()=>syncSt.workspaces);
-   db.prefs={...(db.prefs||{}),cloudWorkspaceId:''};
-   save({skipCloud:true});
-   setSyncState({busy:false,workspaces,activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],error:'Seu acesso a esta unidade não está mais ativo.'});
+   await handleWorkspaceAccessRevoked(workspaceId,'');
    return;
   }
   setSyncState({busy:false,error:'Não foi possível conectar à unidade: '+(err?.message||'erro desconhecido')});
@@ -4962,11 +5093,19 @@ async function loadOverview(){
      fbFs.getDoc(fbFs.doc(fsDb,'workspaces',ws.workspaceId,'state','current')),
      fbFs.getDoc(fbFs.doc(fsDb,'workspaces',ws.workspaceId,'members',currentUser.uid))
     ]);
-    if(!memSnap.exists())return null;
+    if(!memSnap.exists()){
+     try{await fbFs.deleteDoc(fbFs.doc(fsDb,'users',currentUser.uid,'workspaces',ws.workspaceId))}catch(e){}
+     window.purgeWorkspaceLocalMeta?.(ws.workspaceId);
+     return null;
+    }
     const liveRole=memSnap.data()?.role||ws.role||'supervisor';
     const rem=stateSnap.exists()?stateSnap.data():{};
     return window.summarizeRemoteUnit({...ws,role:liveRole},rem);
    }catch(e){
+    if(String(e?.code||'').includes('permission-denied')){
+     try{await fbFs.deleteDoc(fbFs.doc(fsDb,'users',currentUser.uid,'workspaces',ws.workspaceId))}catch(ex){}
+     window.purgeWorkspaceLocalMeta?.(ws.workspaceId);
+    }
     return null;
    }
   }))).filter(Boolean);
@@ -5006,6 +5145,15 @@ async function pushStateNow(manual=false){
   setSyncState({syncing:false,pendingPush:false,lastSyncAt:new Date().toISOString(),error:''});
   if(manual)notify('Unidade sincronizada na nuvem.');
  }catch(err){
+  if(String(err?.code||'').includes('permission-denied')){
+   try{
+    const mSnap=await fbFs.getDoc(fbFs.doc(fsDb,'workspaces',wsId,'members',currentUser.uid));
+    if(!mSnap.exists()){
+     await handleWorkspaceAccessRevoked(wsId,syncSt.activeWorkspace?.name||db.unit||'equipe compartilhada');
+     return;
+    }
+   }catch(e){}
+  }
   try{handleFirestoreError(err,OperationType.UPDATE,path)}catch(e){}
   setSyncState({syncing:false,pendingPush:true,error:'Falha ao enviar para a nuvem; alterações mantidas localmente.'});
  }
@@ -5033,13 +5181,16 @@ async function disconnectLocal(){
 async function removeMember(memberUid){
  const wsId=syncSt.activeWorkspaceId;
  if(!fsDb||!fbFs||!currentUser||!wsId||memberUid===currentUser.uid)return;
- if(!await ask('Remover o acesso deste usuário à unidade compartilhada?'))return;
+ if(!await ask('Remover o acesso deste usuário? Somente a sua equipe será retirada automaticamente do aparelho dele, sem afetar as outras equipes ou dados dele.'))return;
  setSyncState({busy:true,error:''});
  const path=`workspaces/${wsId}/members/${memberUid}`;
  try{
-  await fbFs.deleteDoc(fbFs.doc(fsDb,'workspaces',wsId,'members',memberUid));
+  const batch=fbFs.writeBatch(fsDb);
+  batch.delete(fbFs.doc(fsDb,'workspaces',wsId,'members',memberUid));
+  batch.delete(fbFs.doc(fsDb,'users',memberUid,'workspaces',wsId));
+  await batch.commit();
   setSyncState({busy:false});
-  notify('Acesso removido da unidade.');
+  notify('Acesso removido. A sua equipe será retirada automaticamente do aparelho desse usuário.');
  }catch(err){
   try{handleFirestoreError(err,OperationType.DELETE,path)}catch(e){}
   setSyncState({busy:false,error:'Não foi possível remover este usuário.'});
@@ -5082,6 +5233,7 @@ async function deleteOrLeaveWorkspace(workspaceId){
  setSyncState({busy:false});
  if(!await ask(confirmText))return;
  setSyncState({busy:true,error:'',notice:''});
+ selfLeavingWsId=workspaceId;
  const wasActive=syncSt.activeWorkspaceId===workspaceId;
  if(wasActive){
   detachWorkspaceListeners();
@@ -5095,7 +5247,10 @@ async function deleteOrLeaveWorkspace(workspaceId){
    try{
     const mSnap=await fbFs.getDocs(fbFs.query(fbFs.collection(fsDb,'workspaces',workspaceId,'members'),fbFs.limit(50)));
     for(const d of mSnap.docs){
-     if(d.id!==currentUser.uid){try{await fbFs.deleteDoc(d.ref)}catch(e){}}
+     if(d.id!==currentUser.uid){
+      try{await fbFs.deleteDoc(fbFs.doc(fsDb,'users',d.id,'workspaces',workspaceId))}catch(e){}
+      try{await fbFs.deleteDoc(d.ref)}catch(e){}
+     }
     }
    }catch(e){}
    try{await fbFs.deleteDoc(fbFs.doc(fsDb,'workspaces',workspaceId,'members',currentUser.uid))}catch(e){}
@@ -5105,6 +5260,7 @@ async function deleteOrLeaveWorkspace(workspaceId){
    try{await fbFs.deleteDoc(fbFs.doc(fsDb,'workspaces',workspaceId,'members',currentUser.uid))}catch(e){}
    await fbFs.deleteDoc(fbFs.doc(fsDb,'users',currentUser.uid,'workspaces',workspaceId));
   }
+  window.purgeWorkspaceLocalMeta?.(workspaceId);
   if(wasActive){
    db.prefs={...(db.prefs||{}),cloudWorkspaceId:''};
    save({skipCloud:true});
@@ -5117,15 +5273,18 @@ async function deleteOrLeaveWorkspace(workspaceId){
    overview:{loading:false,loadedAt:'',units:[],totals:null,error:''}
   });
   if(fallbackOwn){
-   await connectWorkspace(fallbackOwn.workspaceId,false);
+   await connectWorkspace(fallbackOwn.workspaceId,false,{forceApplyRemote:true});
    notify(`Você saiu da equipe "${wsName}" e voltou para "${fallbackOwn.name}".`);
   }else{
-   if(typeof render==='function')render();
+   if(!isOwner&&wasActive)window.clearActiveTeamDataLocal?.();
+   else if(typeof render==='function')render();
    notify(isOwner?`Unidade "${wsName}" excluída da nuvem.`:`Você saiu da equipe "${wsName}".`);
   }
  }catch(err){
   try{handleFirestoreError(err,OperationType.DELETE,`workspaces/${workspaceId}`)}catch(e){}
   setSyncState({busy:false,error:isOwner?'Não foi possível excluir a unidade na nuvem.':'Não foi possível sair desta equipe.'});
+ }finally{
+  if(selfLeavingWsId===workspaceId)selfLeavingWsId='';
  }
 }
 
@@ -5148,9 +5307,12 @@ async function completeVerifiedSignIn(user){
  try{
   const workspaces=await listUserWorkspaces(user);
   setSyncState({status:'signed_in',user:{uid:user.uid,name:dispName,email:user.email||''},workspaces,busy:false,error:'',notice:''});
+  attachUserWorkspacesListener(user);
   const savedWs=db.prefs?.cloudWorkspaceId;
   if(savedWs&&workspaces.some(w=>w.workspaceId===savedWs)){
    await connectWorkspace(savedWs,false);
+  }else if(savedWs&&!workspaces.some(w=>w.workspaceId===savedWs)){
+   await handleWorkspaceAccessRevoked(savedWs,db.unit||'equipe compartilhada',workspaces);
   }
  }catch(err){
   console.error('loadWorkspaces error:',err);
@@ -5194,6 +5356,7 @@ async function initFirebaseApp(){
     cachedAccessToken=null;
     removeDriveToken();
     detachWorkspaceListeners();
+    detachUserWorkspacesListener();
     setState({status:'signed_out',user:null,files:[],busy:false,error:'',notice:''});
     setSyncState({status:'signed_out',user:null,workspaces:[],activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],busy:false,syncing:false,error:'',notice:'',overview:{loading:false,loadedAt:'',units:[],totals:null,error:''}});
     return;
@@ -5202,6 +5365,7 @@ async function initFirebaseApp(){
     cachedAccessToken=null;
     removeDriveToken();
     detachWorkspaceListeners();
+    detachUserWorkspacesListener();
     setState({status:'signed_out',user:null,files:[],busy:false,error:'',notice:''});
     setSyncState({status:'unverified',user:{uid:user.uid,name:getUserDisplayName(user),email:user.email||''},workspaces:[],activeWorkspaceId:'',activeWorkspace:null,myRole:'supervisor',members:[],busy:false,syncing:false,error:'',notice:'',overview:{loading:false,loadedAt:'',units:[],totals:null,error:''}});
     return;
@@ -5368,6 +5532,7 @@ async function doSignOut(opts={}){
  setState({busy:true,error:''});
  setSyncState({busy:true,error:''});
  detachWorkspaceListeners();
+ detachUserWorkspacesListener();
  clearTimeout(pushTimer);
  try{await fbAuth.signOut(auth)}catch(e){}
  currentUser=null;
