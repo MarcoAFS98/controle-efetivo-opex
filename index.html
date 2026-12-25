@@ -2476,10 +2476,11 @@ function xSheet(rows,widths,freeze,merges,heights){
  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="${dim}"/><sheetViews><sheetView workbookViewId="0">${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="20"/><cols>${cols}</cols><sheetData>${data}</sheetData>${mg}</worksheet>`;
 }
 async function exportMeasurementXlsx(k,shareMode=false){
+ if(!db.people.length)return notify(shareMode?'Não há colaboradores cadastrados para compartilhar a medição.':'Não há colaboradores cadastrados para exportar a medição.','info');
  const start=measureStart(k),end=measureEnd(k);
  const days=[];for(let d=start;d<=end;d=addDays(d,1))days.push(d);
  const people=db.people.filter(p=>days.some(d=>active(p,d))).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
- if(!people.length)return notify('Não há colaboradores ativos neste período para exportar.');
+ if(!people.length)return notify(shareMode?'Não há colaboradores ativos neste período para compartilhar.':'Não há colaboradores ativos neste período para exportar.','info');
  const nd=days.length,lastDayCol=colName(nd),lastRow=people.length+2,sumCol=nd+1;
  const tot={PRS:0,FLG:0,FLT:0,FER:0,h50:0,h100:0,prev:0};
  const perRows=people.map(p=>{
@@ -3018,10 +3019,6 @@ Backup(){
      <h2>Central de backup e dados</h2>
      <div class="hub-hero-meta">${heroStateTxt}<span aria-hidden="true">·</span><strong>${pplCnt}</strong> colab.<span aria-hidden="true">·</span><strong>${chgCnt}</strong> lanç.<span aria-hidden="true">·</span><strong>${heCnt}</strong> HE<span aria-hidden="true">·</span><strong>${holCnt}</strong> feriados${driveOk?'<span aria-hidden="true">·</span><span class="st-ok">Google Drive ativo</span>':''}</div>
     </div>
-   </div>
-   <div class="hub-hero-acts">
-    <button type="button" class="primary" data-hero-export="1">${ic('save')}Exportar agora</button>
-    <button type="button" data-hero-share="1">${ic('share')}Compartilhar</button>
    </div>
   </div>
   <div class="hub-tabs" role="tablist" aria-label="Categorias de backup">
@@ -3915,7 +3912,7 @@ function swapDialog(initialPid=''){
  o.onclick=async e=>{
   const t=e.target;
   if(t===o||t.id==='sw-cancel'){o.remove();return}
-  if(t.closest?.('#sw-audit-csv')){download(`trocas-de-turno-${iso(new Date())}.csv`,swapAuditCSV(),'text/csv;charset=utf-8');notify('Histórico de trocas exportado em CSV.');return}
+  if(t.closest?.('#sw-audit-csv')){if(!swapAuditRecords().length)return notify('Não há trocas registradas para exportar.','info');download(`trocas-de-turno-${iso(new Date())}.csv`,swapAuditCSV(),'text/csv;charset=utf-8');notify('Histórico de trocas exportado em CSV.');return}
   if(t.dataset?.swmode){
    const nextMode=t.dataset.swmode;
    if(nextMode==='block'&&mode!=='block')d2=addDays(d1,3);
@@ -4269,8 +4266,6 @@ document.addEventListener('click',async e=>{
    if(r)r.textContent=`${fmt(measureStart(next))} a ${fmt(measureEnd(next))}`;
   }
  }
- else if(d.heroExport){$('export')?.click()}
- else if(d.heroShare){$('sharejson')?.click()}
  else if(b.id==='cp-opendash'||b.id==='cp-opendash-hero'||b.id==='dash-overview-go'){if(b.id==='dash-overview-go'){tab='Painel';painelSubTab='conta';render();scrollTo(0,0);window.escalaSync?.loadOverview?.()}else{setMobileMenu(false);tab='Dashboard';filter='';render();scrollTo(0,0)}}
  else if(b.id==='cp-reset'){
   if(guardReadOnly())return;
@@ -4344,12 +4339,12 @@ document.addEventListener('click',async e=>{
  else if(d.toggle){const p=find(d.toggle);inactivityDialog(p.id,inactiveList(p).some(r=>!r.end))}
  else if(b.id==='unitsave'){if(guardReadOnly())return;db.unit=$('unit').value.trim();commit();notify('Identificação salva.')}
  else if(b.id==='xlsexport'||b.id==='xlsshare'){const mk=$('xlsmonth')?.value||monthKey(date);if(!/^\d{4}-\d{2}$/.test(mk))return notify('Selecione um mês válido para a medição.');await exportMeasurementXlsx(mk,b.id==='xlsshare')}
- else if(b.id==='csvpeople'||b.id==='sharecsvpeople'){if(!db.people.length)return notify('Não há colaboradores para exportar.');const fn=`cadastro-escala360-${iso(new Date())}.csv`;if(b.id==='sharecsvpeople'){if(await shareFile(fn,peopleCSV(),'text/csv;charset=utf-8','Cadastro Escala360')==='native')notify('Cadastro compartilhado.')}else download(fn,peopleCSV(),'text/csv;charset=utf-8')}
- else if(b.id==='csvhol'||b.id==='sharecsvhol'){if(!db.holidays.length)return notify('Não há datas para exportar.');const fn=`feriados-escala360-${iso(new Date())}.csv`;if(b.id==='sharecsvhol'){if(await shareFile(fn,holidaysCSV(),'text/csv;charset=utf-8','Feriados Escala360')==='native')notify('Feriados compartilhados.')}else download(fn,holidaysCSV(),'text/csv;charset=utf-8')}
+ else if(b.id==='csvpeople'||b.id==='sharecsvpeople'){if(!db.people.length)return notify(b.id==='sharecsvpeople'?'Não há colaboradores cadastrados para compartilhar.':'Não há colaboradores cadastrados para exportar.','info');const fn=`cadastro-escala360-${iso(new Date())}.csv`;if(b.id==='sharecsvpeople'){if(await shareFile(fn,peopleCSV(),'text/csv;charset=utf-8','Cadastro Escala360')==='native')notify('Cadastro compartilhado.')}else download(fn,peopleCSV(),'text/csv;charset=utf-8')}
+ else if(b.id==='csvhol'||b.id==='sharecsvhol'){if(!db.holidays.length)return notify(b.id==='sharecsvhol'?'Não há feriados cadastrados para compartilhar.':'Não há feriados cadastrados para exportar.','info');const fn=`feriados-escala360-${iso(new Date())}.csv`;if(b.id==='sharecsvhol'){if(await shareFile(fn,holidaysCSV(),'text/csv;charset=utf-8','Feriados Escala360')==='native')notify('Feriados compartilhados.')}else download(fn,holidaysCSV(),'text/csv;charset=utf-8')}
  else if(b.id==='tplpeople'||d.tplDl==='tplpeople'){download('modelo-cadastro-escala360.csv',peopleTemplateCSV(),'text/csv;charset=utf-8');notify('Modelo de cadastro baixado. Apague as linhas de exemplo antes de importar.')}
  else if(b.id==='tplhol'||d.tplDl==='tplhol'){download('modelo-feriados-escala360.csv',holidaysTemplateCSV(),'text/csv;charset=utf-8');notify('Modelo de feriados baixado. Apague as linhas de exemplo antes de importar.')}
- else if(b.id==='export'){download(`backup-escala360-${iso(new Date())}.json`,buildBackupPayload(),'application/json');markBackupSynced('JSON local');notify('Backup JSON exportado.')}
- else if(b.id==='sharejson'){const fn=`backup-escala360-${iso(new Date())}.json`,res=await shareFile(fn,buildBackupPayload(),'application/json','Backup Escala360');if(res==='native'||res==='shared'||res==='copied'){markBackupSynced('JSON local');if(res==='native')notify('Backup JSON compartilhado.')}}
+ else if(b.id==='export'){if(!hasAnyData())return notify('Não há dados cadastrados para exportar.','info');download(`backup-escala360-${iso(new Date())}.json`,buildBackupPayload(),'application/json');markBackupSynced('JSON local');notify('Backup JSON exportado.')}
+ else if(b.id==='sharejson'){if(!hasAnyData())return notify('Não há dados cadastrados para compartilhar.','info');const fn=`backup-escala360-${iso(new Date())}.json`,res=await shareFile(fn,buildBackupPayload(),'application/json','Backup Escala360');if(res==='native'||res==='shared'||res==='copied'){markBackupSynced('JSON local');if(res==='native')notify('Backup JSON compartilhado.')}}
  else if(b.id==='restore-pre'){
   if(guardReadOnly())return;
   try{
@@ -4362,7 +4357,7 @@ document.addEventListener('click',async e=>{
  else if(b.id==='escala-swap'){if(!guardReadOnly())swapDialog()}
  else if(b.id==='escala-switch-unit'||b.id==='cad-other-teams'){unitSwitchDialog()}
  else if(b.id==='cad-assign-team'){assignTeamDialog()}
- else if(b.id==='sw-audit-csv'){download(`trocas-de-turno-${iso(new Date())}.csv`,swapAuditCSV(),'text/csv;charset=utf-8');notify('Histórico de trocas exportado em CSV.')}
+ else if(b.id==='sw-audit-csv'){if(!swapAuditRecords().length)return notify('Não há trocas registradas para exportar.','info');download(`trocas-de-turno-${iso(new Date())}.csv`,swapAuditCSV(),'text/csv;charset=utf-8');notify('Histórico de trocas exportado em CSV.')}
  else if(b.id==='pwa-install'){await triggerGuidedInstall()}
  else if(b.id==='pwa-guide'){showInstallGuideDialog()}
  else if(b.id==='app-share-link'){
@@ -5543,6 +5538,7 @@ async function doSignOut(opts={}){
 
 async function uploadNew(){
  if(!cachedAccessToken)return;
+ if(!hasAnyData())return notify('Não há dados cadastrados para enviar ao Google Drive.','info');
  setState({busy:true,error:''});
  try{
   const now=new Date();
@@ -5564,6 +5560,7 @@ async function uploadNew(){
 
 async function overwrite(fileId){
  const f=findFile(fileId);if(!f||!cachedAccessToken)return;
+ if(!hasAnyData())return notify('Não há dados cadastrados para atualizar o backup no Google Drive.','info');
  if(!await ask(`Sobrescrever o arquivo "${f.name}" no Google Drive com os dados atuais deste aparelho?`))return;
  setState({busy:true,error:''});
  try{
