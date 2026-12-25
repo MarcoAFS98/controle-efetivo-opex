@@ -989,10 +989,6 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
 .nav-pick-lbl{font-size:13px;font-weight:700;color:var(--navy);line-height:1.2}
 [data-theme="dark"] .nav-pick-lbl{color:var(--ink)}
 .nav-pick-sub{font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.3}
-.cp-icon-wrap{margin-top:12px}
-.icon-pick-thumb{width:44px;height:44px;border-radius:11px;overflow:hidden;border:1px solid var(--line-strong);background:#0b1f3a;display:block;flex:none;box-shadow:0 2px 6px rgba(15,23,42,.18)}
-.icon-pick-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.nav-pick-card.on .icon-pick-thumb{border-color:var(--accent)}
 .sr-only-sel{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* lista de preferências com divisores finos (sem card dentro de card) */
@@ -1219,11 +1215,11 @@ details.vac-return-strip[open] .vac-chev{transform:rotate(180deg)}
 .dash-hero-filters label{margin:0 0 3px;font-size:11.8px;color:var(--muted)}
 .dash-hero-filters select{min-height:38px;padding:5px 8px;font-size:13px}
 </style></head><body>
-<div id="splash"><img data-app-icon="1" src="./icon-192.png" alt=""><strong>Escala<em>360</em></strong><span>Gestão operacional de efetivo e escalas</span></div>
+<div id="splash"><img src="./icon-192.png" alt=""><strong>Escala<em>360</em></strong><span>Gestão operacional de efetivo e escalas</span></div>
 <div class="app-shell">
   <aside class="sidebar" aria-label="Menu principal">
     <div class="sb-brand">
-      <img data-app-icon="1" src="./icon-192.png" alt="">
+      <img src="./icon-192.png" alt="">
       <div class="sb-brand-txt"><div class="brand-word">Escala<em>360</em></div><p id="sb-unit">Gestão operacional</p></div>
     </div>
     <nav id="sb-nav" class="sb-nav" aria-label="Seções"></nav>
@@ -1232,7 +1228,7 @@ details.vac-return-strip[open] .vac-chev{transform:rotate(180deg)}
     <div class="sb-foot">Base atualizada<strong id="sb-updated">—</strong><div style="margin-top:6px">Versão 6.0 · Offline-first</div></div>
   </aside>
   <div class="workspace">
-    <header class="mobile-header"><div class="mbar"><button type="button" id="m-brand-btn" class="m-brand-btn" aria-expanded="false" aria-controls="m-drawer" aria-label="Abrir menu principal"><img data-app-icon="1" class="logo" src="./icon-192.png" alt=""><div class="m-brand-txt"><div class="m-brand-top"><h1 class="brand-word">Escala<em>360</em></h1><svg class="m-brand-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div><p id="unitname"></p></div><span id="m-pending-dot" class="nav-dot" hidden aria-hidden="true"></span></button><button type="button" id="m-ctrl-top" class="m-ctrl-top" data-openctrl="1" aria-label="Abrir Painel de Controle" title="Painel de Controle" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div></header>
+    <header class="mobile-header"><div class="mbar"><button type="button" id="m-brand-btn" class="m-brand-btn" aria-expanded="false" aria-controls="m-drawer" aria-label="Abrir menu principal"><img class="logo" src="./icon-192.png" alt=""><div class="m-brand-txt"><div class="m-brand-top"><h1 class="brand-word">Escala<em>360</em></h1><svg class="m-brand-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div><p id="unitname"></p></div><span id="m-pending-dot" class="nav-dot" hidden aria-hidden="true"></span></button><button type="button" id="m-ctrl-top" class="m-ctrl-top" data-openctrl="1" aria-label="Abrir Painel de Controle" title="Painel de Controle" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div></header>
     <div id="m-backdrop" class="m-backdrop" aria-hidden="true"></div>
     <nav id="m-drawer" class="m-drawer" aria-label="Menu de seções" aria-hidden="true"></nav>
     <div class="topbar"><div class="topbar-left"><div class="topbar-title" id="topbar-title">Escala operacional</div><div class="topbar-sub" id="topbar-sub">Posição do dia</div></div><div class="topbar-actions" id="topbar-actions"></div></div>
@@ -1286,34 +1282,8 @@ function applyNavMode(){
  document.querySelectorAll('[data-navpick]').forEach(btn=>{btn.disabled=navDis});
  if(bottom&&mobileMenuOpen&&typeof setMobileMenu==='function')setMobileMenu(false);
 }
-const APP_ICON_KEY='escala360-app-icon-v1';
-function getAppIconStyle(){
- let v='';
- try{v=localStorage.getItem(APP_ICON_KEY)||''}catch(e){}
- if(v!=='classic'&&v!=='modern')v=db.prefs?.appIcon==='classic'?'classic':'modern';
- return v;
-}
-function getAppIconSrc(style){
- return (style||getAppIconStyle())==='classic'?'./icon-classic-192.png':'./icon-192.png';
-}
-function applyAppIcon(style){
- const mode=(style||getAppIconStyle())==='classic'?'classic':'modern';
- const icon192=mode==='classic'?'./icon-classic-192.png':'./icon-192.png';
- const manifestHref=mode==='classic'?'./manifest-classic.webmanifest':'./manifest.webmanifest';
- if(typeof document!=='undefined'){
-  document.querySelectorAll('img[data-app-icon]').forEach(img=>{if(img.getAttribute('src')!==icon192)img.setAttribute('src',icon192)});
-  const fav=document.querySelector('link[rel="icon"]');
-  if(fav&&fav.getAttribute('href')!==icon192)fav.setAttribute('href',icon192);
-  const ati=document.querySelector('link[rel="apple-touch-icon"]');
-  if(ati&&ati.getAttribute('href')!==icon192)ati.setAttribute('href',icon192);
-  const man=document.querySelector('link[rel="manifest"]');
-  if(man&&man.getAttribute('href')!==manifestHref)man.setAttribute('href',manifestHref);
- }
- return mode;
-}
 applyTheme();
 applyNavMode();
-applyAppIcon();
 const BACKUP_META_KEY='efetivo19-last-backup-v1';
 const PERIOD_CODES=['FER','FLT','FLG','PRS'];
 function migrateLegacy(data){
@@ -2043,8 +2013,7 @@ function showAccessRevokedNotice(wsName,switchedToName=''){
 function notifStatus(){if(typeof window==='undefined'||!('Notification' in window))return 'unsupported';return Notification.permission||'default'}
 async function sendDeviceNotification(title,body,tag='escala360-alert'){
  if(notifStatus()!=='granted')return false;
- const iconSrc=getAppIconSrc();
- const opts={body:String(body||'').slice(0,220),icon:iconSrc,badge:iconSrc,tag,renotify:true};
+ const opts={body:String(body||'').slice(0,220),icon:'./icon-192.png',badge:'./icon-192.png',tag,renotify:true};
  try{
   if(navigator.serviceWorker){
    const reg=await navigator.serviceWorker.getRegistration();
@@ -3191,7 +3160,7 @@ Dashboard(){
  return `<div class="hub-shell">${hero}${multiBar}${kpis}${charts}${lower}</div>`;
 },
 Painel(){
- const rules=getCovRules(),showDash=Boolean(db.prefs?.showDashboard),dark=db.prefs?.theme==='dark',consultOn=isConsultEnabled(),navMode=db.prefs?.navMode==='drawer'?'drawer':'bottom',appIcon=getAppIconStyle(),canSwitchNav=isCompactNavViewport(),defSec=String(db.prefs?.defaultSector||'').trim(),sectors=allSectors(),ro=isCloudReadOnly(),signedIn=window.syncState?.status==='signed_in'||window.driveState?.status==='signed_in'||window.driveState?.status==='needs_token';
+ const rules=getCovRules(),showDash=Boolean(db.prefs?.showDashboard),dark=db.prefs?.theme==='dark',consultOn=isConsultEnabled(),navMode=db.prefs?.navMode==='drawer'?'drawer':'bottom',canSwitchNav=isCompactNavViewport(),defSec=String(db.prefs?.defaultSector||'').trim(),sectors=allSectors(),ro=isCloudReadOnly(),signedIn=window.syncState?.status==='signed_in'||window.driveState?.status==='signed_in'||window.driveState?.status==='needs_token';
  const sub=painelSubTab||'all';
  const vis=g=>sub==='all'||sub===g?'':' hidden';
  const singleCls=sub!=='all'?' single-col':'';
@@ -3239,22 +3208,6 @@ Painel(){
      </button>
     </div>
     <select id="cp-navmode" class="sr-only-sel" ${canSwitchNav?'':'disabled'}><option value="bottom" ${navMode!=='drawer'?'selected':''}>Barra inferior fixa (padrão)</option><option value="drawer" ${navMode==='drawer'?'selected':''}>Menu superior</option></select>
-   </div>
-   <div class="cp-icon-wrap">
-    <label>Ícone do aplicativo neste dispositivo</label>
-    <div class="nav-pick-grid" role="group" aria-label="Estilo do ícone do aplicativo">
-     <button type="button" class="nav-pick-card ${appIcon!=='classic'?'on':''}" data-iconpick="modern">
-      <span class="icon-pick-thumb"><img src="./icon-192.png" alt="Ícone novo"></span>
-      <span class="nav-pick-lbl">Novo (padrão)</span>
-      <span class="nav-pick-sub">Visual moderno em azul e verde</span>
-     </button>
-     <button type="button" class="nav-pick-card ${appIcon==='classic'?'on':''}" data-iconpick="classic">
-      <span class="icon-pick-thumb"><img src="./icon-classic-192.png" alt="Ícone clássico"></span>
-      <span class="nav-pick-lbl">Clássico</span>
-      <span class="nav-pick-sub">Versão original em laranja e azul</span>
-     </button>
-    </div>
-    <p class="sub" style="margin:6px 0 0">Atualiza no cabeçalho, aba do navegador e ao recarregar a página. Para trocar o atalho já salvo na tela inicial do celular, reinstale o app após escolher.</p>
    </div>
    <label for="cp-defsector">Setor / equipe padrão neste dispositivo (opcional)</label>
    <input id="cp-defsector" list="dl-sectors" class="full" maxlength="60" value="${esc(defSec)}" placeholder="Todas as equipes">
@@ -4268,13 +4221,6 @@ document.addEventListener('click',async e=>{
   if($('cp-navmode'))$('cp-navmode').value=mode;
   applyNavMode();save();render();
   notify(mode==='bottom'?'Barra inferior ativada.':'Menu superior ativado.');
- }
- else if(d.iconpick){
-  const mode=d.iconpick==='classic'?'classic':'modern';
-  try{localStorage.setItem(APP_ICON_KEY,mode)}catch(err){}
-  db.prefs={...(db.prefs||{}),appIcon:mode};
-  applyAppIcon(mode);save({skipCloud:true});render();
-  notify(mode==='classic'?'Ícone clássico ativado neste dispositivo.':'Novo ícone ativado neste dispositivo.');
  }
  else if(d.bdaypick){
   const v=Number(d.bdaypick);
