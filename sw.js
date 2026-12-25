@@ -1,5 +1,5 @@
-const CACHE='escala360-pwa-6.50';
-const FILES=['./','./index.html','./novidades.html','./privacidade.html','./termos.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./vendor/apexcharts.min.js','./vendor/sweetalert2.all.min.js'];
+const CACHE='escala360-pwa-6.51';
+const FILES=['./','./index.html','./apresentacao.html','./novidades.html','./privacidade.html','./termos.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./vendor/apexcharts.min.js','./vendor/sweetalert2.all.min.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>(n.startsWith('efetivo-opex-pwa-')||n.startsWith('escala360-pwa-'))&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting()});

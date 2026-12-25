@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
+<title>Apresentação Oficial · Escala360</title>
+<meta name="description" content="Conheça o Escala360: funções principais, público-alvo e passo a passo ilustrado de como gerenciar escalas, efetivo e horas extras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#f4f7fa;
+  --surface:#ffffff;
+  --navy:#0b1f3a;
+  --ink:#14263a;
+  --muted:#4b5d73;
+  --line:#d8e2ec;
+  --accent:#0e6f7c;
+  --accent-hover:#0a5863;
+  --amber:#f7901e;
+  --soft:#edf2f7;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--canvas);color:var(--ink);font:16px/1.6 'Public Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,sans-serif;text-wrap:balance;margin:0}
+button,a{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Top Bar — 3 zones */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.brand{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;color:var(--navy);text-decoration:none;white-space:nowrap;flex-shrink:0}
+.brand em{font-style:normal;color:var(--amber)}
+.topnav{display:flex;align-items:center;gap:24px;overflow-x:auto}
+.topnav button{background:none;border:0;padding:6px 0;font-size:.9rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;flex-shrink:0;border-bottom:2px solid transparent;transition:color .18s,border-color .18s}
+.topnav button:hover{color:var(--navy)}
+.topnav button.active{color:var(--navy);border-bottom-color:var(--accent)}
+.btn-primary,.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 18px;border-radius:8px;font-size:.9rem;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background .18s,color .18s,transform .18s}
+.btn-primary{background:var(--navy);color:#fff;border:1px solid var(--navy)}
+.btn-primary:hover{background:#16335b}
+.btn-accent{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+.btn-accent:hover{background:var(--accent-hover)}
+.btn-secondary{background:var(--surface);color:var(--navy);border:1px solid var(--line)}
+.btn-secondary:hover{background:var(--soft)}
+
+/* Slide deck stage */
+.stage{max-width:1200px;margin:28px auto 20px;padding:0 24px}
+.progress-track{height:3px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:20px}
+.progress-fill{height:100%;background:var(--accent);width:14.28%;transition:width .24s cubic-bezier(.16,1,.3,1)}
+
+.slide{display:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:44px;min-height:560px;animation:fadeSlide .22s cubic-bezier(.16,1,.3,1)}
+.slide.active{display:flex;flex-direction:column;justify-content:space-between}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.slide,.progress-fill,.btn-primary,.btn-secondary{animation:none;transition:none}}
+
+.kicker{font-size:.82rem;font-weight:600;color:var(--muted);letter-spacing:.01em;margin-bottom:10px}
+.kicker .sep{margin:0 8px;color:#94a3b8}
+.slide h1{font-size:clamp(2.1rem,3.6vw,3.15rem);line-height:1.12;letter-spacing:-.03em;color:var(--navy)}
+.slide h2{font-size:clamp(1.65rem,2.6vw,2.25rem);line-height:1.18;letter-spacing:-.025em;color:var(--navy);margin-bottom:10px}
+.lead{font-size:1.05rem;color:var(--muted);max-width:60ch;margin:14px 0 0}
+
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:stretch}
+.split.reverse{grid-template-columns:1fr 1.05fr}
+.split-text{display:flex;flex-direction:column;justify-content:center}
+
+.media-frame{position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#0b1f3a,#0e6f7c);min-height:290px;display:flex;align-items:center;justify-content:center}
+.media-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.media-fallback{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#e2e8f0;padding:20px;text-align:center;font-weight:600}
+.media-frame.is-broken img{display:none}
+.media-frame.is-broken .media-fallback{display:flex}
+
+.cta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.meta-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:24px;margin-top:28px;border-top:1px solid var(--line)}
+.meta-item strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;color:var(--navy);font-variant-numeric:tabular-nums}
+.meta-item span{display:block;font-size:.86rem;color:var(--muted);margin-top:2px}
+
+/* Editorial lists (no cards-within-cards, no thick left borders) */
+.num-list{display:grid;grid-template-columns:1fr;margin-top:18px}
+.num-row{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+.num-row:last-child{border-bottom:1px solid var(--line)}
+.num-idx{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.95rem;color:var(--accent);font-variant-numeric:tabular-nums;padding-top:2px}
+.num-row h3{font-size:1.02rem;color:var(--navy);margin-bottom:3px}
+.num-row p{margin:0;font-size:.94rem;color:var(--muted);line-height:1.5}
+
+/* Asymmetric Bento features */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:22px}
+.bento-cell{padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-start}
+.bento-cell.wide{grid-column:span 2;background:#f8fafc}
+.bento-idx{font-size:.8rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;margin-bottom:8px}
+.bento-cell h3{font-size:1.08rem;color:var(--navy);margin-bottom:6px}
+.bento-cell p{margin:0;font-size:.93rem;color:var(--muted);line-height:1.55}
+
+/* Custom schematic visual for Slide 5 (shift grid & CLT) */
+.roster-visual{background:var(--navy);color:#fff;border-radius:10px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.rv-head{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:10px}
+.rv-grid{display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:6px;font-size:.78rem;align-items:center}
+.rv-lbl{color:#94a3b8;font-weight:600;text-align:center}
+.rv-name{color:#f1f5f9;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-cell{text-align:center;padding:7px 2px;border-radius:5px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.rv-prs{background:#15803d;color:#fff}
+.rv-flg{background:#334155;color:#e2e8f0}
+.rv-flt{background:#b91c1c;color:#fff}
+.rv-fer{background:#0284c7;color:#fff}
+.rv-he{background:#d97706;color:#fff}
+.rv-foot{font-size:.8rem;color:#cbd5e1;border-top:1px solid rgba(255,255,255,.14);padding-top:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Final CTA dark slide */
+.slide-dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+.slide-dark h2,.slide-dark .meta-item strong{color:#fff}
+.slide-dark .kicker,.slide-dark .lead,.slide-dark .meta-item span{color:#cbd5e1}
+.slide-dark .meta-strip{border-top-color:rgba(255,255,255,.16)}
+.slide-dark .btn-secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.32)}
+.slide-dark .btn-secondary:hover{background:rgba(255,255,255,.1)}
+.end-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px;padding-top:26px;border-top:1px solid rgba(255,255,255,.16)}
+.end-grid h3{font-size:1.05rem;color:#fff;margin-bottom:6px}
+.end-grid p{margin:0;font-size:.93rem;color:#cbd5e1}
+
+/* Controls below deck */
+.deck-controls{max-width:1200px;margin:0 auto 28px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.deck-counter{font-size:.9rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.deck-btns{display:flex;align-items:center;gap:10px}
+.deck-footer{max-width:1200px;margin:0 auto 36px;padding:18px 24px 0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
+.deck-footer a{color:var(--accent);text-decoration:none;font-weight:600}
+.deck-footer a:hover{text-decoration:underline}
+
+@media(max-width:960px){
+  .slide{padding:28px 22px;min-height:auto}
+  .split,.split.reverse{grid-template-columns:1fr;gap:24px}
+  .meta-strip{grid-template-columns:repeat(2,1fr)}
+  .bento{grid-template-columns:1fr}
+  .bento-cell.wide{grid-column:span 1}
+  .end-grid{grid-template-columns:1fr}
+  .topbar-inner{padding:10px 16px;gap:12px}
+  .topnav{display:none}
+  .stage,.deck-controls,.deck-footer{padding-left:16px;padding-right:16px}
+}
+@media print{
+  @page{size:landscape;margin:10mm}
+  body{background:#fff}
+  .topbar,.progress-track,.deck-controls,.deck-footer{display:none!important}
+  .stage{max-width:none;margin:0;padding:0}
+  .slide{display:flex!important;flex-direction:column;justify-content:space-between;page-break-after:always;border:1px solid #d8e2ec;min-height:178mm;margin:0 0 8mm;padding:28px;animation:none}
+  .slide:last-child{page-break-after:auto}
+  .slide-dark{background:#0b1f3a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .roster-visual,.rv-cell{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="./index.html" class="brand">Escala<em>360</em></a>
+    <nav class="topnav" aria-label="Navegação da apresentação">
+      <button type="button" data-go="0" class="active">Visão geral</button>
+      <button type="button" data-go="1">Público-alvo</button>
+      <button type="button" data-go="2">Funções</button>
+      <button type="button" data-go="3">Passo a passo</button>
+      <button type="button" data-go="6">Começar</button>
+    </nav>
+    <a href="./index.html" class="btn-primary">Abrir aplicativo</a>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="progress-track" aria-hidden="true"><div id="prog" class="progress-fill"></div></div>
+
+  <!-- SLIDE 1: CAPA -->
+  <section class="slide active" data-slide="0" aria-label="Slide 1 de 7: Capa">
+    <div class="split">
+      <div class="split-text">
+        <div class="kicker">Apresentação oficial<span class="sep">·</span>Versão 6.51<span class="sep">·</span>Aplicativo offline e em nuvem</div>
+        <h1>Gestão de escalas, efetivo e horas extras sem planilhas confusas.</h1>
+        <p class="lead">O Escala360 organiza turnos diários e mensais, valida regras da CLT em tempo real e fecha a medição direto em Excel com comentários nas células — pelo celular ou computador.</p>
+        <div class="cta-row">
+          <button type="button" class="btn-accent" id="btn-start">Começar apresentação</button>
+          <button type="button" class="btn-secondary" id="btn-print-hero">Salvar em PDF</button>
+        </div>
+      </div>
+      <div class="media-frame">
+        <img src="./assets/apresentacao/hero.jpg" referrerpolicy="no-referrer" alt="Supervisora de operações conferindo a escala de turnos em um tablet no centro operacional" onerror="this.parentElement.classList.add('is-broken')">
+        <div class="media-fallback">Escala360 · Gestão de turnos em campo e escritório</div>
+      </div>
+    </div>
+    <div class="meta-strip">
+      <div class="meta-item"><strong>Escalas 6x3, 4x4 e ADM</strong><span>Projeção automática diária e mensal</span></div>
+      <div class="meta-item"><strong>Offline-first (PWA)</strong><span>Consulta e lançamentos mesmo sem sinal</span></div>
+      <div class="meta-item"><strong>Excel nativo (.xlsx)</strong><span>Medição -16 a -15 com comentários</span></div>
+      <div class="meta-item"><strong>Nuvem e 3 cópias</strong><span>Compartilhamento seguro por código</span></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PÚBLICO-ALVO -->
+  <section class="slide" data-slide="1" aria-label="Slide 2 de 7: Público-alvo">
+    <div class="split reverse">
+      <div class="media-frame">
+        <img src="./assets/apresentacao/equipe.jpg" referrerpolicy="no-referrer" alt="Gerente e supervisores de turno alinhando a escala de equipe com notebook e celular" onerror="this.parentElement.classList.add('is-broken')">
+        <div class="media-fallback">Feito para quem lidera equipes em turno</div>
+      </div>
+      <div class="split-text">
+        <div class="kicker">Slide 2 de 7<span class="sep">·</span>Público-alvo</div>
+        <h2>Feito para quem controla equipes em turno todos os dias.</h2>
+        <p class="lead">Substitui controles soltos em papel ou múltiplas planilhas por uma visão única, rápida e fácil de compartilhar entre turnos.</p>
+        <div class="num-list">
+          <div class="num-row"><span class="num-idx">01.</span><div><h3>Supervisores de turno e líderes operacionais</h3><p>Lançamento ágil de presença, folgas, faltas, férias, permutas e coberturas direto no celular durante a ronda.</p></div></div>
+          <div class="num-row"><span class="num-idx">02.</span><div><h3>Coordenadores e gerentes (Modo Gestão)</h3><p>Acesso compartilhado com visão consolidada de vários setores, letras e unidades em um único painel.</p></div></div>
+          <div class="num-row"><span class="num-idx">03.</span><div><h3>Logística, indústria, manutenção e portaria</h3><p>Operações com escalas contínuas (6x3, 4x4 e ADM) que precisam de cobertura garantida em feriados e pontes.</p></div></div>
+          <div class="num-row"><span class="num-idx">04.</span><div><h3>Fechamento de medição e apoio ao RH</h3><p>Exportação pronta em Excel (.xlsx) com abas de medição, resumo de horas extras e observações auditáveis.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: FUNÇÕES PRINCIPAIS -->
+  <section class="slide" data-slide="2" aria-label="Slide 3 de 7: Principais funcionalidades">
+    <div>
+      <div class="kicker">Slide 3 de 7<span class="sep">·</span>Principais funcionalidades</div>
+      <h2>Tudo o que a operação precisa em seis módulos integrados.</h2>
+      <div class="bento">
+        <div class="bento-cell wide">
+          <div class="bento-idx">01. Escala diária e mensal automática</div>
+          <h3>Projeção completa por colaborador, letra, setor e turno</h3>
+          <p>Controle presença (PRS), folgas (FLG), faltas (FLT), férias (FER) e afastamentos com filtros instantâneos e destaque automático para feriados, pontes e retorno próximo de férias.</p>
+        </div>
+        <div class="bento-cell">
+          <div class="bento-idx">02. Regras CLT e trocas</div>
+          <h3>Bloqueios e alertas automáticos</h3>
+          <p>Valida descanso mínimo de 11h entre turnos, limite de dias/noites seguidas e mesma função nas permutas e coberturas, mantendo histórico completo.</p>
+        </div>
+        <div class="bento-cell">
+          <div class="bento-idx">03. Horas extras inteligentes</div>
+          <h3>HE 50%, 100% e manual</h3>
+          <p>Calcula automaticamente HE prevista e permite lançamentos manuais com opção de incluir o tempo junto ao comentário no Excel ou enviar só o texto.</p>
+        </div>
+        <div class="bento-cell">
+          <div class="bento-idx">04. Dashboard executivo</div>
+          <h3>Indicadores prontos para reunião</h3>
+          <p>Gráficos de presença, absenteísmo, distribuição por turno e lista de alertas de cobertura para tomada de decisão rápida.</p>
+        </div>
+        <div class="bento-cell">
+          <div class="bento-idx">05. Excel nativo com comentários</div>
+          <h3>Fechamento -16 a -15 sem retrabalho</h3>
+          <p>Gera planilha .xlsx pronta com abas Medição, Resumo HE e Lançamentos HE, levando cada justificativa como comentário nativo na célula.</p>
+        </div>
+      </div>
+    </div>
+    <div class="kicker" style="margin:18px 0 0">E mais: funciona sem internet (PWA)<span class="sep">·</span>Tema claro e noturno<span class="sep">·</span>Atualização forçada no Painel de Controle<span class="sep">·</span>Página de Novidades</div>
+  </section>
+
+  <!-- SLIDE 4: PASSO A PASSO 1-3 -->
+  <section class="slide" data-slide="3" aria-label="Slide 4 de 7: Passo a passo inicial">
+    <div class="split">
+      <div class="split-text">
+        <div class="kicker">Slide 4 de 7<span class="sep">·</span>Passo a passo · Configuração inicial</div>
+        <h2>Comece a usar em menos de cinco minutos.</h2>
+        <div class="num-list">
+          <div class="num-row"><span class="num-idx">01.</span><div><h3>Instale no celular ou computador</h3><p>Abra o link no navegador e adicione à tela inicial (menu Instalar aplicativo). Ele abre em tela cheia e funciona mesmo sem sinal de internet.</p></div></div>
+          <div class="num-row"><span class="num-idx">02.</span><div><h3>Identifique sua operação e seu nome</h3><p>No <strong>Painel de Controle</strong>, informe o nome da empresa ou unidade (usado nos relatórios) e como quer ser chamado no app e na nuvem.</p></div></div>
+          <div class="num-row"><span class="num-idx">03.</span><div><h3>Cadastre ou importe sua equipe e feriados</h3><p>Inclua colaboradores manualmente na aba <strong>Cadastro</strong> ou importe uma planilha .xlsx/.csv usando o modelo pronto. Faça o mesmo para feriados e pontes.</p></div></div>
+        </div>
+      </div>
+      <div class="media-frame">
+        <img src="./assets/apresentacao/rotina.jpg" referrerpolicy="no-referrer" alt="Notebook e smartphone lado a lado exibindo grade colorida de escala de turnos" onerror="this.parentElement.classList.add('is-broken')">
+        <div class="media-fallback">Configuração rápida no celular e no computador</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: PASSO A PASSO 4-6 -->
+  <section class="slide" data-slide="4" aria-label="Slide 5 de 7: Passo a passo diário">
+    <div class="split reverse">
+      <div class="roster-visual" aria-label="Ilustração esquemática da grade de escalas do Escala360">
+        <div class="rv-head"><strong>Escala Mensal · Ciclo -16 a -15</strong><span>Exemplo ilustrativo</span></div>
+        <div class="rv-grid">
+          <div class="rv-lbl" style="text-align:left">Colaborador</div>
+          <div class="rv-lbl">Seg</div><div class="rv-lbl">Ter</div><div class="rv-lbl">Qua</div><div class="rv-lbl">Qui</div><div class="rv-lbl">Sex</div>
+
+          <div class="rv-name">Carlos M. · 6x3</div>
+          <div class="rv-cell rv-prs">PRS</div><div class="rv-cell rv-prs">PRS</div><div class="rv-cell rv-he">HE</div><div class="rv-cell rv-flg">FLG</div><div class="rv-cell rv-flg">FLG</div>
+
+          <div class="rv-name">Ana P. · 4x4</div>
+          <div class="rv-cell rv-flg">FLG</div><div class="rv-cell rv-prs">PRS</div><div class="rv-cell rv-prs">PRS</div><div class="rv-cell rv-flt">FLT</div><div class="rv-cell rv-prs">PRS</div>
+
+          <div class="rv-name">Rafael S. · 6x3</div>
+          <div class="rv-cell rv-fer">FER</div><div class="rv-cell rv-fer">FER</div><div class="rv-cell rv-fer">FER</div><div class="rv-cell rv-fer">FER</div><div class="rv-cell rv-fer">FER</div>
+
+          <div class="rv-name">Juliana T. · ADM</div>
+          <div class="rv-cell rv-prs">PRS</div><div class="rv-cell rv-prs">PRS</div><div class="rv-cell rv-prs">PRS</div><div class="rv-cell rv-prs">PRS</div><div class="rv-cell rv-he">HE</div>
+        </div>
+        <div class="rv-foot"><span>PRS: Presença · FLG: Folga · FLT: Falta</span><span>FER: Férias · HE: Hora Extra</span></div>
+      </div>
+      <div class="split-text">
+        <div class="kicker">Slide 5 de 7<span class="sep">·</span>Passo a passo · Rotina diária</div>
+        <h2>Atualize a operação com poucos toques.</h2>
+        <div class="num-list">
+          <div class="num-row"><span class="num-idx">04.</span><div><h3>Filtre e acompanhe a posição do dia</h3><p>Na aba <strong>Escala</strong>, veja quem está presente, de folga, de férias ou faltando hoje. Use os filtros de setor, letra ou escala para focar na sua equipe.</p></div></div>
+          <div class="num-row"><span class="num-idx">05.</span><div><h3>Registre ocorrências, permutas e HE</h3><p>Toque no colaborador para registrar falta, férias, troca de turno ou hora extra manual. O app avisa na hora se houver conflito com regras de descanso.</p></div></div>
+          <div class="num-row"><span class="num-idx">06.</span><div><h3>Monitore alertas no Dashboard</h3><p>Abra o <strong>Dashboard</strong> para conferir a taxa de absenteísmo, evolução de presença e resolver faltas descobertas antes da troca de turno.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: PASSO A PASSO 7-8 (EXCEL E NUVEM) -->
+  <section class="slide" data-slide="5" aria-label="Slide 6 de 7: Exportação, nuvem e backups">
+    <div class="split">
+      <div class="split-text">
+        <div class="kicker">Slide 6 de 7<span class="sep">·</span>Passo a passo · Fechamento e segurança</div>
+        <h2>Feche a medição em Excel e mantenha tudo salvo na nuvem.</h2>
+        <div class="num-list">
+          <div class="num-row"><span class="num-idx">07.</span><div><h3>Exporte o Excel pronto para o fechamento</h3><p>Na aba <strong>Backup</strong>, escolha o mês da medição e baixe o arquivo .xlsx. As observações de escala e HE já vão como comentários nativos nas células.</p></div></div>
+          <div class="num-row"><span class="num-idx">08.</span><div><h3>Compartilhe com a equipe por código</h3><p>Crie uma conta com e-mail e senha no <strong>Painel de Controle</strong> e gere códigos isolados para <strong>Gestão</strong> (edita) ou <strong>Outra Supervisão</strong> (somente visualiza).</p></div></div>
+          <div class="num-row"><span class="num-idx">09.</span><div><h3>Proteja seus dados com backups locais e na nuvem</h3><p>Além do arquivo JSON no aparelho, cada unidade na nuvem conta com até <strong>3 pontos de restauração</strong> salvos na própria conta — sem depender do Google Drive.</p></div></div>
+        </div>
+      </div>
+      <div class="media-frame">
+        <img src="./assets/apresentacao/nuvem.jpg" referrerpolicy="no-referrer" alt="Ilustração de notebook, celular, planilha Excel e cofre de nuvem conectados" onerror="this.parentElement.classList.add('is-broken')">
+        <div class="media-fallback">Sincronização segura, backups e exportação Excel</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: ENCERRAMENTO -->
+  <section class="slide slide-dark" data-slide="6" aria-label="Slide 7 de 7: Comece agora">
+    <div>
+      <div class="kicker">Slide 7 de 7<span class="sep">·</span>Pronto para a operação</div>
+      <h2>Controle de escala simples, confiável e sempre no seu bolso.</h2>
+      <p class="lead">Comece localmente sem cadastro obrigatório ou ative a sincronização em equipe para conectar supervisores e gestão no mesmo lugar.</p>
+      <div class="cta-row">
+        <a href="./index.html" class="btn-accent">Abrir o Escala360</a>
+        <a href="./novidades.html" class="btn-secondary">Ver notas de atualização</a>
+        <button type="button" class="btn-secondary" id="btn-print-end">Imprimir / Salvar PDF</button>
+      </div>
+    </div>
+    <div class="end-grid">
+      <div>
+        <h3>Sem burocracia para começar</h3>
+        <p>Não exige instalação em loja de aplicativos nem servidor próprio. Abra o link, instale o atalho e use imediatamente.</p>
+      </div>
+      <div>
+        <h3>Feito para campo e escritório</h3>
+        <p>Funciona offline no celular durante a ronda e sincroniza automaticamente quando o aparelho volta a ter sinal.</p>
+      </div>
+      <div>
+        <h3>Evolução contínua</h3>
+        <p>Acompanhe cada melhoria publicada diretamente na página de Novidades e atualize o app com um toque no Painel de Controle.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="deck-controls">
+  <span class="deck-counter" id="deck-counter">Slide 1 de 7</span>
+  <div class="deck-btns">
+    <button type="button" class="btn-secondary" id="btn-prev" disabled>Anterior</button>
+    <button type="button" class="btn-primary" id="btn-next">Próximo</button>
+  </div>
+</div>
+
+<footer class="deck-footer">
+  <span>Escala360 · Apresentação oficial · Versão 6.51</span>
+  <span><a href="./index.html">Aplicativo</a> · <a href="./novidades.html">Novidades</a> · <a href="./privacidade.html">Privacidade</a> · <a href="./termos.html">Termos</a></span>
+</footer>
+
+<script>
+(()=>{
+  const slides=[...document.querySelectorAll('.slide')];
+  const navBtns=[...document.querySelectorAll('.topnav button[data-go]')];
+  const prevBtn=document.getElementById('btn-prev');
+  const nextBtn=document.getElementById('btn-next');
+  const counter=document.getElementById('deck-counter');
+  const prog=document.getElementById('prog');
+  let cur=0;
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,idx)=>s.classList.toggle('active',idx===cur));
+    counter.textContent=`Slide ${cur+1} de ${slides.length}`;
+    prog.style.width=`${((cur+1)/slides.length)*100}%`;
+    prevBtn.disabled=cur===0;
+    nextBtn.disabled=cur===slides.length-1;
+    nextBtn.textContent=cur===slides.length-1?'Fim':'Próximo';
+    navBtns.forEach(b=>{
+      const g=Number(b.dataset.go);
+      const isStep=(g===3 && cur>=3 && cur<=5);
+      b.classList.toggle('active',g===cur || isStep);
+    });
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  prevBtn.addEventListener('click',()=>show(cur-1));
+  nextBtn.addEventListener('click',()=>show(cur+1));
+  document.getElementById('btn-start')?.addEventListener('click',()=>show(1));
+  document.getElementById('btn-print-hero')?.addEventListener('click',()=>window.print());
+  document.getElementById('btn-print-end')?.addEventListener('click',()=>window.print());
+  navBtns.forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.go))));
+  document.addEventListener('keydown',e=>{
+    if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown')show(cur+1);
+    else if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1);
+    else if(e.key==='Home')show(0);
+    else if(e.key==='End')show(slides.length-1);
+  });
+})();
+</script>
+</body>
+</html>
