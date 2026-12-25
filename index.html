@@ -701,6 +701,8 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
 .remote-diff-list{margin:10px 0;padding:0;list-style:none;max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--soft)}
 .remote-diff-list li{padding:8px 11px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink);line-height:1.4}
 .remote-diff-list li:last-child{border-bottom:0}
+.remote-alert-bar.join{border-color:var(--accent-border);background:var(--accent-soft);color:var(--navy)}
+[data-theme="dark"] .remote-alert-bar.join{color:var(--ink)}
 .sync-or{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .sync-or::before,.sync-or::after{content:'';flex:1;height:1px;background:var(--line)}
 .sync-auth-box{border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px;background:var(--soft);margin-top:8px}
@@ -712,17 +714,81 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
 .sync-role.supervisor{background:var(--prs-bg);color:var(--prs-ink);border-color:var(--prs-bd)}
 .sync-role.viewer{background:var(--fer-bg);color:var(--fer-ink);border-color:var(--fer-bd)}
 .sync-member-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.mgr-panel{border:1px solid var(--accent-border);background:var(--surface);border-radius:var(--radius);padding:13px 12px;margin:12px 0 0}
-.mgr-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin:10px 0}
-.mgr-kpi{border:1px solid var(--line);border-radius:8px;padding:7px 8px;background:var(--soft);text-align:center;font-size:11px;color:var(--muted)}
-.mgr-kpi b{display:block;font-size:16px;color:var(--navy);font-variant-numeric:tabular-nums}
-.mgr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:8px}
-.mgr-card{border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 11px;background:var(--soft);display:flex;flex-direction:column;gap:6px}
-.mgr-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.mgr-card-top strong{font-size:13.8px;color:var(--navy);overflow-wrap:anywhere}
-.mgr-card-meta{display:flex;flex-wrap:wrap;gap:5px;font-size:11.8px;color:var(--ink2)}
-.mgr-card-stats{display:flex;flex-wrap:wrap;gap:6px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.mgr-card-stats span{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.notif-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin:10px 0 4px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--soft)}
+.notif-bar-info{display:flex;align-items:flex-start;gap:9px;min-width:0;flex:1}
+.notif-bar-ico{width:30px;height:30px;border-radius:8px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--accent)}
+.notif-bar-ico.ok{background:var(--prs-bg);border-color:var(--prs-bd);color:var(--prs-ink)}
+.notif-bar-ico .i{width:15px;height:15px}
+.notif-bar-txt{min-width:0}
+.notif-bar-txt strong{display:block;font-size:12.8px;color:var(--ink);line-height:1.25}
+.notif-bar-txt span{display:block;font-size:11.8px;color:var(--muted);line-height:1.35;margin-top:1px}
+.notif-bar button{flex:none;min-height:34px;padding:5px 11px;font-size:12.2px}
+.ws-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.ws-dialog-head h2{margin:0;font-size:17px;line-height:1.25}
+.ws-dialog-sub{font-size:12.5px;color:var(--muted);margin:3px 0 0;line-height:1.35}
+.ws-close-x{width:34px;height:34px;min-height:34px;padding:0;border-radius:9px;display:grid;place-items:center;font-size:18px;line-height:1;color:var(--muted);background:var(--soft);border:1px solid var(--line);flex:none}
+.ws-close-x:hover:not(:disabled){color:var(--ink);background:var(--surface)}
+.ws-tabs{display:flex;gap:4px;padding:3px;border-radius:10px;background:var(--soft);border:1px solid var(--line);margin:0 0 10px}
+.ws-tabs button{flex:1;min-height:32px;padding:4px 8px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}
+.ws-tabs button.on{background:var(--surface);color:var(--navy);box-shadow:0 1px 2px rgba(15,23,42,.07)}
+[data-theme="dark"] .ws-tabs button.on{color:var(--ink)}
+.ws-search{width:100%;min-height:36px;padding:6px 11px;margin:0 0 10px;font-size:13px;border-radius:9px}
+.ws-list{border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);overflow:hidden;max-height:44vh;overflow-y:auto}
+.ws-list.inline{max-height:none}
+.ws-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-bottom:1px solid var(--line);transition:background .12s ease}
+.ws-item:last-child{border-bottom:0}
+.ws-item.active{background:var(--accent-soft)}
+.ws-item-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.ws-ava{width:36px;height:36px;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:var(--navy);font-size:12.5px;font-weight:800;letter-spacing:.02em;display:grid;place-items:center;flex:none}
+[data-theme="dark"] .ws-ava{color:var(--ink)}
+.ws-item.active .ws-ava{background:var(--accent);border-color:var(--accent);color:#fff}
+.ws-main{min-width:0;flex:1}
+.ws-name{display:block;font-size:13.8px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.ws-meta{display:flex;align-items:center;flex-wrap:wrap;gap:0 5px;margin-top:2px;font-size:11.8px;color:var(--muted);line-height:1.35}
+.ws-role-txt{font-weight:700}
+.ws-role-txt.owner{color:var(--accent)}
+.ws-role-txt.supervisor{color:var(--prs-ink)}
+.ws-role-txt.viewer{color:var(--fer-ink)}
+.ws-live{color:var(--prs-ink);font-weight:700}
+.ws-code-tag{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--muted);letter-spacing:.03em}
+.ws-acts{display:flex;align-items:center;gap:6px;flex:none}
+.ws-acts button{min-height:34px;padding:5px 11px;font-size:12.2px}
+.ws-open-lbl{font-size:11.8px;font-weight:700;color:var(--accent);padding:0 4px;white-space:nowrap}
+.ws-ghost-danger{background:transparent;border:1px solid transparent;color:var(--flt-ink);padding:5px 8px!important;font-weight:600}
+.ws-ghost-danger:hover:not(:disabled){background:var(--flt-bg);border-color:var(--flt-bd)}
+.ws-join-box{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.ws-join-box label{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--ink2);display:block}
+.ws-code-input{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.ws-empty{padding:18px 14px;text-align:center;font-size:12.8px;color:var(--muted)}
+.ov-panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:14px 13px;margin:14px 0 0}
+.ov-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:11px}
+.ov-head-txt{min-width:0;flex:1 1 180px}
+.ov-head-txt strong{display:block;font-size:14.2px;color:var(--navy);line-height:1.25}
+[data-theme="dark"] .ov-head-txt strong{color:var(--ink)}
+.ov-head-txt span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35}
+.ov-head button{min-height:36px;padding:6px 12px;font-size:12.5px;flex:none}
+.ov-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--soft);overflow:hidden;margin:12px 0 10px}
+@media(min-width:640px){.ov-kpis{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.ov-kpi{padding:10px 6px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ov-kpi:nth-child(3n){border-right:0}
+.ov-kpi:nth-last-child(-n+3){border-bottom:0}
+@media(min-width:640px){.ov-kpi{border-bottom:0!important}.ov-kpi:nth-child(3n){border-right:1px solid var(--line)}.ov-kpi:last-child{border-right:0}}
+.ov-kpi b{display:block;font-size:16.5px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.2}
+[data-theme="dark"] .ov-kpi b{color:var(--ink)}
+.ov-kpi span{display:block;font-size:10.8px;color:var(--muted);margin-top:2px;font-weight:600}
+.ov-kpi.k-prs b{color:var(--prs-ink)}
+.ov-kpi.k-flg b{color:var(--flg-ink)}
+.ov-kpi.k-flt b{color:var(--flt-ink)}
+.ov-kpi.k-fer b{color:var(--fer-ink)}
+.ov-kpi.k-he b{color:var(--accent)}
+.ov-unit-list{border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);overflow:hidden}
+.ov-unit{padding:11px 12px;border-bottom:1px solid var(--line)}
+.ov-unit:last-child{border-bottom:0}
+.ov-unit.active{background:var(--accent-soft)}
+.ov-unit-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ov-unit-nums{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ov-unit-nums b{color:var(--ink);font-weight:700}
+.ov-unit-meta{margin-top:5px;font-size:11.6px;color:var(--muted);line-height:1.35}
 .painel-legal{margin:18px 0 4px;text-align:center;font-size:12px;color:var(--muted);line-height:1.5}
 .painel-legal a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 .painel-legal a:hover{color:var(--accent)}
@@ -995,6 +1061,7 @@ const PATHS={
  activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
  trend:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
+ bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
  settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'
 };
 const ic=n=>`<svg class="i ${n==='down'?'chev':''}" viewBox="0 0 24 24" aria-hidden="true">${PATHS[n]||PATHS.help}</svg>`;
@@ -1321,8 +1388,43 @@ function applyCloudState(remote,opts={}){
 }
 const CLOUD_SEEN_KEY='escala360_cloud_seen_v1';
 const CLOUD_ALERT_KEY='escala360_cloud_alert_v1';
+const CLOUD_MEMBERS_SEEN_KEY='escala360_cloud_members_v1';
 function getCloudSeenMap(){try{const o=JSON.parse(localStorage.getItem(CLOUD_SEEN_KEY)||'{}');return isPlainObj(o)?o:{}}catch(e){return {}}}
 function markCloudSeen(wsId,ms){if(!wsId)return;try{const m=getCloudSeenMap();const cur=Number(m[wsId]||0);if(Number(ms||0)>cur){m[wsId]=Number(ms);localStorage.setItem(CLOUD_SEEN_KEY,JSON.stringify(m))}}catch(e){}}
+function getKnownMembersMap(){try{const o=JSON.parse(localStorage.getItem(CLOUD_MEMBERS_SEEN_KEY)||'{}');return isPlainObj(o)?o:{}}catch(e){return {}}}
+function setKnownMembers(wsId,uids){if(!wsId||!Array.isArray(uids))return;try{const m=getKnownMembersMap();m[wsId]=[...new Set(uids.filter(Boolean))];localStorage.setItem(CLOUD_MEMBERS_SEEN_KEY,JSON.stringify(m))}catch(e){}}
+function notifStatus(){if(typeof window==='undefined'||!('Notification' in window))return 'unsupported';return Notification.permission||'default'}
+async function sendDeviceNotification(title,body,tag='escala360-alert'){
+ if(notifStatus()!=='granted')return false;
+ const opts={body:String(body||'').slice(0,220),icon:'./icon-192.png',badge:'./icon-192.png',tag,renotify:true};
+ try{
+  if(navigator.serviceWorker){
+   const reg=await navigator.serviceWorker.getRegistration();
+   if(reg?.showNotification){await reg.showNotification(title,opts);return true}
+  }
+  new Notification(title,opts);
+  return true;
+ }catch(e){return false}
+}
+async function requestDeviceNotifications(){
+ const st=notifStatus();
+ if(st==='unsupported')return notify('Este navegador não suporta notificações do aparelho; os avisos continuarão aparecendo dentro do app.','info');
+ if(st==='denied')return notify('As notificações estão bloqueadas nas configurações do navegador para este site. Libere na barra de endereço para receber alertas no aparelho.','info');
+ if(st==='granted'){
+  await sendDeviceNotification('Escala360 · Notificações ativas','Você será avisado quando alguém entrar com seu código ou alterar sua equipe.','escala360-test');
+  return notify('Notificação de teste enviada para este aparelho!');
+ }
+ try{
+  const res=await Notification.requestPermission();
+  render();
+  if(res==='granted'){
+   await sendDeviceNotification('Escala360 · Avisos ativados','Você receberá alertas neste aparelho quando alguém entrar na sua equipe ou editar a escala.','escala360-welcome');
+   notify('Notificações ativadas neste aparelho!');
+  }else if(res==='denied'){
+   notify('Permissão negada. Os avisos continuarão aparecendo normalmente dentro do app.','info');
+  }
+ }catch(e){notify('Não foi possível solicitar permissão de notificação neste navegador.')}
+}
 function loadRemoteAlert(){try{const o=JSON.parse(localStorage.getItem(CLOUD_ALERT_KEY)||'null');return isPlainObj(o)&&o.workspaceId&&Array.isArray(o.items)&&o.items.length?o:null}catch(e){return null}}
 function saveRemoteAlert(a){
  try{if(a)localStorage.setItem(CLOUD_ALERT_KEY,JSON.stringify(a));else localStorage.removeItem(CLOUD_ALERT_KEY)}catch(e){}
@@ -1425,40 +1527,74 @@ function recordRemoteChangeAlert({workspaceId,workspaceName,byName,atISO,atMs,pr
   workspaceId,
   workspaceName:workspaceName||nextState?.unit||'Unidade',
   byName:byName||'Outro usuário',
+  kind:'edit',
+  hasJoin:Boolean(prevAlert?.workspaceId===workspaceId&&prevAlert?.hasJoin),
   atISO:atISO||new Date().toISOString(),
   atMs:atMs||Date.now(),
   items:mergedItems
  };
  saveRemoteAlert(alertObj);
  markCloudSeen(workspaceId,alertObj.atMs);
- if(live)notify(`Alteração por ${alertObj.byName}: ${items[0]}`,'info');
+ if(live){
+  notify(`Alteração por ${alertObj.byName}: ${items[0]}`,'info');
+  sendDeviceNotification(`${alertObj.workspaceName} · Alteração por ${alertObj.byName}`,items[0],`escala360-edit-${workspaceId}`);
+ }
+}
+function recordRemoteMemberJoinAlert({workspaceId,workspaceName,members}){
+ if(!workspaceId||!Array.isArray(members)||!members.length)return;
+ const items=members.map(m=>`${m.displayName||'Novo usuário'} entrou na equipe como ${roleLabel(m.role||'supervisor')}.`);
+ const prevAlert=window.syncState?.remoteAlert||loadRemoteAlert();
+ const mergedItems=(prevAlert&&prevAlert.workspaceId===workspaceId)?[...items,...prevAlert.items.filter(x=>!items.includes(x))].slice(0,30):items;
+ const firstName=members[0]?.displayName||'Novo usuário';
+ const alertObj={
+  workspaceId,
+  workspaceName:workspaceName||db.unit||'Unidade',
+  byName:members.length===1?firstName:`${members.length} novos usuários`,
+  kind:'member_join',
+  hasJoin:true,
+  atISO:new Date().toISOString(),
+  atMs:Date.now(),
+  items:mergedItems
+ };
+ saveRemoteAlert(alertObj);
+ notify(items[0],'info');
+ sendDeviceNotification(`Novo acesso em ${alertObj.workspaceName}`,items[0],`escala360-join-${workspaceId}`);
+ if(typeof render==='function')render();
 }
 function remoteAlertBarHTML(){
  const st=window.syncState||{};
  const a=st.remoteAlert||loadRemoteAlert();
  if(!a||!st.activeWorkspaceId||a.workspaceId!==st.activeWorkspaceId)return '';
  const when=a.atISO?new Date(a.atISO).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
- const more=a.items.length>1?` (+${a.items.length-1} alteração${a.items.length-1>1?'ões':''})`:'';
- return `<div class="remote-alert-bar" role="status"><div class="remote-alert-info"><strong>${ic('alert')}Alteração na sua equipe por ${esc(a.byName)}${when?' · '+esc(when):''}</strong><span>${esc(a.items[0]||'')}${more}</span></div><div class="remote-alert-acts"><button type="button" id="remote-alert-view" class="primary">Ver detalhes</button><button type="button" id="remote-alert-ok">Ciente</button></div></div>`;
+ const isJoin=a.kind==='member_join';
+ const more=a.items.length>1?` (+${a.items.length-1} aviso${a.items.length-1>1?'s':''})`:'';
+ const title=isJoin?`${ic('bell')}Novo acesso na sua equipe${when?' · '+esc(when):''}`:`${ic('alert')}Alteração na sua equipe por ${esc(a.byName)}${when?' · '+esc(when):''}`;
+ const manageBtn=(isJoin||a.hasJoin)?`<button type="button" id="remote-alert-members">Acessos</button>`:'';
+ return `<div class="remote-alert-bar ${isJoin?'join':''}" role="status"><div class="remote-alert-info"><strong>${title}</strong><span>${esc(a.items[0]||'')}${more}</span></div><div class="remote-alert-acts">${manageBtn}<button type="button" id="remote-alert-view" class="primary">Ver detalhes</button><button type="button" id="remote-alert-ok">Ciente</button></div></div>`;
 }
 function remoteChangesDialog(){
  const st=window.syncState||{};
  const a=st.remoteAlert||loadRemoteAlert();
  if(!a)return;
  const when=a.atISO?new Date(a.atISO).toLocaleString('pt-BR'):'';
+ const isJoin=a.kind==='member_join';
  const o=document.createElement('div');o.className='overlay';
- o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${ic('alert')}Alterações feitas por ${esc(a.byName)}</h2><p class="muted">Unidade <b>${esc(a.workspaceName)}</b>${when?' · atualizado em '+esc(when):''}.</p><ul class="remote-diff-list">${a.items.map(it=>`<li>${esc(it)}</li>`).join('')}</ul><div class="row" style="margin-top:12px"><button type="button" id="rd-close">Fechar</button><button type="button" id="rd-ok" class="primary">Marcar como lido</button></div></div>`;
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${isJoin?ic('bell')+'Novos acessos na sua equipe':ic('alert')+'Alterações feitas por '+esc(a.byName)}</h2><p class="muted">Unidade <b>${esc(a.workspaceName)}</b>${when?' · registrado em '+esc(when):''}.</p><ul class="remote-diff-list">${a.items.map(it=>`<li>${esc(it)}</li>`).join('')}</ul><div class="row" style="margin-top:12px">${isJoin||a.hasJoin?'<button type="button" id="rd-members">Gerenciar acessos</button>':'<button type="button" id="rd-close">Fechar</button>'}<button type="button" id="rd-ok" class="primary">Marcar como lido</button></div></div>`;
  document.body.append(o);
  o.onclick=e=>{
   const t=e.target.closest('button')||e.target;
   if(e.target===o||t.id==='rd-close'){o.remove();return}
+  if(t.id==='rd-members'){o.remove();tab='Painel';filter='';render();scrollTo(0,0);setTimeout(()=>{const det=$('sync-members-det');if(det){det.open=true;det.scrollIntoView({behavior:'smooth',block:'center'})}},60);return}
   if(t.id==='rd-ok'){o.remove();dismissRemoteAlert()}
  };
 }
 window.getCloudSeenMap=getCloudSeenMap;
 window.markCloudSeen=markCloudSeen;
+window.getKnownMembersMap=getKnownMembersMap;
+window.setKnownMembers=setKnownMembers;
 window.loadRemoteAlert=loadRemoteAlert;
 window.recordRemoteChangeAlert=recordRemoteChangeAlert;
+window.recordRemoteMemberJoinAlert=recordRemoteMemberJoinAlert;
 window.dismissRemoteAlert=dismissRemoteAlert;
 function summarizeRemoteUnit(wsMeta,remote){
  const people=Array.isArray(remote?.people)?remote.people:[];
@@ -1504,37 +1640,84 @@ window.buildCloudStatePayload=buildCloudStatePayload;
 window.applyCloudState=applyCloudState;
 window.summarizeRemoteUnit=summarizeRemoteUnit;
 const roleLabel=r=>r==='owner'?'Criador':r==='viewer'?'Supervisão (leitura)':'Gestão (edita)';
+function wsInitials(name){
+ const parts=String(name||'UN').trim().split(/\s+/).filter(Boolean);
+ if(parts.length>=2)return (parts[0][0]+parts[1][0]).toUpperCase();
+ return String(parts[0]||'UN').slice(0,2).toUpperCase();
+}
+function wsRowHTML(w,st,{pickAttr='data-sync-connect',delAttr='data-sync-delete'}={}){
+ const isAct=w.workspaceId===st.activeWorkspaceId;
+ const role=w.role||'supervisor';
+ const delLbl=role==='owner'?'Excluir':'Sair';
+ const codeRef=w.inviteCode?`<span class="ws-code-tag">#${esc(w.inviteCode)}</span>`:'';
+ const online=st.online!==false;
+ return `<div class="ws-item ${isAct?'active':''}">
+  <div class="ws-item-left">
+   <span class="ws-ava" aria-hidden="true">${esc(wsInitials(w.name))}</span>
+   <div class="ws-main">
+    <span class="ws-name">${esc(w.name||'Unidade')}</span>
+    <span class="ws-meta"><span class="ws-role-txt ${esc(role)}">${esc(roleLabel(role))}</span>${isAct?' · <span class="ws-live">Aberta agora</span>':(role!=='owner'?' · Compartilhada':'')}${codeRef?' · '+codeRef:''}</span>
+   </div>
+  </div>
+  <div class="ws-acts">
+   ${isAct?'<span class="ws-open-lbl">Ativa</span>':`<button type="button" class="primary" ${pickAttr}="${esc(w.workspaceId)}" ${st.busy?'disabled':''}>Abrir</button>`}
+   <button type="button" class="ws-ghost-danger" ${delAttr}="${esc(w.workspaceId)}" ${st.busy||!online?'disabled':''} title="${delLbl} equipe">${delLbl}</button>
+  </div>
+ </div>`;
+}
+function deviceNotifBarHTML(){
+ const st=notifStatus();
+ if(st==='unsupported')return '';
+ const isOn=st==='granted',isDenied=st==='denied';
+ const title=isOn?'Notificações ativas neste aparelho':isDenied?'Notificações bloqueadas no navegador':'Avisos neste aparelho';
+ const sub=isOn?'Alerta imediato quando alguém entrar com seu código ou alterar sua equipe (app aberto ou em segundo plano).':isDenied?'Libere as notificações nas configurações do navegador para receber alertas fora da tela.':'Receba aviso neste aparelho quando alguém entrar com seu código ou editar sua equipe.';
+ const btn=isOn?'<button type="button" id="sync-notif-btn">Testar</button>':isDenied?'<button type="button" id="sync-notif-btn">Como liberar</button>':'<button type="button" id="sync-notif-btn" class="primary">Ativar</button>';
+ return `<div class="notif-bar"><div class="notif-bar-info"><span class="notif-bar-ico ${isOn?'ok':''}">${ic('bell')}</span><div class="notif-bar-txt"><strong>${title}</strong><span>${sub}</span></div></div>${btn}</div>`;
+}
 function consolidatedOverviewHTML(st){
  const wsList=st.workspaces||[];
  if(st.status!=='signed_in'||wsList.length<2)return '';
  const ov=st.overview||{loading:false,loadedAt:'',units:[],totals:null,error:''};
  const t=ov.totals;
- const quickList=`<div class="drive-list" style="margin-bottom:10px">${wsList.map(w=>{
-  const isAct=w.workspaceId===st.activeWorkspaceId;
-  const delLbl=w.role==='owner'?'Excluir':'Sair';
-  return `<div class="sync-member"><div><b>${esc(w.name)}</b> <span class="sync-role ${esc(w.role||'supervisor')}">${esc(roleLabel(w.role||'supervisor'))}</span></div><div class="sync-member-acts"><button type="button" class="${isAct?'':'primary'}" data-sync-connect="${esc(w.workspaceId)}" ${st.busy||isAct?'disabled':''}>${isAct?'Aberta agora':'Abrir equipe'}</button><button type="button" class="danger" data-sync-delete="${esc(w.workspaceId)}" ${st.busy||st.online===false?'disabled':''}>${delLbl}</button></div></div>`;
- }).join('')}</div>`;
- const summaryHTML=t?`<div class="mgr-kpis">
-  <div class="mgr-kpi"><b>${ov.units.length}</b>Unidades</div>
-  <div class="mgr-kpi"><b>${t.activeToday}</b>Ativos hoje</div>
-  <div class="mgr-kpi t-PRS"><b>${t.PRS}</b>Presentes</div>
-  <div class="mgr-kpi t-FLG"><b>${t.FLG}</b>Folgas</div>
-  <div class="mgr-kpi t-FLT"><b>${t.FLT}</b>Faltas</div>
-  <div class="mgr-kpi t-FER"><b>${t.FER}</b>Férias</div>
-  <div class="mgr-kpi"><b>${duration(t.heMin)}</b>HE ciclo</div>
- </div><div class="mgr-grid">${ov.units.map(u=>{
+ const sorted=wsList.slice().sort((a,b)=>(b.workspaceId===st.activeWorkspaceId?1:0)-(a.workspaceId===st.activeWorkspaceId?1:0)||(a.role==='owner'?0:1)-(b.role==='owner'?0:1)||String(a.name||'').localeCompare(String(b.name||''),'pt-BR'));
+ const quickList=`<div class="ws-list inline">${sorted.map(w=>wsRowHTML(w,st)).join('')}</div>`;
+ const summaryHTML=t?`<div class="ov-kpis" aria-label="Totais consolidados de hoje">
+  <div class="ov-kpi"><b>${t.activeToday}</b><span>Ativos hoje</span></div>
+  <div class="ov-kpi k-prs"><b>${t.PRS}</b><span>Presentes</span></div>
+  <div class="ov-kpi k-flg"><b>${t.FLG}</b><span>Folgas</span></div>
+  <div class="ov-kpi k-flt"><b>${t.FLT}</b><span>Faltas</span></div>
+  <div class="ov-kpi k-fer"><b>${t.FER}</b><span>Férias</span></div>
+  <div class="ov-kpi k-he"><b>${duration(t.heMin)}</b><span>HE ciclo</span></div>
+ </div><div class="ov-unit-list">${ov.units.map(u=>{
   const isAct=u.workspaceId===st.activeWorkspaceId;
   const secTxt=u.sectors.slice(0,4).map(s=>`${esc(s.name)} (${s.count})`).join(' · ');
-  return `<div class="mgr-card">
-   <div class="mgr-card-top"><strong>${esc(u.name)}</strong><span class="sync-role ${esc(u.role)}">${esc(roleLabel(u.role))}</span></div>
-   <div class="mgr-card-stats"><span>Ativos: <b>${u.activeToday}</b></span><span>PRS: <b>${u.PRS}</b></span><span>FLT: <b>${u.FLT}</b></span><span>FER: <b>${u.FER}</b></span><span>HE: <b>${duration(u.heMin)}</b></span></div>
-   ${secTxt?`<div class="mgr-card-meta">Setores: ${secTxt}${u.sectors.length>4?` +${u.sectors.length-4}`:''}</div>`:''}
-   <button type="button" class="${isAct?'':'primary'}" data-sync-connect="${esc(u.workspaceId)}" ${st.busy||isAct?'disabled':''}>${isAct?'Unidade aberta':'Entrar no detalhe'}</button>
+  const updTxt=u.updatedAtISO?new Date(u.updatedAtISO).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+  return `<div class="ov-unit ${isAct?'active':''}">
+   <div class="ov-unit-top">
+    <div class="ws-item-left">
+     <span class="ws-ava" aria-hidden="true">${esc(wsInitials(u.name))}</span>
+     <div class="ws-main">
+      <span class="ws-name">${esc(u.name)}</span>
+      <span class="ws-meta"><span class="ws-role-txt ${esc(u.role)}">${esc(roleLabel(u.role))}</span>${u.updatedByName?' · '+esc(u.updatedByName):''}${updTxt?' · '+esc(updTxt):''}</span>
+     </div>
+    </div>
+    ${isAct?'<span class="ws-open-lbl">Aberta</span>':`<button type="button" class="primary" data-sync-connect="${esc(u.workspaceId)}" ${st.busy?'disabled':''} style="min-height:34px;padding:5px 11px;font-size:12.2px">Abrir</button>`}
+   </div>
+   <div class="ov-unit-nums">
+    <span>Ativos <b>${u.activeToday}</b></span>
+    <span>PRS <b>${u.PRS}</b></span>
+    <span>FLG <b>${u.FLG}</b></span>
+    <span>FLT <b>${u.FLT}</b></span>
+    <span>FER <b>${u.FER}</b></span>
+    <span>HE <b>${duration(u.heMin)}</b></span>
+   </div>
+   ${secTxt?`<div class="ov-unit-meta">Setores: ${secTxt}${u.sectors.length>4?` +${u.sectors.length-4}`:''}</div>`:''}
   </div>`;
  }).join('')}</div>`:'';
- return `<div class="mgr-panel">
-  <div class="sec-head" style="margin-bottom:6px"><div><b style="color:var(--navy);font-size:14px">Outras equipes e unidades (${wsList.length})</b><div class="sub">${ov.loadedAt?'Atualizado em '+new Date(ov.loadedAt).toLocaleTimeString('pt-BR'):'Toque em "Abrir equipe" para trocar de unidade ou consolide os números de hoje abaixo.'}</div></div>
-   <button type="button" id="sync-overview" class="primary" ${ov.loading||st.online===false?'disabled':''}>${ov.loading?'Carregando...':t?'Atualizar resumo geral':'Ver resumo de todas'}</button>
+ return `<div class="ov-panel">
+  <div class="ov-head">
+   <div class="ov-head-txt"><strong>Outras equipes e unidades (${wsList.length})</strong><span>${ov.loadedAt?'Consolidado às '+new Date(ov.loadedAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'Alterne de unidade abaixo ou consolide os números de todas.'}</span></div>
+   <button type="button" id="sync-overview" class="primary" ${ov.loading||st.online===false?'disabled':''}>${ov.loading?'Carregando...':t?'Atualizar resumo':'Consolidar números'}</button>
   </div>
   ${quickList}
   ${ov.error?`<p class="drive-error" role="alert">${esc(ov.error)}</p>`:''}
@@ -1587,15 +1770,16 @@ function teamSyncSectionHTML(){
   }).join('')||'<p class="sub">Carregando equipe...</p>';
   body=`<div class="drive-account"><div><strong>${esc(ws.name||db.unit||'Unidade compartilhada')}</strong><span class="sub">${esc(st.user.name||st.user.email||'Usuário')} · <span class="sync-role ${esc(myRole)}">${esc(roleLabel(myRole))}</span></span></div><span class="sync-pill ${syncCls}">${syncLabel}</span></div>
   ${isViewer?'<p class="warn" style="margin:8px 0"><b>Acesso Outra Supervisão (somente visualiza):</b> você pode consultar todas as escalas, filtrar por setor e exportar relatórios, sem alterar os dados da unidade.</p>':''}
-  ${!isViewer&&ws.inviteCode?`<div class="sync-code-box"><div><span class="sub" style="display:block">Código de <b>Gestão — Gerente / Coordenador (visualiza e edita)</b></span><code>${esc(ws.inviteCode)}</code></div><button type="button" data-sync-copy="${esc(ws.inviteCode)}">Copiar</button></div>`:''}
-  ${ws.viewerCode?`<div class="sync-code-box"><div><span class="sub" style="display:block">Código de <b>Outra Supervisão (somente visualiza)</b></span><code>${esc(ws.viewerCode)}</code></div><button type="button" data-sync-copy="${esc(ws.viewerCode)}">Copiar</button></div>`:(isOwner?`<p style="margin:8px 0"><button type="button" id="sync-genviewer" class="full" ${st.busy||!online?'disabled':''}>Gerar código somente leitura (Outra Supervisão)</button></p>`:'')}
+  ${!isViewer&&ws.inviteCode?`<div class="sync-code-box"><div><span class="sub" style="display:block">Código de <b>Gestão — Gerente / Coordenador (visualiza e edita)</b></span><code>${esc(ws.inviteCode)}</code></div><div class="sync-member-acts"><button type="button" data-sync-copy="${esc(ws.inviteCode)}">Copiar</button><button type="button" data-sync-share="gestao|${esc(ws.inviteCode)}">${ic('share')}Enviar</button></div></div>`:''}
+  ${ws.viewerCode?`<div class="sync-code-box"><div><span class="sub" style="display:block">Código de <b>Outra Supervisão (somente visualiza)</b></span><code>${esc(ws.viewerCode)}</code></div><div class="sync-member-acts"><button type="button" data-sync-copy="${esc(ws.viewerCode)}">Copiar</button><button type="button" data-sync-share="leitura|${esc(ws.viewerCode)}">${ic('share')}Enviar</button></div></div>`:(isOwner?`<p style="margin:8px 0"><button type="button" id="sync-genviewer" class="full" ${st.busy||!online?'disabled':''}>Gerar código somente leitura (Outra Supervisão)</button></p>`:'')}
   <p class="sub">${st.lastSyncAt?'Última sincronização: '+new Date(st.lastSyncAt).toLocaleString('pt-BR'):'Dados disponíveis também para consulta offline neste aparelho.'}</p>
+  ${deviceNotifBarHTML()}
   <div class="drive-actions" style="margin-top:8px">${isViewer?'':`<button type="button" id="sync-push" class="primary" ${st.busy||!online?'disabled':''}>${ic('cloud')}Sincronizar agora</button>`}<button type="button" id="sync-disconnect" ${st.busy?'disabled':''}>${wsCount>=2?'Trocar de unidade / modo local':'Usar só neste aparelho'}</button>${!isOwner?`<button type="button" class="danger" data-sync-delete="${esc(ws.workspaceId)}" ${st.busy||!online?'disabled':''}>Sair desta equipe</button>`:''}</div>
-  <details style="margin-top:8px"><summary class="sub"><b>Acessos na unidade (${(st.members||[]).length})</b></summary><div class="sync-members">${membersHTML}</div></details>
+  <details id="sync-members-det" style="margin-top:8px"><summary class="sub"><b>Acessos na unidade (${(st.members||[]).length})</b></summary><div class="sync-members">${membersHTML}</div></details>
   <details style="margin-top:8px"><summary class="sub"><b>Entrar em outra equipe ou criar nova unidade</b></summary>
    <div style="padding-top:6px">
     <label for="sync-joincode">Entrar com código de outra equipe</label>
-    <div class="sync-row"><input id="sync-joincode" maxlength="12" style="text-transform:uppercase" placeholder="Ex.: A7K9M2P4"><button type="button" id="sync-join" ${st.busy||!online?'disabled':''}>Entrar</button></div>
+    <div class="sync-row"><input id="sync-joincode" class="ws-code-input" maxlength="12" placeholder="Ex.: A7K9M2P4"><button type="button" id="sync-join" ${st.busy||!online?'disabled':''}>Entrar</button></div>
     <label for="sync-newname">Ou criar outra unidade isolada</label>
     <div class="sync-row"><input id="sync-newname" maxlength="60" placeholder="Ex.: Turno Operação Norte"><button type="button" id="sync-create" class="primary" ${st.busy||!online?'disabled':''}>Criar unidade</button></div>
    </div>
@@ -1606,7 +1790,7 @@ function teamSyncSectionHTML(){
  }else{
   const wsList=st.workspaces||[];
   const listHTML=wsList.length
-   ?`<h3>Suas unidades compartilhadas</h3><div class="drive-list">${wsList.map(w=>`<div class="sync-member"><div><b>${esc(w.name)}</b> <span class="sync-role ${esc(w.role||'supervisor')}">${esc(roleLabel(w.role||'supervisor'))}</span>${w.inviteCode?`<span class="sub" style="display:block">Código ${esc(w.inviteCode)}</span>`:''}</div><div class="sync-member-acts"><button type="button" class="primary" data-sync-connect="${esc(w.workspaceId)}" ${st.busy?'disabled':''}>Entrar</button><button type="button" class="danger" data-sync-delete="${esc(w.workspaceId)}" ${st.busy||!online?'disabled':''}>${w.role==='owner'?'Excluir':'Sair'}</button></div></div>`).join('')}</div>`
+   ?`<h3 style="margin:12px 0 6px">Suas unidades na nuvem (${wsList.length})</h3><div class="ws-list inline">${wsList.map(w=>wsRowHTML(w,st)).join('')}</div>`
    :'';
   body=`<div class="drive-account"><div><strong>${esc(st.user.name||st.user.email||'Conectado')}</strong><span class="sub">${esc(st.user.email||'')} · crie sua unidade ou entre com um código</span></div><button type="button" id="sync-signout" ${st.busy?'disabled':''}>Sair</button></div>
   <label for="sync-newname">Criar minha unidade isolada na nuvem</label>
@@ -2538,18 +2722,53 @@ function unitSwitchDialog(){
   notify('Entre na sua conta no Painel de Controle para consultar equipes de outros supervisores.','info');
   return;
  }
- const list=st.workspaces||[],online=st.online!==false;
+ const online=st.online!==false;
+ const list=(st.workspaces||[]).slice().sort((a,b)=>(b.workspaceId===st.activeWorkspaceId?1:0)-(a.workspaceId===st.activeWorkspaceId?1:0)||(a.role==='owner'?0:1)-(b.role==='owner'?0:1)||String(a.name||'').localeCompare(String(b.name||''),'pt-BR'));
+ const ownedCnt=list.filter(w=>w.role==='owner').length;
+ const sharedCnt=list.length-ownedCnt;
+ let scope='all',term='';
  const o=document.createElement('div');o.className='overlay';
- const rows=list.length?list.map(w=>{
-  const isAct=w.workspaceId===st.activeWorkspaceId;
-  const delLbl=w.role==='owner'?'Excluir':'Sair';
-  return `<div class="sync-member"><div><b>${esc(w.name)}</b> <span class="sync-role ${esc(w.role||'supervisor')}">${esc(roleLabel(w.role||'supervisor'))}</span></div><div class="sync-member-acts"><button type="button" class="${isAct?'':'primary'}" data-pickws="${esc(w.workspaceId)}" ${isAct||st.busy?'disabled':''}>${isAct?'Aberta agora':'Abrir'}</button><button type="button" class="danger" data-leavews="${esc(w.workspaceId)}" ${st.busy||!online?'disabled':''}>${delLbl}</button></div></div>`;
- }).join(''):'<p class="muted" style="margin:6px 0">Você ainda não está conectado a nenhuma unidade na nuvem. Entre com um código abaixo ou crie a sua no Painel.</p>';
- o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true"><h2>${ic('users')}Equipes na nuvem</h2><p class="muted">Escolha qual equipe visualizar ou editar, saia de uma equipe compartilhada ou informe o código de outro supervisor.</p><div class="drive-list" style="border-top:0;padding-top:0">${rows}</div><div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><label for="ws-joincode" style="margin-top:0">Consultar outra equipe com código</label><div class="sync-row"><input id="ws-joincode" maxlength="12" style="text-transform:uppercase" placeholder="Ex.: A7K9M2P4"><button type="button" id="ws-join" ${st.busy||!online?'disabled':''}>Entrar</button></div></div><div class="row" style="margin-top:12px"><button type="button" id="ws-topainel">Ver Painel</button><button type="button" id="ws-close" class="primary">Fechar</button></div></div>`;
+ const renderList=()=>{
+  const q=norm2(term.trim());
+  const shown=list.filter(w=>{
+   if(scope==='mine'&&w.role!=='owner')return false;
+   if(scope==='shared'&&w.role==='owner')return false;
+   if(q&&!norm2(`${w.name||''} ${w.inviteCode||''} ${roleLabel(w.role)}`).includes(q))return false;
+   return true;
+  });
+  const box=o.querySelector('#ws-list-box');
+  if(box)box.innerHTML=shown.length
+   ?shown.map(w=>wsRowHTML(w,st,{pickAttr:'data-pickws',delAttr:'data-leavews'})).join('')
+   :`<div class="ws-empty">${list.length?'Nenhuma unidade encontrada com esse filtro.':'Nenhuma unidade vinculada ainda. Informe um código abaixo ou crie a sua no Painel.'}</div>`;
+  o.querySelectorAll('[data-wsscope]').forEach(btn=>btn.classList.toggle('on',btn.dataset.wsscope===scope));
+ };
+ const tabsHTML=ownedCnt>0&&sharedCnt>0?`<div class="ws-tabs" role="tablist"><button type="button" data-wsscope="all" class="on">Todas (${list.length})</button><button type="button" data-wsscope="mine">Minhas (${ownedCnt})</button><button type="button" data-wsscope="shared">Compartilhadas (${sharedCnt})</button></div>`:'';
+ const searchHTML=list.length>=5?`<input type="search" id="ws-search" class="ws-search" placeholder="Filtrar unidade por nome ou código...">`:'';
+ const subTxt=list.length?`${list.length} unidade${list.length>1?'s':''} vinculada${list.length>1?'s':''}${sharedCnt?` · ${sharedCnt} compartilhada${sharedCnt>1?'s':''}`:''}`:'Conecte-se a uma equipe usando o código de convite.';
+ o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true">
+  <div class="ws-dialog-head">
+   <div><h2>${ic('users')}Equipes na nuvem</h2><p class="ws-dialog-sub">${esc(subTxt)}</p></div>
+   <button type="button" id="ws-close-x" class="ws-close-x" aria-label="Fechar">×</button>
+  </div>
+  ${tabsHTML}
+  ${searchHTML}
+  <div id="ws-list-box" class="ws-list"></div>
+  <div class="ws-join-box">
+   <label for="ws-joincode">Entrar em outra equipe com código</label>
+   <div class="sync-row"><input id="ws-joincode" class="ws-code-input" maxlength="12" placeholder="Ex.: A7K9M2P4" autocomplete="off"><button type="button" id="ws-join" class="primary" ${st.busy||!online?'disabled':''}>Entrar</button></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button type="button" id="ws-topainel">Painel geral</button><button type="button" id="ws-close">Fechar</button></div>
+ </div>`;
  document.body.append(o);
+ renderList();
+ const sInp=o.querySelector('#ws-search');
+ if(sInp)sInp.oninput=()=>{term=sInp.value;renderList()};
+ const jInp=o.querySelector('#ws-joincode');
+ if(jInp)jInp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();o.querySelector('#ws-join')?.click()}};
  o.onclick=e=>{
   const t=e.target.closest('button')||e.target;
-  if(e.target===o||t.id==='ws-close'){o.remove();return}
+  if(e.target===o||t.id==='ws-close'||t.id==='ws-close-x'){o.remove();return}
+  if(t.dataset?.wsscope){scope=t.dataset.wsscope;renderList();return}
   if(t.id==='ws-topainel'){o.remove();tab='Painel';filter='';render();scrollTo(0,0);window.escalaSync?.loadOverview?.();return}
   if(t.id==='ws-join'){
    const code=o.querySelector('#ws-joincode')?.value||'';
@@ -2985,6 +3204,7 @@ document.addEventListener('click',async e=>{
  else if(d.backupgo){tab='Backup';filter='';teamFilter='';scaleFilter='';render();scrollTo(0,0)}
  else if(d.backupdismiss){dismissedBackupAt=db.updatedAt||'init';render()}
  else if(b.id==='remote-alert-view'){remoteChangesDialog()}
+ else if(b.id==='remote-alert-members'){tab='Painel';filter='';render();scrollTo(0,0);setTimeout(()=>{const det=$('sync-members-det');if(det){det.open=true;det.scrollIntoView({behavior:'smooth',block:'center'})}},60)}
  else if(b.id==='remote-alert-ok'){dismissRemoteAlert()}
  else if(b.id==='toggle-temp-sector'){tempSectorConsult=!tempSectorConsult;render()}
  else if(b.id==='back-def-sector'){sectorFilter=defaultSectorPref();tempSectorConsult=false;render()}
@@ -3044,9 +3264,25 @@ document.addEventListener('click',async e=>{
  else if(b.id==='sync-disconnect'){window.escalaSync?.disconnectLocal()}
  else if(b.id==='sync-genviewer'){window.escalaSync?.createViewerCode()}
  else if(b.id==='sync-overview'){window.escalaSync?.loadOverview()}
+ else if(b.id==='sync-notif-btn'){await requestDeviceNotifications()}
  else if(d.syncCopy){
   const code=d.syncCopy;
   if(code){try{await navigator.clipboard.writeText(code);notify(`Código ${code} copiado!`)}catch(err){notify('Código da equipe: '+code)}}
+ }
+ else if(d.syncShare){
+  const [kind,code]=d.syncShare.split('|');
+  if(code){
+   const wsName=window.syncState?.activeWorkspace?.name||db.unit||'Equipe Escala360';
+   const roleTxt=kind==='leitura'?'Outra Supervisão (somente visualiza)':'Gestão — Gerente/Coordenador (visualiza e edita)';
+   const url=location.origin+location.pathname;
+   const text=`Escala360 · Equipe "${wsName}"\nPerfil: ${roleTxt}\nCódigo: ${code}\n\nPara entrar:\n1. Abra ${url}\n2. Entre na sua conta em Painel de Controle → Sincronização em equipe\n3. Informe o código: ${code}`;
+   try{
+    if(navigator.share){await navigator.share({title:`Código Escala360 · ${wsName}`,text});notify('Convite enviado!')}
+    else{await navigator.clipboard.writeText(text);notify('Mensagem de convite copiada! Cole no WhatsApp ou e-mail.')}
+   }catch(err){
+    if(err?.name!=='AbortError'){try{await navigator.clipboard.writeText(text);notify('Mensagem de convite copiada!')}catch(e){notify('Código da equipe: '+code)}}
+   }
+  }
  }
  else if(d.syncConnect){window.escalaSync?.connectWorkspace(d.syncConnect,true)}
  else if(d.syncDelete){window.escalaSync?.deleteOrLeaveWorkspace?.(d.syncDelete)}
@@ -3318,7 +3554,7 @@ async function connectWorkspace(workspaceId,interactive=false){
   const switchingFromAnotherCloud=Boolean(syncSt.activeWorkspaceId&&syncSt.activeWorkspaceId!==workspaceId);
   const switchingFromLocalOnly=Boolean(!syncSt.activeWorkspaceId&&hasAnyData());
   let shouldApplyRem=false;
-  if(rem&&(remHas||switchingFromAnotherCloud)){
+  if(rem&&(remHas||switchingFromAnotherCloud||(interactive&&myRole==='viewer'))){
    if(interactive&&hasAnyData()){
     const msg=switchingFromAnotherCloud
      ?`Abrir a equipe "${wsData.name}" neste aparelho? Sua equipe atual já está salva na nuvem e você pode voltar para ela quando quiser.`
@@ -3402,6 +3638,15 @@ async function connectWorkspace(workspaceId,interactive=false){
    }
    const nextRole=me.role||'supervisor';
    const roleChanged=nextRole!==syncSt.myRole;
+   const knownMap=window.getKnownMembersMap?.()||{};
+   const prevKnown=Array.isArray(knownMap[workspaceId])?knownMap[workspaceId]:null;
+   if(prevKnown){
+    const joined=members.filter(m=>m.uid!==currentUser?.uid&&!prevKnown.includes(m.uid));
+    if(joined.length&&(wsData.ownerId===currentUser?.uid||nextRole!=='viewer')){
+     window.recordRemoteMemberJoinAlert?.({workspaceId,workspaceName:wsData.name||db.unit||'Unidade',members:joined});
+    }
+   }
+   window.setKnownMembers?.(workspaceId,members.map(m=>m.uid));
    setSyncState({members,myRole:nextRole});
    if(roleChanged){
     notify(nextRole==='viewer'?'Seu acesso foi alterado para somente leitura.':'Seu acesso foi liberado para edição nesta unidade.','info');
@@ -3452,6 +3697,7 @@ async function createWorkspace(rawName){
   batch.set(fbFs.doc(fsDb,'workspaces',workspaceId,'state','current'),{...payload,updatedAt:fbFs.serverTimestamp()});
   await batch.commit();
   window.markCloudSeen?.(workspaceId,Date.now());
+  window.setKnownMembers?.(workspaceId,[currentUser.uid]);
   const workspaces=await listUserWorkspaces(currentUser);
   setSyncState({workspaces,busy:false});
   await connectWorkspace(workspaceId,false);
@@ -3484,37 +3730,59 @@ async function createViewerCode(){
 }
 
 async function joinByCode(rawCode){
- if(!fsDb||!fbFs||!currentUser)return;
+ if(!fsDb||!fbFs||!currentUser)return notify('Entre na sua conta primeiro (Painel de Controle → Sincronização em equipe).');
  if(!navigator.onLine)return notify('Conecte-se à internet para entrar em uma equipe.');
  const code=String(rawCode||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
  if(!/^[A-Z0-9]{6,12}$/.test(code))return notify('Informe um código válido (6 a 12 letras/números).');
  setSyncState({busy:true,error:'',notice:''});
  const invPath=`invites/${code}`;
  try{
+  try{await currentUser.getIdToken(false)}catch(e){}
   const invSnap=await fbFs.getDoc(fbFs.doc(fsDb,'invites',code));
-  if(!invSnap.exists()){setSyncState({busy:false,error:'Código de equipe não encontrado.'});return}
+  if(!invSnap.exists()){
+   const msg='Código de equipe não encontrado. Confira se digitou corretamente.';
+   setSyncState({busy:false,error:msg});
+   notify(msg);
+   return;
+  }
   const inv=invSnap.data(),workspaceId=inv.workspaceId;
   const role=inv.accessRole==='viewer'?'viewer':'supervisor';
   const displayName=getUserDisplayName(currentUser);
+  const wsNameSafe=String(inv.workspaceName||'Unidade compartilhada').trim().slice(0,60)||'Unidade compartilhada';
   const memRef=fbFs.doc(fsDb,'workspaces',workspaceId,'members',currentUser.uid);
-  const memSnap=await fbFs.getDoc(memRef);
-  const finalRole=memSnap.exists()?(memSnap.data().role||role):role;
-  const batch=fbFs.writeBatch(fsDb);
-  if(!memSnap.exists()){
-   batch.set(memRef,{uid:currentUser.uid,displayName,role,inviteCode:code,joinedAt:fbFs.serverTimestamp()});
-  }
+  let memExists=false,existingRole='';
+  try{
+   const memSnap=await fbFs.getDoc(memRef);
+   if(memSnap.exists()){memExists=true;existingRole=memSnap.data()?.role||''}
+  }catch(e){}
+  const finalRole=memExists?(existingRole||role):role;
   const linkRef=fbFs.doc(fsDb,'users',currentUser.uid,'workspaces',workspaceId);
   const linkSnap=await fbFs.getDoc(linkRef);
-  if(!linkSnap.exists()){
-   batch.set(linkRef,{workspaceId,name:inv.workspaceName||'Unidade compartilhada',role:finalRole,inviteCode:code,joinedAt:fbFs.serverTimestamp()});
+  let ops=0;
+  const batch=fbFs.writeBatch(fsDb);
+  if(!memExists){
+   batch.set(memRef,{uid:currentUser.uid,displayName,role,inviteCode:code,joinedAt:fbFs.serverTimestamp()});
+   ops++;
   }
-  await batch.commit();
+  if(!linkSnap.exists()){
+   batch.set(linkRef,{workspaceId,name:wsNameSafe,role:finalRole,inviteCode:code,joinedAt:fbFs.serverTimestamp()});
+   ops++;
+  }
+  if(ops>0)await batch.commit();
   const workspaces=await listUserWorkspaces(currentUser);
-  setSyncState({workspaces,busy:false});
+  setSyncState({workspaces,busy:false,error:''});
+  if(memExists&&existingRole==='viewer'&&role==='supervisor'){
+   notify('Você já está nesta equipe como Supervisão (leitura). Peça ao criador para mudar seu perfil para Gestão na lista de acessos.','info');
+  }
   await connectWorkspace(workspaceId,true);
  }catch(err){
   try{handleFirestoreError(err,OperationType.WRITE,invPath)}catch(e){}
-  setSyncState({busy:false,error:'Não foi possível entrar com este código.'});
+  const isPerm=String(err?.code||'').includes('permission-denied');
+  const msg=isPerm
+   ?'Sem permissão para entrar com este código. Confira se seu e-mail foi confirmado e tente novamente.'
+   :'Não foi possível entrar com este código. Tente novamente.';
+  setSyncState({busy:false,error:msg});
+  notify(msg);
  }
 }
 

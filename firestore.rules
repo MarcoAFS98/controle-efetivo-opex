@@ -242,7 +242,10 @@ service cloud.firestore {
         && existing().ownerId == request.auth.uid;
 
       match /members/{memberId} {
-        allow get: if isValidId(workspaceId) && isValidId(memberId) && isMember(workspaceId);
+        allow get: if isVerifiedUser()
+          && isValidId(workspaceId)
+          && isValidId(memberId)
+          && (memberId == request.auth.uid || isMember(workspaceId));
         allow list: if isValidId(workspaceId)
           && isMember(workspaceId);
         allow create: if isVerifiedUser()
