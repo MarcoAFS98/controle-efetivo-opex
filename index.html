@@ -806,13 +806,80 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:10
 .painel-legal a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 .painel-legal a:hover{color:var(--accent)}
 
-/* fundos distintos para Painel de Controle e Dashboard */
-[data-view="Painel"]{--bg:#E9EFF7}
-[data-view="Painel"] .topbar{background:#F3F7FC;border-bottom-color:#D5E0EE}
-[data-view="Painel"] section,[data-view="Painel"] .panel{border-color:#D5E0EE}
-[data-theme="dark"][data-view="Painel"]{--bg:#0E172A}
-[data-theme="dark"][data-view="Painel"] .topbar{background:#142038;border-bottom-color:#293B5C}
-[data-theme="dark"][data-view="Painel"] section,[data-theme="dark"][data-view="Painel"] .panel{border-color:#273857}
+/* tema exclusivo preto e cinza para o Painel de Controle */
+[data-view="Painel"]{
+  color-scheme:dark;
+  --shell-bg:#09090B;
+  --shell-bg2:#111114;
+  --navy:#FAFAFA;
+  --navy2:#1F2026;
+  --navy-hover:#2A2B32;
+  --accent:#E4E4E7;
+  --accent-hover:#FFFFFF;
+  --accent-soft:rgba(255,255,255,.09);
+  --accent-border:rgba(255,255,255,.24);
+  --bg:#0E0F12;
+  --surface:#16171B;
+  --soft:#1F2026;
+  --ink:#F4F4F5;
+  --ink2:#D4D4D8;
+  --muted:#A1A1AA;
+  --line:#27282E;
+  --line-strong:#3B3D46;
+  --prs:#10B981;--prs-ink:#6EE7B7;--prs-bg:rgba(16,185,129,.14);--prs-bd:rgba(16,185,129,.34);
+  --flg:#A1A1AA;--flg-ink:#E4E4E7;--flg-bg:rgba(255,255,255,.08);--flg-bd:rgba(255,255,255,.18);
+  --flt:#EF4444;--flt-ink:#FCA5A5;--flt-bg:rgba(239,68,68,.15);--flt-bd:rgba(239,68,68,.36);
+  --fer:#A1A1AA;--fer-ink:#E4E4E7;--fer-bg:rgba(255,255,255,.08);--fer-bd:rgba(255,255,255,.18);
+  --unk:#A1A1AA;--unk-bg:#27272A;
+  --warn:#FBBF24;--warn-bg:rgba(245,158,11,.13);--warn-bd:rgba(245,158,11,.34);--warn-solid:#F59E0B;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.45);
+  --shadow-md:0 6px 18px rgba(0,0,0,.5);
+  --shadow-lg:0 20px 44px rgba(0,0,0,.68);
+}
+[data-theme="dark"][data-view="Painel"]{
+  --bg:#08080A;
+  --surface:#121316;
+  --soft:#1A1B20;
+  --line:#23242A;
+  --line-strong:#353740;
+}
+[data-view="Painel"] .topbar{background:#121316;border-bottom-color:#27282E}
+[data-view="Painel"] .bottom-nav{background:#121316;border-top-color:#27282E;box-shadow:0 -6px 20px rgba(0,0,0,.5)}
+[data-view="Painel"] .mobile-header{background:#09090B;border-bottom-color:rgba(255,255,255,.09)}
+[data-view="Painel"] .m-ctrl-top.active{background:#F4F4F5;border-color:#F4F4F5;color:#09090B;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+[data-view="Painel"] .sb-ctrl-btn.active{background:#F4F4F5;border-color:#F4F4F5;color:#09090B}
+[data-view="Painel"] .sb-ctrl-btn.active .i{color:#09090B}
+[data-view="Painel"] .hub-hero{background:linear-gradient(180deg,#1B1C21 0%,#15161A 100%);border-color:#2D2F36}
+[data-view="Painel"] .hub-card,[data-view="Painel"] section,[data-view="Painel"] .panel{border-color:#27282E}
+[data-view="Painel"] .hub-card-head{background:linear-gradient(180deg,#1C1D22 0%,#16171B 100%);border-bottom-color:#27282E}
+[data-view="Painel"] .hub-tabs{background:#111215;border-color:#27282E}
+[data-view="Painel"] .hub-tabs button:hover:not(:disabled){background:rgba(255,255,255,.07);color:#FFFFFF}
+[data-view="Painel"] .hub-tabs button.on{background:#27282E;color:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+[data-view="Painel"] .card-ico.blue,[data-view="Painel"] .card-ico.purple,[data-view="Painel"] .card-ico.sky,[data-view="Painel"] .card-ico.amber{background:rgba(255,255,255,.08);color:#E4E4E7}
+[data-view="Painel"] .hub-hero-ico{background:rgba(255,255,255,.1);color:#FAFAFA;border:1px solid rgba(255,255,255,.12)}
+[data-view="Painel"] main button:hover:not(:disabled),[data-view="Painel"] .overlay button:hover:not(:disabled){background:#27282E;border-color:#52525B;color:#FFFFFF}
+[data-view="Painel"] .primary{background:#F4F4F5;border-color:#F4F4F5;color:#09090B;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+[data-view="Painel"] main button.primary:hover:not(:disabled),[data-view="Painel"] .overlay button.primary:hover:not(:disabled){background:#FFFFFF;border-color:#FFFFFF;color:#09090B}
+[data-view="Painel"] .danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#FCA5A5}
+[data-view="Painel"] main button.danger:hover:not(:disabled),[data-view="Painel"] .overlay button.danger:hover:not(:disabled){background:rgba(239,68,68,.26);border-color:#EF4444;color:#FEE2E2}
+[data-view="Painel"] .logout-zone-card{background:linear-gradient(180deg,rgba(239,68,68,.12) 0%,#16171B 100%)!important;border-color:rgba(239,68,68,.34)!important;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+[data-view="Painel"] .logout-zone-card .hub-card-head{background:rgba(239,68,68,.12);border-bottom-color:rgba(239,68,68,.3)}
+[data-view="Painel"] .logout-zone-card h2{color:#FCA5A5}
+[data-view="Painel"] .logout-zone-card .danger{background:#DC2626;border-color:#DC2626;color:#FFFFFF}
+[data-view="Painel"] .logout-zone-card .danger:hover:not(:disabled){background:#B91C1C;border-color:#B91C1C;color:#FFFFFF}
+[data-view="Painel"] .switch-pill{background:#2A2B32;border-color:#454752}
+[data-view="Painel"] .switch-pill:checked{background:#E4E4E7;border-color:#E4E4E7}
+[data-view="Painel"] .switch-pill:checked::after{background:#09090B}
+[data-view="Painel"] .seg{background:#111215;border:1px solid #27282E}
+[data-view="Painel"] .seg button.on{background:#27282E;color:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+[data-view="Painel"] .sync-link-btn,[data-view="Painel"] main button.sync-link-btn:hover:not(:disabled){background:transparent;border-color:transparent;color:#E4E4E7}
+[data-view="Painel"] .gsi-material-button{background:#222329;border-color:#3F414A;color:#F4F4F5}
+[data-view="Painel"] main button.gsi-material-button:hover:not(:disabled){background:#2C2D35;border-color:#52525B;color:#FFFFFF}
+[data-view="Painel"] .nav-pick-card.on{border-color:#E4E4E7;background:rgba(255,255,255,.08);box-shadow:0 0 0 1px #E4E4E7}
+[data-view="Painel"] .vac-presets button.on{border-color:#E4E4E7;background:rgba(255,255,255,.12);color:#FFFFFF}
+[data-view="Painel"] .ws-item.active .ws-ava{background:#F4F4F5;border-color:#F4F4F5;color:#09090B}
+[data-view="Painel"] input:focus,[data-view="Painel"] select:focus{border-color:#A1A1AA;box-shadow:0 0 0 3px rgba(255,255,255,.1)}
+[data-view="Painel"] .sheet-actions a.share-opt-link.wa{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.35);color:#6EE7B7}
 
 [data-view="Dashboard"]{--bg:#E6EFF4}
 [data-view="Dashboard"] .topbar{background:#F1F7FA;border-bottom-color:#CEE0EA}
@@ -1562,40 +1629,42 @@ const csvSafe=v=>{let s=String(v??'');if(/^[\t\r ]*[=+\-@]/.test(s))s="'"+s;retu
 const csvText=rows=>'\uFEFF'+rows.map(r=>r.map(v=>{v=csvSafe(v);return /[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\r\n')+'\r\n';
 function downloadBlob(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 function download(name,text,type){downloadBlob(name,new Blob([text],{type}))}
-function shareOptionsDialog({name='',blob=null,title='Escala360',textPayload='',isFile=false,subtitle=''}){
- const unitLbl=db.unit?` · ${db.unit}`:'';
- const msg=isFile
-  ?`${title}${unitLbl}\nArquivo: ${name}\n(Anexe o arquivo baixado no seu aparelho ao enviar.)`
-  :textPayload;
- const waUrl=`https://wa.me/?text=${encodeURIComponent(msg)}`;
- const mailUrl=`mailto:?subject=${encodeURIComponent(title+unitLbl)}&body=${encodeURIComponent(msg)}`;
- const sub=subtitle||(isFile
-  ?`O arquivo "${name}" foi salvo no seu aparelho. Este navegador não permite anexar esse formato automaticamente — escolha abaixo por onde enviar e anexe o arquivo baixado.`
-  :'Escolha abaixo por onde enviar a mensagem.');
- const o=document.createElement('div');o.className='overlay';
- o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true">
-  <div class="ws-dialog-head"><div><h2>${ic('share')}Compartilhar</h2><p class="ws-dialog-sub">${esc(title)}${name?' · '+esc(name):''}</p></div><button type="button" id="sh-x" class="ws-close-x" aria-label="Fechar">×</button></div>
-  <p class="muted" style="margin:0 0 12px">${esc(sub)}</p>
-  <div class="sheet-actions">
-   <a class="share-opt-link wa" href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" id="sh-wa">${ic('share')}Abrir WhatsApp</a>
-   <a class="share-opt-link" href="${esc(mailUrl)}" id="sh-mail">${ic('share')}Enviar por E-mail</a>
-   ${textPayload?`<button type="button" id="sh-copy">${ic('save')}${isFile?'Copiar conteúdo do arquivo':'Copiar mensagem'}</button>`:''}
-   ${isFile&&blob?`<button type="button" id="sh-dl">${ic('save')}Baixar arquivo novamente</button>`:''}
-   <button type="button" id="sh-close">Fechar</button>
-  </div>
- </div>`;
- document.body.append(o);
- o.onclick=async e=>{
-  const t=e.target.closest('button,a')||e.target;
-  if(e.target===o||t.id==='sh-close'||t.id==='sh-x'){o.remove();return}
-  if(t.id==='sh-dl'&&blob){downloadBlob(name,blob);notify(`Arquivo ${name} baixado.`);return}
-  if(t.id==='sh-copy'&&textPayload){
-   try{await navigator.clipboard.writeText(textPayload);notify(isFile?'Conteúdo copiado para a área de transferência!':'Mensagem copiada! Cole no WhatsApp ou e-mail.')}
-   catch(err){notify('Não foi possível copiar automaticamente neste navegador.')}
-   o.remove();return;
-  }
-  if(t.id==='sh-wa'||t.id==='sh-mail'){setTimeout(()=>o.remove(),150)}
- };
+function shareOptionsDialog({name='',title='Escala360',textPayload='',isFile=false,subtitle=''}){
+ return new Promise(resolve=>{
+  const unitLbl=db.unit?` · ${db.unit}`:'';
+  const msg=isFile
+   ?`${title}${unitLbl}\nArquivo: ${name}`
+   :textPayload;
+  const waUrl=`https://wa.me/?text=${encodeURIComponent(msg)}`;
+  const mailUrl=`mailto:?subject=${encodeURIComponent(title+unitLbl)}&body=${encodeURIComponent(msg)}`;
+  const sub=subtitle||(isFile
+   ?'Escolha abaixo por onde deseja compartilhar. Se precisar anexar o arquivo manualmente, use o botão de baixar na tela.'
+   :'Escolha abaixo por onde enviar a mensagem.');
+  let done=false;
+  const finish=res=>{if(done)return;done=true;resolve(res)};
+  const o=document.createElement('div');o.className='overlay';
+  o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true">
+   <div class="ws-dialog-head"><div><h2>${ic('share')}Compartilhar</h2><p class="ws-dialog-sub">${esc(title)}${name?' · '+esc(name):''}</p></div><button type="button" id="sh-x" class="ws-close-x" aria-label="Fechar">×</button></div>
+   <p class="muted" style="margin:0 0 12px">${esc(sub)}</p>
+   <div class="sheet-actions">
+    <a class="share-opt-link wa" href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" id="sh-wa">${ic('share')}Abrir WhatsApp</a>
+    <a class="share-opt-link" href="${esc(mailUrl)}" id="sh-mail">${ic('share')}Enviar por E-mail</a>
+    ${textPayload?`<button type="button" id="sh-copy">${ic('save')}${isFile?'Copiar conteúdo do arquivo':'Copiar mensagem'}</button>`:''}
+    <button type="button" id="sh-close">Fechar</button>
+   </div>
+  </div>`;
+  document.body.append(o);
+  o.onclick=async e=>{
+   const t=e.target.closest('button,a')||e.target;
+   if(e.target===o||t.id==='sh-close'||t.id==='sh-x'){o.remove();finish('cancelled');return}
+   if(t.id==='sh-copy'&&textPayload){
+    try{await navigator.clipboard.writeText(textPayload);notify(isFile?'Conteúdo copiado para a área de transferência!':'Mensagem copiada! Cole no WhatsApp ou e-mail.');o.remove();finish('copied')}
+    catch(err){notify('Não foi possível copiar automaticamente neste navegador.');o.remove();finish('cancelled')}
+    return;
+   }
+   if(t.id==='sh-wa'||t.id==='sh-mail'){finish('shared');setTimeout(()=>o.remove(),150)}
+  };
+ });
 }
 async function shareFile(name,data,type,title='Escala360'){
  const cleanType=String(type||(data instanceof Blob?data.type:'')||'application/octet-stream').split(';')[0].trim().toLowerCase();
@@ -1612,16 +1681,14 @@ async function shareFile(name,data,type,title='Escala360'){
    for(const file of candidates){
     if(navigator.canShare({files:[file]})){
      await navigator.share({title,text:`${title} · ${file.name}`,files:[file]});
-     return 'shared';
+     return 'native';
     }
    }
   }
  }catch(err){
   if(err?.name==='AbortError')return 'cancelled';
  }
- downloadBlob(name,blob);
- shareOptionsDialog({name,blob,title,textPayload,isFile:true});
- return 'downloaded';
+ return await shareOptionsDialog({name,title,textPayload,isFile:true});
 }
 const peopleCSV=()=>csvText([['Matrícula','Nome','Letra','Escala','Função','Setor'],...db.people.map(p=>[p.id,p.name,p.team,p.scale,p.role,sectorName(p)])]);
 const holidaysCSV=()=>csvText([['Data','Tipo','Descrição'],...db.holidays.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(h=>[fmt(h.date),h.type,h.name])]);
@@ -2456,7 +2523,7 @@ async function exportMeasurementXlsx(k,shareMode=false){
  const fname=`medicao-escala360-${k}.xlsx`;
  if(shareMode){
   const res=await shareFile(fname,blob,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',`Medição ${monthName(k)}`);
-  if(res==='shared')notify(`Medição ${monthName(k)} compartilhada.`);
+  if(res==='native')notify(`Medição ${monthName(k)} compartilhada.`);
  }else{
   downloadBlob(fname,blob);
   notify(`Medição ${monthName(k)} exportada em Excel (.xlsx).`);
@@ -4227,12 +4294,12 @@ document.addEventListener('click',async e=>{
  else if(d.toggle){const p=find(d.toggle);inactivityDialog(p.id,inactiveList(p).some(r=>!r.end))}
  else if(b.id==='unitsave'){if(guardReadOnly())return;db.unit=$('unit').value.trim();commit();notify('Identificação salva.')}
  else if(b.id==='xlsexport'||b.id==='xlsshare'){const mk=$('xlsmonth')?.value||monthKey(date);if(!/^\d{4}-\d{2}$/.test(mk))return notify('Selecione um mês válido para a medição.');await exportMeasurementXlsx(mk,b.id==='xlsshare')}
- else if(b.id==='csvpeople'||b.id==='sharecsvpeople'){if(!db.people.length)return notify('Não há colaboradores para exportar.');const fn=`cadastro-escala360-${iso(new Date())}.csv`;if(b.id==='sharecsvpeople'){if(await shareFile(fn,peopleCSV(),'text/csv;charset=utf-8','Cadastro Escala360')==='shared')notify('Cadastro compartilhado.')}else download(fn,peopleCSV(),'text/csv;charset=utf-8')}
- else if(b.id==='csvhol'||b.id==='sharecsvhol'){if(!db.holidays.length)return notify('Não há datas para exportar.');const fn=`feriados-escala360-${iso(new Date())}.csv`;if(b.id==='sharecsvhol'){if(await shareFile(fn,holidaysCSV(),'text/csv;charset=utf-8','Feriados Escala360')==='shared')notify('Feriados compartilhados.')}else download(fn,holidaysCSV(),'text/csv;charset=utf-8')}
+ else if(b.id==='csvpeople'||b.id==='sharecsvpeople'){if(!db.people.length)return notify('Não há colaboradores para exportar.');const fn=`cadastro-escala360-${iso(new Date())}.csv`;if(b.id==='sharecsvpeople'){if(await shareFile(fn,peopleCSV(),'text/csv;charset=utf-8','Cadastro Escala360')==='native')notify('Cadastro compartilhado.')}else download(fn,peopleCSV(),'text/csv;charset=utf-8')}
+ else if(b.id==='csvhol'||b.id==='sharecsvhol'){if(!db.holidays.length)return notify('Não há datas para exportar.');const fn=`feriados-escala360-${iso(new Date())}.csv`;if(b.id==='sharecsvhol'){if(await shareFile(fn,holidaysCSV(),'text/csv;charset=utf-8','Feriados Escala360')==='native')notify('Feriados compartilhados.')}else download(fn,holidaysCSV(),'text/csv;charset=utf-8')}
  else if(b.id==='tplpeople'||d.tplDl==='tplpeople'){download('modelo-cadastro-escala360.csv',peopleTemplateCSV(),'text/csv;charset=utf-8');notify('Modelo de cadastro baixado. Apague as linhas de exemplo antes de importar.')}
  else if(b.id==='tplhol'||d.tplDl==='tplhol'){download('modelo-feriados-escala360.csv',holidaysTemplateCSV(),'text/csv;charset=utf-8');notify('Modelo de feriados baixado. Apague as linhas de exemplo antes de importar.')}
  else if(b.id==='export'){download(`backup-escala360-${iso(new Date())}.json`,buildBackupPayload(),'application/json');markBackupSynced('JSON local');notify('Backup JSON exportado.')}
- else if(b.id==='sharejson'){const fn=`backup-escala360-${iso(new Date())}.json`,res=await shareFile(fn,buildBackupPayload(),'application/json','Backup Escala360');if(res!=='cancelled'){markBackupSynced('JSON local');if(res==='shared')notify('Backup JSON compartilhado.')}}
+ else if(b.id==='sharejson'){const fn=`backup-escala360-${iso(new Date())}.json`,res=await shareFile(fn,buildBackupPayload(),'application/json','Backup Escala360');if(res==='native'||res==='shared'||res==='copied'){markBackupSynced('JSON local');if(res==='native')notify('Backup JSON compartilhado.')}}
  else if(b.id==='restore-pre'){
   if(guardReadOnly())return;
   try{
