@@ -3,211 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1f3a">
+<meta name="theme-color" content="#0B1F3A">
 <title>Apresentação e Guia de Uso · Escala360</title>
 <meta name="description" content="Apresentação oficial e guia passo a passo do Escala360 para novos usuários: funções, público-alvo, configuração inicial, rotina diária, Excel e nuvem.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/tokens.css">
+<link rel="stylesheet" href="./assets/css/components.css">
+<link rel="stylesheet" href="./assets/css/public.css">
 <style>
-:root{
-  --canvas:#f4f7fa;
-  --surface:#ffffff;
-  --navy:#0b1f3a;
-  --ink:#14263a;
-  --muted:#4b5d73;
-  --line:#d8e2ec;
-  --accent:#0e6f7c;
-  --accent-hover:#0a5863;
-  --amber:#f7901e;
-  --soft:#edf2f7;
-  --radius:14px;
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--canvas);color:var(--ink);font:16px/1.6 'Public Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.brand{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,sans-serif;text-wrap:balance;margin:0}
-button,a{font-family:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .deck-stage{max-width:var(--container-lg);margin:var(--space-6) auto var(--space-4);padding:0 var(--space-6);width:100%}
+  .deck-subnav{display:flex;align-items:center;gap:var(--space-2);overflow-x:auto;margin-bottom:var(--space-3);padding-bottom:var(--space-1)}
+  .deck-subnav button{min-height:34px;padding:0 var(--space-3);border-radius:var(--radius-sm);border:var(--border-default);background:var(--surface);color:var(--muted);font-family:var(--font-sans);font-size:var(--text-sm);font-weight:var(--weight-semibold);white-space:nowrap;flex-shrink:0;cursor:pointer;transition:background-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard)}
+  .deck-subnav button:hover{color:var(--ink);background:var(--hover-surface)}
+  .deck-subnav button.active{background:var(--accent-soft);color:var(--accent-text);border-color:var(--accent-soft-border)}
 
-/* Top Bar — 3 zones */
-.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.topbar-inner{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:32px}
-.brand{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;color:var(--navy);text-decoration:none;white-space:nowrap;flex-shrink:0}
-.brand em{font-style:normal;color:var(--amber)}
-.topnav{display:flex;align-items:center;gap:22px;overflow-x:auto}
-.topnav button{background:none;border:0;padding:6px 0;font-size:.88rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;flex-shrink:0;border-bottom:2px solid transparent;transition:color .18s,border-color .18s}
-.topnav button:hover{color:var(--navy)}
-.topnav button.active{color:var(--navy);border-bottom-color:var(--accent)}
-.btn-primary,.btn-secondary,.btn-accent{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 18px;border-radius:8px;font-size:.9rem;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background .18s,color .18s,transform .18s}
-.btn-primary{background:var(--navy);color:#fff;border:1px solid var(--navy)}
-.btn-primary:hover{background:#16335b}
-.btn-accent{background:var(--accent);color:#fff;border:1px solid var(--accent)}
-.btn-accent:hover{background:var(--accent-hover)}
-.btn-secondary{background:var(--surface);color:var(--navy);border:1px solid var(--line)}
-.btn-secondary:hover{background:var(--soft)}
-button:disabled{opacity:.45;cursor:not-allowed}
+  .progress-track{height:3px;background:var(--line);border-radius:var(--radius-full);overflow:hidden;margin-bottom:var(--space-4)}
+  .progress-fill{height:100%;background:var(--accent);width:10%;transition:width var(--duration-base) var(--ease-standard)}
 
-/* Slide deck stage */
-.stage{max-width:1200px;margin:24px auto 18px;padding:0 24px}
-.progress-track{height:3px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
-.progress-fill{height:100%;background:var(--accent);width:10%;transition:width .24s cubic-bezier(.16,1,.3,1)}
+  .slide{display:none;background:var(--surface);border:var(--border-default);border-radius:var(--radius-lg);padding:var(--space-10);min-height:560px;box-shadow:var(--shadow-xs);animation:fadeSlide var(--duration-base) var(--ease-standard)}
+  .slide.active{display:flex;flex-direction:column;justify-content:space-between}
+  @keyframes fadeSlide{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  @media (prefers-reduced-motion:reduce){.slide,.progress-fill{animation:none;transition:none}}
 
-.slide{display:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:42px;min-height:570px;animation:fadeSlide .2s cubic-bezier(.16,1,.3,1)}
-.slide.active{display:flex;flex-direction:column;justify-content:space-between}
-@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media (prefers-reduced-motion:reduce){.slide,.progress-fill,.btn-primary,.btn-secondary{animation:none;transition:none}}
+  .kicker{font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--muted);margin-bottom:var(--space-3)}
+  .kicker .sep{margin:0 var(--space-2);opacity:.6}
+  .slide h1{margin:0;font-size:clamp(1.95rem,3.3vw,2.85rem);font-weight:var(--weight-bold);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);color:var(--ink);text-wrap:balance}
+  .slide h2{margin:0 0 var(--space-2);font-size:clamp(1.5rem,2.4vw,2rem);font-weight:var(--weight-bold);line-height:var(--leading-snug);letter-spacing:var(--tracking-tight);color:var(--ink);text-wrap:balance}
+  .lead{font-size:var(--text-lg);color:var(--muted);max-width:64ch;margin:var(--space-3) 0 0;line-height:var(--leading-relaxed)}
 
-.kicker{font-size:.82rem;font-weight:600;color:var(--muted);letter-spacing:.01em;margin-bottom:10px}
-.kicker .sep{margin:0 8px;color:#94a3b8}
-.slide h1{font-size:clamp(2.05rem,3.5vw,3.1rem);line-height:1.12;letter-spacing:-.03em;color:var(--navy)}
-.slide h2{font-size:clamp(1.6rem,2.5vw,2.2rem);line-height:1.18;letter-spacing:-.025em;color:var(--navy);margin-bottom:8px}
-.lead{font-size:1.02rem;color:var(--muted);max-width:64ch;margin:10px 0 0}
+  .split{display:grid;grid-template-columns:1.08fr 1fr;gap:var(--space-8);align-items:stretch}
+  .split.reverse{grid-template-columns:1fr 1.08fr}
+  .split-text{display:flex;flex-direction:column;justify-content:center}
 
-.split{display:grid;grid-template-columns:1.08fr 1fr;gap:34px;align-items:stretch}
-.split.reverse{grid-template-columns:1fr 1.08fr}
-.split-text{display:flex;flex-direction:column;justify-content:center}
+  .media-frame{position:relative;border-radius:var(--radius-md);overflow:hidden;background:var(--navy-900);border:var(--border-default);min-height:280px;display:flex;align-items:center;justify-content:center}
+  .media-frame img{width:100%;height:100%;object-fit:cover;display:block}
+  .media-fallback{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-2);color:#E2E8F0;padding:var(--space-5);text-align:center;font-weight:var(--weight-semibold)}
+  .media-frame.is-broken img{display:none}
+  .media-frame.is-broken .media-fallback{display:flex}
 
-.media-frame{position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#0b1f3a,#0e6f7c);min-height:280px;display:flex;align-items:center;justify-content:center}
-.media-frame img{width:100%;height:100%;object-fit:cover;display:block}
-.media-fallback{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#e2e8f0;padding:20px;text-align:center;font-weight:600}
-.media-frame.is-broken img{display:none}
-.media-frame.is-broken .media-fallback{display:flex}
+  .cta-row{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-6)}
+  .meta-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4);padding-top:var(--space-5);margin-top:var(--space-6);border-top:var(--border-default)}
+  .meta-item strong{display:block;font-size:var(--text-base);font-weight:var(--weight-bold);color:var(--ink);font-variant-numeric:tabular-nums}
+  .meta-item span{display:block;font-size:var(--text-sm);color:var(--muted);margin-top:2px}
 
-.cta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
-.meta-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:22px;margin-top:26px;border-top:1px solid var(--line)}
-.meta-item strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:1.05rem;color:var(--navy);font-variant-numeric:tabular-nums}
-.meta-item span{display:block;font-size:.86rem;color:var(--muted);margin-top:2px}
+  .num-list{display:grid;grid-template-columns:1fr;margin-top:var(--space-4)}
+  .num-row{padding:var(--space-3) 0;border-top:1px solid var(--line-subtle);display:grid;grid-template-columns:38px 1fr;gap:var(--space-3);align-items:start}
+  .num-row:last-child{border-bottom:1px solid var(--line-subtle)}
+  .num-idx{font-weight:var(--weight-bold);font-size:var(--text-md);color:var(--accent-text);font-variant-numeric:tabular-nums;padding-top:2px}
+  .num-row h3{margin:0 0 2px;font-size:var(--text-base);font-weight:var(--weight-semibold);color:var(--ink)}
+  .num-row p{margin:0;font-size:var(--text-md);color:var(--muted);line-height:var(--leading-normal)}
+  .tip-line{margin:var(--space-4) 0 0;padding-top:var(--space-3);border-top:1px dashed var(--line-strong);font-size:var(--text-md);color:var(--ink-2)}
+  .tip-line strong{color:var(--accent-text)}
 
-/* Editorial numbered lists */
-.num-list{display:grid;grid-template-columns:1fr;margin-top:16px}
-.num-row{padding:13px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
-.num-row:last-child{border-bottom:1px solid var(--line)}
-.num-idx{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.94rem;color:var(--accent);font-variant-numeric:tabular-nums;padding-top:2px}
-.num-row h3{font-size:1rem;color:var(--navy);margin-bottom:3px}
-.num-row p{margin:0;font-size:.92rem;color:var(--muted);line-height:1.5}
-.tip-line{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:.88rem;color:var(--ink)}
-.tip-line strong{color:var(--accent)}
+  .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:var(--border-default);border-left:var(--border-default);margin-top:var(--space-5)}
+  .bento-cell{padding:var(--space-5);border-right:var(--border-default);border-bottom:var(--border-default);display:flex;flex-direction:column;justify-content:flex-start}
+  .bento-cell.wide{grid-column:span 2;background:var(--surface-soft)}
+  .bento-idx{font-size:var(--text-xs);font-weight:var(--weight-bold);color:var(--accent-text);font-variant-numeric:tabular-nums;margin-bottom:var(--space-2)}
+  .bento-cell h3{margin:0 0 var(--space-1);font-size:var(--text-base);font-weight:var(--weight-semibold);color:var(--ink)}
+  .bento-cell p{margin:0;font-size:var(--text-md);color:var(--muted);line-height:var(--leading-normal)}
 
-/* Asymmetric Bento features */
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:20px}
-.bento-cell{padding:20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-start}
-.bento-cell.wide{grid-column:span 2;background:#f8fafc}
-.bento-idx{font-size:.8rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;margin-bottom:6px}
-.bento-cell h3{font-size:1.05rem;color:var(--navy);margin-bottom:6px}
-.bento-cell p{margin:0;font-size:.92rem;color:var(--muted);line-height:1.52}
+  .map-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 var(--space-8);margin-top:var(--space-4)}
+  .map-item{padding:var(--space-3) 0;border-top:1px solid var(--line-subtle);display:grid;grid-template-columns:148px 1fr;gap:var(--space-3);align-items:baseline}
+  .map-item strong{font-size:var(--text-md);font-weight:var(--weight-semibold);color:var(--ink)}
+  .map-item span{font-size:var(--text-md);color:var(--muted);line-height:var(--leading-normal)}
 
-/* Map of tabs (Slide 3) */
-.map-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 36px;margin-top:18px}
-.map-item{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:136px 1fr;gap:14px;align-items:baseline}
-.map-item strong{font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;color:var(--navy)}
-.map-item span{font-size:.92rem;color:var(--muted);line-height:1.48}
+  .sheet-box{background:var(--surface-soft);border:var(--border-default);border-radius:var(--radius-md);padding:var(--space-5);display:flex;flex-direction:column;justify-content:center;gap:var(--space-3)}
+  .sheet-cap{font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--ink)}
+  .sheet-note{font-size:var(--text-sm);color:var(--muted);margin:0;line-height:var(--leading-normal)}
 
-/* Spreadsheet import schematic (Slide 6) */
-.sheet-box{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.sheet-cap{font-size:.85rem;font-weight:700;color:var(--navy)}
-.sheet-wrap{overflow-x:auto}
-.sheet-table{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums;background:#fff;border:1px solid var(--line)}
-.sheet-table th{background:var(--navy);color:#fff;font-weight:600;text-align:left;padding:8px 10px;white-space:nowrap}
-.sheet-table td{padding:8px 10px;border-top:1px solid var(--line);color:var(--ink);white-space:nowrap}
-.sheet-note{font-size:.82rem;color:var(--muted);margin:0}
+  .roster-visual{background:var(--navy-900);color:#FFFFFF;border-radius:var(--radius-md);padding:var(--space-5);display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-4);overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .rv-head{display:flex;justify-content:space-between;align-items:center;font-size:var(--text-sm);color:#CBD5E1;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:var(--space-3);gap:var(--space-2);flex-wrap:wrap}
+  .rv-grid{display:grid;grid-template-columns:1.45fr repeat(5,1fr);gap:6px;font-size:var(--text-xs);align-items:center;min-width:280px}
+  .rv-lbl{color:#94A3B8;font-weight:var(--weight-semibold);text-align:center}
+  .rv-name{color:#F1F5F9;font-weight:var(--weight-semibold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rv-cell{text-align:center;padding:7px 2px;border-radius:var(--radius-xs);font-weight:var(--weight-bold);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .rv-prs{background:#047857;color:#FFFFFF}
+  .rv-flg{background:#334155;color:#E2E8F0}
+  .rv-flt{background:#B91C1C;color:#FFFFFF}
+  .rv-fer{background:#0369A1;color:#FFFFFF}
+  .rv-he{background:#B45309;color:#FFFFFF}
+  .rv-foot{font-size:var(--text-xs);color:#CBD5E1;border-top:1px solid rgba(255,255,255,.14);padding-top:var(--space-3);display:flex;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap}
 
-/* Roster schematic (Slide 7) */
-.roster-visual{background:var(--navy);color:#fff;border-radius:10px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
-.rv-head{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:10px;gap:8px;flex-wrap:wrap}
-.rv-grid{display:grid;grid-template-columns:1.45fr repeat(5,1fr);gap:6px;font-size:.78rem;align-items:center}
-.rv-lbl{color:#94a3b8;font-weight:600;text-align:center}
-.rv-name{color:#f1f5f9;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rv-cell{text-align:center;padding:7px 2px;border-radius:5px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.rv-prs{background:#15803d;color:#fff}
-.rv-flg{background:#334155;color:#e2e8f0}
-.rv-flt{background:#b91c1c;color:#fff}
-.rv-fer{background:#0284c7;color:#fff}
-.rv-he{background:#d97706;color:#fff}
-.rv-foot{font-size:.8rem;color:#cbd5e1;border-top:1px solid rgba(255,255,255,.14);padding-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .excel-preview{background:var(--surface-soft);border:var(--border-default);border-radius:var(--radius-md);padding:var(--space-5);display:flex;flex-direction:column;justify-content:center;gap:var(--space-3)}
+  .ex-item{background:var(--surface);border:var(--border-default);border-radius:var(--radius-sm);padding:var(--space-3) var(--space-4)}
+  .ex-item .ex-type{font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--accent-text);margin-bottom:4px}
+  .ex-item .ex-out{font-size:var(--text-md);color:var(--ink);font-weight:var(--weight-semibold)}
+  .ex-item .ex-why{font-size:var(--text-xs);color:var(--muted);margin-top:3px}
 
-/* Excel HE comment preview box (Slide 8) */
-.excel-preview{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:14px}
-.ex-item{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
-.ex-item .ex-type{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:4px}
-.ex-item .ex-out{font-size:.92rem;color:var(--navy);font-weight:600}
-.ex-item .ex-why{font-size:.8rem;color:var(--muted);margin-top:3px}
+  .slide-dark{background:var(--navy-900);color:#FFFFFF;border-color:var(--navy-900)}
+  .slide-dark h2{color:#FFFFFF}
+  .slide-dark .kicker,.slide-dark .lead{color:#CBD5E1}
+  .slide-dark .e360-btn-secondary{background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,.34)}
+  .slide-dark .e360-btn-secondary:hover:not(:disabled){background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.55)}
 
-/* FAQ grid (Slide 10) */
-.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 34px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16)}
-.faq-item h3{font-size:.98rem;color:#fff;margin-bottom:4px}
-.faq-item p{margin:0;font-size:.9rem;color:#cbd5e1;line-height:1.5}
+  .faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-5) var(--space-8);margin-top:var(--space-6);padding-top:var(--space-5);border-top:1px solid rgba(255,255,255,.16)}
+  .faq-item h3{margin:0 0 4px;font-size:var(--text-base);font-weight:var(--weight-semibold);color:#FFFFFF}
+  .faq-item p{margin:0;font-size:var(--text-md);color:#CBD5E1;line-height:var(--leading-normal)}
 
-/* Final CTA dark slide */
-.slide-dark{background:var(--navy);color:#fff;border-color:var(--navy)}
-.slide-dark h2{color:#fff}
-.slide-dark .kicker,.slide-dark .lead{color:#cbd5e1}
-.slide-dark .btn-secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.32)}
-.slide-dark .btn-secondary:hover{background:rgba(255,255,255,.1)}
+  .deck-controls{max-width:var(--container-lg);margin:0 auto var(--space-8);padding:0 var(--space-6);width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}
+  .deck-counter{font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--muted);font-variant-numeric:tabular-nums}
+  .deck-dots{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .deck-dots button{min-width:34px;height:34px;padding:0 6px;border-radius:var(--radius-sm);border:var(--border-default);background:var(--surface);color:var(--muted);font-family:var(--font-sans);font-size:var(--text-xs);font-weight:var(--weight-bold);font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard)}
+  .deck-dots button:hover{color:var(--ink);background:var(--hover-surface)}
+  .deck-dots button.active{background:var(--accent);color:#FFFFFF;border-color:var(--accent)}
+  .deck-btns{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
 
-/* Controls below deck */
-.deck-controls{max-width:1200px;margin:0 auto 24px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.deck-counter{font-size:.88rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
-.deck-dots{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.deck-dots button{min-width:34px;height:34px;padding:0 6px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
-.deck-dots button:hover{color:var(--navy);background:var(--soft)}
-.deck-dots button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.deck-btns{display:flex;align-items:center;gap:10px}
-.deck-footer{max-width:1200px;margin:0 auto 36px;padding:16px 24px 0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
-.deck-footer a{color:var(--accent);text-decoration:none;font-weight:600}
-.deck-footer a:hover{text-decoration:underline}
-
-@media(max-width:960px){
-  .slide{padding:26px 20px;min-height:auto}
-  .split,.split.reverse{grid-template-columns:1fr;gap:22px}
-  .meta-strip{grid-template-columns:repeat(2,1fr)}
-  .bento{grid-template-columns:1fr}
-  .bento-cell.wide{grid-column:span 1}
-  .map-grid,.faq-grid{grid-template-columns:1fr}
-  .map-item{grid-template-columns:1fr;gap:3px}
-  .topbar-inner{padding:10px 16px;gap:12px}
-  .topnav{display:none}
-  .stage,.deck-controls,.deck-footer{padding-left:16px;padding-right:16px}
-}
-@media print{
-  @page{size:landscape;margin:10mm}
-  body{background:#fff}
-  .topbar,.progress-track,.deck-controls,.deck-footer{display:none!important}
-  .stage{max-width:none;margin:0;padding:0}
-  .slide{display:flex!important;flex-direction:column;justify-content:space-between;page-break-after:always;border:1px solid #d8e2ec;min-height:178mm;margin:0 0 8mm;padding:26px;animation:none}
-  .slide:last-child{page-break-after:auto}
-  .slide-dark,.roster-visual,.rv-cell,.sheet-table th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
+  @media(max-width:959px){
+    .slide{padding:var(--space-6) var(--space-5);min-height:auto}
+    .split,.split.reverse{grid-template-columns:1fr;gap:var(--space-5)}
+    .meta-strip{grid-template-columns:repeat(2,1fr)}
+    .bento{grid-template-columns:1fr}
+    .bento-cell.wide{grid-column:span 1}
+    .map-grid,.faq-grid{grid-template-columns:1fr}
+    .map-item{grid-template-columns:1fr;gap:2px}
+    .deck-stage,.deck-controls{padding-left:var(--space-4);padding-right:var(--space-4)}
+  }
+  @media(max-width:639px){
+    .deck-controls{justify-content:center;text-align:center}
+    .deck-dots{justify-content:center}
+    .deck-btns{width:100%;justify-content:center}
+    .slide{padding:var(--space-5) var(--space-4)}
+  }
+  @media(max-width:380px){
+    .meta-strip{grid-template-columns:1fr}
+  }
+  @media print{
+    @page{size:landscape;margin:10mm}
+    body.e360-public{background:#FFFFFF}
+    .e360-pub-header,.e360-pub-footer,.deck-subnav,.progress-track,.deck-controls{display:none!important}
+    .deck-stage{max-width:none;margin:0;padding:0}
+    .slide{display:flex!important;flex-direction:column;justify-content:space-between;page-break-after:always;border:1px solid #DCE4EC;min-height:178mm;margin:0 0 8mm;padding:24px;animation:none;box-shadow:none}
+    .slide:last-child{page-break-after:auto}
+    .slide-dark,.roster-visual,.rv-cell,.e360-table th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
 </style>
 </head>
-<body>
+<body class="e360-public">
+<div id="e360-header"></div>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a href="./index.html" class="brand">Escala<em>360</em></a>
-    <nav class="topnav" aria-label="Navegação da apresentação">
-      <button type="button" data-go="0" class="active">Início</button>
-      <button type="button" data-go="1">Público</button>
-      <button type="button" data-go="2">Abas e funções</button>
-      <button type="button" data-go="4">Guia inicial</button>
-      <button type="button" data-go="9">Dúvidas</button>
-    </nav>
-    <a href="./index.html" class="btn-primary">Abrir aplicativo</a>
+<main id="main-content" class="deck-stage">
+  <div class="deck-subnav" aria-label="Atalhos da apresentação">
+    <button type="button" data-go="0" class="active">Início</button>
+    <button type="button" data-go="1">Público-alvo</button>
+    <button type="button" data-go="2">Abas e funções</button>
+    <button type="button" data-go="4">Guia inicial (Passos 1–15)</button>
+    <button type="button" data-go="9">Dúvidas rápidas</button>
   </div>
-</header>
 
-<main class="stage">
   <div class="progress-track" aria-hidden="true"><div id="prog" class="progress-fill"></div></div>
 
   <!-- SLIDE 1: CAPA -->
   <section class="slide active" data-slide="0" aria-label="Slide 1 de 10: Capa">
     <div class="split">
       <div class="split-text">
-        <div class="kicker">Apresentação e guia completo<span class="sep">·</span>Versão 6.52<span class="sep">·</span>10 slides</div>
+        <div class="kicker">Apresentação e guia completo<span class="sep">·</span>Versão <span id="deck-ver">6.53</span><span class="sep">·</span>10 slides</div>
         <h1>Gestão de escalas, efetivo e horas extras direto no celular ou PC.</h1>
         <p class="lead">Este guia apresenta o Escala360 e ensina passo a passo — do primeiro acesso ao fechamento da medição em Excel — como qualquer pessoa nova pode usar o aplicativo com segurança desde o primeiro dia.</p>
         <div class="cta-row">
-          <button type="button" class="btn-accent" id="btn-start">Começar apresentação</button>
-          <button type="button" class="btn-secondary" id="btn-print-hero">Salvar guia em PDF</button>
+          <button type="button" class="e360-btn e360-btn-accent" id="btn-start">Começar apresentação</button>
+          <button type="button" class="e360-btn e360-btn-secondary" id="btn-print-hero">Salvar guia em PDF</button>
         </div>
       </div>
       <div class="media-frame">
@@ -218,7 +174,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <div class="meta-strip">
       <div class="meta-item"><strong>6x3, 4x4 e ADM</strong><span>Escalas projetadas automaticamente</span></div>
       <div class="meta-item"><strong>Funciona offline</strong><span>Use mesmo sem sinal de internet</span></div>
-      <div class="meta-item"><strong>Excel com comentários</strong><span>Fechamento -16 a -15 pronto</span></div>
+      <div class="meta-item"><strong>Excel com comentários</strong><span>Fechamento 16 a 15 pronto</span></div>
       <div class="meta-item"><strong>Nuvem e 3 cópias</strong><span>Compartilhe com sua equipe</span></div>
     </div>
   </section>
@@ -251,12 +207,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
       <p class="lead">Se é a sua primeira vez no Escala360, este mapa rápido mostra a função de cada aba para você se localizar em segundos.</p>
       <div class="map-grid">
         <div class="map-item"><strong>Escala</strong><span>Mostra quem está trabalhando, de folga, de férias ou ausente no dia selecionado. É a tela do dia a dia para lançar ocorrências.</span></div>
-        <div class="map-item"><strong>Mensal</strong><span>Exibe a grade completa do ciclo de medição (-16 a -15) com todos os colaboradores, totais de presença, faltas e horas extras.</span></div>
+        <div class="map-item"><strong>Mensal</strong><span>Exibe a grade completa do ciclo de medição (16 a 15) com todos os colaboradores, totais de presença, faltas e horas extras.</span></div>
         <div class="map-item"><strong>Dashboard</strong><span>Gráficos de presença, absenteísmo, distribuição por turno e lista de alertas de cobertura para reuniões e acompanhamento.</span></div>
         <div class="map-item"><strong>Cadastro</strong><span>Lista de colaboradores. Aqui você inclui pessoas novas, altera função/escala, inativa desligados ou consulta lançamentos individuais.</span></div>
         <div class="map-item"><strong>Feriados</strong><span>Cadastro de feriados e pontes. Define automaticamente folga do ADM e previsão de HE 100% para equipes em turno.</span></div>
         <div class="map-item"><strong>Backup</strong><span>Exportação do Excel (.xlsx), planilhas CSV, importação de modelos, backup local (JSON) e até 3 cópias na nuvem por unidade.</span></div>
-        <div class="map-item"><strong>Painel de Controle</strong><span>Nome da unidade, como quer ser chamado, tema claro/noturno, regras CLT, login na nuvem, convites da equipe e botão de atualização.</span></div>
+        <div class="map-item"><strong>Painel de Controle</strong><span>Nome da unidade, como quer ser chamado, tema claro/noturno, regras CLT, login na nuvem, convites da equipe, conexão Google Drive (admin) e botão de atualização.</span></div>
         <div class="map-item"><strong>Navegação mobile</strong><span>No celular, as abas ficam fixas na barra inferior (ou no menu superior retrátil, se preferir alterar no Painel de Controle).</span></div>
       </div>
     </div>
@@ -267,7 +223,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   <section class="slide" data-slide="3" aria-label="Slide 4 de 10: Principais funcionalidades">
     <div>
       <div class="kicker">Slide 4 de 10<span class="sep">·</span>Principais funcionalidades</div>
-      <h2>Os seis recursos que facilitam a rotina operacional.</h2>
+      <h2>Os recursos centrais que facilitam a rotina operacional.</h2>
       <div class="bento">
         <div class="bento-cell wide">
           <div class="bento-idx">01. Projeção automática de escalas</div>
@@ -296,17 +252,17 @@ button:disabled{opacity:.45;cursor:not-allowed}
         </div>
       </div>
     </div>
-    <div class="kicker" style="margin:18px 0 0">Extras incluídos: tema claro e noturno<span class="sep">·</span>Atualização em 1 toque no Painel<span class="sep">·</span>Botão para compartilhar o link do app</div>
+    <div class="kicker" style="margin:var(--space-4) 0 0">Extras incluídos: tema claro e noturno<span class="sep">·</span>Atualização no Painel<span class="sep">·</span>Botão para compartilhar o link do app</div>
   </section>
 
-  <!-- SLIDE 5: PASSO A PASSO 1-3 (PRIMEIRO ACESSO) -->
+  <!-- SLIDE 5: PASSO A PASSO 1-3 -->
   <section class="slide" data-slide="4" aria-label="Slide 5 de 10: Primeiro acesso">
     <div class="split">
       <div class="split-text">
         <div class="kicker">Slide 5 de 10<span class="sep">·</span>Passo a passo · Parte 1 de 5 · Primeiro acesso</div>
         <h2>Configure o aplicativo pela primeira vez.</h2>
         <div class="num-list">
-          <div class="num-row"><span class="num-idx">01.</span><div><h3>Abra e instale no aparelho</h3><p>No <strong>Chrome (Android/PC)</strong> toque no menu ⋮ e em <em>Instalar aplicativo</em>. No <strong>Safari (iPhone)</strong> toque em <em>Compartilhar</em> e depois em <em>Adicionar à Tela de Início</em>. Isso permite usar sem internet.</p></div></div>
+          <div class="num-row"><span class="num-idx">01.</span><div><h3>Abra e instale no aparelho</h3><p>No <strong>Chrome (Android/PC)</strong> toque no menu e em <em>Instalar aplicativo</em>. No <strong>Safari (iPhone)</strong> toque em <em>Compartilhar</em> e depois em <em>Adicionar à Tela de Início</em>. Isso permite usar sem internet.</p></div></div>
           <div class="num-row"><span class="num-idx">02.</span><div><h3>Personalize o Painel de Controle</h3><p>Preencha <strong>Empresa ou unidade</strong> (ex.: Almoxarifado Central) para sair nos relatórios e <strong>Como quer ser chamado</strong> (ex.: Marco). Se quiser, ative o <em>Tema noturno</em> e escolha o setor padrão deste aparelho.</p></div></div>
           <div class="num-row"><span class="num-idx">03.</span><div><h3>Escolha entre Supervisão e Gestão</h3><p>Com <em>Consulta de outras equipes</em> desligada, o app foca apenas no seu setor. Ligada (Modo Gestão), libera todos os setores na Escala e na Medição.</p></div></div>
         </div>
@@ -319,13 +275,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
     </div>
   </section>
 
-  <!-- SLIDE 6: PASSO A PASSO 4-6 (CADASTRANDO EQUIPE E FERIADOS) -->
+  <!-- SLIDE 6: PASSO A PASSO 4-6 -->
   <section class="slide" data-slide="5" aria-label="Slide 6 de 10: Cadastro e feriados">
     <div class="split reverse">
       <div class="sheet-box" aria-label="Exemplo de colunas aceitas na importação de colaboradores">
         <div class="sheet-cap">Modelo aceito na importação de equipe (.xlsx ou .csv)</div>
-        <div class="sheet-wrap">
-          <table class="sheet-table">
+        <div class="e360-table-wrap">
+          <table class="e360-table" style="min-width:440px">
             <thead>
               <tr><th>Matrícula</th><th>Nome</th><th>Letra</th><th>Escala</th><th>Função</th><th>Setor</th></tr>
             </thead>
@@ -350,7 +306,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
     </div>
   </section>
 
-  <!-- SLIDE 7: PASSO A PASSO 7-9 (ROTINA DIÁRIA) -->
+  <!-- SLIDE 7: PASSO A PASSO 7-9 -->
   <section class="slide" data-slide="6" aria-label="Slide 7 de 10: Rotina diária">
     <div class="split">
       <div class="split-text">
@@ -363,7 +319,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
         </div>
       </div>
       <div class="roster-visual" aria-label="Exemplo ilustrativo da grade de escalas do Escala360">
-        <div class="rv-head"><strong>Escala Mensal · Exemplo visual</strong><span>Ciclo -16 a -15</span></div>
+        <div class="rv-head"><strong>Escala Mensal · Exemplo visual</strong><span>Ciclo 16 a 15</span></div>
         <div class="rv-grid">
           <div class="rv-lbl" style="text-align:left">Colaborador</div>
           <div class="rv-lbl">Seg</div><div class="rv-lbl">Ter</div><div class="rv-lbl">Qua</div><div class="rv-lbl">Qui</div><div class="rv-lbl">Sex</div>
@@ -385,7 +341,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
     </div>
   </section>
 
-  <!-- SLIDE 8: PASSO A PASSO 10-12 (HE MANUAL, DASHBOARD E EXCEL) -->
+  <!-- SLIDE 8: PASSO A PASSO 10-12 -->
   <section class="slide" data-slide="7" aria-label="Slide 8 de 10: HE manual e Excel">
     <div class="split reverse">
       <div class="excel-preview" aria-label="Exemplo de como o comentário de HE manual aparece no Excel">
@@ -408,13 +364,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
         <div class="num-list">
           <div class="num-row"><span class="num-idx">10.</span><div><h3>Lance Hora Extra manual com justificativa</h3><p>Informe data, tipo (extensão, cobertura, atividade extra ou convocação na folga), tempo e observação. Escolha se deseja incluir o tempo junto ao texto no comentário do Excel.</p></div></div>
           <div class="num-row"><span class="num-idx">11.</span><div><h3>Revise o mês em Mensal e Dashboard</h3><p>Antes de fechar, confira se há alertas de cobertura, faltas sem justificativa ou colaboradores acima do limite mensal de HE configurado no Painel.</p></div></div>
-          <div class="num-row"><span class="num-idx">12.</span><div><h3>Exporte o Excel da medição (-16 a -15)</h3><p>Vá em <strong>Backup → Fechamento da medição (Excel)</strong>, escolha o mês e baixe ou compartilhe o arquivo <code>.xlsx</code> com as abas <em>Medição</em>, <em>Resumo HE</em> e <em>Lançamentos HE</em> já prontas.</p></div></div>
+          <div class="num-row"><span class="num-idx">12.</span><div><h3>Exporte o Excel da medição (16 a 15)</h3><p>Vá em <strong>Backup → Fechamento da medição (Excel)</strong>, escolha o mês e baixe ou compartilhe o arquivo <code>.xlsx</code> com as abas <em>Medição</em>, <em>Resumo HE</em> e <em>Lançamentos HE</em> já prontas.</p></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 9: PASSO A PASSO 13-15 (NUVEM, EQUIPE E BACKUPS) -->
+  <!-- SLIDE 9: PASSO A PASSO 13-15 -->
   <section class="slide" data-slide="8" aria-label="Slide 9 de 10: Nuvem e backups">
     <div class="split">
       <div class="split-text">
@@ -440,8 +396,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
       <h2>Pronto para rodar sua escala com mais tranquilidade.</h2>
       <p class="lead">Respostas diretas para as perguntas mais comuns no primeiro dia de uso do Escala360.</p>
       <div class="cta-row">
-        <a href="./index.html" class="btn-accent">Abrir o Escala360</a>
-        <button type="button" class="btn-secondary" id="btn-print-end">Imprimir / Salvar guia em PDF</button>
+        <a href="./index.html" class="e360-btn e360-btn-accent">Abrir o Escala360</a>
+        <button type="button" class="e360-btn e360-btn-secondary" id="btn-print-end">Imprimir / Salvar guia em PDF</button>
+        <a href="./ajuda.html" class="e360-btn e360-btn-secondary">Ver manual completo</a>
       </div>
     </div>
     <div class="faq-grid">
@@ -469,76 +426,89 @@ button:disabled{opacity:.45;cursor:not-allowed}
   <span class="deck-counter" id="deck-counter">Slide 1 de 10</span>
   <div class="deck-dots" id="deck-dots" role="tablist" aria-label="Ir para o slide"></div>
   <div class="deck-btns">
-    <button type="button" class="btn-secondary" id="btn-prev" disabled>Anterior</button>
-    <button type="button" class="btn-primary" id="btn-next">Próximo</button>
+    <button type="button" class="e360-btn e360-btn-secondary" id="btn-prev" disabled>Anterior</button>
+    <button type="button" class="e360-btn e360-btn-primary" id="btn-next">Próximo</button>
   </div>
 </div>
 
-<footer class="deck-footer">
-  <span>Escala360 · Apresentação e guia de uso · Versão 6.52</span>
-  <span><a href="./index.html">Aplicativo</a> · <a href="./privacidade.html">Privacidade</a> · <a href="./termos.html">Termos</a></span>
-</footer>
+<div id="e360-footer"></div>
 
+<script src="./assets/data/institucional.js"></script>
+<script src="./assets/js/institutional.js"></script>
 <script>
-(()=>{
-  const slides=[...document.querySelectorAll('.slide')];
-  const navBtns=[...document.querySelectorAll('.topnav button[data-go]')];
-  const dotsWrap=document.getElementById('deck-dots');
-  const prevBtn=document.getElementById('btn-prev');
-  const nextBtn=document.getElementById('btn-next');
-  const counter=document.getElementById('deck-counter');
-  const prog=document.getElementById('prog');
-  const dotBtns=slides.map((_,idx)=>{
-    const b=document.createElement('button');
-    b.type='button';
-    b.textContent=String(idx+1).padStart(2,'0');
-    b.setAttribute('role','tab');
-    b.setAttribute('aria-label',`Ir para o slide ${idx+1}`);
-    b.addEventListener('click',()=>show(idx));
+(() => {
+  window.ESCALA360_UI.mountShell('apresentacao');
+  document.getElementById('deck-ver').textContent = window.ESCALA360_INSTITUCIONAL.APP_META.version;
+
+  const slides = [...document.querySelectorAll('.slide')];
+  const navBtns = [...document.querySelectorAll('.deck-subnav button[data-go]')];
+  const dotsWrap = document.getElementById('deck-dots');
+  const prevBtn = document.getElementById('btn-prev');
+  const nextBtn = document.getElementById('btn-next');
+  const counter = document.getElementById('deck-counter');
+  const prog = document.getElementById('prog');
+
+  const dotBtns = slides.map((_, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = String(idx + 1).padStart(2, '0');
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', `Ir para o slide ${idx + 1}`);
+    b.addEventListener('click', () => show(idx));
     dotsWrap.appendChild(b);
     return b;
   });
-  let cur=0;
-  function show(i){
-    cur=Math.max(0,Math.min(slides.length-1,i));
-    slides.forEach((s,idx)=>s.classList.toggle('active',idx===cur));
-    dotBtns.forEach((b,idx)=>{
-      b.classList.toggle('active',idx===cur);
-      b.setAttribute('aria-selected',idx===cur?'true':'false');
+
+  let cur = 0;
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+    dotBtns.forEach((b, idx) => {
+      b.classList.toggle('active', idx === cur);
+      b.setAttribute('aria-selected', idx === cur ? 'true' : 'false');
     });
-    counter.textContent=`Slide ${cur+1} de ${slides.length}`;
-    prog.style.width=`${((cur+1)/slides.length)*100}%`;
-    prevBtn.disabled=cur===0;
-    nextBtn.disabled=cur===slides.length-1;
-    nextBtn.textContent=cur===slides.length-1?'Fim':'Próximo';
-    navBtns.forEach(b=>{
-      const g=Number(b.dataset.go);
-      const active=(g===0&&cur===0)||(g===1&&cur===1)||(g===2&&(cur===2||cur===3))||(g===4&&cur>=4&&cur<=8)||(g===9&&cur===9);
-      b.classList.toggle('active',active);
+    counter.textContent = `Slide ${cur + 1} de ${slides.length}`;
+    prog.style.width = `${((cur + 1) / slides.length) * 100}%`;
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === slides.length - 1;
+    nextBtn.textContent = cur === slides.length - 1 ? 'Fim' : 'Próximo';
+    navBtns.forEach(b => {
+      const g = Number(b.dataset.go);
+      const active = (g === 0 && cur === 0) || (g === 1 && cur === 1) || (g === 2 && (cur === 2 || cur === 3)) || (g === 4 && cur >= 4 && cur <= 8) || (g === 9 && cur === 9);
+      b.classList.toggle('active', active);
     });
-    window.scrollTo({top:0,behavior:'smooth'});
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  prevBtn.addEventListener('click',()=>show(cur-1));
-  nextBtn.addEventListener('click',()=>show(cur+1));
-  document.getElementById('btn-start')?.addEventListener('click',()=>show(1));
-  document.getElementById('btn-print-hero')?.addEventListener('click',()=>window.print());
-  document.getElementById('btn-print-end')?.addEventListener('click',()=>window.print());
-  navBtns.forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.go))));
-  document.addEventListener('keydown',e=>{
-    if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
-    if(e.key==='ArrowRight'||e.key==='PageDown')show(cur+1);
-    else if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1);
-    else if(e.key==='Home')show(0);
-    else if(e.key==='End')show(slides.length-1);
+
+  prevBtn.addEventListener('click', () => show(cur - 1));
+  nextBtn.addEventListener('click', () => show(cur + 1));
+  document.getElementById('btn-start')?.addEventListener('click', () => show(1));
+  document.getElementById('btn-print-hero')?.addEventListener('click', () => window.print());
+  document.getElementById('btn-print-end')?.addEventListener('click', () => window.print());
+  navBtns.forEach(b => b.addEventListener('click', () => show(Number(b.dataset.go))));
+
+  document.addEventListener('keydown', e => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') show(cur + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(cur - 1);
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
   });
-  let sx=0,sy=0;
-  const stage=document.querySelector('.stage');
-  stage?.addEventListener('touchstart',e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
-  stage?.addEventListener('touchend',e=>{
-    if(!e.changedTouches.length)return;
-    const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
-    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?show(cur+1):show(cur-1)}
-  },{passive:true});
+
+  let sx = 0, sy = 0;
+  const stage = document.querySelector('.deck-stage');
+  stage?.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+  }, { passive: true });
+  stage?.addEventListener('touchend', e => {
+    if (!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      dx < 0 ? show(cur + 1) : show(cur - 1);
+    }
+  }, { passive: true });
+
   show(0);
 })();
 </script>

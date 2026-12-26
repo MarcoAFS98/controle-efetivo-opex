@@ -1,0 +1,345 @@
+/* ==========================================================================
+   Escala360 — Design System Tokens
+   Identidade oficial: Corporativo Moderno
+   Compatibilidade: CSS3 puro (sem pré-processador, sem Tailwind, sem bundler)
+   Temas: claro (padrão) e noturno ([data-theme="dark"])
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* ----------------------------------------------------------------------
+     1. Paleta institucional (Azul-marinho e Azul-petróleo)
+     ---------------------------------------------------------------------- */
+  --navy-950: #071426;
+  --navy-900: #0B1F3A; /* Cor institucional principal */
+  --navy-800: #122C4F;
+  --navy-700: #1A3B66;
+  --navy-600: #254D80;
+  --navy-100: #E6ECF4;
+  --navy-50:  #F2F5F9;
+
+  --teal-800: #08444D;
+  --teal-700: #0A5863; /* Hover / pressed */
+  --teal-600: #0E6F7C; /* Destaque institucional principal */
+  --teal-500: #148A99;
+  --teal-400: #2AA3B3;
+  --teal-200: #B4D9DF;
+  --teal-100: #D8ECEF;
+  --teal-50:  #EAF4F5;
+
+  /* ----------------------------------------------------------------------
+     2. Aliases semânticos de marca e superfícies (60-30-10)
+     ---------------------------------------------------------------------- */
+  --shell-bg: #0B1F3A;
+  --shell-bg-elevated: #122C4F;
+  --shell-border: rgba(255, 255, 255, 0.12);
+  --shell-ink: #FFFFFF;
+  --shell-ink-muted: #CBD5E1;
+  --shell-accent: #5CC8D7; /* Destaque legível sobre azul-marinho */
+
+  --brand: var(--navy-900);
+  --brand-hover: var(--navy-800);
+  --accent: var(--teal-600);
+  --accent-hover: var(--teal-700);
+  --accent-active: var(--teal-800);
+  --accent-text: var(--teal-600);
+  --accent-on: #FFFFFF;
+  --accent-soft: var(--teal-50);
+  --accent-soft-border: var(--teal-200);
+
+  /* Superfícies neutras */
+  --bg: #F3F6F9;            /* Fundo principal */
+  --surface: #FFFFFF;       /* Cards, tabelas, modais */
+  --surface-soft: #F8FAFC;  /* Campos, cabeçalhos de tabela, hover leve */
+  --surface-sunken: #EBF0F5;/* Controles segmentados / áreas recuadas */
+  --surface-overlay: rgba(11, 31, 58, 0.48);
+
+  /* Tipografia neutra */
+  --ink: #0F1C2E;           /* Texto principal (AAA sobre #FFFFFF) */
+  --ink-2: #334155;         /* Texto secundário */
+  --muted: #526277;         /* Metadados e legendas (AA sobre #FFFFFF e #F3F6F9) */
+  --ink-inverse: #FFFFFF;
+
+  /* Bordas e divisórias hairline */
+  --line: #DCE4EC;
+  --line-strong: #C3CFD9;
+  --line-subtle: #E8EEF4;
+  --border-width: 1px;
+  --border-default: 1px solid var(--line);
+  --border-strong: 1px solid var(--line-strong);
+
+  /* ----------------------------------------------------------------------
+     3. Cores semânticas de escala e feedback
+        Sempre acompanhadas de rótulo textual (acessibilidade daltônica)
+     ---------------------------------------------------------------------- */
+  /* PRS — Presente */
+  --prs: #059669;
+  --prs-ink: #047857;
+  --prs-bg: #ECFDF5;
+  --prs-border: #A7F3D0;
+
+  /* FLG — Folga */
+  --flg: #6D28D9;
+  --flg-ink: #5B21B6;
+  --flg-bg: #F5F3FF;
+  --flg-border: #DDD6FE;
+
+  /* FLT — Falta */
+  --flt: #DC2626;
+  --flt-ink: #B91C1C;
+  --flt-bg: #FEF2F2;
+  --flt-border: #FECACA;
+
+  /* FER — Férias */
+  --fer: #0284C7;
+  --fer-ink: #0369A1;
+  --fer-bg: #F0F9FF;
+  --fer-border: #BAE6FD;
+
+  /* A confirmar / neutro */
+  --unk: #475569;
+  --unk-ink: #334155;
+  --unk-bg: #F1F5F9;
+  --unk-border: #CBD5E1;
+
+  /* Feedback geral (HE, alertas e avisos) */
+  --info: #0E6F7C;
+  --info-ink: #0A5863;
+  --info-bg: #EAF4F5;
+  --info-border: #B4D9DF;
+
+  --success: #059669;
+  --success-ink: #047857;
+  --success-bg: #ECFDF5;
+  --success-border: #A7F3D0;
+
+  --warning: #D97706;
+  --warning-ink: #92400E;
+  --warning-bg: #FFFBEB;
+  --warning-border: #FDE68A;
+
+  --danger: #DC2626;
+  --danger-ink: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+
+  /* ----------------------------------------------------------------------
+     4. Tipografia — Inter (com fallback de sistema para uso offline)
+     ---------------------------------------------------------------------- */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  /* Escala tipográfica */
+  --text-xs:   0.75rem;   /* 12px — metadados, rótulos de tabela */
+  --text-sm:   0.8125rem; /* 13px — legendas, labels compactos */
+  --text-md:   0.875rem;  /* 14px — controles, botões, tabelas */
+  --text-base: 0.9375rem; /* 15px — corpo operacional */
+  --text-lg:   1rem;      /* 16px — corpo institucional */
+  --text-xl:   1.125rem;  /* 18px — subtítulos e títulos de seção */
+  --text-2xl:  1.375rem;  /* 22px — títulos de página interna */
+  --text-3xl:  1.75rem;   /* 28px — títulos de página pública */
+  --text-4xl:  clamp(2rem, 3.2vw, 2.75rem); /* Hero institucional */
+
+  /* Pesos */
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+  --weight-extrabold:800;
+
+  /* Entrelinhas */
+  --leading-tight:   1.15;
+  --leading-snug:    1.3;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.65;
+
+  /* Espaçamento de letras */
+  --tracking-tight:  -0.025em;
+  --tracking-snug:   -0.015em;
+  --tracking-normal:  0em;
+  --tracking-wide:    0.02em;
+
+  /* ----------------------------------------------------------------------
+     5. Espaçamentos (grade base de 4px)
+     ---------------------------------------------------------------------- */
+  --space-0:  0;
+  --space-1:  0.25rem;  /* 4px */
+  --space-2:  0.5rem;   /* 8px */
+  --space-3:  0.75rem;  /* 12px */
+  --space-4:  1rem;     /* 16px */
+  --space-5:  1.25rem;  /* 20px */
+  --space-6:  1.5rem;   /* 24px */
+  --space-8:  2rem;     /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+
+  /* ----------------------------------------------------------------------
+     6. Raios de borda (contidos e consistentes)
+     ---------------------------------------------------------------------- */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   10px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-full: 9999px;
+
+  /* ----------------------------------------------------------------------
+     7. Sombras (discretas, estilo software empresarial)
+     ---------------------------------------------------------------------- */
+  --shadow-none: none;
+  --shadow-xs:   0 1px 2px rgba(11, 31, 58, 0.04);
+  --shadow-sm:   0 1px 3px rgba(11, 31, 58, 0.06), 0 1px 2px rgba(11, 31, 58, 0.03);
+  --shadow-md:   0 6px 16px rgba(11, 31, 58, 0.08), 0 2px 4px rgba(11, 31, 58, 0.04);
+  --shadow-lg:   0 16px 36px rgba(11, 31, 58, 0.14);
+
+  /* ----------------------------------------------------------------------
+     8. Estados de interação, foco e movimento (<= 200ms)
+     ---------------------------------------------------------------------- */
+  --focus-ring: 0 0 0 3px rgba(14, 111, 124, 0.22);
+  --focus-outline: 2px solid var(--accent);
+  --disabled-opacity: 0.55;
+  --hover-surface: #F1F5F9;
+
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+
+  /* ----------------------------------------------------------------------
+     9. Layout, touch targets, camadas (z-index) e breakpoints (referência)
+        CSS Custom Properties não funcionam em @media; use os valores abaixo
+        como guia único:
+          --bp-sm: 640px  (mobile amplo)
+          --bp-md: 768px  (tablet retrato)
+          --bp-lg: 960px  (desktop / sidebar)
+          --bp-xl: 1200px (container institucional)
+          --bp-2xl: 1440px (referência desktop)
+     ---------------------------------------------------------------------- */
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 960px;
+  --bp-xl: 1200px;
+
+  --container-sm: 820px;   /* Leitura de documentos institucionais */
+  --container-md: 1040px;  /* Seções de conteúdo e formulários */
+  --container-lg: 1200px;  /* Páginas públicas amplas */
+  --container-app: 1360px; /* Workspace interno */
+  --sidebar-w: 252px;
+  --topbar-h: 60px;
+
+  --control-h-sm: 36px;
+  --control-h-md: 40px;
+  --control-h-lg: 44px;    /* Alvo de toque mínimo no mobile */
+
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-drawer: 40;
+  --z-modal: 60;
+  --z-toast: 80;
+}
+
+/* ==========================================================================
+   Tema noturno ([data-theme="dark"])
+   Pares completos de superfície, texto e borda (zero hacks com !important)
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --shell-bg: #07101C;
+  --shell-bg-elevated: #0E1B2D;
+  --shell-border: rgba(255, 255, 255, 0.08);
+  --shell-ink: #F1F5F9;
+  --shell-ink-muted: #94A3B8;
+  --shell-accent: #5CC8D7;
+
+  --brand: #E2E8F0;
+  --brand-hover: #F8FAFC;
+  --accent: #0E6F7C;           /* Fundo sólido de botão com texto branco (5.7:1) */
+  --accent-hover: #148A99;
+  --accent-active: #0A5863;
+  --accent-text: #5CC8D7;      /* Links e destaques textuais sobre escuro */
+  --accent-on: #FFFFFF;
+  --accent-soft: rgba(92, 200, 215, 0.14);
+  --accent-soft-border: rgba(92, 200, 215, 0.34);
+
+  --bg: #08111E;
+  --surface: #0F1B2D;
+  --surface-soft: #15243A;
+  --surface-sunken: #0B1524;
+  --surface-overlay: rgba(2, 6, 15, 0.72);
+
+  --ink: #F1F5F9;
+  --ink-2: #CBD5E1;
+  --muted: #94A3B8;
+  --ink-inverse: #0B1F3A;
+
+  --line: #21324B;
+  --line-strong: #324869;
+  --line-subtle: #18273E;
+
+  /* Cores semânticas adaptadas ao fundo escuro */
+  --prs: #10B981;
+  --prs-ink: #6EE7B7;
+  --prs-bg: rgba(16, 185, 129, 0.14);
+  --prs-border: rgba(16, 185, 129, 0.34);
+
+  --flg: #8B5CF6;
+  --flg-ink: #C4B5FD;
+  --flg-bg: rgba(139, 92, 246, 0.16);
+  --flg-border: rgba(139, 92, 246, 0.36);
+
+  --flt: #EF4444;
+  --flt-ink: #FCA5A5;
+  --flt-bg: rgba(239, 68, 68, 0.15);
+  --flt-border: rgba(239, 68, 68, 0.36);
+
+  --fer: #0EA5E9;
+  --fer-ink: #7DD3FC;
+  --fer-bg: rgba(14, 165, 233, 0.15);
+  --fer-border: rgba(14, 165, 233, 0.36);
+
+  --unk: #94A3B8;
+  --unk-ink: #CBD5E1;
+  --unk-bg: #1A283F;
+  --unk-border: #324869;
+
+  --info: #5CC8D7;
+  --info-ink: #9DE1EA;
+  --info-bg: rgba(92, 200, 215, 0.13);
+  --info-border: rgba(92, 200, 215, 0.34);
+
+  --success: #10B981;
+  --success-ink: #6EE7B7;
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --success-border: rgba(16, 185, 129, 0.34);
+
+  --warning: #F59E0B;
+  --warning-ink: #FCD34D;
+  --warning-bg: rgba(245, 158, 11, 0.14);
+  --warning-border: rgba(245, 158, 11, 0.35);
+
+  --danger: #EF4444;
+  --danger-ink: #FCA5A5;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  --danger-border: rgba(239, 68, 68, 0.36);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.42);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.46);
+  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.64);
+
+  --focus-ring: 0 0 0 3px rgba(92, 200, 215, 0.28);
+  --focus-outline: 2px solid var(--accent-text);
+  --hover-surface: #18273E;
+}
+
+/* Preferência do sistema para redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}

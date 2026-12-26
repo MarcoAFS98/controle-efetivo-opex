@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1F3A">
+<title>Sobre o sistema · Escala360</title>
+<meta name="description" content="Conheça o Escala360: propósito, público-alvo, funcionamento offline, sincronização em equipe e tecnologias utilizadas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/tokens.css">
+<link rel="stylesheet" href="./assets/css/components.css">
+<link rel="stylesheet" href="./assets/css/public.css">
+<style>
+  .about-list{margin:var(--space-3) 0 0;padding-left:var(--space-5);color:var(--ink-2)}
+  .about-list li{margin-bottom:var(--space-2);line-height:var(--leading-relaxed)}
+  .about-spec{border-top:var(--border-default);margin-top:var(--space-4)}
+  .about-spec-row{display:grid;grid-template-columns:200px 1fr;gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--line-subtle);font-size:var(--text-base)}
+  .about-spec-row strong{color:var(--ink);font-weight:var(--weight-semibold)}
+  .about-spec-row span{color:var(--ink-2)}
+  .about-actions{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-5)}
+  @media(max-width:639px){.about-spec-row{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body class="e360-public">
+<div id="e360-header"></div>
+
+<main id="main-content" class="e360-pub-main">
+  <section class="e360-section">
+    <div class="e360-container" id="about-intro"></div>
+  </section>
+
+  <section class="e360-section">
+    <div class="e360-container e360-grid e360-grid-2" id="about-context"></div>
+  </section>
+
+  <section class="e360-section">
+    <div class="e360-container" id="about-audience"></div>
+  </section>
+
+  <section class="e360-section">
+    <div class="e360-container e360-grid e360-grid-2" id="about-details"></div>
+  </section>
+
+  <section class="e360-section">
+    <div class="e360-container" id="about-tech"></div>
+  </section>
+</main>
+
+<div id="e360-footer"></div>
+
+<script src="./assets/data/institucional.js"></script>
+<script src="./assets/js/institutional.js"></script>
+<script>
+(() => {
+  const { APP_META, ABOUT_SECTIONS: A } = window.ESCALA360_INSTITUCIONAL;
+  const { esc, mountShell } = window.ESCALA360_UI;
+  mountShell('sobre');
+
+  document.getElementById('about-intro').innerHTML = `
+    <p class="e360-meta">Escala360<span class="sep">·</span>Sobre o sistema<span class="sep">·</span>Versão ${esc(APP_META.version)}</p>
+    <h1 class="e360-display">${esc(A.intro.title)}</h1>
+    <p class="e360-subtitle">${esc(A.intro.summary)}</p>
+    <div class="about-actions">
+      <a href="./index.html" class="e360-btn e360-btn-accent">Abrir o Escala360</a>
+      <a href="./funcionalidades.html" class="e360-btn e360-btn-secondary">Ver funcionalidades</a>
+      <a href="./apresentacao.html" class="e360-btn e360-btn-ghost">Guia de uso (10 slides)</a>
+    </div>
+    <div class="e360-grid e360-grid-4" style="margin-top:var(--space-8)">
+      ${A.intro.highlights.map(h => `
+        <div class="e360-kpi">
+          <span class="e360-kpi-label">${esc(h.label)}</span>
+          <span class="e360-kpi-value" style="font-size:var(--text-xl)">${esc(h.value)}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  document.getElementById('about-context').innerHTML = `
+    <div class="e360-card e360-card-pad">
+      <h2 class="e360-section-title" style="font-size:var(--text-xl)">${esc(A.problem.title)}</h2>
+      ${A.problem.paragraphs.map(p => `<p style="color:var(--ink-2);font-size:var(--text-base);margin:var(--space-3) 0 0">${esc(p)}</p>`).join('')}
+    </div>
+    <div class="e360-card e360-card-pad">
+      <h2 class="e360-section-title" style="font-size:var(--text-xl)">${esc(A.objectives.title)}</h2>
+      <ul class="about-list">${A.objectives.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+    </div>
+  `;
+
+  document.getElementById('about-audience').innerHTML = `
+    <h2 class="e360-section-title">${esc(A.audience.title)}</h2>
+    <div class="e360-grid e360-grid-3" style="margin-top:var(--space-5)">
+      ${A.audience.items.map(it => `
+        <div class="e360-card e360-card-pad">
+          <h3 class="e360-card-title">${esc(it.title)}</h3>
+          <p style="color:var(--ink-2);font-size:var(--text-base);margin:var(--space-2) 0 0">${esc(it.text)}</p>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  document.getElementById('about-details').innerHTML = `
+    <div class="e360-card e360-card-pad">
+      <h2 class="e360-section-title" style="font-size:var(--text-xl)">${esc(A.characteristics.title)}</h2>
+      <div style="margin-top:var(--space-3)">
+        ${A.characteristics.items.map(c => `
+          <div style="padding:var(--space-3) 0;border-bottom:1px solid var(--line-subtle)">
+            <strong style="display:block;color:var(--ink);font-size:var(--text-base)">${esc(c.title)}</strong>
+            <span style="color:var(--muted);font-size:var(--text-md)">${esc(c.text)}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="e360-card e360-card-pad">
+      <h2 class="e360-section-title" style="font-size:var(--text-xl)">${esc(A.offlineAndSync.title)}</h2>
+      ${A.offlineAndSync.paragraphs.map(p => `<p style="color:var(--ink-2);font-size:var(--text-base);margin:var(--space-3) 0 0">${esc(p)}</p>`).join('')}
+    </div>
+  `;
+
+  document.getElementById('about-tech').innerHTML = `
+    <div class="e360-card e360-card-pad">
+      <h2 class="e360-section-title" style="font-size:var(--text-xl)">${esc(A.technology.title)}</h2>
+      <div class="about-spec">
+        ${A.technology.items.map(t => `
+          <div class="about-spec-row">
+            <strong>${esc(t.label)}</strong>
+            <span>${esc(t.value)}</span>
+          </div>
+        `).join('')}
+      </div>
+      <p class="e360-hint" style="margin:var(--space-4) 0 0">Contato institucional registrado: <a class="e360-link" href="mailto:${esc(APP_META.contactEmail)}">${esc(APP_META.contactEmail)}</a></p>
+    </div>
+  `;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1F3A">
+<title>Funcionalidades · Escala360</title>
+<meta name="description" content="Lista completa das funcionalidades disponíveis no Escala360 versão 6.53: escalas, colaboradores, ocorrências, HE, medição 16–15, feriados, backup e nuvem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/tokens.css">
+<link rel="stylesheet" href="./assets/css/components.css">
+<link rel="stylesheet" href="./assets/css/public.css">
+<style>
+  .feat-ico{width:38px;height:38px;border-radius:var(--radius-sm);background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;margin-bottom:var(--space-3);border:1px solid var(--accent-soft-border)}
+  .feat-card p{margin:var(--space-2) 0 0;font-size:var(--text-base);color:var(--ink-2);line-height:var(--leading-relaxed)}
+  .status-row{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-4)}
+</style>
+</head>
+<body class="e360-public">
+<div id="e360-header"></div>
+
+<main id="main-content" class="e360-pub-main">
+  <section class="e360-section">
+    <div class="e360-container">
+      <p class="e360-meta">Escala360<span class="sep">·</span>Funcionalidades<span class="sep">·</span>Versão <span id="feat-ver">6.53</span></p>
+      <h1 class="e360-display">Recursos disponíveis na versão atual</h1>
+      <p class="e360-subtitle">Todos os módulos listados abaixo correspondem exclusivamente às funcionalidades operacionais existentes no Escala360 versão <span id="feat-ver-sub">6.53</span>.</p>
+      <div class="status-row" aria-label="Indicadores de escala suportados">
+        <span class="e360-status e360-status-prs">PRS</span>
+        <span class="e360-status e360-status-flg">FLG</span>
+        <span class="e360-status e360-status-flt">FLT</span>
+        <span class="e360-status e360-status-fer">FER</span>
+        <span class="e360-status e360-status-he">HE</span>
+        <span class="e360-hint">Escalas 4x4 (A–D), 6x3 (A–C) e ADM · Medição do dia 16 ao dia 15</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="e360-section">
+    <div class="e360-container">
+      <div id="features-grid" class="e360-grid e360-grid-3"></div>
+    </div>
+  </section>
+
+  <section class="e360-section">
+    <div class="e360-container">
+      <div class="e360-card e360-card-pad" style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);flex-wrap:wrap">
+        <div>
+          <h2 class="e360-section-title" style="font-size:var(--text-xl);margin:0">Quer aprender a usar cada recurso na prática?</h2>
+          <p class="e360-subtitle" style="margin:var(--space-1) 0 0;font-size:var(--text-base)">Consulte o guia passo a passo ilustrado ou abra o manual de ajuda.</p>
+        </div>
+        <div style="display:flex;gap:var(--space-3);flex-wrap:wrap">
+          <a href="./apresentacao.html" class="e360-btn e360-btn-secondary">Ver apresentação</a>
+          <a href="./ajuda.html" class="e360-btn e360-btn-accent">Abrir Ajuda e Suporte</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="e360-footer"></div>
+
+<script src="./assets/data/institucional.js"></script>
+<script src="./assets/js/institutional.js"></script>
+<script>
+(() => {
+  const { APP_META, FEATURES_LIST } = window.ESCALA360_INSTITUCIONAL;
+  const { esc, icon, mountShell } = window.ESCALA360_UI;
+  mountShell('funcionalidades');
+  document.getElementById('feat-ver').textContent = APP_META.version;
+  document.getElementById('feat-ver-sub').textContent = APP_META.version;
+
+  document.getElementById('features-grid').innerHTML = FEATURES_LIST.map(f => `
+    <article class="e360-card e360-card-pad feat-card" id="feat-${esc(f.id)}">
+      <div class="feat-ico">${icon(f.icon, 20)}</div>
+      <h2 class="e360-card-title">${esc(f.title)}</h2>
+      <p>${esc(f.description)}</p>
+    </article>
+  `).join('');
+})();
+</script>
+</body>
+</html>

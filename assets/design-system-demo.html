@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1F3A">
+<title>Design System · Escala360</title>
+<meta name="description" content="Demonstração visual da fundação do Design System Corporativo Moderno do Escala360.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/tokens.css">
+<link rel="stylesheet" href="./css/components.css">
+<link rel="stylesheet" href="./css/public.css">
+<style>
+  /* Estilos exclusivos da página de demonstração (consumindo 100% dos tokens) */
+  .ds-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: var(--space-3);
+  }
+  .ds-swatch {
+    background: var(--surface);
+    border: var(--border-default);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .ds-swatch-color {
+    height: 68px;
+    border-bottom: 1px solid var(--line-subtle);
+  }
+  .ds-swatch-info {
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ds-swatch-name {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--ink);
+  }
+  .ds-swatch-token {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+  .ds-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+  .ds-type-row {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line-subtle);
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: var(--space-4);
+    align-items: baseline;
+  }
+  .ds-type-row:last-child {
+    border-bottom: 0;
+  }
+  .ds-type-meta {
+    font-size: var(--text-xs);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    line-height: var(--leading-snug);
+  }
+  .ds-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .ds-hero-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+  }
+  .ds-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+  .ds-span-2 {
+    grid-column: span 2;
+  }
+  @media (max-width: 767px) {
+    .ds-type-row {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+    .ds-form-grid {
+      grid-template-columns: 1fr;
+    }
+    .ds-span-2 {
+      grid-column: span 1;
+    }
+  }
+</style>
+</head>
+<body class="e360-public">
+  <a href="#main-content" class="e360-skip-link">Pular para o conteúdo</a>
+
+  <!-- Cabeçalho institucional (contrato de 3 zonas) -->
+  <header class="e360-pub-header">
+    <div class="e360-pub-header-inner">
+      <a href="#cores" class="e360-brand">Escala<em>360</em></a>
+
+      <nav class="e360-pub-nav" aria-label="Seções do Design System">
+        <a href="#cores" aria-current="page">Cores</a>
+        <a href="#tipografia">Tipografia</a>
+        <a href="#componentes">Componentes</a>
+        <a href="#formularios">Formulários</a>
+        <a href="#tabelas">Tabelas</a>
+      </nav>
+
+      <div class="e360-pub-header-actions">
+        <button type="button" id="theme-toggle" class="e360-btn e360-btn-accent e360-btn-sm" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span id="theme-label">Tema noturno</span>
+        </button>
+        <button type="button" id="drawer-toggle" class="e360-nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir navegação">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-drawer" class="e360-pub-drawer" aria-label="Navegação mobile">
+      <a href="#cores">Cores</a>
+      <a href="#tipografia">Tipografia</a>
+      <a href="#componentes">Componentes</a>
+      <a href="#formularios">Formulários</a>
+      <a href="#tabelas">Tabelas</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="e360-pub-main">
+    <!-- Introdução -->
+    <section class="e360-section">
+      <div class="e360-container">
+        <div class="ds-hero-row">
+          <div>
+            <p class="e360-meta">Escala360<span class="sep">·</span>Etapa 2<span class="sep">·</span>Identidade Corporativo Moderno</p>
+            <h1 class="e360-display">Fundação do Design System</h1>
+            <p class="e360-subtitle">Tokens de cor, tipografia Inter, espaçamento, sombras e componentes reutilizáveis em CSS3 puro para os ambientes público e interno do Escala360.</p>
+          </div>
+          <div class="ds-row">
+            <button type="button" id="open-modal-btn" class="e360-btn e360-btn-primary">Visualizar modal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Paleta de cores -->
+    <section id="cores" class="e360-section">
+      <div class="e360-container ds-stack">
+        <div>
+          <h2 class="e360-section-title">01. Paleta de cores</h2>
+          <p class="e360-subtitle" style="margin-top:0">Regra 60-30-10 com azul-marinho institucional, azul-petróleo para ações de destaque e cores semânticas distintas para os status da escala.</p>
+        </div>
+
+        <div>
+          <h3 class="e360-card-title" style="margin-bottom:var(--space-3)">Institucionais e superfícies</h3>
+          <div class="ds-swatches">
+            <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--navy-900)"></div><div class="ds-swatch-info"><span class="ds-swatch-name">Azul-marinho</span><span class="ds-swatch-token">--navy-900 · #0B1F3A</span></div></div>
+            <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--navy-800)"></div><div class="ds-swatch-info"><span class="ds-swatch-name">Marinho elevado</span><span class="ds-swatch-token">--navy-800 · #122C4F</span></div></div>
+            <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--teal-600)"></div><div class="ds-swatch-info"><span class="ds-swatch-name">Azul-petróleo</span><span class="ds-swatch-token">--teal-600 · #0E6F7C</span></div></div>
+            <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--teal-700)"></div><div class="ds-swatch-info"><span class="ds-swatch-name">Petróleo hover</span><span class="ds-swatch-token">--teal-700 · #0A5863</span></div></div>
+            <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--bg)"></div><div class="ds-swatch-info"><span class="ds-swatch-name">Fundo principal</span><span class="ds-swatch-token">--bg</span></div></div>
+            <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--surface)"></div><div class="ds-swatch-info"><span class="ds-swatch-name">Superfície</span><span class="ds-swatch-token">--surface</span></div></div>
+            <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--surface-soft)"></div><div class="ds-swatch-info"><span class="ds-swatch-name">Superfície suave</span><span class="ds-swatch-token">--surface-soft</span></div></div>
+            <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--line)"></div><div class="ds-swatch-info"><span class="ds-swatch-name">Borda hairline</span><span class="ds-swatch-token">--line</span></div></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="e360-card-title" style="margin-bottom:var(--space-3)">Semânticas de escala</h3>
+          <div class="ds-swatches">
+            <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--prs-bg);display:grid;place-items:center"><span class="e360-status e360-status-prs">PRS</span></div><div class="ds-swatch-info"><span class="ds-swatch-name">Presente (PRS)</span><span class="ds-swatch-token">--prs-ink / --prs-bg</span></div></div>
+            <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--flg-bg);display:grid;place-items:center"><span class="e360-status e360-status-flg">FLG</span></div><div class="ds-swatch-info"><span class="ds-swatch-name">Folga (FLG)</span><span class="ds-swatch-token">--flg-ink / --flg-bg</span></div></div>
+            <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--flt-bg);display:grid;place-items:center"><span class="e360-status e360-status-flt">FLT</span></div><div class="ds-swatch-info"><span class="ds-swatch-name">Falta (FLT)</span><span class="ds-swatch-token">--flt-ink / --flt-bg</span></div></div>
+            <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--fer-bg);display:grid;place-items:center"><span class="e360-status e360-status-fer">FER</span></div><div class="ds-swatch-info"><span class="ds-swatch-name">Férias (FER)</span><span class="ds-swatch-token">--fer-ink / --fer-bg</span></div></div>
+            <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--warning-bg);display:grid;place-items:center"><span class="e360-status e360-status-he">HE</span></div><div class="ds-swatch-info"><span class="ds-swatch-name">Hora Extra / Aviso</span><span class="ds-swatch-token">--warning-ink / --warning-bg</span></div></div>
+            <div class="ds-swatch"><div class="ds-swatch-color" style="background:var(--unk-bg);display:grid;place-items:center"><span class="e360-status e360-status-unk">?</span></div><div class="ds-swatch-info"><span class="ds-swatch-name">A confirmar</span><span class="ds-swatch-token">--unk-ink / --unk-bg</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Tipografia -->
+    <section id="tipografia" class="e360-section">
+      <div class="e360-container ds-stack">
+        <div>
+          <h2 class="e360-section-title">02. Tipografia Inter</h2>
+          <p class="e360-subtitle" style="margin-top:0">Escala clara com algarismos tabulares para leitura rápida em tabelas de medição, indicadores e telas mobile.</p>
+        </div>
+
+        <div class="e360-card e360-card-pad">
+          <div class="ds-type-row">
+            <span class="ds-type-meta">--text-4xl · 700<br>Display / Hero</span>
+            <span class="e360-display" style="font-size:clamp(1.75rem,3vw,2.5rem)">Gestão operacional de escalas</span>
+          </div>
+          <div class="ds-type-row">
+            <span class="ds-type-meta">--text-3xl · 700<br>Título público</span>
+            <span class="e360-page-title">Fechamento mensal (16 a 15)</span>
+          </div>
+          <div class="ds-type-row">
+            <span class="ds-type-meta">--text-2xl · 600<br>Seção</span>
+            <span class="e360-section-title" style="margin:0">Cobertura e regras CLT</span>
+          </div>
+          <div class="ds-type-row">
+            <span class="ds-type-meta">--text-base · 400<br>Corpo operacional</span>
+            <span style="font-size:var(--text-base);color:var(--ink-2)">As escalas 4x4, 6x3 e ADM são projetadas automaticamente com controle de folgas, férias e horas extras.</span>
+          </div>
+          <div class="ds-type-row">
+            <span class="ds-type-meta">--text-sm · 500<br>Metadados e dados</span>
+            <span class="e360-tabular" style="font-size:var(--text-sm);color:var(--muted)">Matrícula 1042 · Ciclo 16/11 a 15/12 · HE 50%: 04h30 · HE 100%: 08h00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Botões, navegação, alertas, badges e cards -->
+    <section id="componentes" class="e360-section">
+      <div class="e360-container ds-stack">
+        <div>
+          <h2 class="e360-section-title">03. Botões, navegação, alertas e cards</h2>
+          <p class="e360-subtitle" style="margin-top:0">Superfícies discretas, bordas hairline de 1px e profundidade única — sem gradientes excessivos nem faixas laterais grossas.</p>
+        </div>
+
+        <!-- Botões -->
+        <div class="e360-card">
+          <div class="e360-card-head">
+            <div>
+              <h3 class="e360-card-title">Botões e estados</h3>
+              <p class="e360-card-sub">Alvo mínimo de 40px no desktop e 44px no mobile.</p>
+            </div>
+          </div>
+          <div class="e360-card-body ds-stack">
+            <div class="ds-row">
+              <button type="button" class="e360-btn e360-btn-primary">Primário (Marinho)</button>
+              <button type="button" class="e360-btn e360-btn-accent">Destaque (Petróleo)</button>
+              <button type="button" class="e360-btn e360-btn-secondary">Secundário</button>
+              <button type="button" class="e360-btn e360-btn-ghost">Discreto</button>
+              <button type="button" class="e360-btn e360-btn-danger">Excluir</button>
+              <button type="button" class="e360-btn e360-btn-secondary" disabled>Desabilitado</button>
+            </div>
+            <div class="ds-row">
+              <button type="button" class="e360-btn e360-btn-accent e360-btn-sm">Pequeno (36px)</button>
+              <button type="button" class="e360-btn e360-btn-accent">Padrão (40px)</button>
+              <button type="button" class="e360-btn e360-btn-accent e360-btn-lg">Grande / Toque (44px)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="e360-grid e360-grid-4">
+          <div class="e360-kpi">
+            <span class="e360-kpi-label">Efetivo ativo</span>
+            <span class="e360-kpi-value">48</span>
+            <span class="e360-kpi-note">Escalas 4x4, 6x3 e ADM</span>
+          </div>
+          <div class="e360-kpi">
+            <span class="e360-kpi-label">Presentes hoje</span>
+            <span class="e360-kpi-value">31</span>
+            <span class="e360-kpi-note">Meta operacional atingida</span>
+          </div>
+          <div class="e360-kpi">
+            <span class="e360-kpi-label">Folgas / Férias</span>
+            <span class="e360-kpi-value">15</span>
+            <span class="e360-kpi-note">12 FLG · 3 FER</span>
+          </div>
+          <div class="e360-kpi">
+            <span class="e360-kpi-label">Faltas no dia</span>
+            <span class="e360-kpi-value">2</span>
+            <span class="e360-kpi-note">Cobertura sugerida pronta</span>
+          </div>
+        </div>
+
+        <!-- Navegação e badges -->
+        <div class="e360-card">
+          <div class="e360-card-body ds-stack">
+            <nav class="e360-breadcrumb" aria-label="Exemplo de breadcrumb">
+              <a href="#cores">Escala360</a>
+              <span aria-hidden="true">/</span>
+              <a href="#componentes">Painel de Controle</a>
+              <span aria-hidden="true">/</span>
+              <span>Regras CLT</span>
+            </nav>
+
+            <div class="e360-tabs" role="tablist" aria-label="Abas de exemplo">
+              <button type="button" class="e360-tab" role="tab" aria-selected="true" data-demo-tab="resumo">Resumo</button>
+              <button type="button" class="e360-tab" role="tab" aria-selected="false" data-demo-tab="equipe">Equipe</button>
+              <button type="button" class="e360-tab" role="tab" aria-selected="false" data-demo-tab="regras">Regras CLT</button>
+            </div>
+            <p id="demo-tab-output" class="e360-hint" style="margin:0">Aba ativa: Resumo — exibe os indicadores consolidados do período selecionado.</p>
+
+            <div class="ds-row" style="justify-content:space-between">
+              <div class="e360-segmented" role="group" aria-label="Modo de exibição">
+                <button type="button" aria-pressed="true" data-seg="ind">Individual</button>
+                <button type="button" aria-pressed="false" data-seg="eq">Equipe inteira</button>
+              </div>
+              <div class="ds-row">
+                <span class="e360-badge e360-badge-accent">Versão 6.52</span>
+                <span class="e360-badge e360-badge-success">Gestão</span>
+                <span class="e360-badge e360-badge-warning">HE 100%</span>
+                <span class="e360-badge e360-badge-danger">Pendente</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alertas -->
+        <div class="e360-grid e360-grid-2">
+          <div class="e360-alert e360-alert-info" role="status">
+            <div class="e360-alert-content">
+              <strong>Informação operacional</strong>
+              As escalas projetadas utilizam os ciclos oficiais cadastrados no sistema.
+            </div>
+          </div>
+          <div class="e360-alert e360-alert-success" role="status">
+            <div class="e360-alert-content">
+              <strong>Backup verificado</strong>
+              A cópia de segurança foi registrada com sucesso neste dispositivo.
+            </div>
+          </div>
+          <div class="e360-alert e360-alert-warning" role="status">
+            <div class="e360-alert-content">
+              <strong>Atenção ao limite de jornada</strong>
+              Verifique o descanso mínimo de 11h (Art. 66 CLT) antes de confirmar a troca.
+            </div>
+          </div>
+          <div class="e360-alert e360-alert-danger" role="alert">
+            <div class="e360-alert-content">
+              <strong>Falta sem cobertura</strong>
+              Há ausência registrada no turno noturno sem substituto indicado.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Formulários -->
+    <section id="formularios" class="e360-section">
+      <div class="e360-container ds-stack">
+        <div>
+          <h2 class="e360-section-title">04. Campos e formulários</h2>
+          <p class="e360-subtitle" style="margin-top:0">Campos com foco claro em azul-petróleo, validação acessível e fonte de 16px no mobile para evitar zoom automático no iOS.</p>
+        </div>
+
+        <form id="demo-form" class="e360-card" novalidate>
+          <div class="e360-card-head">
+            <div>
+              <h3 class="e360-card-title">Cadastro de exemplo (visual)</h3>
+              <p class="e360-card-sub">Demonstração interativa sem gravação real de dados.</p>
+            </div>
+          </div>
+          <div class="e360-card-body ds-stack">
+            <div class="ds-form-grid">
+              <div class="e360-field">
+                <label class="e360-label" for="f-nome">Nome completo</label>
+                <input id="f-nome" class="e360-input" type="text" placeholder="Ex.: Carlos Mendes" value="Carlos Mendes">
+                <span class="e360-hint">Exibido na escala diária e nos relatórios Excel.</span>
+              </div>
+              <div class="e360-field">
+                <label class="e360-label" for="f-escala">Escala e letra</label>
+                <select id="f-escala" class="e360-select">
+                  <option>6x3 · Letra A</option>
+                  <option>4x4 (12hrs) · Letra B</option>
+                  <option>ADM · 07h–17h</option>
+                </select>
+                <span class="e360-hint">Define o ciclo automático de folgas e horários.</span>
+              </div>
+              <div class="e360-field">
+                <label class="e360-label" for="f-mat">Matrícula (exemplo com erro)</label>
+                <input id="f-mat" class="e360-input" type="text" aria-invalid="true" placeholder="Somente números">
+                <span class="e360-error">Informe uma matrícula válida antes de salvar.</span>
+              </div>
+              <div class="e360-field">
+                <label class="e360-label" for="f-unid">Unidade (somente leitura)</label>
+                <input id="f-unid" class="e360-input" type="text" value="Almoxarifado Central" disabled>
+                <span class="e360-hint">Configurada no Painel de Controle.</span>
+              </div>
+              <div class="e360-field ds-span-2">
+                <label class="e360-label" for="f-obs">Observação</label>
+                <textarea id="f-obs" class="e360-textarea" placeholder="Descreva a justificativa operacional sem incluir dados médicos sensíveis."></textarea>
+              </div>
+            </div>
+
+            <div>
+              <label class="e360-switch-row" for="sw-he">
+                <div>
+                  <div style="font-weight:var(--weight-semibold);color:var(--ink)">Incluir tempo no comentário do Excel</div>
+                  <div class="e360-hint">Exemplo: 1h - Extensão de jornada para cobertura.</div>
+                </div>
+                <input id="sw-he" class="e360-switch" type="checkbox" role="switch" checked>
+              </label>
+              <label class="e360-switch-row" for="sw-gestao">
+                <div>
+                  <div style="font-weight:var(--weight-semibold);color:var(--ink)">Consulta de outras equipes (Modo Gestão)</div>
+                  <div class="e360-hint">Libera a visualização consolidada de todos os setores.</div>
+                </div>
+                <input id="sw-gestao" class="e360-switch" type="checkbox" role="switch">
+              </label>
+            </div>
+          </div>
+          <div class="e360-card-foot">
+            <button type="reset" class="e360-btn e360-btn-secondary">Limpar</button>
+            <button type="submit" class="e360-btn e360-btn-accent">Validar exemplo</button>
+          </div>
+        </form>
+        <p id="demo-form-msg" class="e360-hint" style="margin:0" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 5. Tabelas e indicadores -->
+    <section id="tabelas" class="e360-section">
+      <div class="e360-container ds-stack">
+        <div>
+          <h2 class="e360-section-title">05. Tabelas e indicadores de status</h2>
+          <p class="e360-subtitle" style="margin-top:0">Colunas numéricas alinhadas à direita com algarismos tabulares e códigos de status acompanhados de texto legível.</p>
+        </div>
+
+        <div class="e360-table-wrap">
+          <table class="e360-table">
+            <thead>
+              <tr>
+                <th>Colaborador</th>
+                <th>Escala</th>
+                <th>Letra</th>
+                <th class="is-center">Status</th>
+                <th class="is-num">HE 50%</th>
+                <th class="is-num">HE 100%</th>
+                <th class="is-num">Presenças</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Carlos Mendes</strong></td>
+                <td>6x3</td>
+                <td>A</td>
+                <td class="is-center"><span class="e360-status e360-status-prs">PRS</span></td>
+                <td class="is-num">02h00</td>
+                <td class="is-num">00h00</td>
+                <td class="is-num">20</td>
+              </tr>
+              <tr>
+                <td><strong>Ana Paula</strong></td>
+                <td>4x4 (12hrs)</td>
+                <td>B</td>
+                <td class="is-center"><span class="e360-status e360-status-flg">FLG</span></td>
+                <td class="is-num">00h00</td>
+                <td class="is-num">12h00</td>
+                <td class="is-num">15</td>
+              </tr>
+              <tr>
+                <td><strong>Rafael Souza</strong></td>
+                <td>6x3</td>
+                <td>C</td>
+                <td class="is-center"><span class="e360-status e360-status-fer">FER</span></td>
+                <td class="is-num">00h00</td>
+                <td class="is-num">00h00</td>
+                <td class="is-num">08</td>
+              </tr>
+              <tr>
+                <td><strong>Marcos Oliveira</strong></td>
+                <td>4x4 (12hrs)</td>
+                <td>D</td>
+                <td class="is-center"><span class="e360-status e360-status-flt">FLT</span></td>
+                <td class="is-num">01h30</td>
+                <td class="is-num">00h00</td>
+                <td class="is-num">14</td>
+              </tr>
+              <tr>
+                <td><strong>Juliana Torres</strong></td>
+                <td>ADM</td>
+                <td>ADM</td>
+                <td class="is-center"><span class="e360-status e360-status-he">HE</span></td>
+                <td class="is-num">04h00</td>
+                <td class="is-num">00h00</td>
+                <td class="is-num">21</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé institucional -->
+  <footer class="e360-pub-footer">
+    <div class="e360-pub-footer-inner">
+      <span>Escala360 · Design System Corporativo Moderno</span>
+      <div class="e360-pub-footer-links">
+        <a href="#cores">Cores</a>
+        <a href="#tipografia">Tipografia</a>
+        <a href="#componentes">Componentes</a>
+        <a href="#formularios">Formulários</a>
+        <a href="#tabelas">Tabelas</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de demonstração -->
+  <div id="demo-modal" class="e360-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title" hidden>
+    <div class="e360-modal">
+      <div class="e360-modal-head">
+        <h3 id="demo-modal-title" class="e360-modal-title">Confirmar alteração de turno</h3>
+        <button type="button" id="close-modal-btn" class="e360-btn e360-btn-ghost e360-btn-sm" aria-label="Fechar modal">Fechar</button>
+      </div>
+      <div class="e360-modal-body">
+        <p style="margin-top:0">Este é o padrão visual de modal para ações de confirmação, permuta de turno, edição de ocorrências e leitura interna de documentos institucionais.</p>
+        <div class="e360-alert e360-alert-info">
+          <div class="e360-alert-content">
+            <strong>Descanso mínimo verificado</strong>
+            Intervalo entre turnos dentro da regra de 11 horas (Art. 66 CLT).
+          </div>
+        </div>
+      </div>
+      <div class="e360-modal-foot">
+        <button type="button" id="cancel-modal-btn" class="e360-btn e360-btn-secondary">Cancelar</button>
+        <button type="button" id="confirm-modal-btn" class="e360-btn e360-btn-accent">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      themeBtn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        const isDark = next === 'dark';
+        themeBtn.setAttribute('aria-pressed', String(isDark));
+        themeLabel.textContent = isDark ? 'Tema claro' : 'Tema noturno';
+      });
+
+      const drawerToggle = document.getElementById('drawer-toggle');
+      const drawer = document.getElementById('mobile-drawer');
+      drawerToggle.addEventListener('click', () => {
+        const open = drawer.classList.toggle('is-open');
+        drawerToggle.setAttribute('aria-expanded', String(open));
+      });
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        drawer.classList.remove('is-open');
+        drawerToggle.setAttribute('aria-expanded', 'false');
+      }));
+
+      const tabMessages = {
+        resumo: 'Aba ativa: Resumo — exibe os indicadores consolidados do período selecionado.',
+        equipe: 'Aba ativa: Equipe — lista colaboradores ativos, escalas e status do dia.',
+        regras: 'Aba ativa: Regras CLT — configura descanso mínimo (11h) e limites de sequência.'
+      };
+      const tabOut = document.getElementById('demo-tab-output');
+      document.querySelectorAll('[data-demo-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-demo-tab]').forEach(b => b.setAttribute('aria-selected', 'false'));
+          btn.setAttribute('aria-selected', 'true');
+          tabOut.textContent = tabMessages[btn.dataset.demoTab] || '';
+        });
+      });
+
+      document.querySelectorAll('[data-seg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-seg]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+        });
+      });
+
+      const modal = document.getElementById('demo-modal');
+      const openModal = () => { modal.hidden = false; document.getElementById('confirm-modal-btn').focus(); };
+      const closeModal = () => { modal.hidden = true; document.getElementById('open-modal-btn').focus(); };
+      document.getElementById('open-modal-btn').addEventListener('click', openModal);
+      document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+      document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
+      document.getElementById('confirm-modal-btn').addEventListener('click', closeModal);
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+      const form = document.getElementById('demo-form');
+      const formMsg = document.getElementById('demo-form-msg');
+      const matInput = document.getElementById('f-mat');
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const ok = /^\d+$/.test(matInput.value.trim());
+        matInput.setAttribute('aria-invalid', String(!ok));
+        formMsg.textContent = ok
+          ? 'Validação visual concluída: formulário pronto (nenhum dado real foi gravado).'
+          : 'Validação visual: preencha o campo Matrícula com números para testar o estado válido.';
+      });
+    })();
+  </script>
+</body>
+</html>

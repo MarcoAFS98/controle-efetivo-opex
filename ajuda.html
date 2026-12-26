@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1F3A">
+<title>Ajuda e Suporte · Escala360</title>
+<meta name="description" content="Manual atualizado de uso do Escala360: primeiros passos, escalas, ocorrências, HE, medição 16–15, backup, nuvem e perguntas frequentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/tokens.css">
+<link rel="stylesheet" href="./assets/css/components.css">
+<link rel="stylesheet" href="./assets/css/public.css">
+<style>
+  .help-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:var(--space-6);align-items:start}
+  .help-toc{position:sticky;top:76px;background:var(--surface);border:var(--border-default);border-radius:var(--radius-lg);padding:var(--space-4)}
+  .help-toc h2{margin:0 0 var(--space-3);font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--muted)}
+  .help-toc a{display:block;padding:6px 0;font-size:var(--text-sm);color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-subtle)}
+  .help-toc a:last-child{border-bottom:0}
+  .help-toc a:hover{color:var(--accent-text)}
+  .faq-list{display:flex;flex-direction:column;gap:var(--space-3)}
+  .faq-item{background:var(--surface);border:var(--border-default);border-radius:var(--radius-md);padding:var(--space-4)}
+  .faq-item summary{cursor:pointer;font-weight:var(--weight-semibold);color:var(--ink);font-size:var(--text-base);list-style:none}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item p{margin:var(--space-2) 0 0;color:var(--ink-2);font-size:var(--text-base);line-height:var(--leading-relaxed)}
+  @media(max-width:959px){.help-layout{grid-template-columns:1fr}.help-toc{position:static}}
+</style>
+</head>
+<body class="e360-public">
+<div id="e360-header"></div>
+
+<main id="main-content" class="e360-pub-main">
+  <section class="e360-section">
+    <div class="e360-container">
+      <p class="e360-meta">Escala360<span class="sep">·</span>Ajuda e Suporte<span class="sep">·</span>Manual atualizado para a versão <span id="help-ver">6.53</span></p>
+      <h1 class="e360-display">Central de ajuda e manual de uso</h1>
+      <p class="e360-subtitle">Orientações práticas para usar o Escala360 no dia a dia — do primeiro acesso à sincronização em equipe e backups.</p>
+    </div>
+  </section>
+
+  <section class="e360-section">
+    <div class="e360-container help-layout">
+      <aside class="help-toc" aria-label="Índice do manual">
+        <h2>Nesta página</h2>
+        <nav id="help-toc-nav"></nav>
+      </aside>
+
+      <div style="display:flex;flex-direction:column;gap:var(--space-6);min-width:0">
+        <article class="e360-doc" id="help-manual"></article>
+
+        <section id="faq">
+          <h2 class="e360-section-title" style="margin-bottom:var(--space-4)">Perguntas frequentes</h2>
+          <div class="faq-list" id="help-faq"></div>
+        </section>
+
+        <div class="e360-alert e360-alert-info" id="help-contact"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="e360-footer"></div>
+
+<script src="./assets/data/institucional.js"></script>
+<script src="./assets/js/institutional.js"></script>
+<script>
+(() => {
+  const { APP_META, HELP_SECTIONS, HELP_FAQ } = window.ESCALA360_INSTITUCIONAL;
+  const { esc, linkifyText, mountShell } = window.ESCALA360_UI;
+  mountShell('ajuda');
+  document.getElementById('help-ver').textContent = APP_META.version;
+
+  document.getElementById('help-toc-nav').innerHTML = HELP_SECTIONS.map(s =>
+    `<a href="#${esc(s.id)}">${esc(s.title)}</a>`
+  ).join('') + '<a href="#faq">Perguntas frequentes</a>';
+
+  document.getElementById('help-manual').innerHTML =
+    '<h1>Manual simples de uso</h1>' +
+    `<p class="e360-meta">Revisado em ${esc(APP_META.lastReview)}<span class="sep">·</span>Versão ${esc(APP_META.version)}</p>` +
+    HELP_SECTIONS.map(s => `
+      <section id="${esc(s.id)}">
+        <h2>${esc(s.title)}</h2>
+        <ol>${s.steps.map(st => `<li>${esc(st)}</li>`).join('')}</ol>
+      </section>
+    `).join('');
+
+  document.getElementById('help-faq').innerHTML = HELP_FAQ.map(item => `
+    <details class="faq-item">
+      <summary>${esc(item.question)}</summary>
+      <p>${linkifyText(item.answer)}</p>
+    </details>
+  `).join('');
+
+  document.getElementById('help-contact').innerHTML = `
+    <div class="e360-alert-content">
+      <strong>Canal oficial de atendimento e suporte</strong>
+      ${esc(APP_META.contactNote)} E-mail: <a class="e360-link" href="mailto:${esc(APP_META.contactEmail)}">${esc(APP_META.contactEmail)}</a>.
+    </div>
+    <a class="e360-btn e360-btn-secondary e360-btn-sm" href="mailto:${esc(APP_META.contactEmail)}">Enviar e-mail</a>
+  `;
+})();
+</script>
+</body>
+</html>

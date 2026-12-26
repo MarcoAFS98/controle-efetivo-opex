@@ -23,6 +23,16 @@ const PUBLIC_FILES = new Map([
   ['/privacidade.html', { file: 'privacidade.html', type: 'text/html; charset=utf-8' }],
   ['/termos.html', { file: 'termos.html', type: 'text/html; charset=utf-8' }],
   ['/apresentacao.html', { file: 'apresentacao.html', type: 'text/html; charset=utf-8' }],
+  ['/sobre.html', { file: 'sobre.html', type: 'text/html; charset=utf-8' }],
+  ['/funcionalidades.html', { file: 'funcionalidades.html', type: 'text/html; charset=utf-8' }],
+  ['/ajuda.html', { file: 'ajuda.html', type: 'text/html; charset=utf-8' }],
+  ['/versoes.html', { file: 'versoes.html', type: 'text/html; charset=utf-8' }],
+  ['/assets/css/tokens.css', { file: 'assets/css/tokens.css', type: 'text/css; charset=utf-8' }],
+  ['/assets/css/components.css', { file: 'assets/css/components.css', type: 'text/css; charset=utf-8' }],
+  ['/assets/css/public.css', { file: 'assets/css/public.css', type: 'text/css; charset=utf-8' }],
+  ['/assets/data/institucional.js', { file: 'assets/data/institucional.js', type: 'application/javascript; charset=utf-8' }],
+  ['/assets/js/institutional.js', { file: 'assets/js/institutional.js', type: 'application/javascript; charset=utf-8' }],
+  ['/assets/design-system-demo.html', { file: 'assets/design-system-demo.html', type: 'text/html; charset=utf-8' }],
   ['/assets/apresentacao/hero.jpg', { file: 'assets/apresentacao/hero.jpg', type: 'image/jpeg' }],
   ['/assets/apresentacao/equipe.jpg', { file: 'assets/apresentacao/equipe.jpg', type: 'image/jpeg' }],
   ['/assets/apresentacao/rotina.jpg', { file: 'assets/apresentacao/rotina.jpg', type: 'image/jpeg' }],
@@ -43,7 +53,26 @@ app.use((req, res, next) => {
     res.type(entry.type);
     if (req.path === '/version.json' || req.path === '/sw.js') {
       res.set('Cache-Control', 'no-store');
-    } else if (req.path === '/index.html' || req.path === '/' || req.path === '/firebase-applet-config.json' || req.path === '/privacidade.html' || req.path === '/termos.html' || req.path === '/apresentacao.html' || req.path === '/manifest.webmanifest' || req.path.startsWith('/icon-')) {
+    } else if (
+      req.path === '/index.html' ||
+      req.path === '/' ||
+      req.path === '/firebase-applet-config.json' ||
+      req.path === '/privacidade.html' ||
+      req.path === '/termos.html' ||
+      req.path === '/apresentacao.html' ||
+      req.path === '/sobre.html' ||
+      req.path === '/funcionalidades.html' ||
+      req.path === '/ajuda.html' ||
+      req.path === '/versoes.html' ||
+      req.path === '/assets/design-system-demo.html' ||
+      req.path === '/assets/css/tokens.css' ||
+      req.path === '/assets/css/components.css' ||
+      req.path === '/assets/css/public.css' ||
+      req.path === '/assets/data/institucional.js' ||
+      req.path === '/assets/js/institutional.js' ||
+      req.path === '/manifest.webmanifest' ||
+      req.path.startsWith('/icon-')
+    ) {
       res.set('Cache-Control', 'no-cache');
     }
     return res.sendFile(path.join(__dirname, entry.file));

@@ -51,7 +51,10 @@ service cloud.firestore {
     function isAdmin() {
       return isVerifiedUser()
         && request.auth.token.email is string
-        && request.auth.token.email.lower() == 'marcoafstrab98@gmail.com';
+        && request.auth.token.email.lower() in [
+          'marcoafstrab98@gmail.com',
+          'suporte.escala360@gmail.com'
+        ];
     }
 
     function isValidUserProfile(data) {
