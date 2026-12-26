@@ -213,11 +213,31 @@ main{flex:1;padding-block:12px calc(22px + env(safe-area-inset-bottom,0px))}
 .hub-tab-status button{min-height:26px;padding:2px 9px;font-size:11.5px;font-weight:700;border-radius:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;white-space:nowrap}
 .hub-tab-status button:hover:not(:disabled){background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.42)}
 [data-view="Painel"] .hub-tab-status{color:#CBD5E1}
+[data-view="Backup"] .hub-tab-status{color:var(--muted)}
+[data-view="Backup"] .hub-tab-status strong{color:var(--ink)}
+[data-view="Backup"] .hub-tab-status button{background:var(--soft);border:1px solid var(--line-strong);color:var(--ink)}
+[data-view="Backup"] .hub-tab-status button:hover:not(:disabled){background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-text)}
 @media(max-width:759px){
  [data-view="Painel"] .hub-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;overflow-x:visible}
- [data-view="Painel"] .hub-tabs button{width:100%;min-width:0;min-height:40px;padding:7px 8px;font-size:12.2px;white-space:normal;line-height:1.2;gap:6px;justify-content:center}
- [data-view="Painel"] .hub-tabs button .i{width:15px;height:15px;flex:none}
+ [data-view="Backup"] .hub-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow-x:visible}
+ [data-view="Painel"] .hub-tabs button,[data-view="Backup"] .hub-tabs button{width:100%;min-width:0;min-height:40px;padding:7px 6px;font-size:12.2px;white-space:normal;line-height:1.2;gap:5px;justify-content:center}
+ [data-view="Painel"] .hub-tabs button .i,[data-view="Backup"] .hub-tabs button .i{width:15px;height:15px;flex:none}
 }
+.hdr-user-line{display:flex;align-items:center;gap:6px;min-width:0}
+.hdr-user-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hdr-conn{display:inline-flex;align-items:center;gap:4px;flex:none;font-weight:600;white-space:nowrap}
+.hdr-conn::before{content:"";width:6px;height:6px;border-radius:50%;flex:none;background:currentColor}
+.hdr-conn.is-on{color:#6EE7B7}
+.hdr-conn.is-off{color:#FCD34D}
+.welcome-name-card{border-color:var(--accent-border);background:linear-gradient(180deg,color-mix(in srgb,var(--accent-soft) 55%,var(--surface)) 0%,var(--surface) 100%)}
+.welcome-name-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:13px 14px 8px}
+.welcome-name-lead{display:flex;align-items:flex-start;gap:10px;min-width:0;flex:1}
+.welcome-name-lead h2{margin:0;font-size:15.2px;line-height:1.25;color:var(--navy)}
+[data-theme="dark"] .welcome-name-lead h2{color:var(--ink)}
+.welcome-name-body{padding:4px 14px 14px}
+.welcome-name-row{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:520px){.welcome-name-row{grid-template-columns:minmax(0,1fr) auto;align-items:stretch}}
+.welcome-name-row button{min-height:42px;padding:8px 16px}
 .id-form-grid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:640px){.id-form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 .id-form-actions{display:flex;justify-content:flex-end;margin-top:12px}
@@ -2371,18 +2391,62 @@ function getActiveUserIdentity(){
  }
  return null;
 }
+function getHeaderBrandStatusHTML(){
+ const id=getActiveUserIdentity();
+ const st=window.syncState||{};
+ const fbName=st.status==='signed_in'?String(st.user?.displayName||'').trim():'';
+ const name=id?.text||fbName||(id?.authenticated?'Usuário conectado':'Modo local');
+ const isOnline=typeof navigator==='undefined'?true:navigator.onLine!==false;
+ return `<span class="hdr-user-line"><span class="hdr-user-name">${esc(name)}</span><span aria-hidden="true">·</span><span class="hdr-conn ${isOnline?'is-on':'is-off'}">${isOnline?'Online':'Offline'}</span></span>`;
+}
 function updateUserIdentityUI(){
  const id=getActiveUserIdentity();
  const dt=typeof $('topbar-user')==='object'?$('topbar-user'):null;
  const mb=typeof $('m-user-id')==='object'?$('m-user-id'):null;
+ const uEl=typeof $('unitname')==='object'?$('unitname'):null;
+ const sbU=typeof $('sb-unit')==='object'?$('sb-unit'):null;
+ const brandHTML=getHeaderBrandStatusHTML();
+ if(uEl)uEl.innerHTML=brandHTML;
+ if(sbU)sbU.innerHTML=brandHTML;
  if(dt){
   if(id){dt.textContent=id.label;dt.title=id.label;dt.hidden=false;}
   else{dt.textContent='';dt.title='';dt.hidden=true;}
  }
  if(mb){
-  if(id){mb.textContent=id.label;mb.hidden=false;}
-  else{mb.textContent='';mb.hidden=true;}
+  mb.textContent='';mb.hidden=true;
  }
+}
+const WELCOME_NAME_DISMISSED_KEY='escala360_welcome_name_dismissed';
+function isWelcomeNameDismissed(){
+ try{return localStorage.getItem(WELCOME_NAME_DISMISSED_KEY)==='1'}catch(e){return false}
+}
+function dismissWelcomeNamePermanently(){
+ try{localStorage.setItem(WELCOME_NAME_DISMISSED_KEY,'1')}catch(e){}
+}
+function welcomeNameCardHTML(){
+ if(String(db?.prefs?.displayName||'').trim()||isWelcomeNameDismissed())return '';
+ return `<section class="hub-card welcome-name-card" id="welcome-name-card" aria-label="Personalize seu nome">
+  <div class="welcome-name-head">
+   <div class="welcome-name-lead">
+    <span class="card-ico blue">${ic('users')}</span>
+    <div>
+     <h2>Como podemos chamar você?</h2>
+     <div class="hub-card-sub">Seu nome aparece no topo do aplicativo. Você pode mudar depois no Painel de Controle.</div>
+    </div>
+   </div>
+   <button type="button" id="welcome-name-dismiss" class="ws-close-x" aria-label="Fechar convite de nome" title="Não mostrar novamente">×</button>
+  </div>
+  <div class="welcome-name-body">
+   <div class="welcome-name-row">
+    <input id="welcome-name-input" maxlength="40" autocomplete="given-name" placeholder="Ex.: Marco, Ana ou Supervisor" aria-label="Como quero ser chamado">
+    <button type="button" id="welcome-name-save" class="primary">${ic('check')}Salvar nome</button>
+   </div>
+  </div>
+ </section>`;
+}
+if(typeof window!=='undefined'){
+ window.addEventListener('online',()=>updateUserIdentityUI());
+ window.addEventListener('offline',()=>updateUserIdentityUI());
 }
 async function checkAppUpdateNow(){
  if(pwaUpdateChecking)return;
@@ -3379,8 +3443,8 @@ Escala(){
      </button>
      <button type="button" class="empty-start-item" id="empty-go-import">
       <span class="esi-head"><span class="esi-ico">${ic('upload')}</span><span class="esi-title">Importar dados</span></span>
-      <span class="esi-txt"><strong>Importar dados</strong><span class="esi-desc">Restaure um backup (.json) ou planilha (.xlsx / .csv).</span></span>
-      <span class="esi-cta">Abrir Backup →</span>
+      <span class="esi-txt"><strong>Importar dados</strong><span class="esi-desc">Baixe a planilha modelo (.csv), importe a equipe ou restaure um backup.</span></span>
+      <span class="esi-cta">Baixar modelo →</span>
       <span class="esi-arrow" aria-hidden="true">›</span>
      </button>
      <button type="button" class="empty-start-item" id="empty-go-join">
@@ -3392,7 +3456,7 @@ Escala(){
     </div>
    </div>
   </section>`;
-  return `<div class="hub-shell">${emptyHero}${startCard}</div>`;
+  return `<div class="hub-shell">${emptyHero}${welcomeNameCardHTML()}${startCard}</div>`;
  }
  const baseAll=staff().sort(sortPeople),sectors=allSectors(),all=baseAll.filter(p=>(!teamFilter||p.team===teamFilter)&&(!scaleFilter||p.scale===scaleFilter)&&(!sectorFilter||sectorName(p)===sectorFilter));
  const k=monthKey(date),work=all.filter(p=>shift(p,date).code!=='FLG'),off=all.filter(p=>shift(p,date).code==='FLG'),allowedIds=new Set(all.map(p=>p.id)),today=db.he.filter(h=>h.date===date&&allowedIds.has(h.pid)),h=holiday(date);
@@ -3462,7 +3526,7 @@ Escala(){
   +group('Sem','','help','Sem horário','Ajuste o turno ou lançamento',rest,rest.length);
  const swapsCnt=swapAuditRecords().length;
  const histCard=`<section class="hub-card"><div class="hub-card-body" style="padding-top:10px;padding-bottom:12px"><details class="hub-fold" style="margin-top:0"><summary>Histórico geral de lançamentos (${db.history.length})</summary><div class="hub-fold-body" style="padding-top:8px">${histHTML(db.history)}</div></details>${swapsCnt?`<details class="hub-fold"><summary>Histórico de trocas de turno (${swapsCnt})</summary><div class="hub-fold-body" style="padding-top:8px">${swapAuditHTML()}</div></details>`:''}</div></section>`;
- return `<div class="hub-shell">${hero}${vacStrip}${filterBanner}${emptyCard}${noMatch}${groupsHTML}${histCard}<p class="quiet-tip">Feriados e pontes cadastrados geram folga automática no ADM. Use o card do colaborador apenas para ajustes manuais.</p></div>`;
+ return `<div class="hub-shell">${hero}${welcomeNameCardHTML()}${vacStrip}${filterBanner}${emptyCard}${noMatch}${groupsHTML}${histCard}<p class="quiet-tip">Feriados e pontes cadastrados geram folga automática no ADM. Use o card do colaborador apenas para ajustes manuais.</p></div>`;
 },
 Mensal(){
  const k=monthKey(date),start=measureStart(k),end=measureEnd(k),sectors=allSectors(),consultOn=isConsultEnabled(),syncSt=window.syncState||{};
@@ -3625,23 +3689,32 @@ Backup(){
  }
  const heroStateCls=!hasData?'':pending?'warn':'ok';
  const heroStateTxt=!hasData?'Base vazia':pending?'<span class="st-warn">Backup recomendado</span>':'<span class="st-ok">Backup em dia</span>';
+ const bkTabLabels={importar:'Importar',seguranca:driveAllowed?'Backup e Drive':'Backup e nuvem',relatorios:'Exportar'};
+ const bkTabStatusHTML=sub==='all'
+  ?'<span>Mostrando todas as categorias · toque acima para filtrar</span>'
+  :`<span>Filtrando: <strong>${esc(bkTabLabels[sub]||sub)}</strong></span><button type="button" data-backuptab-reset="1">Mostrar tudo</button>`;
+ const heroActsHTML=!hasData
+  ?`<button type="button" id="bk-hero-tpl" data-tpl-dl="tplpeople" class="primary">${ic('save')}Planilha modelo</button><button type="button" id="bk-hero-restore">${ic('upload')}Restaurar .json</button>`
+  :`<button type="button" id="bk-hero-export" class="primary">${ic('save')}Salvar cópia</button><button type="button" id="bk-hero-xls">${ic('xls')}Excel medição</button>`;
  const hero=`<div class="hub-hero">
   <div class="hub-hero-top">
    <div class="hub-hero-lead">
     <span class="hub-hero-ico ${heroStateCls}">${ic(pending?'alert':'drive')}</span>
     <div class="hub-hero-txt">
      <h2>Backup</h2>
-     <div class="hub-hero-meta">${heroStateTxt}<span aria-hidden="true">·</span><strong>${pplCnt}</strong> colab.<span aria-hidden="true">·</span><strong>${chgCnt}</strong> lanç.<span aria-hidden="true">·</span><strong>${heCnt}</strong> HE<span aria-hidden="true">·</span><strong>${holCnt}</strong> feriados${driveOk?'<span aria-hidden="true">·</span><span class="st-ok">Drive ativo</span>':''}</div>
+     <div class="hub-hero-meta hub-meta-stack"><span class="hm-chip">${heroStateTxt}</span><span class="hm-chip"><strong>${pplCnt}</strong> colab.</span><span class="hm-chip"><strong>${chgCnt}</strong> lanç.</span><span class="hm-chip"><strong>${heCnt}</strong> HE</span><span class="hm-chip"><strong>${holCnt}</strong> feriados</span>${driveOk?'<span class="hm-chip"><span class="st-ok">Drive ativo</span></span>':''}</div>
     </div>
    </div>
+   <div class="hub-hero-acts">${heroActsHTML}</div>
   </div>
-  <div class="hub-tabs" role="tablist" aria-label="Filtrar categorias de backup (toque novamente para mostrar tudo)">
-   <button type="button" role="tab" data-backuptab="seguranca" class="${sub==='seguranca'?'on':''}" aria-selected="${sub==='seguranca'?'true':'false'}">${ic('drive')}${driveAllowed?'Backup e Drive':'Backup e nuvem'}</button>
-   <button type="button" role="tab" data-backuptab="relatorios" class="${sub==='relatorios'?'on':''}" aria-selected="${sub==='relatorios'?'true':'false'}">${ic('xls')}Exportar</button>
+  <div class="hub-tabs" role="tablist" aria-label="Filtrar categorias de backup">
    <button type="button" role="tab" data-backuptab="importar" class="${sub==='importar'?'on':''}" aria-selected="${sub==='importar'?'true':'false'}">${ic('upload')}Importar</button>
+   <button type="button" role="tab" data-backuptab="seguranca" class="${sub==='seguranca'?'on':''}" aria-selected="${sub==='seguranca'?'true':'false'}">${ic('drive')}Backup</button>
+   <button type="button" role="tab" data-backuptab="relatorios" class="${sub==='relatorios'?'on':''}" aria-selected="${sub==='relatorios'?'true':'false'}">${ic('xls')}Exportar</button>
   </div>
+  <div class="hub-tab-status" id="backup-tab-status" aria-live="polite">${bkTabStatusHTML}</div>
  </div>`;
- const localCard=`<section class="hub-card" data-hub-group="seguranca"${vis('seguranca')}>
+ const localCard=`<section class="hub-card" id="backup-local-card" data-hub-group="seguranca"${vis('seguranca')}>
   <div class="hub-card-head"><div class="hub-card-title"><span class="card-ico ${pending?'amber':'green'}">${ic('drive')}</span><div><h2>Backup local</h2><div class="hub-card-sub">Cópia completa dos dados (.json)</div></div></div></div>
   <div class="hub-card-body">
    ${backupStatusHTML()}
@@ -3651,7 +3724,7 @@ Backup(){
    ${!ro&&pre?`<div class="restore-pre-wrap"><button type="button" id="restore-pre" class="full restore-pre-btn"><span class="restore-pre-title">Desfazer última restauração</span><span class="restore-pre-meta">${new Date(pre.at).toLocaleString('pt-BR')} · ${pre.count} colab.</span></button></div>`:''}
   </div>
  </section>`;
- const xlsCard=`<section class="hub-card" data-hub-group="relatorios"${vis('relatorios')}>
+ const xlsCard=`<section class="hub-card" id="backup-xls-card" data-hub-group="relatorios"${vis('relatorios')}>
   <div class="hub-card-head"><div class="hub-card-title"><span class="card-ico green">${ic('xls')}</span><div><h2>Excel da medição</h2><div class="hub-card-sub">Ciclo 16 a 15 e resumo de HE</div></div></div></div>
   <div class="hub-card-body">
    <label for="xlsmonth" style="margin-top:0">Mês da medição</label>
@@ -3680,11 +3753,11 @@ Backup(){
    </div>
   </div>
  </section>`;
- const impPeopleCard=`<section class="hub-card" data-hub-group="importar"${vis('importar')}>
+ const impPeopleCard=`<section class="hub-card" id="backup-imp-people" data-hub-group="importar"${vis('importar')}>
   <div class="hub-card-head"><div class="hub-card-title"><span class="card-ico purple">${ic('users')}</span><div><h2>Importar equipe</h2><div class="hub-card-sub">Planilha .xlsx ou .csv</div></div></div></div>
   <div class="hub-card-body">
    <p class="muted">Colaboradores fora da planilha não são excluídos.</p>
-   <button id="tplpeople" class="full">${ic('save')}Baixar modelo (CSV)</button>
+   <button id="tplpeople" class="full${!hasData?' primary':''}">${ic('save')}Baixar modelo (CSV)</button>
    <label class="hub-dropzone${ro?' disabled':''}" for="sheet"><span class="hub-dropzone-ico">${ic('upload')}</span><strong>Enviar planilha</strong><span>Toque ou arraste .xlsx ou .csv</span><input type="file" id="sheet" accept=".xlsx,.csv" ${ro?'disabled':''}></label>
    <details class="hub-fold"><summary>Colunas aceitas</summary><div class="hub-fold-body"><div class="txt-lines muted" style="margin-top:10px"><span><b>Obrigatórias:</b> Matrícula, Nome, Letra, Escala e Função.</span><span><b>Opcional:</b> Setor.</span><span><b>Letra:</b> ${TEAMS.join(', ')}</span><span><b>Escala:</b> ${SCALES.join(', ')}</span><span><b>Excel:</b> use a aba <b>Cadastro</b>.</span></div></div></details>
    <div id="preview"></div>
@@ -3699,7 +3772,7 @@ Backup(){
    <div id="hpreview"></div>
   </div>
  </section>`;
- return `<div class="hub-shell">${hero}<div class="hub-grid" id="backup-hub-grid">${localCard}${cloudSnapCard}${driveCard}${xlsCard}${csvCard}${impPeopleCard}${impHolCard}</div></div>`;
+ return `<div class="hub-shell">${hero}<div class="hub-grid" id="backup-hub-grid">${impPeopleCard}${localCard}${cloudSnapCard}${driveCard}${xlsCard}${csvCard}${impHolCard}</div></div>`;
 },
 Dashboard(){
  const k=monthKey(date),sectors=allSectors(),d=computeDashData(k,teamFilter,scaleFilter,sectorFilter);
@@ -4882,19 +4955,16 @@ function setMobileMenu(open){
  if(dr){dr.classList.toggle('open',mobileMenuOpen);dr.setAttribute('aria-hidden',mobileMenuOpen?'false':'true')}
  if(bd){bd.classList.toggle('open',mobileMenuOpen);bd.setAttribute('aria-hidden',mobileMenuOpen?'false':'true')}
 }
-const isDashboardVisibleInMenu=()=>db.prefs?.showDashboard!==false;
+const isDashboardVisibleInMenu=()=>Boolean(db.prefs?.showDashboard);
 function render(){
  applyTheme();
  applyNavMode();
  if(!views[tab])tab='Escala';
  if(typeof document!=='undefined'&&document.documentElement)document.documentElement.dataset.view=tab;
  const LONG_LBL={Escala:'Escala',Mensal:'Mensal',Cadastro:'Equipe',Feriados:'Feriados',Backup:'Backup',Dashboard:'Indicadores',Painel:'Painel de Controle'};
- const unitTxt=LONG_LBL[tab]||tab;
  const updTxt=db.updatedAt?new Date(db.updatedAt).toLocaleString('pt-BR'):'Sem registro';
- $('unitname').textContent=unitTxt;
  $('updated').textContent=updTxt;
- const sbU=$('sb-unit'),sbUpd=$('sb-updated');
- if(sbU)sbU.textContent='Gestão operacional de escalas';
+ const sbUpd=$('sb-updated');
  if(sbUpd)sbUpd.textContent=updTxt;
  updateUserIdentityUI();
  const ro=isCloudReadOnly();
@@ -5013,12 +5083,19 @@ document.addEventListener('click',async e=>{
    }
   }else render();
  }
- else if(d.backuptab){
-  backupSubTab=backupSubTab===d.backuptab?'all':d.backuptab;
+ else if(d.backuptab||d.backuptabReset){
+  backupSubTab=d.backuptabReset?'all':(backupSubTab===d.backuptab?'all':d.backuptab);
   const grid=$('backup-hub-grid');
   if(grid){
    grid.querySelectorAll('[data-hub-group]').forEach(sec=>{sec.hidden=backupSubTab!=='all'&&sec.dataset.hubGroup!==backupSubTab});
    document.querySelectorAll('[data-backuptab]').forEach(btn=>{const on=btn.dataset.backuptab===backupSubTab;btn.classList.toggle('on',on);btn.setAttribute('aria-selected',on?'true':'false')});
+   const stEl=$('backup-tab-status');
+   if(stEl){
+    const lbl={importar:'Importar',seguranca:Boolean(driveSectionHTML())?'Backup e Drive':'Backup e nuvem',relatorios:'Exportar'};
+    stEl.innerHTML=backupSubTab==='all'
+     ?'<span>Mostrando todas as categorias · toque acima para filtrar</span>'
+     :`<span>Filtrando: <strong>${esc(lbl[backupSubTab]||backupSubTab)}</strong></span><button type="button" data-backuptab-reset="1">Mostrar tudo</button>`;
+   }
   }else render();
  }
  else if(d.navpick){
@@ -5158,7 +5235,7 @@ document.addEventListener('click',async e=>{
   const nameChanged=Boolean(nameInp)&&nextName!==prevName;
   if(!roNow&&unitInp)db.unit=nextUnit;
   if(nameInp){
-   if(nextName)db.prefs={...(db.prefs||{}),displayName:nextName};
+   if(nextName){db.prefs={...(db.prefs||{}),displayName:nextName};dismissWelcomeNamePermanently()}
    else if(db.prefs&&'displayName' in db.prefs)delete db.prefs.displayName;
   }
   if(unitChanged){
@@ -5184,7 +5261,7 @@ document.addEventListener('click',async e=>{
  else if(b.id==='csvhol'||b.id==='sharecsvhol'){if(!db.holidays.length)return notify(b.id==='sharecsvhol'?'Não há feriados cadastrados para compartilhar.':'Não há feriados cadastrados para exportar.','info');const fn=`feriados-escala360-${iso(new Date())}.csv`;if(b.id==='sharecsvhol'){if(await shareFile(fn,holidaysCSV(),'text/csv;charset=utf-8','Feriados Escala360')==='native')notify('Feriados compartilhados.')}else download(fn,holidaysCSV(),'text/csv;charset=utf-8')}
  else if(b.id==='tplpeople'||d.tplDl==='tplpeople'){download('modelo-cadastro-escala360.csv',peopleTemplateCSV(),'text/csv;charset=utf-8');notify('Modelo de cadastro baixado. Apague as linhas de exemplo antes de importar.')}
  else if(b.id==='tplhol'||d.tplDl==='tplhol'){download('modelo-feriados-escala360.csv',holidaysTemplateCSV(),'text/csv;charset=utf-8');notify('Modelo de feriados baixado. Apague as linhas de exemplo antes de importar.')}
- else if(b.id==='export'){if(!hasAnyData())return notify('Não há dados cadastrados para exportar.','info');download(`backup-escala360-${iso(new Date())}.json`,buildBackupPayload(),'application/json');markBackupSynced('JSON local');notify('Backup JSON exportado.')}
+ else if(b.id==='export'||b.id==='bk-hero-export'){if(!hasAnyData())return notify('Não há dados cadastrados para exportar.','info');download(`backup-escala360-${iso(new Date())}.json`,buildBackupPayload(),'application/json');markBackupSynced('JSON local');notify('Backup JSON exportado.')}
  else if(b.id==='sharejson'){if(!hasAnyData())return notify('Não há dados cadastrados para compartilhar.','info');const fn=`backup-escala360-${iso(new Date())}.json`,res=await shareFile(fn,buildBackupPayload(),'application/json','Backup Escala360');if(res==='native'||res==='shared'||res==='copied'){markBackupSynced('JSON local');if(res==='native')notify('Backup JSON compartilhado.')}}
  else if(b.id==='restore-pre'){
   if(guardReadOnly())return;
@@ -5270,7 +5347,45 @@ document.addEventListener('click',async e=>{
  else if(d.driveDelete)window.escalaDrive?.remove(d.driveDelete);
  else if(b.id==='admin-users-refresh')window.escalaSync?.loadAdminUsers?.(true);
  else if(b.id==='csnap-go-painel'||b.id==='empty-go-join'){tab='Painel';painelSubTab='conta';render();scrollTo(0,0)}
- else if(b.id==='empty-go-import'){tab='Backup';backupSubTab='all';render();scrollTo(0,0)}
+ else if(b.id==='empty-go-import'){
+  tab='Backup';backupSubTab='all';render();
+  setTimeout(()=>{
+   const card=$('backup-imp-people'),btn=$('tplpeople');
+   if(btn){btn.scrollIntoView({behavior:'smooth',block:'center'});try{btn.focus({preventScroll:true})}catch(e){}}
+   else if(card)card.scrollIntoView({behavior:'smooth',block:'center'});
+   if(card){card.classList.remove('card-highlight-pulse');void card.offsetWidth;card.classList.add('card-highlight-pulse')}
+  },60);
+ }
+ else if(b.id==='bk-hero-restore'||b.id==='bk-hero-xls'){
+  const targetId=b.id==='bk-hero-restore'?'backup-local-card':'backup-xls-card';
+  const needGroup=b.id==='bk-hero-restore'?'seguranca':'relatorios';
+  if(backupSubTab!=='all'&&backupSubTab!==needGroup){backupSubTab='all';render()}
+  setTimeout(()=>{
+   const el=$(targetId);
+   if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('card-highlight-pulse');void el.offsetWidth;el.classList.add('card-highlight-pulse')}
+  },60);
+ }
+ else if(b.id==='welcome-name-dismiss'){
+  dismissWelcomeNamePermanently();
+  render();
+ }
+ else if(b.id==='welcome-name-save'){
+  const inp=$('welcome-name-input');
+  const nextName=inp?inp.value.trim().slice(0,40):'';
+  if(!nextName){
+   if(inp)inp.focus();
+   return notify('Digite como prefere ser chamado ou toque em × para fechar.','info');
+  }
+  db.prefs={...(db.prefs||{}),displayName:nextName};
+  dismissWelcomeNamePermanently();
+  save({skipCloud:true});
+  updateUserIdentityUI();
+  render();
+  if(window.syncState?.status==='signed_in'&&window.escalaSync?.updateDisplayName){
+   await window.escalaSync.updateDisplayName(nextName);
+  }
+  notify(`Olá, ${nextName}! Você pode alterar seu nome quando quiser no Painel de Controle.`);
+ }
  else if(b.id==='csnap-save')window.escalaSync?.saveCloudSnapshot?.($('csnap-label')?.value||'');
  else if(b.id==='csnap-refresh')window.escalaSync?.loadCloudSnapshots?.(true);
  else if(d.csnapRestore){if(!guardReadOnly())window.escalaSync?.restoreCloudSnapshot?.(d.csnapRestore)}
@@ -5278,7 +5393,7 @@ document.addEventListener('click',async e=>{
  else if(d.csnapDelete)window.escalaSync?.deleteCloudSnapshot?.(d.csnapDelete);
 });
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.group;if(k)e.target.open?closed.delete(k):closed.add(k)},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileMenuOpen)setMobileMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileMenuOpen)setMobileMenu(false);if(e.key==='Enter'&&e.target?.id==='welcome-name-input'){e.preventDefault();$('welcome-name-save')?.click()}});
 window.addEventListener('resize',()=>{const navDis=!isCompactNavViewport();if(mobileMenuOpen&&navDis)setMobileMenu(false);const ns=$('cp-navmode');if(ns)ns.disabled=navDis;document.querySelectorAll('[data-navpick]').forEach(btn=>{btn.disabled=navDis})});
 document.addEventListener('dragover',e=>{const dz=e.target.closest?.('.hub-dropzone');if(!dz||dz.classList.contains('disabled'))return;e.preventDefault();dz.classList.add('dragover')});
 document.addEventListener('dragleave',e=>{const dz=e.target.closest?.('.hub-dropzone');if(dz&&!dz.contains(e.relatedTarget))dz.classList.remove('dragover')});

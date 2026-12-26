@@ -56,7 +56,7 @@
     },
     {
       label: 'Indicadores',
-      description: 'Gráficos de presença, absenteísmo, distribuição por turno e alertas de cobertura. Visível por padrão no menu e opcionalmente ocultável no Painel de Controle.'
+      description: 'Gráficos de presença, absenteísmo, distribuição por turno e alertas de cobertura. Oculta por padrão no menu e ativável a qualquer momento no Painel de Controle.'
     },
     {
       label: 'Painel de Controle',
