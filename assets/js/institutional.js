@@ -122,13 +122,13 @@
     if (!containerEl || !docObj) return;
     const meta = global.ESCALA360_INSTITUCIONAL.APP_META;
     const summaryBlock = docObj.summary
-      ? `<div class="e360-alert e360-alert-info" style="margin:var(--space-4) 0"><div class="e360-alert-content">${esc(docObj.summary)}</div></div>`
+      ? `<div class="e360-alert e360-alert-info e360-alert-legal" style="margin:var(--space-4) 0"><div class="e360-alert-content">${esc(docObj.summary)}</div></div>`
       : '';
     const highlightBlock = docObj.highlight
-      ? `<div class="e360-alert e360-alert-warning" style="margin:var(--space-4) 0"><div class="e360-alert-content">${esc(docObj.highlight)}</div></div>`
+      ? `<div class="e360-alert e360-alert-warning e360-alert-legal" style="margin:var(--space-4) 0"><div class="e360-alert-content">${esc(docObj.highlight)}</div></div>`
       : '';
     const reviewBlock = docObj.legalReviewNote
-      ? `<div class="e360-alert" style="margin:var(--space-5) 0 0"><div class="e360-alert-content"><strong>Nota de revisão</strong>${esc(docObj.legalReviewNote)}</div></div>`
+      ? `<div class="e360-alert e360-alert-legal" style="margin:var(--space-5) 0 0"><div class="e360-alert-content"><strong>Nota de revisão</strong>${esc(docObj.legalReviewNote)}</div></div>`
       : '';
 
     const body = docObj.sections.map(sec => {
@@ -141,8 +141,12 @@
 
     containerEl.innerHTML = `
       <h1>${esc(title)}</h1>
-      <p class="e360-meta">Última atualização: ${esc(docObj.updatedAt)}<span class="sep">·</span>Aplicativo ${esc(meta.name)}<span class="sep">·</span>Versão ${esc(meta.version)}</p>
-      <p>${esc(docObj.intro)}</p>
+      <div class="e360-doc-meta" role="list" aria-label="Informações do documento">
+        <div class="e360-doc-meta-item" role="listitem"><span>Última atualização</span><strong>${esc(docObj.updatedAt)}</strong></div>
+        <div class="e360-doc-meta-item" role="listitem"><span>Aplicativo</span><strong>${esc(meta.name)}</strong></div>
+        <div class="e360-doc-meta-item" role="listitem"><span>Versão</span><strong>${esc(meta.version)}</strong></div>
+      </div>
+      <p class="e360-doc-intro">${esc(docObj.intro)}</p>
       ${summaryBlock}
       ${highlightBlock}
       ${body}

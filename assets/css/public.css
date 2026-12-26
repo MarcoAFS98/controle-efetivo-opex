@@ -238,6 +238,68 @@ body.e360-public {
   opacity: 0.65;
 }
 
+.e360-doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: var(--space-3) 0 var(--space-4);
+  padding: 10px 12px;
+  background: var(--surface-soft, var(--soft));
+  border: 1px solid var(--border-color, var(--line));
+  border-radius: var(--radius-sm, 8px);
+}
+
+.e360-doc-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 112px;
+  flex: 1 1 120px;
+}
+
+.e360-doc-meta-item span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.e360-doc-meta-item strong {
+  font-size: 13.2px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.e360-doc-intro {
+  max-width: 68ch;
+  line-height: 1.62;
+  color: var(--ink-2, var(--ink2));
+}
+
+.e360-alert.e360-alert-legal {
+  max-width: 68ch;
+  padding: 12px 14px;
+  font-size: 13.4px;
+  line-height: 1.58;
+  border-radius: var(--radius-sm, 8px);
+  box-shadow: none;
+}
+
+.e360-alert.e360-alert-warning.e360-alert-legal {
+  background: color-mix(in srgb, var(--warning-bg, #FEF3C7) 58%, var(--surface, #FFFFFF));
+  border-color: color-mix(in srgb, var(--warning-border, #F59E0B) 48%, var(--line, #E2E8F0));
+  color: var(--ink-2, var(--ink2));
+}
+
+.e360-alert.e360-alert-info.e360-alert-legal {
+  background: color-mix(in srgb, var(--info-bg, #E0F2FE) 50%, var(--surface, #FFFFFF));
+  border-color: color-mix(in srgb, var(--info-border, #38BDF8) 42%, var(--line, #E2E8F0));
+  color: var(--ink-2, var(--ink2));
+}
+
 .e360-display {
   margin: 0;
   font-size: var(--text-4xl);

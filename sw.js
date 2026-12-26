@@ -1,4 +1,4 @@
-const CACHE='escala360-pwa-6.53-m2';
+const CACHE='escala360-pwa-6.54';
 const FILES=['./','./index.html','./apresentacao.html','./sobre.html','./funcionalidades.html','./ajuda.html','./versoes.html','./privacidade.html','./termos.html','./assets/css/tokens.css','./assets/css/components.css','./assets/css/public.css','./assets/data/institucional.js','./assets/js/institutional.js','./assets/apresentacao/hero.jpg','./assets/apresentacao/equipe.jpg','./assets/apresentacao/rotina.jpg','./assets/apresentacao/nuvem.jpg','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./vendor/apexcharts.min.js','./vendor/sweetalert2.all.min.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>(n.startsWith('efetivo-opex-pwa-')||n.startsWith('escala360-pwa-'))&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));

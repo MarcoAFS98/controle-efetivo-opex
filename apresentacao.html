@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1F3A">
-<title>Apresentação e Guia de Uso · Escala360</title>
-<meta name="description" content="Apresentação oficial e guia passo a passo do Escala360 para novos usuários: funções, público-alvo, configuração inicial, rotina diária, Excel e nuvem.">
+<title>Apresentação · Escala 360</title>
+<meta name="description" content="Apresentação oficial e guia rápido do Escala 360: público-alvo, mapa das abas, principais recursos e primeiros passos do primeiro acesso ao fechamento em Excel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -148,7 +148,7 @@
     <button type="button" data-go="0" class="active">Início</button>
     <button type="button" data-go="1">Público-alvo</button>
     <button type="button" data-go="2">Abas e funções</button>
-    <button type="button" data-go="4">Guia inicial (Passos 1–15)</button>
+    <button type="button" data-go="4">Primeiros passos</button>
     <button type="button" data-go="9">Dúvidas rápidas</button>
   </div>
 
@@ -158,17 +158,17 @@
   <section class="slide active" data-slide="0" aria-label="Slide 1 de 10: Capa">
     <div class="split">
       <div class="split-text">
-        <div class="kicker">Apresentação e guia completo<span class="sep">·</span>Versão <span id="deck-ver">6.53</span><span class="sep">·</span>10 slides</div>
+        <div class="kicker">Apresentação oficial<span class="sep">·</span>Versão <span id="deck-ver">6.54</span><span class="sep">·</span>10 slides</div>
         <h1>Gestão de escalas, efetivo e horas extras direto no celular ou PC.</h1>
-        <p class="lead">Este guia apresenta o Escala360 e ensina passo a passo — do primeiro acesso ao fechamento da medição em Excel — como qualquer pessoa nova pode usar o aplicativo com segurança desde o primeiro dia.</p>
+        <p class="lead">Conheça o Escala 360 e veja como organizar turnos, acompanhar a equipe, registrar ocorrências e fechar a medição mensal em Excel desde o primeiro dia.</p>
         <div class="cta-row">
           <button type="button" class="e360-btn e360-btn-accent" id="btn-start">Começar apresentação</button>
-          <button type="button" class="e360-btn e360-btn-secondary" id="btn-print-hero">Salvar guia em PDF</button>
+          <button type="button" class="e360-btn e360-btn-secondary" id="btn-print-hero">Salvar em PDF</button>
         </div>
       </div>
       <div class="media-frame">
         <img src="./assets/apresentacao/hero.jpg" referrerpolicy="no-referrer" alt="Supervisora de operações conferindo a escala de turnos em um tablet no centro operacional" onerror="this.parentElement.classList.add('is-broken')">
-        <div class="media-fallback">Escala360 · Controle de turnos em campo e escritório</div>
+        <div class="media-fallback">Escala 360 · Controle de turnos em campo e escritório</div>
       </div>
     </div>
     <div class="meta-strip">
@@ -188,12 +188,12 @@
       </div>
       <div class="split-text">
         <div class="kicker">Slide 2 de 10<span class="sep">·</span>Público-alvo</div>
-        <h2>Para quem o Escala360 foi criado.</h2>
+        <h2>Para quem o Escala 360 foi criado.</h2>
         <p class="lead">Substitui anotações em papel, grupos soltos de mensagem e várias planilhas manuais por um único lugar claro e confiável.</p>
         <div class="num-list">
           <div class="num-row"><span class="num-idx">01.</span><div><h3>Supervisores de turno e encarregados</h3><p>Registram presença, folgas, faltas, férias, permutas e horas extras pelo celular durante a ronda ou na passagem de turno.</p></div></div>
           <div class="num-row"><span class="num-idx">02.</span><div><h3>Coordenadores e gerentes</h3><p>Acompanham todos os setores e unidades com indicadores consolidados, alertas de cobertura e perfil de edição ou somente leitura.</p></div></div>
-          <div class="num-row"><span class="num-idx">03.</span><div><h3>Operações contínuas e apoio ao RH</h3><p>Ideal para logística, indústria, manutenção, portaria e almoxarifado que precisam fechar a medição mensal sem retrabalho.</p></div></div>
+          <div class="num-row"><span class="num-idx">03.</span><div><h3>Operações contínuas e apoio ao RH</h3><p>Ideal para logística, indústria, manutenção, portaria e operações de apoio que precisam fechar a medição mensal sem retrabalho.</p></div></div>
         </div>
       </div>
     </div>
@@ -204,19 +204,19 @@
     <div>
       <div class="kicker">Slide 3 de 10<span class="sep">·</span>Conhecendo a tela</div>
       <h2>Onde fica cada coisa no menu do aplicativo.</h2>
-      <p class="lead">Se é a sua primeira vez no Escala360, este mapa rápido mostra a função de cada aba para você se localizar em segundos.</p>
+      <p class="lead">Se é a sua primeira vez no Escala 360, este mapa rápido mostra a função de cada área do aplicativo.</p>
       <div class="map-grid">
-        <div class="map-item"><strong>Escala</strong><span>Mostra quem está trabalhando, de folga, de férias ou ausente no dia selecionado. É a tela do dia a dia para lançar ocorrências.</span></div>
-        <div class="map-item"><strong>Mensal</strong><span>Exibe a grade completa do ciclo de medição (16 a 15) com todos os colaboradores, totais de presença, faltas e horas extras.</span></div>
-        <div class="map-item"><strong>Dashboard</strong><span>Gráficos de presença, absenteísmo, distribuição por turno e lista de alertas de cobertura para reuniões e acompanhamento.</span></div>
-        <div class="map-item"><strong>Cadastro</strong><span>Lista de colaboradores. Aqui você inclui pessoas novas, altera função/escala, inativa desligados ou consulta lançamentos individuais.</span></div>
-        <div class="map-item"><strong>Feriados</strong><span>Cadastro de feriados e pontes. Define automaticamente folga do ADM e previsão de HE 100% para equipes em turno.</span></div>
-        <div class="map-item"><strong>Backup</strong><span>Exportação do Excel (.xlsx), planilhas CSV, importação de modelos, backup local (JSON) e até 3 cópias na nuvem por unidade.</span></div>
-        <div class="map-item"><strong>Painel de Controle</strong><span>Nome da unidade, como quer ser chamado, tema claro/noturno, regras CLT, login na nuvem, convites da equipe, conexão Google Drive (admin) e botão de atualização.</span></div>
-        <div class="map-item"><strong>Navegação mobile</strong><span>No celular, as abas ficam fixas na barra inferior (ou no menu superior retrátil, se preferir alterar no Painel de Controle).</span></div>
+        <div class="map-item"><strong>Escala</strong><span>Visão do dia selecionado para acompanhar quem trabalha, folga, está ausente ou de férias e lançar ocorrências, HE e trocas.</span></div>
+        <div class="map-item"><strong>Mensal</strong><span>Grade completa do ciclo de medição (16 a 15) nos modos Individual e Equipe inteira, com legenda visual de status, HE, troca de horário e feriado.</span></div>
+        <div class="map-item"><strong>Equipe</strong><span>Lista de colaboradores para incluir pessoas, editar dados, organizar por setor, consultar lançamentos ou inativar desligados.</span></div>
+        <div class="map-item"><strong>Feriados</strong><span>Cadastro de feriados e pontes, com atalho direto para importar planilha. Define folga do ADM e previsão de HE 100% nos turnos.</span></div>
+        <div class="map-item"><strong>Backup</strong><span>Backup local (JSON) com lembrete configurável, cópias na nuvem (até 3 por unidade), Excel da medição (.xlsx), CSV e importação de planilhas.</span></div>
+        <div class="map-item"><strong>Indicadores</strong><span>Gráficos de presença, absenteísmo, distribuição por turno e alertas de cobertura. Visível por padrão e ocultável no Painel de Controle.</span></div>
+        <div class="map-item"><strong>Painel de Controle</strong><span>Reúne Preferências, Conta e nuvem (sincronização, convites e Google Drive para conta autorizada), Regras CLT e Sobre e app.</span></div>
+        <div class="map-item"><strong>Sobre e Ajuda</strong><span>Central offline dentro do Painel de Controle com Apresentação, Sobre, Funcionalidades, Ajuda, Privacidade e Termos.</span></div>
       </div>
     </div>
-    <p class="tip-line"><strong>Dica para começar:</strong> no computador o menu fica fixo à esquerda; no celular o botão do Painel de Controle fica no topo.</p>
+    <p class="tip-line"><strong>Dica:</strong> no computador o menu fica fixo à esquerda; no celular as abas ficam na barra inferior (ou menu superior retrátil) e o Painel de Controle fica no topo.</p>
   </section>
 
   <!-- SLIDE 4: FUNÇÕES PRINCIPAIS -->
@@ -241,7 +241,7 @@
           <p>Separa HE prevista de HE manual e permite escolher se o comentário no Excel leva o tempo junto ao texto ou apenas a justificativa livre.</p>
         </div>
         <div class="bento-cell">
-          <div class="bento-idx">04. Dashboard gerencial</div>
+          <div class="bento-idx">04. Indicadores gerenciais</div>
           <h3>Decisão rápida com alertas</h3>
           <p>Reúne taxa de absenteísmo, evolução diária de presença, distribuição por turno e pendências de cobertura sem precisar montar gráficos.</p>
         </div>
@@ -263,10 +263,10 @@
         <h2>Configure o aplicativo pela primeira vez.</h2>
         <div class="num-list">
           <div class="num-row"><span class="num-idx">01.</span><div><h3>Abra e instale no aparelho</h3><p>No <strong>Chrome (Android/PC)</strong> toque no menu e em <em>Instalar aplicativo</em>. No <strong>Safari (iPhone)</strong> toque em <em>Compartilhar</em> e depois em <em>Adicionar à Tela de Início</em>. Isso permite usar sem internet.</p></div></div>
-          <div class="num-row"><span class="num-idx">02.</span><div><h3>Personalize o Painel de Controle</h3><p>Preencha <strong>Empresa ou unidade</strong> (ex.: Almoxarifado Central) para sair nos relatórios e <strong>Como quer ser chamado</strong> (ex.: Marco). Se quiser, ative o <em>Tema noturno</em> e escolha o setor padrão deste aparelho.</p></div></div>
-          <div class="num-row"><span class="num-idx">03.</span><div><h3>Escolha entre Supervisão e Gestão</h3><p>Com <em>Consulta de outras equipes</em> desligada, o app foca apenas no seu setor. Ligada (Modo Gestão), libera todos os setores na Escala e na Medição.</p></div></div>
+          <div class="num-row"><span class="num-idx">02.</span><div><h3>Personalize em Preferências</h3><p>No Painel de Controle, preencha <strong>Empresa ou unidade</strong> e <strong>Como quero ser chamado</strong> (opcionais) e toque em <strong>Salvar identificação</strong>. Você também pode ativar o <em>Tema noturno</em> e escolher a equipe padrão deste aparelho.</p></div></div>
+          <div class="num-row"><span class="num-idx">03.</span><div><h3>Escolha como começar</h3><p>Sem equipe cadastrada, a tela <strong>Escala</strong> oferece três caminhos diretos: cadastrar colaborador, importar dados ou entrar em uma equipe existente.</p></div></div>
         </div>
-        <p class="tip-line"><strong>Atenção:</strong> você pode começar usando <strong>sem criar conta</strong> (dados salvos no próprio aparelho) ou conectar sua conta depois sem perder nada.</p>
+        <p class="tip-line"><strong>Sem burocracia:</strong> você pode começar <strong>sem criar conta</strong> (dados salvos neste aparelho) e conectar sua conta depois sem perder nada.</p>
       </div>
       <div class="media-frame">
         <img src="./assets/apresentacao/rotina.jpg" referrerpolicy="no-referrer" alt="Notebook e smartphone lado a lado exibindo grade colorida de escala de turnos" onerror="this.parentElement.classList.add('is-broken')">
@@ -298,9 +298,9 @@
         <div class="kicker">Slide 6 de 10<span class="sep">·</span>Passo a passo · Parte 2 de 5 · Sua equipe</div>
         <h2>Cadastre colaboradores, feriados e pontes.</h2>
         <div class="num-list">
-          <div class="num-row"><span class="num-idx">04.</span><div><h3>Cadastre um por um na aba Cadastro</h3><p>Toque em <strong>Incluir</strong>, preencha matrícula, nome, função, letra, escala e (se usar) o setor. Se alguém sair da empresa, use <em>Inativar</em> para preservar o histórico dos meses anteriores.</p></div></div>
-          <div class="num-row"><span class="num-idx">05.</span><div><h3>Ou importe tudo de uma vez em Backup</h3><p>Em <strong>Backup → Importar</strong>, baixe a <em>planilha modelo (CSV)</em>, preencha no Excel com os dados da equipe e envie o arquivo de volta. O app mostra uma prévia antes de confirmar.</p></div></div>
-          <div class="num-row"><span class="num-idx">06.</span><div><h3>Cadastre Feriados e Pontes</h3><p>Na aba <strong>Feriados</strong>, adicione datas manualmente ou importe a planilha de feriados. O app já aplica folga para o <strong>ADM</strong> e previsão de <strong>HE 100%</strong> nos turnos que trabalharem no dia.</p></div></div>
+          <div class="num-row"><span class="num-idx">04.</span><div><h3>Cadastre um por um na aba Equipe</h3><p>Toque em <strong>Incluir</strong>, preencha matrícula, nome, função, letra, escala e (se usar) o setor. Se alguém sair, use <em>Inativar</em> para preservar o histórico anterior.</p></div></div>
+          <div class="num-row"><span class="num-idx">05.</span><div><h3>Ou importe tudo em Backup → Importar</h3><p>Baixe a <em>planilha modelo (CSV)</em>, preencha com os dados da equipe e envie o arquivo de volta. O Escala 360 mostra uma prévia antes de confirmar.</p></div></div>
+          <div class="num-row"><span class="num-idx">06.</span><div><h3>Cadastre Feriados e Pontes</h3><p>Na aba <strong>Feriados</strong>, adicione datas manualmente ou toque em <em>Importar planilha</em> para ir direto ao importador no Backup. O app aplica folga ao <strong>ADM</strong> e previsão de <strong>HE 100%</strong> nos turnos escalados.</p></div></div>
         </div>
       </div>
     </div>
@@ -314,11 +314,11 @@
         <h2>Lance ocorrências, férias e trocas de turno.</h2>
         <div class="num-list">
           <div class="num-row"><span class="num-idx">07.</span><div><h3>Acompanhe a aba Escala todos os dias</h3><p>Escolha a data no topo e use os filtros de <strong>Setor</strong>, <strong>Letra</strong> ou <strong>Escala</strong>. Em segundos você vê o efetivo presente, folgas, férias e eventuais faltas descobertas.</p></div></div>
-          <div class="num-row"><span class="num-idx">08.</span><div><h3>Toque no colaborador para registrar alterações</h3><p>Marque falta, folga, período de férias ou afastamento e preencha o campo de <strong>observação</strong>. Essa justificativa fica salva e vai automaticamente como comentário na célula do Excel.</p></div></div>
-          <div class="num-row"><span class="num-idx">09.</span><div><h3>Use Troca / Cobertura com validação CLT</h3><p>O sistema verifica se os dois colaboradores têm a mesma função, respeitam o descanso mínimo de <strong>11h</strong> e não ultrapassam o limite de dias/noites seguidas configurado no Painel de Controle.</p></div></div>
+          <div class="num-row"><span class="num-idx">08.</span><div><h3>Toque no colaborador para registrar alterações</h3><p>Marque falta, folga, período de férias ou afastamento e preencha a <strong>observação</strong> (exportada como comentário no Excel). Os botões <strong>Fechar</strong> e <strong>Salvar</strong> ficam sempre acessíveis no celular.</p></div></div>
+          <div class="num-row"><span class="num-idx">09.</span><div><h3>Trocas e cobertura com validação CLT</h3><p>Em <em>Outras ações neste dia</em>, acesse HE, troca de turno e sugestão de cobertura. O sistema confere mesma função, descanso mínimo de <strong>11h</strong> e limite de sequência antes de confirmar.</p></div></div>
         </div>
       </div>
-      <div class="roster-visual" aria-label="Exemplo ilustrativo da grade de escalas do Escala360">
+      <div class="roster-visual" aria-label="Exemplo ilustrativo da grade de escalas do Escala 360">
         <div class="rv-head"><strong>Escala Mensal · Exemplo visual</strong><span>Ciclo 16 a 15</span></div>
         <div class="rv-grid">
           <div class="rv-lbl" style="text-align:left">Colaborador</div>
@@ -363,8 +363,8 @@
         <h2>Registre horas extras e feche o mês em Excel.</h2>
         <div class="num-list">
           <div class="num-row"><span class="num-idx">10.</span><div><h3>Lance Hora Extra manual com justificativa</h3><p>Informe data, tipo (extensão, cobertura, atividade extra ou convocação na folga), tempo e observação. Escolha se deseja incluir o tempo junto ao texto no comentário do Excel.</p></div></div>
-          <div class="num-row"><span class="num-idx">11.</span><div><h3>Revise o mês em Mensal e Dashboard</h3><p>Antes de fechar, confira se há alertas de cobertura, faltas sem justificativa ou colaboradores acima do limite mensal de HE configurado no Painel.</p></div></div>
-          <div class="num-row"><span class="num-idx">12.</span><div><h3>Exporte o Excel da medição (16 a 15)</h3><p>Vá em <strong>Backup → Fechamento da medição (Excel)</strong>, escolha o mês e baixe ou compartilhe o arquivo <code>.xlsx</code> com as abas <em>Medição</em>, <em>Resumo HE</em> e <em>Lançamentos HE</em> já prontas.</p></div></div>
+          <div class="num-row"><span class="num-idx">11.</span><div><h3>Revise o mês em Mensal e Indicadores</h3><p>Antes de fechar, confira se há alertas de cobertura, faltas sem justificativa ou colaboradores acima do limite mensal de HE configurado em Regras CLT.</p></div></div>
+          <div class="num-row"><span class="num-idx">12.</span><div><h3>Exporte o Excel da medição (16 a 15)</h3><p>Vá em <strong>Backup → Exportar → Excel da medição</strong>, escolha o mês e baixe ou compartilhe o arquivo <code>.xlsx</code> com as abas <em>Medição</em>, <em>Resumo HE</em> e <em>Lançamentos HE</em> prontas.</p></div></div>
         </div>
       </div>
     </div>
@@ -377,14 +377,14 @@
         <div class="kicker">Slide 9 de 10<span class="sep">·</span>Passo a passo · Parte 5 de 5 · Nuvem e segurança</div>
         <h2>Sincronize entre aparelhos e proteja seus dados.</h2>
         <div class="num-list">
-          <div class="num-row"><span class="num-idx">13.</span><div><h3>Crie sua conta e unidade na nuvem (opcional)</h3><p>No <strong>Painel de Controle → Sincronização em equipe</strong>, cadastre-se com e-mail e senha, clique no link de confirmação que chega no seu e-mail e crie sua unidade. Seus dados passam a sincronizar automaticamente entre celular e PC.</p></div></div>
-          <div class="num-row"><span class="num-idx">14.</span><div><h3>Compartilhe com códigos de permissão</h3><p>Gere e envie o código de <strong>Gestão</strong> (visualiza e edita, para coordenadores/gerentes) ou o código de <strong>Outra Supervisão</strong> (somente visualiza). Você pode mudar a permissão ou remover um acesso a qualquer momento.</p></div></div>
-          <div class="num-row"><span class="num-idx">15.</span><div><h3>Guarde backups locais e até 3 cópias na nuvem</h3><p>Na aba <strong>Backup</strong>, exporte o arquivo JSON no aparelho e use <strong>Cópias na nuvem (até 3)</strong> para salvar pontos de restauração com nome e data diretamente na sua conta — sem precisar de Google Drive.</p></div></div>
+          <div class="num-row"><span class="num-idx">13.</span><div><h3>Crie sua conta e unidade na nuvem (opcional)</h3><p>Em <strong>Painel de Controle → Conta e nuvem</strong>, cadastre-se com e-mail e senha, confirme o link enviado ao seu e-mail e crie sua unidade para sincronizar entre celular e PC.</p></div></div>
+          <div class="num-row"><span class="num-idx">14.</span><div><h3>Compartilhe com códigos de permissão</h3><p>Gere o código de <strong>Gestão</strong> (visualiza e edita) ou <strong>Outra Supervisão</strong> (somente leitura). Você pode alterar a permissão ou remover um acesso quando necessário.</p></div></div>
+          <div class="num-row"><span class="num-idx">15.</span><div><h3>Guarde backups locais e até 3 cópias na nuvem</h3><p>Na aba <strong>Backup</strong>, salve o arquivo JSON, configure o lembrete de backup e utilize <strong>Cópias na nuvem</strong> para criar até 3 pontos de restauração por unidade.</p></div></div>
         </div>
       </div>
       <div class="media-frame">
         <img src="./assets/apresentacao/nuvem.jpg" referrerpolicy="no-referrer" alt="Ilustração de notebook, celular, planilha Excel e nuvem conectados com segurança" onerror="this.parentElement.classList.add('is-broken')">
-        <div class="media-fallback">Sincronização em equipe e 3 cópias na nuvem</div>
+        <div class="media-fallback">Conta e nuvem com até 3 cópias por unidade</div>
       </div>
     </div>
   </section>
@@ -394,29 +394,29 @@
     <div>
       <div class="kicker">Slide 10 de 10<span class="sep">·</span>Dúvidas rápidas de quem está começando</div>
       <h2>Pronto para rodar sua escala com mais tranquilidade.</h2>
-      <p class="lead">Respostas diretas para as perguntas mais comuns no primeiro dia de uso do Escala360.</p>
+      <p class="lead">Respostas diretas para o primeiro dia. Para o passo a passo detalhado de cada tela, consulte o manual em Ajuda.</p>
       <div class="cta-row">
-        <a href="./index.html" class="e360-btn e360-btn-accent">Abrir o Escala360</a>
-        <button type="button" class="e360-btn e360-btn-secondary" id="btn-print-end">Imprimir / Salvar guia em PDF</button>
+        <a href="./index.html" class="e360-btn e360-btn-accent">Abrir o Escala 360</a>
+        <button type="button" class="e360-btn e360-btn-secondary" id="btn-print-end">Imprimir / Salvar em PDF</button>
         <a href="./ajuda.html" class="e360-btn e360-btn-secondary">Ver manual completo</a>
       </div>
     </div>
     <div class="faq-grid">
       <div class="faq-item">
         <h3>Preciso de internet o tempo todo?</h3>
-        <p>Não. O app abre e aceita lançamentos offline no celular ou computador. Se você tiver unidade na nuvem, as alterações sobem automaticamente assim que o sinal voltar.</p>
+        <p>Não. O app abre e aceita lançamentos offline. Se houver unidade na nuvem conectada, as alterações sobem quando a conexão voltar.</p>
       </div>
       <div class="faq-item">
         <h3>Se eu trocar de celular, perco os dados?</h3>
-        <p>Com uma unidade na nuvem, basta entrar com seu e-mail e senha no aparelho novo. Se usar apenas local, salve um backup JSON na aba Backup antes de trocar.</p>
+        <p>Com unidade na nuvem, basta entrar com sua conta no novo aparelho. No modo local, exporte um backup JSON na aba Backup antes de trocar.</p>
       </div>
       <div class="faq-item">
         <h3>Para que servem as 3 cópias na nuvem?</h3>
-        <p>São pontos de restauração extras dentro da sua conta (ex.: antes de fechar o mês ou fazer uma grande alteração), sem depender do Google Drive.</p>
+        <p>São pontos de restauração extras dentro da sua unidade (por exemplo, antes de fechar o mês ou importar uma nova equipe).</p>
       </div>
       <div class="faq-item">
         <h3>Como garantir que estou na versão mais nova?</h3>
-        <p>No <strong>Painel de Controle</strong>, toque em <strong>Buscar atualização</strong>. Se houver novidade, o app salva o que estiver pendente, limpa o cache antigo e atualiza sozinho.</p>
+        <p>Em <strong>Painel de Controle → Sobre e app</strong>, toque em <strong>Buscar atualização</strong> com internet ativa. Seus dados locais são preservados.</p>
       </div>
     </div>
   </section>
