@@ -244,6 +244,28 @@ main{flex:1;padding-block:12px calc(22px + env(safe-area-inset-bottom,0px))}
 @media(max-width:639px){.id-form-actions button{width:100%}}
 @keyframes cardPulse{0%{box-shadow:0 0 0 0 rgba(14,111,124,.45);border-color:var(--accent)}60%{box-shadow:0 0 0 5px rgba(14,111,124,.18);border-color:var(--accent)}100%{box-shadow:var(--shadow-sm)}}
 .card-highlight-pulse{animation:cardPulse 1.5s ease-out 1}
+@keyframes tourRingPulse{0%,100%{box-shadow:0 0 0 3px var(--accent),0 0 0 8px rgba(14,111,124,.24)}50%{box-shadow:0 0 0 3px var(--accent),0 0 0 13px rgba(14,111,124,.08)}}
+.tour-target-active{position:relative;z-index:18;outline:2px solid var(--accent);outline-offset:3px;border-radius:12px;animation:tourRingPulse 1.6s ease-in-out infinite}
+[data-theme="dark"] .tour-target-active{outline-color:#2dd4bf}
+.guided-tour-bar{position:fixed;left:10px;right:10px;bottom:calc(var(--bnav-h,60px) + env(safe-area-inset-bottom,0px) + 10px);z-index:35;max-width:440px;margin:0 auto;background:var(--surface);border:2px solid var(--accent);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-lg);animation:modalIn .2s cubic-bezier(.16,1,.3,1)}
+[data-nav="drawer"] .guided-tour-bar{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+@media(min-width:960px){.guided-tour-bar{left:auto;right:22px;bottom:22px;width:390px;max-width:calc(100vw - 44px);margin:0}}
+@media(max-width:959px){body.tour-active main{padding-bottom:220px}}
+@media(max-height:500px){.guided-tour-bar{padding:9px 12px}.tour-body{font-size:12.4px;margin:4px 0 8px}}
+.tour-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.tour-step-meta{display:flex;align-items:center;gap:8px;min-width:0}
+.tour-badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+[data-theme="dark"] .tour-badge{color:#5eead4}
+.tour-dots{display:inline-flex;align-items:center;gap:4px}
+.tour-dot{width:6px;height:6px;border-radius:50%;background:var(--line);transition:width .18s ease,background .18s ease}
+.tour-dot.on{width:16px;border-radius:999px;background:var(--accent)}
+.tour-dot.done{background:var(--accent);opacity:.48}
+.tour-title{margin:0;font-size:14.6px;line-height:1.3;color:var(--navy);font-weight:700}
+[data-theme="dark"] .tour-title{color:var(--ink)}
+.tour-body{margin:5px 0 10px;font-size:13px;line-height:1.45;color:var(--muted)}
+.tour-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tour-foot-right{display:flex;align-items:center;gap:6px;margin-left:auto}
+.tour-foot button{min-height:40px;padding:7px 13px;font-size:13px}
 .hub-hero-meta.hub-meta-stack{gap:3px 10px}
 .hm-chip{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 @media(min-width:600px){.hub-hero-meta.hub-meta-stack .hm-chip+.hm-chip::before{content:'·';margin-right:6px;opacity:.55}}
@@ -1992,8 +2014,139 @@ function cadRows(){const list=cadFilteredPeople();
  return list.map(p=>{const st=statusLabel(p),sec=sectorName(p);return `<button class="person action ${st.startsWith('Inativo')?'off':''}" data-menu="${esc(p.id)}">${ava(p.team)}<div><span class="name">${esc(p.name)}</span><span class="meta">Mat. ${esc(p.id)} · ${esc(p.role)}</span><span class="meta-line">${sec?esc(sec)+' · ':''}${esc(p.scale)}</span>${st==='Ativo'?'':`<span class="note">${esc(st)}</span>`}</div>${ic('more')}</button>`}).join('')||'<p class="muted" style="padding:0 12px">Nenhum colaborador encontrado.</p>'}
 const csvSafe=v=>{let s=String(v??'');if(/^[\t\r ]*[=+\-@]/.test(s))s="'"+s;return s};
 const csvText=rows=>'\uFEFF'+rows.map(r=>r.map(v=>{v=csvSafe(v);return /[;"\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\r\n')+'\r\n';
-function downloadBlob(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
-function download(name,text,type){downloadBlob(name,new Blob([text],{type}))}
+function triggerDirectDownload(name,blob){
+ const u=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=u;a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(u),1500);
+}
+function formatFileSize(bytes){
+ const n=Number(bytes)||0;
+ if(n<1024)return `${n} B`;
+ if(n<1048576)return `${(n/1024).toFixed(1).replace('.',',')} KB`;
+ return `${(n/1048576).toFixed(2).replace('.',',')} MB`;
+}
+function downloadFileMeta(name,blob){
+ const lower=String(name||'').toLowerCase();
+ if(lower.endsWith('.xlsx'))return {label:'Planilha Excel (.xlsx)',ext:'.xlsx',mime:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',desc:'Planilha Excel'};
+ if(lower.endsWith('.csv'))return {label:'Planilha CSV (.csv)',ext:'.csv',mime:'text/csv',desc:'Planilha CSV'};
+ if(lower.endsWith('.json'))return {label:'Backup JSON (.json)',ext:'.json',mime:'application/json',desc:'Backup JSON'};
+ const fallbackMime=String(blob?.type||'application/octet-stream').split(';')[0].trim()||'application/octet-stream';
+ const extMatch=lower.match(/(\.[a-z0-9]{1,8})$/);
+ return {label:'Arquivo',ext:extMatch?extMatch[1]:'',mime:fallbackMime,desc:'Arquivo'};
+}
+function sanitizeDownloadName(raw,fallbackName,ext){
+ let clean=String(raw||'').trim().replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ');
+ if(!clean)clean=fallbackName;
+ if(ext&&!clean.toLowerCase().endsWith(ext.toLowerCase()))clean+=ext;
+ return clean;
+}
+function downloadBlob(name,blob){
+ return new Promise(resolve=>{
+  const meta=downloadFileMeta(name,blob);
+  const sizeTxt=formatFileSize(blob?.size||0);
+  const canPickFolder=typeof window.showSaveFilePicker==='function'&&(()=>{try{return window.self===window.top}catch(e){return false}})();
+  let canShareFile=false;
+  try{
+   if(!canPickFolder&&typeof File!=='undefined'&&navigator.share&&navigator.canShare){
+    const testFile=new File([blob],name,{type:meta.mime});
+    canShareFile=navigator.canShare({files:[testFile]});
+    if(!canShareFile&&(meta.ext==='.json'||meta.ext==='.csv')){
+     const altFile=new File([blob],`${name}.txt`,{type:'text/plain'});
+     canShareFile=navigator.canShare({files:[altFile]});
+    }
+   }
+  }catch(e){canShareFile=false}
+  const destNote=canPickFolder
+   ?'Ao confirmar, o sistema abrirá a janela para você escolher a pasta onde salvar o arquivo no dispositivo.'
+   :canShareFile
+    ?'Você pode escolher onde salvar pelo menu do dispositivo (Meus Arquivos, Google Drive, etc.) ou baixar na pasta Downloads.'
+    :'O navegador perguntará onde salvar (se configurado) ou salvará na pasta Downloads do dispositivo.';
+  let done=false,busy=false;
+  const finish=ok=>{
+   if(done)return;
+   done=true;
+   document.removeEventListener('keydown',onKey);
+   o.remove();
+   resolve(Boolean(ok));
+  };
+  const onKey=e=>{if(e.key==='Escape'&&!busy){e.preventDefault();finish(false)}};
+  const o=document.createElement('div');
+  o.className='overlay';
+  o.innerHTML=`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dl-confirm-title">
+   <div class="ws-dialog-head">
+    <div>
+     <h2 id="dl-confirm-title">${ic('save')}Confirmar download</h2>
+     <p class="ws-dialog-sub">${esc(meta.label)} · ${esc(sizeTxt)}</p>
+    </div>
+    <button type="button" id="dl-x" class="ws-close-x" aria-label="Cancelar download">×</button>
+   </div>
+   <p class="muted" style="margin:0 0 10px">Deseja continuar com o download e escolher onde salvar este arquivo no dispositivo?</p>
+   <label for="dl-fname" style="margin-top:0">Nome do arquivo</label>
+   <input id="dl-fname" type="text" maxlength="120" value="${esc(name)}" autocomplete="off" spellcheck="false">
+   <div class="dlg-note-box"><b>Local de salvamento</b><span>${esc(destNote)}</span></div>
+   <div class="sheet-actions" style="margin-top:12px">
+    ${canPickFolder
+     ?`<button type="button" id="dl-pick" class="primary">${ic('save')}Escolher pasta e salvar</button><button type="button" id="dl-direct">${ic('save')}Baixar na pasta padrão</button>`
+     :canShareFile
+      ?`<button type="button" id="dl-share-dest" class="primary">${ic('share')}Escolher onde salvar no dispositivo</button><button type="button" id="dl-direct">${ic('save')}Baixar na pasta Downloads</button>`
+      :`<button type="button" id="dl-direct" class="primary">${ic('save')}Continuar e baixar</button>`}
+    <button type="button" id="dl-cancel">Cancelar</button>
+   </div>
+  </div>`;
+  document.body.append(o);
+  document.addEventListener('keydown',onKey);
+  o.onclick=async e=>{
+   if(busy)return;
+   const t=e.target.closest('button')||e.target;
+   if(e.target===o||t.id==='dl-x'||t.id==='dl-cancel'){finish(false);return}
+   const inputEl=o.querySelector('#dl-fname');
+   const finalName=sanitizeDownloadName(inputEl?.value,name,meta.ext);
+   if(t.id==='dl-pick'){
+    busy=true;
+    try{
+     const pickerOpts={suggestedName:finalName};
+     if(meta.ext)pickerOpts.types=[{description:meta.desc,accept:{[meta.mime]:[meta.ext]}}];
+     const handle=await window.showSaveFilePicker(pickerOpts);
+     const writable=await handle.createWritable();
+     await writable.write(blob);
+     await writable.close();
+     finish(true);
+    }catch(err){
+     busy=false;
+     if(err?.name==='AbortError'){finish(false);return}
+     triggerDirectDownload(finalName,blob);
+     finish(true);
+    }
+    return;
+   }
+   if(t.id==='dl-share-dest'){
+    busy=true;
+    try{
+     const candidates=[new File([blob],finalName,{type:meta.mime})];
+     if(meta.ext==='.json'||meta.ext==='.csv')candidates.push(new File([blob],`${finalName}.txt`,{type:'text/plain'}));
+     const file=candidates.find(f=>navigator.canShare({files:[f]}));
+     if(file){
+      await navigator.share({title:finalName,files:[file]});
+      finish(true);
+      return;
+     }
+    }catch(err){
+     busy=false;
+     if(err?.name==='AbortError'){finish(false);return}
+    }
+    triggerDirectDownload(finalName,blob);
+    finish(true);
+    return;
+   }
+   if(t.id==='dl-direct'){
+    busy=true;
+    triggerDirectDownload(finalName,blob);
+    finish(true);
+   }
+  };
+ });
+}
+function download(name,text,type){return downloadBlob(name,new Blob([text],{type}))}
 function shareOptionsDialog({name='',title='Escala 360',textPayload='',isFile=false,subtitle=''}){
  return new Promise(resolve=>{
   const unitLbl=db.unit?` · ${db.unit}`:'';
@@ -2416,15 +2569,47 @@ function updateUserIdentityUI(){
   mb.textContent='';mb.hidden=true;
  }
 }
-const WELCOME_NAME_DISMISSED_KEY='escala360_welcome_name_dismissed';
-function isWelcomeNameDismissed(){
- try{return localStorage.getItem(WELCOME_NAME_DISMISSED_KEY)==='1'}catch(e){return false}
+const WELCOME_NAME_SNOOZE_KEY='escala360_welcome_name_snooze_v1';
+const WELCOME_NAME_LEGACY_KEY='escala360_welcome_name_dismissed';
+const WELCOME_NAME_INITIAL_DAYS=3;
+const WELCOME_NAME_REPEAT_DAYS=7;
+function readWelcomeNameSnooze(){
+ try{
+  const raw=localStorage.getItem(WELCOME_NAME_SNOOZE_KEY);
+  if(raw){
+   const parsed=JSON.parse(raw);
+   if(parsed&&Number.isFinite(Number(parsed.until)))return {until:Number(parsed.until),count:Math.max(1,Number(parsed.count)||1)};
+  }
+  if(localStorage.getItem(WELCOME_NAME_LEGACY_KEY)==='1'){
+   localStorage.removeItem(WELCOME_NAME_LEGACY_KEY);
+   const next={until:Date.now()+WELCOME_NAME_INITIAL_DAYS*86400000,count:1};
+   localStorage.setItem(WELCOME_NAME_SNOOZE_KEY,JSON.stringify(next));
+   return next;
+  }
+ }catch(e){}
+ return {until:0,count:0};
 }
-function dismissWelcomeNamePermanently(){
- try{localStorage.setItem(WELCOME_NAME_DISMISSED_KEY,'1')}catch(e){}
+function isWelcomeNameHidden(){
+ return readWelcomeNameSnooze().until>Date.now();
+}
+function snoozeWelcomeNameCard(){
+ try{
+  const cur=readWelcomeNameSnooze();
+  const nextCount=(cur.count||0)+1;
+  const days=nextCount>=2?WELCOME_NAME_REPEAT_DAYS:WELCOME_NAME_INITIAL_DAYS;
+  localStorage.setItem(WELCOME_NAME_SNOOZE_KEY,JSON.stringify({until:Date.now()+days*86400000,count:nextCount}));
+  localStorage.removeItem(WELCOME_NAME_LEGACY_KEY);
+ }catch(e){}
+}
+function clearWelcomeNameSnooze(){
+ try{
+  localStorage.removeItem(WELCOME_NAME_SNOOZE_KEY);
+  localStorage.removeItem(WELCOME_NAME_LEGACY_KEY);
+ }catch(e){}
 }
 function welcomeNameCardHTML(){
- if(String(db?.prefs?.displayName||'').trim()||isWelcomeNameDismissed())return '';
+ const fbName=window.syncState?.status==='signed_in'?String(window.syncState?.user?.displayName||'').trim():'';
+ if(String(db?.prefs?.displayName||'').trim()||fbName||isWelcomeNameHidden())return '';
  return `<section class="hub-card welcome-name-card" id="welcome-name-card" aria-label="Personalize seu nome">
   <div class="welcome-name-head">
    <div class="welcome-name-lead">
@@ -2434,7 +2619,7 @@ function welcomeNameCardHTML(){
      <div class="hub-card-sub">Seu nome aparece no topo do aplicativo. Você pode mudar depois no Painel de Controle.</div>
     </div>
    </div>
-   <button type="button" id="welcome-name-dismiss" class="ws-close-x" aria-label="Fechar convite de nome" title="Não mostrar novamente">×</button>
+   <button type="button" id="welcome-name-dismiss" class="ws-close-x" aria-label="Fechar convite de nome" title="Fechar por enquanto">×</button>
   </div>
   <div class="welcome-name-body">
    <div class="welcome-name-row">
@@ -2987,7 +3172,7 @@ function teamSyncSectionHTML(groupAttr=''){
   ${consolidatedOverviewHTML(st)}
   ${whereOtherTeamsHintHTML(wsList.length)}`;
  }
- return `<section class="hub-card${wideCls}" ${groupAttr}><div class="hub-card-head"><div class="hub-card-title"><span class="card-ico blue">${ic('cloud')}</span><div><h2>Sincronização em equipe</h2><div class="hub-card-sub">Conta, unidades e convites</div></div></div>${netTxt}</div><div class="hub-card-body">${err}${note}${body}</div></section>`;
+ return `<section class="hub-card${wideCls}" id="team-sync-card" ${groupAttr}><div class="hub-card-head"><div class="hub-card-title"><span class="card-ico blue">${ic('cloud')}</span><div><h2>Sincronização em equipe</h2><div class="hub-card-sub">Conta, unidades e convites</div></div></div>${netTxt}</div><div class="hub-card-body">${err}${note}${body}</div></section>`;
 }
 // Gerador local de planilha Excel (.xlsx) sem bibliotecas externas (ZIP sem compressão)
 const crc32Table=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[i]=c>>>0}return t})();
@@ -3199,8 +3384,7 @@ async function exportMeasurementXlsx(k,shareMode=false){
   const res=await shareFile(fname,blob,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',`Medição ${monthName(k)}`);
   if(res==='native')notify(`Medição ${monthName(k)} compartilhada.`);
  }else{
-  downloadBlob(fname,blob);
-  notify(`Medição ${monthName(k)} exportada em Excel (.xlsx).`);
+  if(await downloadBlob(fname,blob))notify(`Medição ${monthName(k)} exportada em Excel (.xlsx).`);
  }
 }
 const dashCharts=[];
@@ -3435,7 +3619,7 @@ Escala(){
    </div>
    <div class="hub-card-body">
     <div class="empty-start-list">
-     <button type="button" class="empty-start-item primary-item" data-go="Cadastro">
+     <button type="button" class="empty-start-item primary-item" id="empty-go-add">
       <span class="esi-head"><span class="esi-ico">${ic('plus')}</span><span class="esi-title">Cadastrar colaborador</span></span>
       <span class="esi-txt"><strong>Cadastrar colaborador</strong><span class="esi-desc">Adicione pessoas manualmente para montar os turnos.</span></span>
       <span class="esi-cta">Abrir Equipe →</span>
@@ -3620,7 +3804,7 @@ Cadastro(){
    <button type="button" role="tab" data-cadstatus="inactive" class="${cadStatusFilter==='inactive'?'on':''}" aria-selected="${cadStatusFilter==='inactive'?'true':'false'}">Inativos (${inaCnt})</button>
   </div>
  </div>`;
- const listCard=`<section class="hub-card">
+ const listCard=`<section class="hub-card" id="cad-list-card">
   <div class="hub-card-head"><div class="hub-card-title"><span class="card-ico blue">${ic('users')}</span><div><h2>Lista de colaboradores</h2><div class="hub-card-sub">${sectorFilter?'Equipe: '+esc(sectorFilter):'Toque em um colaborador para editar, ver lançamentos ou inativar'}</div></div></div><span class="hub-status-txt" id="cad-count">${visibleCount} exibido(s)</span></div>
   <div id="cadlist">${cadRows()}</div>
  </section>`;
@@ -3694,7 +3878,7 @@ Backup(){
   ?'<span>Mostrando todas as categorias · toque acima para filtrar</span>'
   :`<span>Filtrando: <strong>${esc(bkTabLabels[sub]||sub)}</strong></span><button type="button" data-backuptab-reset="1">Mostrar tudo</button>`;
  const heroActsHTML=!hasData
-  ?`<button type="button" id="bk-hero-tpl" data-tpl-dl="tplpeople" class="primary">${ic('save')}Planilha modelo</button><button type="button" id="bk-hero-restore">${ic('upload')}Restaurar .json</button>`
+  ?`<button type="button" id="bk-hero-tpl" class="primary">${ic('save')}Planilha modelo</button><button type="button" id="bk-hero-restore">${ic('upload')}Restaurar .json</button>`
   :`<button type="button" id="bk-hero-export" class="primary">${ic('save')}Salvar cópia</button><button type="button" id="bk-hero-xls">${ic('xls')}Excel medição</button>`;
  const hero=`<div class="hub-hero">
   <div class="hub-hero-top">
@@ -3720,7 +3904,7 @@ Backup(){
    ${backupStatusHTML()}
    ${backupReminderSelectHTML('bk-backup-days')}
    <div class="share-row"><button id="export" class="primary">${ic('save')}Salvar cópia</button><button id="sharejson" class="share-btn" aria-label="Compartilhar backup JSON">${ic('share')}Compartilhar</button></div>
-   <label class="hub-dropzone${ro?' disabled':''}" for="import"><span class="hub-dropzone-ico">${ic('upload')}</span><strong>Restaurar backup</strong><span>Toque ou arraste um arquivo .json</span><input type="file" id="import" accept=".json,.txt,application/json,text/plain" ${ro?'disabled':''}></label>
+   <label class="hub-dropzone${ro?' disabled':''}" id="imp-json-zone" for="import"><span class="hub-dropzone-ico">${ic('upload')}</span><strong>Restaurar backup</strong><span>Toque ou arraste um arquivo .json</span><input type="file" id="import" accept=".json,.txt,application/json,text/plain" ${ro?'disabled':''}></label>
    ${!ro&&pre?`<div class="restore-pre-wrap"><button type="button" id="restore-pre" class="full restore-pre-btn"><span class="restore-pre-title">Desfazer última restauração</span><span class="restore-pre-meta">${new Date(pre.at).toLocaleString('pt-BR')} · ${pre.count} colab.</span></button></div>`:''}
   </div>
  </section>`;
@@ -3758,7 +3942,7 @@ Backup(){
   <div class="hub-card-body">
    <p class="muted">Colaboradores fora da planilha não são excluídos.</p>
    <button id="tplpeople" class="full${!hasData?' primary':''}">${ic('save')}Baixar modelo (CSV)</button>
-   <label class="hub-dropzone${ro?' disabled':''}" for="sheet"><span class="hub-dropzone-ico">${ic('upload')}</span><strong>Enviar planilha</strong><span>Toque ou arraste .xlsx ou .csv</span><input type="file" id="sheet" accept=".xlsx,.csv" ${ro?'disabled':''}></label>
+   <label class="hub-dropzone${ro?' disabled':''}" id="imp-sheet-zone" for="sheet"><span class="hub-dropzone-ico">${ic('upload')}</span><strong>Enviar planilha</strong><span>Toque ou arraste .xlsx ou .csv</span><input type="file" id="sheet" accept=".xlsx,.csv" ${ro?'disabled':''}></label>
    <details class="hub-fold"><summary>Colunas aceitas</summary><div class="hub-fold-body"><div class="txt-lines muted" style="margin-top:10px"><span><b>Obrigatórias:</b> Matrícula, Nome, Letra, Escala e Função.</span><span><b>Opcional:</b> Setor.</span><span><b>Letra:</b> ${TEAMS.join(', ')}</span><span><b>Escala:</b> ${SCALES.join(', ')}</span><span><b>Excel:</b> use a aba <b>Cadastro</b>.</span></div></div></details>
    <div id="preview"></div>
   </div>
@@ -4769,7 +4953,7 @@ function swapDialog(initialPid=''){
  o.onclick=async e=>{
   const t=e.target;
   if(t===o||t.id==='sw-cancel'){o.remove();return}
-  if(t.closest?.('#sw-audit-csv')){if(!swapAuditRecords().length)return notify('Não há trocas registradas para exportar.','info');download(`trocas-de-turno-${iso(new Date())}.csv`,swapAuditCSV(),'text/csv;charset=utf-8');notify('Histórico de trocas exportado em CSV.');return}
+  if(t.closest?.('#sw-audit-csv')){if(!swapAuditRecords().length)return notify('Não há trocas registradas para exportar.','info');if(await download(`trocas-de-turno-${iso(new Date())}.csv`,swapAuditCSV(),'text/csv;charset=utf-8'))notify('Histórico de trocas exportado em CSV.');return}
   if(t.dataset?.swmode){
    const nextMode=t.dataset.swmode;
    if(nextMode==='block'&&mode!=='block')d2=addDays(d1,3);
@@ -4956,6 +5140,225 @@ function setMobileMenu(open){
  if(bd){bd.classList.toggle('open',mobileMenuOpen);bd.setAttribute('aria-hidden',mobileMenuOpen?'false':'true')}
 }
 const isDashboardVisibleInMenu=()=>Boolean(db.prefs?.showDashboard);
+let activeGuidedTour=null;
+function visibleEscalaNavTarget(){
+ const candidates=[
+  document.querySelector('.bottom-nav button[data-tab="Escala"]'),
+  document.querySelector('#sb-nav button[data-tab="Escala"]'),
+  document.querySelector('#m-brand-btn')
+ ];
+ return candidates.find(el=>el&&el.offsetParent!==null)||$('cad-list-card');
+}
+function getGuidedTourSteps(flow){
+ if(flow==='add'){
+  return [
+   {
+    tab:'Cadastro',
+    target:()=>$('add'),
+    title:'1. Toque em "+ Incluir"',
+    body:'Clique no botão "Incluir" destacado acima para abrir a ficha e cadastrar o primeiro colaborador (matrícula, nome, função, letra e escala).'
+   },
+   {
+    tab:'Cadastro',
+    target:()=>$('cad-list-card'),
+    title:'2. Confira a lista da equipe',
+    body:'Cada colaborador salvo aparece aqui. Depois, toque em qualquer nome para editar dados, ver lançamentos ou inativar.'
+   },
+   {
+    tab:'Cadastro',
+    target:()=>visibleEscalaNavTarget(),
+    title:'3. Volte para a aba Escala',
+    body:'Com a equipe cadastrada, toque em "Escala" para acompanhar os turnos do dia, registrar folgas, faltas e horas extras.'
+   }
+  ];
+ }
+ if(flow==='import'){
+  return [
+   {
+    tab:'Backup',
+    target:()=>$('tplpeople'),
+    pulseCard:()=>$('backup-imp-people'),
+    title:'1. Baixe a planilha modelo',
+    body:'Toque em "Baixar modelo (CSV)" destacado acima para salvar o arquivo com as colunas corretas e linhas de exemplo.'
+   },
+   {
+    tab:'Backup',
+    target:()=>$('imp-sheet-zone'),
+    pulseCard:()=>$('backup-imp-people'),
+    title:'2. Envie sua planilha preenchida',
+    body:'Preencha sua equipe no modelo (apagando os exemplos) e toque em "Enviar planilha" para conferir a prévia e confirmar a importação.'
+   },
+   {
+    tab:'Backup',
+    target:()=>$('imp-json-zone'),
+    pulseCard:()=>$('backup-local-card'),
+    title:'3. Ou restaure um backup (.json)',
+    body:'Se você já usa o Escala 360 em outro aparelho, toque em "Restaurar backup" para carregar todos os dados de uma só vez.'
+   }
+  ];
+ }
+ if(flow==='join'){
+  const st=window.syncState||{};
+  if(st.status==='signed_in'&&st.user){
+   return [
+    {
+     tab:'Painel',
+     beforeShow:()=>{const inp=$('sync-joincode'),det=inp?.closest('details');if(det&&!det.open)det.open=true},
+     target:()=>$('sync-joincode')||$('team-sync-card'),
+     pulseCard:()=>$('team-sync-card'),
+     title:'1. Digite o código de convite',
+     body:'Informe no campo destacado o código compartilhado pelo gestor da equipe (ex.: A7K9M2P4).'
+    },
+    {
+     tab:'Painel',
+     beforeShow:()=>{const btn=$('sync-join'),det=btn?.closest('details');if(det&&!det.open)det.open=true},
+     target:()=>$('sync-join')||$('team-sync-card'),
+     pulseCard:()=>$('team-sync-card'),
+     title:'2. Toque em "Entrar"',
+     body:'Toque no botão "Entrar" destacado acima para conectar este aparelho à equipe e sincronizar as escalas em tempo real.'
+    }
+   ];
+  }
+  if(st.status==='unverified'){
+   return [
+    {
+     tab:'Painel',
+     target:()=>$('sync-verify-check')||$('team-sync-card'),
+     pulseCard:()=>$('team-sync-card'),
+     title:'1. Confirme seu e-mail',
+     body:'Abra o link de confirmação enviado ao seu e-mail e depois toque em "Já confirmei" aqui na janela Sincronização em equipe.'
+    },
+    {
+     tab:'Painel',
+     target:()=>$('team-sync-card'),
+     pulseCard:()=>$('team-sync-card'),
+     title:'2. Informe o código da equipe',
+     body:'Com o e-mail validado, o campo "Entrar com código" será liberado neste mesmo bloco para conectar sua equipe.'
+    }
+   ];
+  }
+  return [
+   {
+    tab:'Painel',
+    target:()=>document.querySelector('#team-sync-card .seg')||$('team-sync-card'),
+    pulseCard:()=>$('team-sync-card'),
+    title:'1. Escolha Entrar ou Criar conta',
+    body:'Aqui em Sincronização em equipe, selecione "Entrar" se já tem conta ou "Criar conta" se é o seu primeiro acesso.'
+   },
+   {
+    tab:'Painel',
+    target:()=>$('sync-email')||$('team-sync-card'),
+    pulseCard:()=>$('team-sync-card'),
+    title:'2. Informe seu e-mail e senha',
+    body:'Preencha seu e-mail e senha nos campos deste bloco e toque no botão azul abaixo para conectar sua conta.'
+   },
+   {
+    tab:'Painel',
+    target:()=>$('team-sync-card'),
+    pulseCard:()=>$('team-sync-card'),
+    title:'3. Digite o código de convite',
+    body:'Assim que entrar na conta, o campo "Entrar com código" aparecerá aqui mesmo para você sincronizar com a equipe.'
+   }
+  ];
+ }
+ return [];
+}
+function clearGuidedTourHighlight(){
+ document.querySelectorAll('.tour-target-active').forEach(el=>el.classList.remove('tour-target-active'));
+}
+function stopGuidedTour(){
+ activeGuidedTour=null;
+ clearGuidedTourHighlight();
+ document.getElementById('guided-tour-bar')?.remove();
+ document.body?.classList.remove('tour-active');
+}
+function syncGuidedTourUI({scroll=true,pulse=false}={}){
+ if(!activeGuidedTour){
+  clearGuidedTourHighlight();
+  document.getElementById('guided-tour-bar')?.remove();
+  document.body?.classList.remove('tour-active');
+  return;
+ }
+ if(activeGuidedTour.flow==='add'&&activeGuidedTour.step===0&&activeGuidedTour.initialPeopleCount===0&&db.people.length>0){
+  activeGuidedTour.step=1;
+  scroll=true;
+ }
+ if(activeGuidedTour.flow==='join'){
+  const curStatus=window.syncState?.status||'';
+  if(activeGuidedTour.syncStatus!==curStatus){
+   activeGuidedTour.syncStatus=curStatus;
+   activeGuidedTour.step=0;
+   scroll=true;
+  }
+ }
+ const steps=getGuidedTourSteps(activeGuidedTour.flow);
+ if(!steps.length||steps[0].tab!==tab){stopGuidedTour();return}
+ if(activeGuidedTour.step>=steps.length)activeGuidedTour.step=steps.length-1;
+ if(activeGuidedTour.step<0)activeGuidedTour.step=0;
+ const idx=activeGuidedTour.step,step=steps[idx];
+ if(typeof step.beforeShow==='function')step.beforeShow();
+ clearGuidedTourHighlight();
+ const targetEl=typeof step.target==='function'?step.target():null;
+ const pulseEl=pulse&&typeof step.pulseCard==='function'?step.pulseCard():null;
+ if(pulseEl){
+  pulseEl.classList.remove('card-highlight-pulse');
+  void pulseEl.offsetWidth;
+  pulseEl.classList.add('card-highlight-pulse');
+ }
+ if(targetEl){
+  targetEl.classList.add('tour-target-active');
+  if(scroll){
+   setTimeout(()=>{
+    try{targetEl.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+   },40);
+  }
+ }
+ document.body?.classList.add('tour-active');
+ let bar=document.getElementById('guided-tour-bar');
+ if(!bar){
+  bar=document.createElement('aside');
+  bar.id='guided-tour-bar';
+  bar.className='guided-tour-bar';
+  bar.setAttribute('role','region');
+  bar.setAttribute('aria-label','Guia passo a passo');
+  document.body.append(bar);
+ }
+ const isFirst=idx===0,isLast=idx===steps.length-1;
+ const dots=steps.map((_,i)=>`<span class="tour-dot ${i===idx?'on':i<idx?'done':''}" aria-hidden="true"></span>`).join('');
+ bar.innerHTML=`<div class="tour-head">
+  <div class="tour-step-meta"><span class="tour-badge">Passo ${idx+1} de ${steps.length}</span><span class="tour-dots">${dots}</span></div>
+  <button type="button" id="tour-close" class="ws-close-x" aria-label="Fechar guia passo a passo">×</button>
+ </div>
+ <h3 class="tour-title">${esc(step.title)}</h3>
+ <p class="tour-body">${esc(step.body)}</p>
+ <div class="tour-foot">
+  ${isFirst?'<button type="button" id="tour-skip">Fechar guia</button>':'<button type="button" id="tour-prev">Voltar</button>'}
+  <div class="tour-foot-right">
+   <button type="button" id="tour-next" class="primary">${isLast?'Concluir':'Próximo passo →'}</button>
+  </div>
+ </div>`;
+ bar.onclick=e=>{
+  e.stopPropagation();
+  const btn=e.target.closest('button');
+  if(!btn)return;
+  if(btn.id==='tour-close'||btn.id==='tour-skip'){stopGuidedTour();return}
+  if(btn.id==='tour-prev'&&activeGuidedTour){activeGuidedTour.step=Math.max(0,activeGuidedTour.step-1);syncGuidedTourUI({scroll:true,pulse:true});return}
+  if(btn.id==='tour-next'&&activeGuidedTour){
+   if(isLast){stopGuidedTour();return}
+   activeGuidedTour.step=Math.min(steps.length-1,activeGuidedTour.step+1);
+   syncGuidedTourUI({scroll:true,pulse:true});
+  }
+ };
+}
+function startGuidedTour(flow){
+ activeGuidedTour={
+  flow,
+  step:0,
+  initialPeopleCount:db.people.length,
+  syncStatus:window.syncState?.status||''
+ };
+ setTimeout(()=>syncGuidedTourUI({scroll:true,pulse:true}),70);
+}
 function render(){
  applyTheme();
  applyNavMode();
@@ -5024,6 +5427,7 @@ function render(){
  destroyDashCharts();
  $('content').innerHTML=`<div class="view-enter">${html}</div>`;
  if(tab==='Dashboard')requestAnimationFrame(()=>renderDashCharts());
+ syncGuidedTourUI({scroll:false});
 }
 async function logoutAndResetDevice(){
  const signedIn=window.syncState?.status==='signed_in'||window.driveState?.status==='signed_in';
@@ -5064,8 +5468,8 @@ document.addEventListener('click',async e=>{
  if(e.target?.id==='m-backdrop'){setMobileMenu(false);return}
  const b=e.target.closest('button');if(!b||b.closest('.overlay'))return;const d=b.dataset;
  if(b.id==='m-brand-btn'){if(db.prefs?.navMode==='drawer')setMobileMenu(!mobileMenuOpen);return}
- if(d.tab){setMobileMenu(false);tab=d.tab;filter='';teamFilter='';scaleFilter='';render();scrollTo(0,0)}
- else if(d.openctrl){setMobileMenu(false);tab='Painel';filter='';render();scrollTo(0,0)}
+ if(d.tab){stopGuidedTour();setMobileMenu(false);tab=d.tab;filter='';teamFilter='';scaleFilter='';render();scrollTo(0,0)}
+ else if(d.openctrl){stopGuidedTour();setMobileMenu(false);tab='Painel';filter='';render();scrollTo(0,0)}
  else if(d.instOpen){setMobileMenu(false);openInstitutionalDialog(d.instOpen)}
  else if(d.paineltab||d.paineltabReset){
   painelSubTab=d.paineltabReset?'all':(painelSubTab===d.paineltab?'all':d.paineltab);
@@ -5186,7 +5590,7 @@ document.addEventListener('click',async e=>{
   db.rules={minRestHours:rest,maxConsecDays:days,maxConsecNights:nights,streakMode:$('cp-streakmode')?.value==='confirm'?'confirm':'block',maxMonthlyHeHours:he,sameRoleOnly:$('cp-role').checked,allowCrossScale:$('cp-scale').checked,vacationReturnAlertDays:vacDays};
   commit();notify('Configurações salvas.');
  }
- else if(d.go){setMobileMenu(false);tab=d.go;filter='';render();scrollTo(0,0)}
+ else if(d.go){stopGuidedTour();setMobileMenu(false);tab=d.go;filter='';render();scrollTo(0,0)}
  else if(d.jump){const [nt,nf]=d.jump.split('|');tab=nt;filter=nf||'';render();scrollTo(0,0)}
  else if(d.dashcov){const [pid,cd]=d.dashcov.split('|');date=cd;coverageDialog(pid,cd)}
  else if(d.dashperson){const [pid,cd]=d.dashperson.split('|');date=cd;dialog(pid)}
@@ -5235,8 +5639,8 @@ document.addEventListener('click',async e=>{
   const nameChanged=Boolean(nameInp)&&nextName!==prevName;
   if(!roNow&&unitInp)db.unit=nextUnit;
   if(nameInp){
-   if(nextName){db.prefs={...(db.prefs||{}),displayName:nextName};dismissWelcomeNamePermanently()}
-   else if(db.prefs&&'displayName' in db.prefs)delete db.prefs.displayName;
+   if(nextName){db.prefs={...(db.prefs||{}),displayName:nextName};clearWelcomeNameSnooze()}
+   else if(db.prefs&&'displayName' in db.prefs){delete db.prefs.displayName;snoozeWelcomeNameCard()}
   }
   if(unitChanged){
    commit();
@@ -5257,11 +5661,11 @@ document.addEventListener('click',async e=>{
   else notify('Identificação salva.');
  }
  else if(b.id==='xlsexport'||b.id==='xlsshare'){const mk=$('xlsmonth')?.value||monthKey(date);if(!/^\d{4}-\d{2}$/.test(mk))return notify('Selecione um mês válido para a medição.');await exportMeasurementXlsx(mk,b.id==='xlsshare')}
- else if(b.id==='csvpeople'||b.id==='sharecsvpeople'){if(!db.people.length)return notify(b.id==='sharecsvpeople'?'Não há colaboradores cadastrados para compartilhar.':'Não há colaboradores cadastrados para exportar.','info');const fn=`cadastro-escala360-${iso(new Date())}.csv`;if(b.id==='sharecsvpeople'){if(await shareFile(fn,peopleCSV(),'text/csv;charset=utf-8','Cadastro Escala360')==='native')notify('Cadastro compartilhado.')}else download(fn,peopleCSV(),'text/csv;charset=utf-8')}
- else if(b.id==='csvhol'||b.id==='sharecsvhol'){if(!db.holidays.length)return notify(b.id==='sharecsvhol'?'Não há feriados cadastrados para compartilhar.':'Não há feriados cadastrados para exportar.','info');const fn=`feriados-escala360-${iso(new Date())}.csv`;if(b.id==='sharecsvhol'){if(await shareFile(fn,holidaysCSV(),'text/csv;charset=utf-8','Feriados Escala360')==='native')notify('Feriados compartilhados.')}else download(fn,holidaysCSV(),'text/csv;charset=utf-8')}
- else if(b.id==='tplpeople'||d.tplDl==='tplpeople'){download('modelo-cadastro-escala360.csv',peopleTemplateCSV(),'text/csv;charset=utf-8');notify('Modelo de cadastro baixado. Apague as linhas de exemplo antes de importar.')}
- else if(b.id==='tplhol'||d.tplDl==='tplhol'){download('modelo-feriados-escala360.csv',holidaysTemplateCSV(),'text/csv;charset=utf-8');notify('Modelo de feriados baixado. Apague as linhas de exemplo antes de importar.')}
- else if(b.id==='export'||b.id==='bk-hero-export'){if(!hasAnyData())return notify('Não há dados cadastrados para exportar.','info');download(`backup-escala360-${iso(new Date())}.json`,buildBackupPayload(),'application/json');markBackupSynced('JSON local');notify('Backup JSON exportado.')}
+ else if(b.id==='csvpeople'||b.id==='sharecsvpeople'){if(!db.people.length)return notify(b.id==='sharecsvpeople'?'Não há colaboradores cadastrados para compartilhar.':'Não há colaboradores cadastrados para exportar.','info');const fn=`cadastro-escala360-${iso(new Date())}.csv`;if(b.id==='sharecsvpeople'){if(await shareFile(fn,peopleCSV(),'text/csv;charset=utf-8','Cadastro Escala360')==='native')notify('Cadastro compartilhado.')}else if(await download(fn,peopleCSV(),'text/csv;charset=utf-8'))notify('Cadastro exportado em CSV.')}
+ else if(b.id==='csvhol'||b.id==='sharecsvhol'){if(!db.holidays.length)return notify(b.id==='sharecsvhol'?'Não há feriados cadastrados para compartilhar.':'Não há feriados cadastrados para exportar.','info');const fn=`feriados-escala360-${iso(new Date())}.csv`;if(b.id==='sharecsvhol'){if(await shareFile(fn,holidaysCSV(),'text/csv;charset=utf-8','Feriados Escala360')==='native')notify('Feriados compartilhados.')}else if(await download(fn,holidaysCSV(),'text/csv;charset=utf-8'))notify('Feriados exportados em CSV.')}
+ else if(b.id==='tplpeople'||d.tplDl==='tplpeople'){if(await download('modelo-cadastro-escala360.csv',peopleTemplateCSV(),'text/csv;charset=utf-8'))notify('Modelo de cadastro baixado. Apague as linhas de exemplo antes de importar.')}
+ else if(b.id==='tplhol'||d.tplDl==='tplhol'){if(await download('modelo-feriados-escala360.csv',holidaysTemplateCSV(),'text/csv;charset=utf-8'))notify('Modelo de feriados baixado. Apague as linhas de exemplo antes de importar.')}
+ else if(b.id==='export'||b.id==='bk-hero-export'){if(!hasAnyData())return notify('Não há dados cadastrados para exportar.','info');if(await download(`backup-escala360-${iso(new Date())}.json`,buildBackupPayload(),'application/json')){markBackupSynced('JSON local');notify('Backup JSON exportado.')}}
  else if(b.id==='sharejson'){if(!hasAnyData())return notify('Não há dados cadastrados para compartilhar.','info');const fn=`backup-escala360-${iso(new Date())}.json`,res=await shareFile(fn,buildBackupPayload(),'application/json','Backup Escala360');if(res==='native'||res==='shared'||res==='copied'){markBackupSynced('JSON local');if(res==='native')notify('Backup JSON compartilhado.')}}
  else if(b.id==='restore-pre'){
   if(guardReadOnly())return;
@@ -5275,7 +5679,7 @@ document.addEventListener('click',async e=>{
  else if(b.id==='escala-swap'){if(!guardReadOnly())swapDialog()}
  else if(b.id==='escala-switch-unit'||b.id==='cad-other-teams'){unitSwitchDialog()}
  else if(b.id==='cad-assign-team'){assignTeamDialog()}
- else if(b.id==='sw-audit-csv'){if(!swapAuditRecords().length)return notify('Não há trocas registradas para exportar.','info');download(`trocas-de-turno-${iso(new Date())}.csv`,swapAuditCSV(),'text/csv;charset=utf-8');notify('Histórico de trocas exportado em CSV.')}
+ else if(b.id==='sw-audit-csv'){if(!swapAuditRecords().length)return notify('Não há trocas registradas para exportar.','info');if(await download(`trocas-de-turno-${iso(new Date())}.csv`,swapAuditCSV(),'text/csv;charset=utf-8'))notify('Histórico de trocas exportado em CSV.')}
  else if(b.id==='pwa-install'){await triggerGuidedInstall()}
  else if(b.id==='pwa-guide'){showInstallGuideDialog()}
  else if(b.id==='pwa-check-update'){await checkAppUpdateNow()}
@@ -5346,19 +5750,22 @@ document.addEventListener('click',async e=>{
  else if(d.driveUpdate)window.escalaDrive?.overwrite(d.driveUpdate);
  else if(d.driveDelete)window.escalaDrive?.remove(d.driveDelete);
  else if(b.id==='admin-users-refresh')window.escalaSync?.loadAdminUsers?.(true);
- else if(b.id==='csnap-go-painel'||b.id==='empty-go-join'){tab='Painel';painelSubTab='conta';render();scrollTo(0,0)}
+ else if(b.id==='csnap-go-painel'){stopGuidedTour();tab='Painel';painelSubTab='conta';render();scrollTo(0,0)}
+ else if(b.id==='empty-go-add'){
+  tab='Cadastro';filter='';render();
+  startGuidedTour('add');
+ }
  else if(b.id==='empty-go-import'){
   tab='Backup';backupSubTab='all';render();
-  setTimeout(()=>{
-   const card=$('backup-imp-people'),btn=$('tplpeople');
-   if(btn){btn.scrollIntoView({behavior:'smooth',block:'center'});try{btn.focus({preventScroll:true})}catch(e){}}
-   else if(card)card.scrollIntoView({behavior:'smooth',block:'center'});
-   if(card){card.classList.remove('card-highlight-pulse');void card.offsetWidth;card.classList.add('card-highlight-pulse')}
-  },60);
+  startGuidedTour('import');
  }
- else if(b.id==='bk-hero-restore'||b.id==='bk-hero-xls'){
-  const targetId=b.id==='bk-hero-restore'?'backup-local-card':'backup-xls-card';
-  const needGroup=b.id==='bk-hero-restore'?'seguranca':'relatorios';
+ else if(b.id==='empty-go-join'){
+  tab='Painel';painelSubTab='conta';render();
+  startGuidedTour('join');
+ }
+ else if(b.id==='bk-hero-tpl'||b.id==='bk-hero-restore'||b.id==='bk-hero-xls'){
+  const targetId=b.id==='bk-hero-tpl'?'backup-imp-people':b.id==='bk-hero-restore'?'backup-local-card':'backup-xls-card';
+  const needGroup=b.id==='bk-hero-tpl'?'importar':b.id==='bk-hero-restore'?'seguranca':'relatorios';
   if(backupSubTab!=='all'&&backupSubTab!==needGroup){backupSubTab='all';render()}
   setTimeout(()=>{
    const el=$(targetId);
@@ -5366,7 +5773,7 @@ document.addEventListener('click',async e=>{
   },60);
  }
  else if(b.id==='welcome-name-dismiss'){
-  dismissWelcomeNamePermanently();
+  snoozeWelcomeNameCard();
   render();
  }
  else if(b.id==='welcome-name-save'){
@@ -5377,7 +5784,7 @@ document.addEventListener('click',async e=>{
    return notify('Digite como prefere ser chamado ou toque em × para fechar.','info');
   }
   db.prefs={...(db.prefs||{}),displayName:nextName};
-  dismissWelcomeNamePermanently();
+  clearWelcomeNameSnooze();
   save({skipCloud:true});
   updateUserIdentityUI();
   render();
@@ -5393,7 +5800,7 @@ document.addEventListener('click',async e=>{
  else if(d.csnapDelete)window.escalaSync?.deleteCloudSnapshot?.(d.csnapDelete);
 });
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.group;if(k)e.target.open?closed.delete(k):closed.add(k)},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileMenuOpen)setMobileMenu(false);if(e.key==='Enter'&&e.target?.id==='welcome-name-input'){e.preventDefault();$('welcome-name-save')?.click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(mobileMenuOpen)setMobileMenu(false);else if(activeGuidedTour&&!document.querySelector('.overlay'))stopGuidedTour()}if(e.key==='Enter'&&e.target?.id==='welcome-name-input'){e.preventDefault();$('welcome-name-save')?.click()}});
 window.addEventListener('resize',()=>{const navDis=!isCompactNavViewport();if(mobileMenuOpen&&navDis)setMobileMenu(false);const ns=$('cp-navmode');if(ns)ns.disabled=navDis;document.querySelectorAll('[data-navpick]').forEach(btn=>{btn.disabled=navDis})});
 document.addEventListener('dragover',e=>{const dz=e.target.closest?.('.hub-dropzone');if(!dz||dz.classList.contains('disabled'))return;e.preventDefault();dz.classList.add('dragover')});
 document.addEventListener('dragleave',e=>{const dz=e.target.closest?.('.hub-dropzone');if(dz&&!dz.contains(e.relatedTarget))dz.classList.remove('dragover')});
